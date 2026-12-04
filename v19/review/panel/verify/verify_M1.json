@@ -1,0 +1,62 @@
+[
+  {
+    "cluster": "K-11",
+    "role": "measure",
+    "verdict": "confirmed",
+    "numbers": [
+      {"quantity": "tooth roots in the section at Z 15.9", "claimed": "two of 30 x 2 mm, 120 mm2 in total, at Y 24 to 26 and Y 34 to 36", "measured": "two rectangles of 30.0 x 2.0 mm, 60.0 mm2 each, 120.0 mm2 in total, at Y 24.0 to 26.0 and Y 34.0 to 36.0 (grip B; grip A mirrored)"},
+      {"quantity": "which root is the tall tooth", "claimed": "local Y -20, tip Z 13.0", "measured": "the Y 34 to 36 root (local Y -20) is the only one in the section at Z 13.5"},
+      {"quantity": "fin ends against the channel walls", "claimed": "not stated", "measured": "0.5 mm clear at each end (fin X -15.0 to 15.0, walls X -15.5 and 15.5): each fin is held only at its root"},
+      {"quantity": "tooth tips", "claimed": "Z 13.0 and Z 14.0", "measured": "Z 13.0 and Z 14.0"},
+      {"quantity": "channel roof", "claimed": "Z 16.0", "measured": "Z 16.0"},
+      {"quantity": "sled rib top and gap under the roof", "claimed": "Z 15.0, 1.0 mm", "measured": "Z 15.0, 1.0 mm"},
+      {"quantity": "fit between tooth and notch wall", "claimed": "0.25 mm per face", "measured": "0.25 mm on both faces of both teeth"},
+      {"quantity": "bearing band of the tall tooth", "claimed": "Z 13 to 15, resultant 2.0 mm below the root", "measured": "Z 13.0 to 15.0, 60.0 mm2, centroid Z 14.0, 2.0 mm below the root"},
+      {"quantity": "bearing band of the short tooth", "claimed": "arm 1.5 mm", "measured": "Z 14.0 to 15.0, 30.0 mm2, centroid Z 14.5, 1.5 mm below the root"},
+      {"quantity": "root section modulus", "claimed": "20 mm3", "measured": "20.0 mm3 (calculated)"},
+      {"quantity": "root bending, 667 N on the tall tooth", "claimed": "67 MPa", "measured": "66.7 MPa (calculated)"},
+      {"quantity": "root bending, 1000 N on the tall tooth", "claimed": "100 MPa", "measured": "100.0 MPa (calculated)"},
+      {"quantity": "root bending, 1000 N on the short tooth", "claimed": "75 MPa", "measured": "75.0 MPa (calculated)"},
+      {"quantity": "root shear at 1000 N", "claimed": "8 to 17 MPa", "measured": "8.3 MPa over both roots, 16.7 MPa over one (calculated)"},
+      {"quantity": "pull at which the lock lets go, at 18 to 35 MPa", "claimed": "270 to 525 N", "measured": "270 to 525 N with two thirds on the tall tooth; 180 to 350 N if the tall tooth carries it all; 240 to 467 N if the short tooth does (calculated)"},
+      {"quantity": "lowest root stress at 1000 N for any load split and load line", "claimed": "not stated", "measured": "25.0 MPa (equal split, both loads at the rib top); 42.9 MPa with mid-band load lines (calculated, friction left out)"},
+      {"quantity": "root stress per 100 N on the tooth", "claimed": "not stated", "measured": "10.0 MPa tall tooth, 7.5 MPa short tooth (calculated)"},
+      {"quantity": "deflection of the tall tooth at 500 N", "claimed": "about 0.07 mm", "measured": "0.061 mm (calculated; E 2000 MPa and Poisson 0.38 assumed, root rotation left out)"},
+      {"quantity": "root plane in the print", "claimed": "a layer plane when the grip prints flat", "measured": "print STL is the assembly STL translated only (vertex mismatch 0.000002 mm); root plane horizontal at print Z 4.8 mm = 24 layers of 0.2 mm"},
+      {"quantity": "tooth tips in the print", "claimed": "not stated in the cluster", "measured": "print Z 1.8 and 2.8 mm with nothing under them; v18's print note at build.py:557 says the teeth print as the first layers, but they do not touch the bed"},
+      {"quantity": "root corner", "claimed": "sharp", "measured": "square, no fillet or chamfer"}
+    ],
+    "reason": "Every geometric input measures exactly as claimed on both grips (roots 30.0 x 2.0 mm held only at the roof, arms 2.0 and 1.5 mm, root on a layer plane at print Z 4.8), and 66.7, 100 and 75 MPa follow from them. No load split and no load line inside the band brings the root under 25 MPa at 1000 N; the 270 to 525 N figure assumes the two-thirds share and is 180 to 350 N if one tooth carries everything, as the same claim argues.",
+    "not_checked": "No load test or FEA (nominal beam stress, arm equal to thickness, no stress concentration at the square root corner); friction between grip and sled; the loaded pose with the tail lifted to the hook catch; printed pitch error; the across-layer strength of the root as printed."
+  },
+  {
+    "cluster": "K-12",
+    "role": "measure",
+    "verdict": "partly",
+    "numbers": [
+      {"quantity": "lands in the section at Z 14", "claimed": "2.5 mm thick, 30 mm long, at Y 21.25 to 23.75 and every 5 mm to 41.25 to 43.75, both ends", "measured": "five at each end at 21.25 to 23.75, 26.25 to 28.75, 31.25 to 33.75, 36.25 to 38.75 and 41.25 to 43.75; each a 30.0 x 2.5 mm rectangle of 75.0 mm2; the same at Z 13.5"},
+      {"quantity": "notches", "claimed": "2.5 mm wide at 5 mm pitch, Y 20 to 45", "measured": "six at each end, 2.5 mm wide, centred on 20, 25, 30, 35, 40 and 45"},
+      {"quantity": "notch floor", "claimed": "Z 13.0", "measured": "Z 13.0"},
+      {"quantity": "rib top and land height", "claimed": "Z 15.0, 2.0 mm", "measured": "Z 15.0, 2.0 mm"},
+      {"quantity": "notches cut the whole rib width, lands free", "claimed": "yes, each land a free cantilever", "measured": "yes: each land is a separate region across the whole rib (X -15.0 to 15.0) at Z 13.5 and Z 14.0, and the rib is one piece at Z 12.9"},
+      {"quantity": "rib beyond the last notch", "claimed": "not stated", "measured": "a block from Y 46.25 to 54.0, 7.75 mm thick"},
+      {"quantity": "notch-floor corners", "claimed": "sharp 90 degree steps", "measured": "square, no fillet or chamfer"},
+      {"quantity": "floor plane in the print", "claimed": "a layer plane, the sled prints flat", "measured": "print STL is the assembly STL translated only (vertex mismatch 0.0000005 mm); floor horizontal at print Z 7.6 mm = 38 layers of 0.2 mm"},
+      {"quantity": "land root section modulus", "claimed": "30 x 2.5^2 / 6", "measured": "31.25 mm3 (calculated)"},
+      {"quantity": "load line of the tall tooth above the floor", "claimed": "1.0 mm (Z 14)", "measured": "1.0 mm (band Z 13.0 to 15.0, centroid Z 14.0)"},
+      {"quantity": "root bending, 667 N from the tall tooth", "claimed": "21 MPa", "measured": "21.3 MPa (calculated)"},
+      {"quantity": "root bending, 1000 N from the tall tooth", "claimed": "32 MPa", "measured": "32.0 MPa (calculated)"},
+      {"quantity": "root bending of the land under the short tooth", "claimed": "not stated", "measured": "arm 1.5 mm: 16.0 MPa with its one-third share (333 N), 48.0 MPa if it takes 1000 N (calculated)"},
+      {"quantity": "shear", "claimed": "9 to 13 MPa", "measured": "8.9 MPa (667 N) to 13.3 MPa (1000 N) over 75.0 mm2 (calculated)"},
+      {"quantity": "ratio to the across-layer strength", "claimed": "1.2 to 1.8 against 18 to 23 MPa", "measured": "1.19 to 1.78 against 18 MPa; 0.93 to 1.39 against 23 MPa (calculated)"},
+      {"quantity": "at the 2000 N proof", "claimed": "fails", "measured": "42.7 MPa with two thirds on the tall tooth, 64.0 MPa with all of it (calculated)"},
+      {"quantity": "what the tall tooth bears on", "claimed": "a 2.5 mm land", "measured": "a 2.5 mm land at settings 50, 55 and 60 (reach 90, 85, 80 mm); the 7.75 mm end block at setting 65 (reach 75 mm), root 2.2 MPa at 667 N and 3.3 MPa at 1000 N (calculated)"},
+      {"quantity": "what the short tooth bears on", "claimed": "not stated", "measured": "a 2.5 mm land at all four settings"},
+      {"quantity": "setting 65 (reach 75 mm) at 1000 N with two thirds on the tall tooth", "claimed": "a land at 21 MPa, at or above 18 to 23 MPa", "measured": "the tall tooth's block is at 2.2 MPa; the only loaded land is the short tooth's, at 16.0 MPa, under 18 MPa; a land reaches 18 MPa there only if the short tooth carries more than 375 N (479 N for 23 MPa) (calculated)"},
+      {"quantity": "root bending against load-line height, 667 N", "claimed": "21 MPa at Z 14", "measured": "0 MPa at Z 13.0, 21.3 MPa at Z 14.0, 42.7 MPa at Z 15.0 (calculated)"},
+      {"quantity": "root stress per 100 N on the tooth", "claimed": "not stated", "measured": "3.2 MPa for the land under the tall tooth, 4.8 MPa for the land under the short tooth (calculated)"}
+    ],
+    "reason": "The defect stands: the lands, notches, floor and layer plane measure exactly as claimed and 21.3 and 32.0 MPa reproduce. The range is wider than the claim: the land under the short tooth has a 1.5 mm arm and sees 48 MPa, not 32, if that tooth seats first; and at the 75 mm reach setting the tall tooth bears on the 7.75 mm end block, so with a two-thirds share the only loaded land is at 16.0 MPa and reaches 18 MPa only if the short tooth carries more than 375 N. The 21 MPa also assumes the load acts at mid band; it runs from 0 to 42.7 MPa as the load line moves from the notch floor to the rib top.",
+    "not_checked": "No load test or FEA (nominal beam stress, arm 0.4 to 0.6 of the thickness, no stress concentration at the square floor corner); where in the band the load really acts; friction, the loaded pose and print deviations; the across-layer strength at the notch-floor corner; whether standing the sled up is ruled out."
+  }
+]

@@ -1,0 +1,63 @@
+[
+  {
+    "cluster": "K-07",
+    "role": "measure",
+    "verdict": "confirmed",
+    "numbers": [
+      {"quantity": "butt faces at Y = 0, coincident area", "claimed": "1034 to 1036.33 mm2", "measured": "1036.33 mm2 (Z 0 to 5: 596.5; Z 5 to 16: 357.9; Z 16 to 19: 81.9; top at Z 19.0)"},
+      {"quantity": "seam section and its centroid", "claimed": "1430 mm2, Z 7.4", "measured": "1429.68 mm2, Z 7.39"},
+      {"quantity": "load line: crimp flat face, centre, top", "claimed": "Z 19.0 to 26.8, 23.8, 28.8", "measured": "Z 19.0 to 26.8, 23.8, 28.8"},
+      {"quantity": "palm contact height", "claimed": "Z 20 to 28", "measured": "flat 45.0 degree ramp from (Y 132.41, Z 16.00) to (Y 115.20, Z 33.21), middle (123.81, 24.61); crest Z 33.8 at Y 113.79"},
+      {"quantity": "lever from palm block to seam", "claimed": "about 120 mm", "measured": "115.2 to 132.4 mm, middle 123.8 mm"},
+      {"quantity": "opening moment at 1000 N", "claimed": "17 to 21 N.m", "measured": "16.6 to 21.4 N.m about the section centroid (reproduces, calculated); 5.6 N.m (palm at mid ramp) to 14.2 N.m (top of ramp) about the top of the butt faces at Z 19, where a butt joint hinges (calculated)"},
+      {"quantity": "closing moment at 1000 N", "claimed": "30 to 57 N.m", "measured": "28.8 to 62.9 N.m for 250 to 475 N at 115.2 to 132.4 mm; 15.1 to 36.8 N.m if the fingers reacted the down-force 55 mm out (calculated)"},
+      {"quantity": "down-force that keeps the seam shut, per 1000 N", "claimed": "not stated", "measured": "45 N (palm at mid ramp), 75 N (Z 28), 123 N (top of ramp); the 45 degree ramp imposes at least 429 / 235 / 87 N at palm friction 0.40 / 0.62 / 0.84 (calculated)"},
+      {"quantity": "seam force with both palms loaded", "claimed": "compression (M-11, C-18); opens and closes (E-14)", "measured": "compression equal to the smaller of the two pulls, in mid travel and at a win stop (calculated: C = P - S - f)"},
+      {"quantity": "tension the teeth can see on a table", "claimed": "1000 N at 6.6 MPa (v18); almost nothing (M-11)", "measured": "at most the table friction under one unloaded half: about 1 N bare, 4 to 18 N with a 20 N hand resting on it (calculated)"},
+      {"quantity": "seam slack along Y", "claimed": "0.21 mm (0.3 mm in checks.json, quoted by E-14)", "measured": "0.2101 mm measured, 0.2100 mm calculated; build.py:466-467 gives 0.300"},
+      {"quantity": "win-stop contact area", "claimed": "879.5 mm2 planar, 930 mm2 by M-11's volume method", "measured": "879.52 mm2 planar (Z 11.2 to 26.8, centroid Z 20.90), 930.38 mm2 by the volume method"},
+      {"quantity": "backup stop contact; sled short of it at the win", "claimed": "393 mm2, Z 5.4 to 10; 0.5 to 15.5 mm", "measured": "388.28 mm2 planar, Z 5.4 to 10.0; 0.50 / 5.50 / 10.50 / 15.50 mm at settings 50 / 55 / 60 / 65"},
+      {"quantity": "sled left across the seam at the reach 90 win", "claimed": "not stated", "measured": "0.213 mm"}
+    ],
+    "reason": "Every geometric input reproduces, and the force balance per half (C = P - S - f) puts the seam in compression equal to the smaller pull whenever both palms are loaded, in steady play and at a win including the 90 mm setting. The seam can open by its 0.21 mm only when a half is unloaded (palm lifted, handling), and the teeth then see a table-friction force of about 1 to 18 N, not the 1000 N v18 rates them for.",
+    "not_checked": "No load was measured (rigid statics only); real palm down-force, friction and position on the ramp, stop impact, the held-in-the-air case beyond one bound, and printed butt-face fit were not checked."
+  },
+  {
+    "cluster": "K-21",
+    "role": "measure",
+    "verdict": "confirmed",
+    "numbers": [
+      {"quantity": "hook pivot", "claimed": "local Y -40", "measured": "lips run from local Y -45.0 to -34.0; they bear at -45 when the grip is nose-down and at -34 when it is nose-up"},
+      {"quantity": "finger face", "claimed": "local Y -7, flat Z 19.0 to 26.8, crimp top 28.8", "measured": "local Y -7.0, flat Z 19.0 to 26.8 (middle 22.9), crimp top 28.8"},
+      {"quantity": "lever of the upward force", "claimed": "33.0 mm", "measured": "38.0 mm when the front leaves its seat, 27.0 mm when the teeth come out (32.5 mm to the middle of the lips)"},
+      {"quantity": "tooth reaction height", "claimed": "Z 14.17", "measured": "Z 14.167 as drawn (90 mm2); Z 14.22 to 14.32 under a level pull, when the teeth are 1.55 to 1.85 and 0.28 to 0.47 mm deep (55 to 69 mm2)"},
+      {"quantity": "threshold up / pull without tooth friction, force at Z 22.9 / 24.8 / 26.8 / 28.8", "claimed": "0.265 / 0.322 / 0.383 / 0.443 (14.8 / 17.8 / 20.9 / 23.9 deg)", "measured": "reviewer's formula reproduces 0.265 / 0.322 / 0.383 / 0.443; front leaves its seat at 0.227 / 0.277 / 0.330 / 0.382 (12.8 / 15.5 / 18.2 / 20.9 deg); teeth out at 0.308 / 0.379 / 0.453 / 0.527 (17.1 / 20.7 / 24.4 / 27.8 deg) (calculated)"},
+      {"quantity": "threshold with tooth friction 0.25", "claimed": "0.391 / 0.448 / 0.509 / 0.570 (21.4 / 24.1 / 27.0 / 29.7 deg)", "measured": "reviewer's formula reproduces 0.391 / 0.449 / 0.509 / 0.570; teeth out at 0.447 / 0.518 / 0.592 / 0.666 (24.1 / 27.4 / 30.6 / 33.7 deg); with friction 0.6: 32.7 / 35.5 / 38.2 / 40.7 deg (calculated)"},
+      {"quantity": "tilt that clears both teeth", "claimed": "6.711 deg (v18), 6.3 (M-12), 6.34 (F-05)", "measured": "6.316 deg about v18's pivot (3.65 mm at the bar, 5.20 mm at the front edge); 3.78 deg if the grip is first raised 1.15 mm against the lips"},
+      {"quantity": "lift before the hook lips catch", "claimed": "1.2 mm", "measured": "1.150 mm"},
+      {"quantity": "slide to the palm wall, sled centred, settings 50 / 55 / 60 / 65", "claimed": "54.8 / 49.8 / 44.8 / 39.8 mm", "measured": "54.79 / 49.79 / 44.79 / 39.79 mm"},
+      {"quantity": "hook off the rail ends", "claimed": "after 50 / 45 / 40 / 35 mm (hold position 100), 4.8 mm before the wall", "measured": "after 49.0 / 44.0 / 39.0 / 34.0 mm (hold position 99.0), 5.79 mm before the wall; fully on the rails up to 88.0"},
+      {"quantity": "seat 5 mm out from settings 50, 55, 60 (disputed)", "claimed": "grip drops into it (M-12, E-10); nothing stops the grip (E-03)", "measured": "the seat exists (both teeth over notches at +5.00 +/- 0.25 mm), but a grip released under load passes it: stay-up threshold 0.135 to 0.353 is below the teeth-out threshold in every case, and the nose-down drop while crossing the notch is 0.001 mm against more than 0.13 mm needed (calculated)"},
+      {"quantity": "what a lifted grip meets from setting 65", "claimed": "no seat; slides to the wall", "measured": "plain rib; the rear tooth alone can drop into the last notch at hold position 75.00 to 75.25 (30 mm2); from 85.0 no tooth is over the rib; wall at 104.79"},
+      {"quantity": "line of action of a hand with no arm help", "claimed": "7.3 to 9.2 deg at the start, 29.4 deg at the stop", "measured": "7.25 to 9.16 deg and 29.36 deg (palm on the crest, pad at Z 24.8); it passes the teeth-out threshold only in the last 8 to 19 mm before the winner's stop (no tooth friction) or the last 1 to 8 mm (friction 0.25) (calculated)"},
+      {"quantity": "threshold with the teeth raked 20 deg, or tapered 14 deg, pad at Z 24.8, tooth friction 0 to 0.25", "claimed": "rake: about 27 to 34 deg", "measured": "rake: 26.8 to 33.6 deg by the reviewer's formula, 30.2 to 37.0 deg with the measured pivot; taper: 11.1 to 17.9 deg and 13.5 to 20.8 deg, against 20.7 to 27.4 deg as built (calculated)"}
+    ],
+    "reason": "The reviewer's thresholds reproduce from the measured inputs; the real pivot is the end of the hook lips rather than their middle, which moves the teeth-out band from 14.8 to 29.7 degrees to 17.1 to 33.7 degrees and leaves the effect unchanged. On the dispute both are right: a seat exists 5 mm out at settings 50, 55 and 60 and a slowly moved grip takes it, but a grip released under load passes every notch and reaches the palm wall at all four settings.",
+    "not_checked": "No hand was measured: pull direction, skin friction and tooth friction are assumptions; rigid parts only (no give or strength of lips and teeth); the drop-in figure is a calculation, not a test."
+  },
+  {
+    "cluster": "K-46",
+    "role": "measure",
+    "verdict": "partly",
+    "numbers": [
+      {"quantity": "seam slack before the teeth bite", "claimed": "0.3 mm (E-14, from checks.json); 0.213 / 0.2103 / 0.21 mm (M, C, P)", "measured": "0.2101 mm"},
+      {"quantity": "seam opens and closes as the pull changes sides", "claimed": "yes (E-14); no, compression on a table (M-11, C-18, P-01, F-01)", "measured": "no while both palms are loaded (seam compression equals the smaller pull, calculated); it can open by up to 0.21 mm only when one half is unloaded"},
+      {"quantity": "unrounded edge on the split faces and socket walls, per half", "claimed": "42.51 mm", "measured": "not reproduced: seam-plane edges on top surfaces 36.75 mm (half B) or 37.46 mm (half A), 42.75 or 43.46 mm with the two 3.0 mm risers; socket rim on the boss tops 60.39 mm (B), tooth rim 58.83 mm (A)"},
+      {"quantity": "boss top against guide wall top", "claimed": "Z 19 against 16, a 3.0 mm step", "measured": "Z 19.0 against 16.0, 3.0 mm"},
+      {"quantity": "boss to the lane", "claimed": "5 mm", "measured": "4.73 mm (boss side at X 46.00, lip edge at X 41.27)"},
+      {"quantity": "boss ends", "claimed": "square, at Y = +/-18", "measured": "vertical faces at Y 18.0, X 48 to 68, 3.0 mm high over the guide wall and 19.0 mm high outboard; no sloped face on the bosses"}
+    ],
+    "reason": "The square seam edges, the 3.0 mm boss step and the square boss ends are there, but the slack is 0.2101 mm rather than 0.3 and the force balance keeps the seam shut whenever both palms are loaded; it opens only when a half is unloaded (palm lifted, between rounds, handling), not as the pull changes sides.",
+    "not_checked": "Whether a 0.21 mm gap can pinch skin, and how E-14 counted its 42.51 mm; no load was measured."
+  }
+]

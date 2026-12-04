@@ -1,0 +1,103 @@
+[
+  {
+    "cluster": "K-14",
+    "role": "measure",
+    "verdict": "partly",
+    "numbers": [
+      {"quantity": "lip length, four lips, world Y 10.0 to 21.0 at setting 55", "claimed": "11.0 mm (C-07, P-07) or 12 mm (M-07, S-03)", "measured": "11.0 mm (measured: face extents, and lip volume 5.677 mm3 over its section)"},
+      {"quantity": "lip section", "claimed": "1.186 to 1.19 mm wide (6.114 to 7.300 mm from the rail centre), 0.87 mm tall, Z 11.20 to 12.07", "measured": "1.186 mm wide (6.114 to 7.300), 0.870 mm tall, Z 11.20 to 12.07 (measured)"},
+      {"quantity": "lip width at print Z 0.1 / 0.3 / 0.5 / 0.7 / 0.9", "claimed": "1.05 / 0.78 / 0.50 / 0.23 / 0 mm", "measured": "1.050 / 0.777 / 0.505 / 0.232 / 0 mm (measured on the print STL)"},
+      {"quantity": "overlap of lip under rail head; with the grip 0.3 mm to one side", "claimed": "0.886 to 0.89 mm; 0.59 mm", "measured": "0.886 mm; 0.586 mm (rail half width 7.000, float 0.300) (measured)"},
+      {"quantity": "lift before the lips catch", "claimed": "1.15 mm", "measured": "1.150 mm (measured, bisection on the overlap)"},
+      {"quantity": "flank angle above horizontal", "claimed": "36.3 deg", "measured": "36.25 deg on lip and rail, parallel (measured)"},
+      {"quantity": "contact strip after the catch", "claimed": "1.10 mm along each flank, rail Z 12.35 to 13.0, grip print Z 0 to 0.65", "measured": "1.099 mm, rail Z 12.35 to 13.00, grip print Z 0 to 0.65 (measured)"},
+      {"quantity": "flank contact area, four lips", "claimed": "52.8 mm2 (4 x 12 x 1.10)", "measured": "48.4 mm2 (4 x 11.0 x 1.099, calculated); plan area 39.0 mm2"},
+      {"quantity": "outer leg", "claimed": "X 36.2 to 40.0, 3.7 to 3.8 mm thick, hanging 5.4 mm below Z 16.6", "measured": "X 36.3 to 40.0, 3.70 mm thick, hanging 5.40 mm below Z 16.6 (measured)"},
+      {"quantity": "roof over each groove", "claimed": "2.2 mm (Z 16.6 to 18.8)", "measured": "2.20 mm (Z 16.6 to 18.8) (measured)"},
+      {"quantity": "front bearing of the grip with the tail lifted to the catch, settings 50, 55, 60, 65", "claimed": "tooth-1 bottom (20 mm from the hook centre) or the sled deck's end (35 to 40 mm away)", "measured": "the sled's top end edge (Y 55.0, Z 11.0) at all four settings; tilt 1.55 / 1.72 / 1.93 / 2.21 deg; tooth 1 is 0.45 / 0.37 / 0.27 / 0.15 mm off the notch floor (measured, rigid pose)"},
+      {"quantity": "distance from the front bearing to the hook contact", "claimed": "35 to 40 mm (deck case)", "measured": "50.0 / 45.0 / 40.0 / 35.0 mm to the lip's tail end, where the lips touch (measured); 44.5 / 39.5 / 34.5 / 29.5 mm to the lip centre (assumes full-length bearing)"},
+      {"quantity": "how the lips bear in the loaded pose", "claimed": "1.10 mm strip over the whole lip length", "measured": "a line at the lip's tail end (local Y -45.0 to about -44.3); gap to the flank at the lip's front end 0.30 / 0.33 / 0.37 / 0.42 mm (measured, rigid pose)"},
+      {"quantity": "tooth 1 engaged in the loaded pose, of 2.0 mm", "claimed": "1.52 to 1.85 mm", "measured": "1.55 / 1.63 / 1.73 / 1.85 mm at settings 50 / 55 / 60 / 65 (measured)"},
+      {"quantity": "deck gap needed for the front to stay on tooth 1", "claimed": "not stated (tooth 1 printing long, K-15)", "measured": "1.06 / 0.84 / 0.62 / 0.40 mm at settings 50 / 55 / 60 / 65 against 0.20 mm now (calculated from measured distances)"},
+      {"quantity": "uplift R at 1000 N, deck case (couple 9.8 to 14.8 N.m)", "claimed": "245 to 370 N", "measured": "setting 50: 196 to 296; 55: 218 to 329; 60: 245 to 370; 65: 280 to 423 N with the measured arm; 220 to 333 / 248 to 375 / 284 to 429 / 332 to 502 N with full-length bearing (calculated)"},
+      {"quantity": "uplift R if the front bore on tooth 1", "claimed": "490 to 740 N (arm 20 mm)", "measured": "377 to 759 N (arm 26.0 mm edge to lip tail, 19.5 mm centre to centre) (calculated); not the nominal case"},
+      {"quantity": "bearing on the flanks at R = 615 N", "claimed": "14.5 MPa", "measured": "15.8 MPa (R / 39.0 mm2, calculated)"},
+      {"quantity": "wedge force per flank, R 300 to 740 N", "claimed": "55 to 136 N", "measured": "55 to 136 N (0.7333 R / 4, calculated)"},
+      {"quantity": "peel across layers, R 300 to 740 N", "claimed": "7 to 17 MPa", "measured": "7.7 to 19.0 MPa (R / 39.0); 7.6 to 18.8 MPa by a linear stress on the layer plane at print Z 0.6 (calculated)"},
+      {"quantity": "peel floor in the deck case, by setting (full-length bearing)", "claimed": "to say whether the lower case exceeds 9 MPa", "measured": "50: 5.6 to 8.5; 55: 6.4 to 9.6; 60: 7.3 to 11.0; 65: 8.5 to 12.9 MPa; over 9 MPa above R = 351 N; a floor, because the rigid pose bears on the lip's tail end only (calculated)"},
+      {"quantity": "outer leg root across layers, R = 615 N over 22 mm; R = 740 N over 12 mm", "claimed": "11.5 MPa; 25 MPa", "measured": "11.4 and 25.1 MPa with the wedge force's moment alone; 21.2 and 46.8 MPa with the whole lip force (uplift 2.59 mm off the leg centre line plus direct tension) (calculated)"},
+      {"quantity": "groove roof in-plane, R = 615 and 740 N over 22 mm", "claimed": "32 and 39 MPa", "measured": "32.2 and 38.8 MPa wedge moment alone; 48.0 and 57.8 MPa with the whole lip force (calculated)"},
+      {"quantity": "leg root and roof in the deck case, by setting, over 21 mm (lip 11.0 + 10)", "claimed": "leg 6 to 25 MPa, roof 16 to 39 MPa", "measured": "leg 8.0 to 12.0 / 9.0 to 13.6 / 10.3 to 15.5 / 12.0 to 18.1 MPa; roof 18.0 to 27.2 / 20.3 to 30.6 / 23.2 to 35.1 / 27.2 to 41.0 MPa at settings 50 / 55 / 60 / 65; 1.91 times these with no spread (elastic bound only) (calculated)"}
+    ],
+    "reason": "The geometry is as claimed except the lip length, which is 11.0 mm, not 12. The uplift is the deck case at every setting (196 to 502 N by setting, not up to 740 N), and the claimed leg and roof stresses are reproduced only by a moment from the wedge force alone; with the whole lip force they are 1.86 and 1.49 times higher at the same R and length, which about cancels the lower R: in the deck case the roof is over 17 MPa at every setting, the leg root is at 9 MPa or more except at setting 50 with low fingers, and the peel floor is over 9 MPa only at settings 60 and 65 (55 at the very top).",
+    "not_checked": "Frame absent from the pose, grip not pressed along Y onto the notch walls, friction and deformation ignored, effective length assumed, slicer figures (support volume, first-layer compensation) not re-run, only grip B measured."
+  },
+  {
+    "cluster": "K-54",
+    "role": "measure",
+    "verdict": "confirmed",
+    "numbers": [
+      {"quantity": "Y extent of the four undercut lip faces at setting 55, assembly STL", "claimed": "10.0 to 21.0, 11.0 mm (C-07); 12 mm (M-07, S-03, checks.json, DESIGN_DECISIONS.md)", "measured": "10.0 to 21.0, 11.0 mm, all four lips (measured)"},
+      {"quantity": "Y extent of the lip faces, print STL", "claimed": "11.0 mm", "measured": "-26.0 to -15.0, 11.0 mm (measured)"},
+      {"quantity": "lip length from lip volume over section area", "claimed": "11.0 mm", "measured": "11.00 mm (5.677 mm3 / 0.516 mm2) (measured)"},
+      {"quantity": "grip body tail end, local Y", "claimed": "-45 (hook cut from -46 to -34)", "measured": "-45.0; lips from local -45.0 to -34.0 (measured)"},
+      {"quantity": "lip section", "claimed": "1.186 mm wide (6.114 to 7.300 mm from the rail centre), 0.87 mm tall (Z 11.20 to 12.07)", "measured": "1.186 mm (6.114 to 7.300), 0.870 mm (Z 11.20 to 12.07) (measured)"},
+      {"quantity": "sideways overlap with the rail flank", "claimed": "0.886 mm (0.89 in P-07 and S-03)", "measured": "0.886 mm (measured)"},
+      {"quantity": "projected catch area", "claimed": "39.0 mm2", "measured": "39.0 mm2 (4 x 0.886 x 11.0, calculated); 38.7 mm2 from the overlap volume at 0.01 mm of penetration (measured)"},
+      {"quantity": "lift before the lips catch", "claimed": "1.15 mm by bisection; the build records 1.2", "measured": "1.150 mm (measured, bisection); checks.json records 1.2 in all eight rows (read)"},
+      {"quantity": "dovetail_engagement_checks engagement_mm", "claimed": "12.0 in all eight rows, from parameters (build.py:524 to 526)", "measured": "12.0 in all eight rows, all pass; the three lines use only hook_local_y0_mm, hook_local_y1_mm, dovetail_start_y_mm, dovetail_end_y_mm and the setting (read)"},
+      {"quantity": "cartridge_uplift_upper_bound", "claimed": "0.61, a literal (build.py:573)", "measured": "0.61, typed at build.py:573, against 1.150 measured (read)"},
+      {"quantity": "hook_lift_needed_mm", "claimed": "0.706 = 6 tan 6.711 deg, assumes a 12 mm hook centred on the pivot", "measured": "0.706 (build.py:403 to 404); pivot at local Y -40, the lip's front end 6.0 mm ahead of it and its tail end 5.0 mm behind, so the 0.706 itself does not change (read; measured)"},
+      {"quantity": "does any check measure the lip", "claimed": "no check measures thickness, overlap or area", "measured": "none measures length, section, overlap or area; build.py:479 to 488 does lift the grip against the sled, and a lip 0.06 mm long would give the same 1.2 reading (read; calculated)"}
+    ],
+    "reason": "The lips are 11.0 mm long in the assembly and print STLs; the 12.0 in checks.json and DESIGN_DECISIONS.md is build.py:524 to 526 subtracting parameters. The only check that touches the lips is the catch-lift scan, which says whether something catches, not how much.",
+    "not_checked": "No build copy was run with the lip altered to watch the engagement check stay at 12.0 (it rests on reading the code); grip A not measured."
+  },
+  {
+    "cluster": "K-17",
+    "role": "measure",
+    "verdict": "confirmed",
+    "numbers": [
+      {"quantity": "section area at local Y -12 and -25", "claimed": "301.5 mm2", "measured": "301.52 mm2 at both (measured)"},
+      {"quantity": "centroid Z", "claimed": "16.27", "measured": "16.266 (measured)"},
+      {"quantity": "I about the horizontal centroidal axis", "claimed": "1292 mm4", "measured": "1291.8 mm4 (measured)"},
+      {"quantity": "top and bottom Z", "claimed": "18.8, 11.2", "measured": "18.80, 11.20 (measured)"},
+      {"quantity": "legs; roof over the channel; roof over the grooves", "claimed": "6.2 and 3.7 mm; 2.8 mm; 2.2 mm", "measured": "6.20 and 3.70 mm; 2.80 mm; 2.20 mm (measured)"},
+      {"quantity": "moment about the centroid, fingers at Z 26.3 to 28.8", "claimed": "10.0 to 12.5 N.m", "measured": "10.03 to 12.53 N.m (F x (z_f - 16.266), calculated)"},
+      {"quantity": "top surface stress at 10.0 to 12.5 N.m and 1000 N axial", "claimed": "+23 to +28 MPa", "measured": "+22.9 to +27.8 MPa, of which +3.3 MPa is F / A (calculated)"},
+      {"quantity": "leg bottom stress", "claimed": "-36 to -46 MPa", "measured": "-35.9 to -45.7 MPa (calculated)"},
+      {"quantity": "crimp bar against the sled end (Y 55.0) at setting 60", "claimed": "overhangs the sled's end", "measured": "bar Y 53 to 67: 12 of its 14 mm past the end, finger face 2 mm inboard (measured)"},
+      {"quantity": "crimp bar at setting 65", "claimed": "overhangs the sled's end", "measured": "bar Y 58 to 72: all of it past the end, finger face 3 mm beyond (measured)"},
+      {"quantity": "deck below the grip at setting 50", "claimed": "0.2 mm", "measured": "0.20 mm (grip underside Z 11.20, deck Z 11.00 at Y 50) (measured)"},
+      {"quantity": "share of the full moment at the crimp root (local Y -7), settings 65 / 60 / 55 / 50", "claimed": "full at 60 and 65; 35 to 50 percent less at 50", "measured": "100 / 93 to 94 / 78 to 82 / 67 to 72 percent; at local Y -12, setting 50: 53 to 60 percent (calculated, front reaction at the sled's end from the K-14 pose)"},
+      {"quantity": "stresses at the crimp root at setting 50", "claimed": "35 to 50 percent less", "measured": "+16.5 to +20.9 MPa top, -23.0 to -31.9 MPa bottom, 28 to 33 percent less (calculated)"},
+      {"quantity": "with the top 2 mm thicker", "claimed": "I 2651 mm4, +18.8 and -29.4 MPa", "measured": "I 2650.6 mm4, +18.8 and -29.4 MPa (calculated from the measured section)"},
+      {"quantity": "same section with the fingers at mid face (Z 23.8, the lower bound used in K-14)", "claimed": "not stated", "measured": "+18.1 and -26.2 MPa (calculated)"}
+    ],
+    "reason": "The section properties match to four figures, the stresses follow from them with F / A + M c / I, and the overhang at 60 and 65 and the 0.2 mm gap at 50 are as stated. At setting 50 the relief at the crimp root itself is 28 to 33 percent; the claimed 35 to 50 holds 5 mm further back.",
+    "not_checked": "Beam theory on a stub 12 mm long and 7.6 mm deep with no local stress at the crimp root corner; which finger height is right; compressive strength; the K-14 pose assumptions (no frame, no friction, rigid parts); grip A."
+  },
+  {
+    "cluster": "K-19",
+    "role": "measure",
+    "verdict": "confirmed",
+    "numbers": [
+      {"quantity": "grip tooth roots at Z 16", "claimed": "sharp, no radius", "measured": "4 creases x 30.0 mm at local Y -31, -29, -21, -19, air angle 90.0 deg; tooth ends at X +/-15 also 90.0 deg (measured)"},
+      {"quantity": "sled notch floor corners at Z 13", "claimed": "sharp", "measured": "12 creases x 30.0 mm per half, 90.0 deg (measured)"},
+      {"quantity": "groove roof to leg corners, X +/-21.7 and +/-36.3, Z 16.6", "claimed": "sharp", "measured": "4 creases x 52.0 mm, 90.0 deg (measured)"},
+      {"quantity": "channel roof corners, X +/-15.5, Z 16", "claimed": "sharp", "measured": "2 creases x 52.0 mm, 90.0 deg (measured)"},
+      {"quantity": "crimp inner-face root", "claimed": "local Y -7, Z 18.8, sharp", "measured": "local Y -6.958, Z 18.8, 78.0 mm long, air angle 63.7 deg on the faceted mesh: a 0.04 mm undercut (the bar's 0.5 mm bottom round starts at Z 18.5, build.py:199) (measured)"},
+      {"quantity": "rail foot at Z 11", "claimed": "36 deg acute wedge", "measured": "4 creases x 50.0 mm per half, 4.273 mm from the rail centre, air angle 36.25 deg (measured)"},
+      {"quantity": "seam socket inner corners, half B", "claimed": "Y 6.2, sharp", "measured": "X +/-49.8 and +/-66.2, Y 6.2, 19.0 mm tall, air angle 64.0 deg (measured)"},
+      {"quantity": "seam tooth root corners, half A", "claimed": "Y 0, sharp", "measured": "X +/-53.0 and +/-63.0, Y 0, 19.0 mm tall, air angle 63.4 deg (measured)"},
+      {"quantity": "guide lip underside to side wall", "claimed": "X +/-46.37, Z 9.9, sharp", "measured": "X +/-46.369 for Y 17.2 to 110.3 and X +/-46.0 (seam boss face) for Y 0 to 16, Z 9.9, 90.0 deg (measured, half B)"},
+      {"quantity": "thumb wing junctions in plan", "claimed": "sharp", "measured": "7 vertical creases per wing, 10 to 11 mm tall: 90 deg at (57, 66), (57, 86), (57, 123); 135 deg at (58.9, 86), (63, 75.9), (110.1, 123); 45 deg at (95.9, 123), brace to thumb wall (measured, half B, +X wing)"},
+      {"quantity": "rail neck tension across layers", "claimed": "1.5 to 3.6 MPa", "measured": "1.6 to 3.9 MPa at R 300 to 740 N over 2 x 8.55 x 11.0 mm; 1.0 to 2.7 MPa at the deck-case R of K-14 (calculated)"},
+      {"quantity": "room for a 0.8 mm radius in the groove roof corner against the rail's top corner", "claimed": "more than 0.25 mm clear", "measured": "0.424 mm seated; 0.222 mm in the build's release pose (6.711 deg, grip centred); touches with the grip fully to one side; corner now 0.30 mm across and 1.10 mm up from the rail corner (measured)"},
+      {"quantity": "room for a 0.5 mm radius at the rail foot against the seated hook lip", "claimed": "more than 1 mm clear", "measured": "foot to lip tip 1.84 mm across and 0.20 mm up; a 0.5 mm radius in a 36.25 deg corner runs 1.53 mm along each face and the deck beside the foot is a 0.227 mm ledge; on a full deck it would end 0.37 mm from the lip (measured; 1.53 calculated)"},
+      {"quantity": "room for a 0.8 mm radius under the guide lip against the sled flange's top corner", "claimed": "the sled base corner stays clear", "measured": "0.376 mm in the CAD position, 0.510 mm with the sled on the floor; the corner meets the radius after 0.44 mm of lift or side shift, before the 0.50 mm clearances close; 0.07 mm near the seam where the corner is on the boss face at X 46.0 (measured; last figure calculated)"}
+    ],
+    "reason": "Every listed corner is one full-length crease between two flat faces with no fillet facets. Four are acute (rail foot 36 deg, brace to thumb wall 45, seam tooth root 63, socket 64); the crimp root is square apart from a 0.04 mm undercut. Two proposed radii lack the stated room: 0.8 mm in the groove roof leaves 0.22 mm in the release pose against more than 0.25 claimed, and 0.5 mm at the rail foot needs 1.53 mm of flat beside a 0.23 mm ledge.",
+    "not_checked": "The 0.2 mm printed bead radius and the 2 to 3 times stress multiplier; stresses at the seam and thumb wing corners; only grip B, the +Y half of the sled, one frame half per feature and one wing were measured."
+  }
+]

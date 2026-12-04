@@ -1,0 +1,71 @@
+[
+  {
+    "cluster": "K-36",
+    "role": "measure",
+    "verdict": "confirmed",
+    "numbers": [
+      {"quantity": "thumb face plane, all four rests", "claimed": "Y = 133", "measured": "measured 133.000 mm"},
+      {"quantity": "flat of the thumb face, X by Z", "claimed": "58 to 115.5 by 1.5 to 12.5 (57.5 x 11.0 mm)", "measured": "measured 56.5 to 115.5 by 1.5 to 12.5 (59.0 x 11.0 mm); from X 106.57 to 117.0 a 14.0 mm high cut face with a sharp top edge; coplanar area 696.3 mm2"},
+      {"quantity": "wall: Y extent, top Z, top edge radius at X = 75", "claimed": "123 to 133, 14.0, 1.5 mm", "measured": "measured 123.000 to 133.000, 14.000, 1.500 mm"},
+      {"quantity": "front face", "claimed": "plane Y = 123, 14 mm high, normal away from the player", "measured": "measured plane Y = 123.000, normal away from the player; flat 11.0 mm on the 14.0 mm wall; exposed over X 57.0 to 95.93 and 110.07 to 115.5 (488.0 mm2)"},
+      {"quantity": "open window in front of the wall at Z = 7", "claimed": "755.9 mm2, X 57 to 95.93, Y 86 to 123", "measured": "measured 755.87 mm2, X 57.000 to 95.929, Y 86.000 to 123.000; no floor"},
+      {"quantity": "thumb face behind the grip's terminal face, default hold (G-09)", "claimed": "71 mm against 25 to 60", "measured": "measured 71.000 mm; from the hook face, which the brief's band uses, 85.0 mm at the default hold and 90.0 / 85.0 / 80.0 / 75.0 mm over the four settings, against 40 to 60"},
+      {"quantity": "pad skin in front of the face at 48 deg, flat posture, 5th female / 5th male / 50th male", "claimed": "15.4 to 41.9 / 16.4 to 39.1 / 15.2 to 34.5 mm", "measured": "calculated 26.1 to 42.7 / 25.9 to 44.0 / 23.9 to 49.7 mm; 6.5 to 61.2 mm with my thumb on the cluster's own wrist-crease range"},
+      {"quantity": "abduction that brings the pad to the face plane", "claimed": "63.5 to 86 / 63.5 to 81.5 / 61, 68 or not reachable deg", "measured": "calculated 70.1 to 86.6 / 68.1 to 83.0 / 64.8 to 83.3 deg; over 60 in 52 of 52 postures"},
+      {"quantity": "pad centre X at 48 deg", "claimed": "81.5 / 88.7 / 96.6 mm", "measured": "calculated 91.3 / 98.5 / 108.0 mm; at the abduction that reaches the face plane the pad centre is past the flat's end (115.5) in 43 of 52 postures"},
+      {"quantity": "heel posture: pad skin in front of the face; abduction to touch", "claimed": "46.6 to 63.9 mm; 92 to 119 deg", "measured": "calculated 46.2 to 65.1 mm; 94.1 to 97.5 deg"},
+      {"quantity": "patch on the flat and pressure at 110 N, 5th / 50th / 95th male", "claimed": "2.42 / 2.64 / 2.86 cm2; 455 / 417 / 385 kPa", "measured": "calculated 2.42 / 2.64 / 2.86 cm2; 455 / 417 / 385 kPa (5th female 2.09 cm2, 526 kPa)"},
+      {"quantity": "pad centre height", "claimed": "Z 18.9 to 30.4, 4 to 16 mm above the wall top", "measured": "not reproduced (a planar thumb stays in the palm plane, Z 31.7 to 46.2)"},
+      {"quantity": "thumb overlaps wall and brace; thumb tip reaches the front face", "claimed": "19 of 22 postures, up to 1142 mm3; 21 of 22", "measured": "not reproduced (no thumb volume in the model); pad centre over the brace or root in 10 of 52 postures, beside the brace in 42"}
+    ],
+    "reason": "The face, wall, window and front face are where the claim puts them (the flat is 59.0 mm long, not 57.5), and a thumb built independently from the research numbers lands 24 to 50 mm in front of the face (claimed 15 to 42) and needs 64 to 87 degrees to reach its plane (claimed 61 to 86), inside the 10 mm and 10 degree tolerances and on the worse side. The pad height and the overlap and tip-reach counts are not reproduced, and my pad is about 10 mm further out in X.",
+    "not_checked": "A real hand; how far the thumb drops out of the palm plane; the claim's own 22 postures (its script was not read)."
+  },
+  {
+    "cluster": "K-37",
+    "role": "measure",
+    "verdict": "confirmed",
+    "numbers": [
+      {"quantity": "inner wall plane; flat up to", "claimed": "Y 111.787; Z 31.8", "measured": "measured Y 111.7868; Z 31.800"},
+      {"quantity": "crest radius, arc, top", "claimed": "2.0 mm, 135 deg, Z 33.8", "measured": "measured 2.000 mm, 135.0 deg, Z 33.800"},
+      {"quantity": "planar slope: angle, length, lower end", "claimed": "45 deg, 24.343 mm, (Y 132.414, Z 16.001)", "measured": "measured 45.0 deg, 24.3431 mm, (132.4142, 16.0010)"},
+      {"quantity": "wrist edge radius; rear face", "claimed": "2.0 mm; Y 133", "measured": "measured 2.000 mm; Y 133.000"},
+      {"quantity": "crimp top; crest above it", "claimed": "Z 28.8; 5.0 mm", "measured": "measured Z 28.800; 5.000 mm"},
+      {"quantity": "flat posture: where the palm touches", "claimed": "crest arc only, all 22 postures", "measured": "calculated: crest arc only in all 52 postures (palm pitch 19.1 to 37.6 deg, under 45)"},
+      {"quantity": "flat: crest behind the knuckle line; clearance at the wrist edge; wrist crease behind the frame end", "claimed": "0 to 28; 7.8 to 11.6; 32.7 to 72.5 mm", "measured": "calculated 0.2 to 30.2; 3.1 to 10.7; 25.4 to 79.0 mm"},
+      {"quantity": "flat: friction needed for 400 N with 100 N / 190 N down", "claimed": "1.17 to 1.66 / 0.78 to 1.09", "measured": "calculated 1.18 to 1.69 / 0.79 to 1.11 at the claim's two pitches; 0.79 to 1.53 / 0.51 to 1.02 over my own postures"},
+      {"quantity": "flat: down-force for 400 N at friction 0.3 / 0.5 / 0.8", "claimed": "426 / 301 / 185 N", "measured": "calculated 426 / 301 / 185 N at pitch 26.5 deg (steep end of the claim's range); 610 / 427 / 278 N at 16.5 deg (its flat end)"},
+      {"quantity": "flat: crest pressure at 400 N, band 4 to 8 mm (assumed)", "claimed": "568 to 1136 kPa", "measured": "calculated: arithmetic reproduced (push / (88 x band)); with the normal load 298 to 988 kPa (100 to 190 N down) or 490 to 1986 kPa (friction 0.8 to 0.3)"},
+      {"quantity": "flat: knuckle skin above the crimp top", "claimed": "not given", "measured": "calculated 4.9 to 20.3 mm, below the brief's +25 to +41"},
+      {"quantity": "heel posture: knuckle skin above the crimp top, 5th female / 5th / 50th / 95th male", "claimed": "29.8 / 34.1 / 39.8 / 45.8 mm", "measured": "calculated 27.1 / 32.7 / 38.4 / 44.7 mm (research lengths); 29.9 / 34.8 / 40.1 / 49.0 mm (brief lengths); 44.6 / 50.3 / 55.9 / 62.3 mm with the heel pad at mid slope"},
+      {"quantity": "heel: palm on the slope from the wrist crease; MCP flexion; wrist extension", "claimed": "22.6 to 47.0 mm; 54.5 to 66.5 deg; 45 deg", "measured": "calculated 22.63 to 46.97 mm; 52.8 to 60.3 deg (45.2 to 68.0 with the fingertip wrapped); 45.0 deg with the forearm on the table"},
+      {"quantity": "heel: friction needed with 100 N / 190 N down; pressure at 400 N", "claimed": "0.60 / 0.36; 214 to 254 kPa", "measured": "calculated 0.600 / 0.356; 214 to 253 kPa"}
+    ],
+    "reason": "The profile matches to 0.001 mm, and crest-only contact in the flat posture and the 45 degree wrist in the heel posture follow from it for a straight palm; friction, heel pressure and knuckle heights reproduce within 0.03, 2 kPa and 3.2 mm. The down-force triple is the steep end of the claim's own pitch range (610 / 427 / 278 N at the flat end) and the crest pressure depends on the assumed band and on friction (298 to 1986 kPa). The geometry forces neither posture, and neither meets all of the brief's half-crimp numbers.",
+    "not_checked": "Which posture players adopt; skin friction on PETG; soft tissue (heel pads, contact band); the 400 N and 100 to 190 N load figures; a real hand."
+  },
+  {
+    "cluster": "K-38",
+    "role": "measure",
+    "verdict": "partly",
+    "numbers": [
+      {"quantity": "reach, finger face to the block's rear face, hold centres 50 / 55 / 60 / 65", "claimed": "90 / 85 / 80 / 75 mm", "measured": "measured 90.000 / 85.000 / 80.000 / 75.000 mm"},
+      {"quantity": "finger face to the palm crest top", "claimed": "not given", "measured": "measured 70.79 / 65.79 / 60.79 / 55.79 mm"},
+      {"quantity": "grip tail to the sled's centre bridge", "claimed": "1.0 / 6.0 / 11.0 / 16.0 mm", "measured": "measured 1.000 / 6.000 / 11.000 / 16.000 mm"},
+      {"quantity": "terminal face to the palm inner wall (win travel)", "claimed": "shorter by 5 / 10 / 15 mm at the shorter settings", "measured": "measured 54.79 / 49.79 / 44.79 / 39.79 mm"},
+      {"quantity": "claimed gap table against mine, 48 cells", "claimed": "the table in the claim", "measured": "calculated: largest difference 4.9 mm, mean 1.0 (fingertip wrapped, MCP 14); 4.6 and 1.1 (fingertip on the deck, MCP 24); 10.3 and 2.8 (fingertip on the deck, MCP 14)"},
+      {"quantity": "50th male gap at reach 90, PIP 45 / 60 / 75", "claimed": "0.4 / 0.9 / 0.3 mm", "measured": "calculated 1.9 / 2.4 / 1.6 mm (wrapped, MCP 14); 0.3 / -0.6 / -2.7 mm (deck, MCP 24); -3.6 / -3.4 / -4.6 mm (deck, MCP 14; negative = rests on the crest)"},
+      {"quantity": "95th male gap at reach 90, PIP 45 / 60 / 75", "claimed": "5.9 / 5.2 / 5.1 mm", "measured": "calculated 5.9 / 6.7 / 6.0 mm (wrapped, MCP 14); 5.2 / 4.5 / 2.4 mm (deck, MCP 24); 0.6 / 1.0 / 0.0 mm (deck, MCP 14)"},
+      {"quantity": "50th male: settings where all three folds are within 1 mm", "claimed": "90 only", "measured": "calculated none (wrapped, MCP 14); 90 (deck, MCP 24); 90, 85, 80 (deck, MCP 14); all four (deck, MCP 4)"},
+      {"quantity": "95th male: settings where all three folds are within 1 mm", "claimed": "none", "measured": "calculated none (wrapped, MCP 14; deck, MCP 24); 90 at two of three folds (deck, MCP 14); 90, 85, 80 (deck, MCP 4)"},
+      {"quantity": "reach at which the gap is zero, 50th male", "claimed": "91 to 92 mm", "measured": "calculated 79.7 to 81.8 mm (deck, MCP 14); 84.7 to 90.6 mm (deck, MCP 24); 93.4 to 95.7 mm (wrapped, MCP 14)"},
+      {"quantity": "reach at which the gap is zero, 95th male", "claimed": "98 to 104 mm (v18's note: 97)", "measured": "calculated 89.9 to 92.5 mm (deck, MCP 14); 94.8 to 101.8 mm (deck, MCP 24); 103.8 to 106.4 mm (wrapped, MCP 14)"},
+      {"quantity": "shift of the zero-gap reach with the fingertip choice; per 10 degrees of MCP", "claimed": "not given", "measured": "calculated 13 to 15 mm; 5 to 19 mm (settings are 5 mm apart)"},
+      {"quantity": "MCP to wrist crease behind the claim, back-solved from its knuckle heights", "claimed": "not stated", "measured": "calculated 82.9 / 89.0 / 97.0 / 105.5 mm; research 79 / 87 / 95 / 104; brief 83 / 90 / 97.5 / 110"},
+      {"quantity": "heel posture PIP at reach 90 / 85 / 80 / 75, 50th male", "claimed": "64 / 71 / 76 / 81 deg", "measured": "calculated 52.5 / 66.1 / 77.4 / 87.1 deg (crease on the table); 55.9 / 65.2 / 72.7 / 78.8 deg (heel pad at mid slope)"},
+      {"quantity": "heel posture PIP, 5th female", "claimed": "40.5 / 53 / 62.5 / 71 deg", "measured": "calculated short by 6.7 mm / short by 2.1 mm / 32.5 / 55.1 deg"}
+    ],
+    "reason": "The four reaches, tail gaps and win travel are exact, and an independent chain reproduces the claimed gap table within 4.9 mm, but only for particular choices (fingertip wrapped with MCP 14, or fingertip on the deck with MCP 24). With the fingertip on the deck at the brief's half-crimp MCP of 14 the 50th male touches at 90, 85 and 80 and the 95th at 90, so which setting is the limit for which hand moves by one to three settings and is not settled by a rigid model.",
+    "not_checked": "Real hands; the knuckle angle and fingertip attitude players adopt; soft tissue under the palm; the claim's own postures (its script was not read)."
+  }
+]
