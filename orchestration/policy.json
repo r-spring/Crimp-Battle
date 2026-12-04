@@ -1,0 +1,16 @@
+{
+  "allow": [
+    "Read anything in the main Crimp Battle folder, including v18, v16, v17, v04 research and HANDOFF-2026-09-15.md",
+    "Run Python (manifold3d, trimesh, numpy) and the Bambu Studio command line locally",
+    "Copy v18 sources into your own worktree and run them there",
+    "Write and commit files under v19/ in your own worktree"
+  ],
+  "deny": [
+    "Edit, move or delete any file in the main Crimp Battle folder outside your worktree, especially v18 and the older versions",
+    "Run v18/cad/build.py in place: it overwrites v18; run a copy",
+    "Publish to the Crimp Battle website, any artifact service or any other external service",
+    "Send email or messages to anyone but board cards",
+    "git push, force-push or rewrite history"
+  ],
+  "noSync": true
+}

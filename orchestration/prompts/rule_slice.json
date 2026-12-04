@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "text": "Each frame half slices alone on a 256 mm plate with Generic PETG without errors, with stated margins, time and grams",
+      "evidence": "v19/bambu/ 3MF, slice logs and VERIFICATION.md"
+    },
+    {
+      "text": "Layer preview images show each frame half's placement and its seam, channel lip and palm ramp layers; mating faces are support-free",
+      "evidence": "v19/bambu/preview/ images and the support check output"
+    },
+    {
+      "text": "The separation sweep along the documented disassembly path reports zero overlap",
+      "evidence": "Sweep output quoted in v19/VERIFICATION.md"
+    }
+  ],
+  "commands": [],
+  "goal": "Show in Bambu Studio that each v19 piece prints in PETG within 256 mm and the frame halves come apart."
+}

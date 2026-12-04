@@ -1,0 +1,38 @@
+# Crimp Battle v19: v18 made ready for PETG prototyping
+
+Root card b07ac0 ("Entomatical Orchestrator Run Guidelines"). Started 2026-12-03.
+
+## Decision recorded
+
+User, 2026-12-03 (asked once at the start): the "two pieces" are the two frame halves. The sled and the
+two grips stay separate small parts that drop in, and the four reach settings stay. Each frame half must
+fit 256 x 256 x 256 mm in an orientation suited to PETG. Printer model unknown: design for a Bambu Lab
+256 mm class machine (A1 / P1S / X1C), 0.4 mm nozzle, Generic PETG.
+
+Source v18 lives untracked in the main folder (`v18\`); it is read only. All new work goes in `v19\`,
+committed on this branch. Nothing in the main folder outside git is changed.
+
+## Steps
+
+1. Mechanics and assembly review of v18: seam joint, how the halves mate and come apart, sled, grips, all 16 settings, stale docs. Owner: Claude Fable max (saltandsauna account). Card: TBD. After: none. Files: `v19/review/mechanics.md`, `v19/review/mechanics/`. Evidence: numbered findings with measurements on v18's exported meshes.
+2. PETG printability review of v18: slice every v18 part in Bambu Studio with Generic PETG on a 256 mm plate; orientation, supports, overhangs, warping, fit clearances, first-layer effects on mating faces. Owner: Claude Fable max (robertacspring account). Card: TBD. After: none. Files: `v19/review/petg_print.md`, `v19/review/slice_v18/`. Evidence: slicer runs and support or overhang measurements per part.
+3. Independent top-to-bottom review of v18, no other findings shown. Owner: Grok (Grok · ~/.grok). Card: TBD. After: none. Files: `v19/review/independent_grok.md`. Evidence: numbered findings with file and line or measurement.
+4. PETG strength and load-path review of v18: layer orientation against each load, seam teeth, grip teeth and hook, sled section, creep. Owner: Antigravity, Claude Opus 5.5 high. Card: TBD. After: none. Files: `v19/review/strength_petg.md`. Evidence: numbered findings with section numbers.
+5. Build v19: copy v18, triage every finding from steps 1 to 4, fix the accepted ones, regenerate meshes, checks, docs and viewer. Owner: Claude Fable max (saltandsauna account). Card: TBD. After: 1, 2, 3, 4. Files: `v19/**` except `v19/review/` and `v19/bambu/`. Evidence: `python v19/cad/build.py` exits 0 with every check true (named check `v19-build`); `v19/FINDINGS_RESOLUTION.md` maps each finding to its change with before and after numbers.
+6. Slicer acceptance of v19: each frame half alone on a 256 mm plate, sled and grips on their own plate, Generic PETG, sliced in Bambu Studio; layer previews; support-free mating faces; separation path on exported meshes. Owner: Claude Fable max (robertacspring account). Card: TBD. After: 5. Files: `v19/bambu/`, `v19/VERIFICATION.md`. Evidence: slice logs without errors, plate placement and layer preview images, separation sweep with zero overlap.
+7. Root review, integrate each child, fix-up rounds if step 6 finds a defect, deliver `v19\` to the main folder. Owner: root b07ac0.
+
+## Cards
+
+| Step | Card | Title | Outcome |
+|---|---|---|---|
+| 1 | a18e41 | v18 Mechanics and Assembly Review | running (Fable max, saltandsauna) |
+| 2 | 74f3f5 | v18 PETG Printability Review | running (Fable max, robertacspring) |
+| 3 | 705b93 | v18 Independent Review (Grok) | running |
+| 4 | bfcb4b | v18 PETG Strength Review | cancelled: launch refused, model id `claude-opus-5-5-high` not advertised |
+| 4 | 9c7a72 | v18 PETG Strength Review | running (Antigravity claude-opus-5-5, high) |
+
+## Notes
+
+- Run limits requested: 4 open, 30 total, depth 2.
+- Checks: one named check, `v19-build`. Reviews are judged by the root, not by checks.

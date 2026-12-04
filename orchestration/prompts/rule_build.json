@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "check": "v19-build",
+      "evidence": "Check result and v19/checks.json",
+      "text": "python v19/cad/build.py exits 0 with every check true, including bed fit with margin and the separation sweep of the two frame halves"
+    },
+    {
+      "text": "v19/FINDINGS_RESOLUTION.md has one row per review finding with its decision and before and after numbers",
+      "evidence": "The committed file against the four review files"
+    },
+    {
+      "text": "model.json and DESIGN_DECISIONS.md match the v19 geometry and give PETG print settings and the hand assembly and disassembly steps",
+      "evidence": "The committed files"
+    }
+  ],
+  "commands": [
+    "v19-build"
+  ],
+  "goal": "Crimp Battle v19: v18 with every accepted review finding fixed, two frame halves that fit 256 mm and come apart."
+}
