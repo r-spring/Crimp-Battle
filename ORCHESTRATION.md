@@ -27,7 +27,7 @@ committed on this branch. Nothing in the main folder outside git is changed.
 | Step | Card | Title | Outcome |
 |---|---|---|---|
 | 1 | a18e41 | v18 Mechanics and Assembly Review | Done, integrated at 3bdfb12: 19 findings (1 critical: sled is the only vertical seam lock and lets go at the 90 mm win stop) |
-| 2 | 74f3f5 | v18 PETG Printability Review | running (Fable max, robertacspring) |
+| 2 | 74f3f5 | v18 PETG Printability Review | Done, integrated at 3418fef: 13 findings (2 critical: seam teeth 0.10 mm real clearance so the halves will not drop together; grip teeth print in mid-air). All five parts sliced on A1 and P1S profiles; frames fit with 11 mm per side |
 | 3 | 705b93 | v18 Independent Review (Grok) | Done, integrated at e15d6a1: 11 findings (3 critical: floating grip teeth, flat 5.1 mm guide lips, seam bosses pinch the sled) |
 | 4 | bfcb4b | v18 PETG Strength Review | cancelled: launch refused, model id `claude-opus-5-5-high` not advertised |
 | 4 | 9c7a72 | v18 PETG Strength Review | Done, integrated at 85f7dbe: 12 findings (3 critical, all in the grip lock: tooth roots bend across layers, lock lets go at about 270 to 525 N; sled notch lands; tail hook on layers 1 to 3) |
