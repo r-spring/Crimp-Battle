@@ -55,3 +55,11 @@ committed on this branch. Nothing in the main folder outside git is changed.
   card to Review at 20:34. Woken with a message to rerun every leg in the foreground with the Agent tool and not to
   end its turn until the plan is committed.
 - Checks: one named check, `v19-build`. Reviews are judged by the root, not by checks.
+- 2026-12-03 22:52: aa267a's consolidation finished: 60 clusters, all 103 finding IDs placed once (6 critical,
+  26 major, 28 minor before verification), committed at a0b28b3. It then ran 14 skeptics and 6 designers in one
+  foreground batch.
+- 2026-12-04 00:05: that batch took bottobot's Fable week from 12 % (22:31) to 96 % (00:01). Sent aa267a a note:
+  commit everything at once, run the remaining legs on Opus, and stop cleanly if a call fails on the limit.
+  Account plan from here: if aa267a stops, `board.js switch aa267a --account <robertacspring label>` (its 25 %
+  Fable left resets at 13:00 anyway); builder on the saltandsauna account (Fable 50 % used, resets Dec 5 04:00);
+  slicer on robertacspring after its 13:00 reset. Builder and slicer briefs now put drafting subagents on Opus.
