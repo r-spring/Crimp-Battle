@@ -1,0 +1,78 @@
+{
+ "error_string": "Success.",
+ "export_time": 0,
+ "layer_height": 0.20000000298023224,
+ "plate_index": 0,
+ "prepare_time": 48,
+ "return_code": 0,
+ "sliced_plates": [
+  {
+   "feature_type_times": {
+    "Bottom surface": 19.522859573364258,
+    "Bridge": 121.99373626708984,
+    "Brim": 26.651269912719727,
+    "Custom": 372.5193786621094,
+    "Flush": 25.0,
+    "Gap infill": 151.14125061035156,
+    "Inner wall": 888.2074584960938,
+    "Internal solid infill": 225.4930877685547,
+    "Outer wall": 942.6699829101562,
+    "Overhang wall": 39.8842887878418,
+    "Sparse infill": 745.8391723632812,
+    "Support": 927.7517700195312,
+    "Support interface": 89.20162963867188,
+    "Support transition": 42.43667221069336,
+    "Top surface": 55.29689025878906,
+    "Travel": 1783.3922119140625,
+    "Undefined": 1766.416748046875
+   },
+   "filament_change_times": 0,
+   "filaments": [
+    {
+     "filament_id": "GFG99",
+     "id": 1,
+     "main_used_g": 24.56023406982422,
+     "total_used_g": 24.56023406982422
+    }
+   ],
+   "generate_support_material_time": 132,
+   "id": 1,
+   "infill_time": 25,
+   "layer_filament_change": 0,
+   "main_predication": 6034.6884765625,
+   "make_perimeters_time": 48,
+   "obj_cached_cnt": 0,
+   "objects": [
+    {
+     "bbox": {
+      "depth": 52.0,
+      "height": 80.0,
+      "width": 17.599994659423828,
+      "x": 119.20000457763672,
+      "y": 102.0,
+      "z": 0.0
+     },
+     "id": 5,
+     "name": "adjustable_crimp_a",
+     "triangle_count": 580
+    }
+   ],
+   "sliced_time": 955,
+   "sliced_time_with_cache": 722,
+   "total_predication": 6440.232421875,
+   "triangle_count": 580,
+   "warning_message": ""
+  }
+ ],
+ "sparse_infill_density": 15.0,
+ "upward_compatible_machine": [
+  "Bambu Lab H2D 0.4 nozzle",
+  "Bambu Lab H2D Pro 0.4 nozzle",
+  "Bambu Lab H2S 0.4 nozzle",
+  "Bambu Lab P2S 0.4 nozzle",
+  "Bambu Lab H2C 0.4 nozzle",
+  "Bambu Lab X2D 0.4 nozzle",
+  "Bambu Lab A2L 0.4 nozzle"
+ ],
+ "wall_loops": 2
+}

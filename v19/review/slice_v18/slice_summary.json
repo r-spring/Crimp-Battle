@@ -1,0 +1,3558 @@
+{
+ "a1_std_nosup": [
+  {
+   "run": "a1_std_nosup",
+   "part": "compact_frame_a",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "",
+   "mesh_footprint_mm": [
+    234.0,
+    139.0
+   ],
+   "mesh_height_mm": 33.8,
+   "mesh_bed_bounds_mm": [
+    [
+     11.0,
+     58.5
+    ],
+    [
+     245.0,
+     197.5
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 11.0,
+    "right": 11.0,
+    "front": 58.5,
+    "back": 58.5
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     11.21,
+     58.71
+    ],
+    [
+     244.79,
+     197.29
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 11.21,
+    "right": 11.21,
+    "front": 58.71,
+    "back": 58.71
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     11.21,
+     58.71
+    ],
+    [
+     244.79,
+     197.29
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     108.0,
+     1.0
+    ],
+    "xy_max": [
+     153.0,
+     1.0
+    ],
+    "volume_cm3": 0.029,
+    "gap_to_part_bounding_box_mm": 57.5
+   },
+   "layers": 169,
+   "model_print_time": "3h 14m 42s",
+   "total_estimated_time": "3h 21m 3s",
+   "slicer_prediction_s": 12063,
+   "slicer_model_prediction_s": 11658,
+   "filament_g": 91.3,
+   "filament_main_g": 91.3,
+   "feature_times_s": {
+    "Bottom surface": 547.9,
+    "Bridge": 884.0,
+    "Custom": 372.7,
+    "Flush": 25.0,
+    "Gap infill": 7.1,
+    "Inner wall": 1241.9,
+    "Internal solid infill": 2650.8,
+    "Outer wall": 1259.5,
+    "Overhang wall": 73.4,
+    "Sparse infill": 3690.7,
+    "Top surface": 483.6,
+    "Travel": 842.1,
+    "Undefined": 825.3
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.052,
+    "Inner wall": 8.853,
+    "Outer wall": 8.255,
+    "Bottom surface": 3.195,
+    "Overhang wall": 0.057,
+    "Internal solid infill": 16.187,
+    "Sparse infill": 24.846,
+    "Floating vertical shell": 2.264,
+    "Bridge": 5.05,
+    "Top surface": 3.109,
+    "Gap infill": 0.018
+   },
+   "support_volume_cm3": 0,
+   "support_g": 0.0,
+   "support_regions": [],
+   "support_landing": {
+    "regions_on_bed": 0,
+    "regions_on_part": 0,
+    "volume_on_bed_cm3": 0,
+    "volume_on_part_cm3": 0
+   },
+   "settings": {
+    "printer_model": "Bambu Lab A1",
+    "filament_settings_id": "\"Generic PETG @BBL A1\"",
+    "print_settings_id": "0.20mm Standard @BBL A1",
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "elefant_foot_compensation": "0.075",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "",
+    "extruder_offset": "0x0",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "80",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "8"
+   },
+   "slice_wall_seconds": 2,
+   "cli_note": ""
+  },
+  {
+   "run": "a1_std_nosup",
+   "part": "compact_frame_b",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "",
+   "mesh_footprint_mm": [
+    234.0,
+    133.0
+   ],
+   "mesh_height_mm": 33.8,
+   "mesh_bed_bounds_mm": [
+    [
+     11.0,
+     61.5
+    ],
+    [
+     245.0,
+     194.5
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 11.0,
+    "right": 11.0,
+    "front": 61.5,
+    "back": 61.5
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     11.21,
+     61.71
+    ],
+    [
+     244.79,
+     194.29
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 11.21,
+    "right": 11.21,
+    "front": 61.71,
+    "back": 61.71
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     11.21,
+     61.71
+    ],
+    [
+     244.79,
+     194.29
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     108.0,
+     1.0
+    ],
+    "xy_max": [
+     153.0,
+     1.0
+    ],
+    "volume_cm3": 0.029,
+    "gap_to_part_bounding_box_mm": 60.5
+   },
+   "layers": 169,
+   "model_print_time": "3h 10m 28s",
+   "total_estimated_time": "3h 16m 49s",
+   "slicer_prediction_s": 11809,
+   "slicer_model_prediction_s": 11403,
+   "filament_g": 88.53,
+   "filament_main_g": 88.53,
+   "feature_times_s": {
+    "Bottom surface": 537.9,
+    "Bridge": 864.3,
+    "Custom": 373.2,
+    "Flush": 25.0,
+    "Gap infill": 7.3,
+    "Inner wall": 1250.5,
+    "Internal solid infill": 2611.6,
+    "Outer wall": 1260.1,
+    "Overhang wall": 68.8,
+    "Sparse infill": 3494.7,
+    "Top surface": 475.6,
+    "Travel": 856.6,
+    "Undefined": 839.4
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.052,
+    "Inner wall": 8.859,
+    "Outer wall": 8.26,
+    "Bottom surface": 3.128,
+    "Overhang wall": 0.057,
+    "Internal solid infill": 15.881,
+    "Sparse infill": 23.199,
+    "Floating vertical shell": 2.264,
+    "Bridge": 4.941,
+    "Top surface": 3.048,
+    "Gap infill": 0.019
+   },
+   "support_volume_cm3": 0,
+   "support_g": 0.0,
+   "support_regions": [],
+   "support_landing": {
+    "regions_on_bed": 0,
+    "regions_on_part": 0,
+    "volume_on_bed_cm3": 0,
+    "volume_on_part_cm3": 0
+   },
+   "settings": {
+    "printer_model": "Bambu Lab A1",
+    "filament_settings_id": "\"Generic PETG @BBL A1\"",
+    "print_settings_id": "0.20mm Standard @BBL A1",
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "elefant_foot_compensation": "0.075",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "",
+    "extruder_offset": "0x0",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "80",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "8"
+   },
+   "slice_wall_seconds": 2,
+   "cli_note": ""
+  },
+  {
+   "run": "a1_std_nosup",
+   "part": "low_captured_sled",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "",
+   "mesh_footprint_mm": [
+    91.738,
+    110.0
+   ],
+   "mesh_height_mm": 13.7,
+   "mesh_bed_bounds_mm": [
+    [
+     82.131,
+     73.0
+    ],
+    [
+     173.869,
+     183.0
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 82.131,
+    "right": 82.131,
+    "front": 73.0,
+    "back": 73.0
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     82.341,
+     73.21
+    ],
+    [
+     173.659,
+     182.79
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 82.341,
+    "right": 82.341,
+    "front": 73.21,
+    "back": 73.21
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     82.341,
+     73.21
+    ],
+    [
+     173.659,
+     182.79
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     108.0,
+     1.0
+    ],
+    "xy_max": [
+     153.0,
+     1.0
+    ],
+    "volume_cm3": 0.029,
+    "gap_to_part_bounding_box_mm": 72.0
+   },
+   "layers": 69,
+   "model_print_time": "1h 39m 25s",
+   "total_estimated_time": "1h 45m 46s",
+   "slicer_prediction_s": 6346,
+   "slicer_model_prediction_s": 5940,
+   "filament_g": 42.56,
+   "filament_main_g": 42.56,
+   "feature_times_s": {
+    "Bottom surface": 296.6,
+    "Bridge": 688.3,
+    "Custom": 372.6,
+    "Flush": 25.0,
+    "Gap infill": 4.5,
+    "Inner wall": 430.5,
+    "Internal solid infill": 1812.0,
+    "Outer wall": 586.7,
+    "Overhang wall": 5.4,
+    "Sparse infill": 1228.3,
+    "Top surface": 464.7,
+    "Travel": 449.3,
+    "Undefined": 432.7
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.052,
+    "Inner wall": 2.978,
+    "Outer wall": 2.837,
+    "Bottom surface": 1.845,
+    "Internal solid infill": 10.059,
+    "Sparse infill": 8.2,
+    "Floating vertical shell": 1.343,
+    "Bridge": 3.943,
+    "Top surface": 2.245,
+    "Gap infill": 0.001,
+    "Overhang wall": 0.01
+   },
+   "support_volume_cm3": 0,
+   "support_g": 0.0,
+   "support_regions": [],
+   "support_landing": {
+    "regions_on_bed": 0,
+    "regions_on_part": 0,
+    "volume_on_bed_cm3": 0,
+    "volume_on_part_cm3": 0
+   },
+   "settings": {
+    "printer_model": "Bambu Lab A1",
+    "filament_settings_id": "\"Generic PETG @BBL A1\"",
+    "print_settings_id": "0.20mm Standard @BBL A1",
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "elefant_foot_compensation": "0.075",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "",
+    "extruder_offset": "0x0",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "80",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "8"
+   },
+   "slice_wall_seconds": 21,
+   "cli_note": "output complete; the process did not exit within 20 s and was abandoned"
+  },
+  {
+   "run": "a1_std_nosup",
+   "part": "adjustable_crimp_a",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "It seems object adjustable_crimp_a has floating regions. Please re-orient the object or enable support generation.",
+   "mesh_footprint_mm": [
+    80.0,
+    52.0
+   ],
+   "mesh_height_mm": 17.6,
+   "mesh_bed_bounds_mm": [
+    [
+     88.0,
+     102.0
+    ],
+    [
+     168.0,
+     154.0
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 88.0,
+    "right": 88.0,
+    "front": 102.0,
+    "back": 102.0
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     88.21,
+     102.21
+    ],
+    [
+     167.79,
+     153.79
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 88.21,
+    "right": 88.21,
+    "front": 102.21,
+    "back": 102.21
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     88.21,
+     102.21
+    ],
+    [
+     167.79,
+     153.79
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     108.0,
+     1.0
+    ],
+    "xy_max": [
+     153.0,
+     1.0
+    ],
+    "volume_cm3": 0.029,
+    "gap_to_part_bounding_box_mm": 101.0
+   },
+   "layers": 88,
+   "model_print_time": "42m 23s",
+   "total_estimated_time": "48m 44s",
+   "slicer_prediction_s": 2925,
+   "slicer_model_prediction_s": 2519,
+   "filament_g": 16.59,
+   "filament_main_g": 16.59,
+   "feature_times_s": {
+    "Bottom surface": 59.0,
+    "Bridge": 367.9,
+    "Custom": 372.8,
+    "Flush": 25.0,
+    "Gap infill": 9.3,
+    "Inner wall": 289.7,
+    "Internal solid infill": 567.9,
+    "Outer wall": 299.3,
+    "Overhang wall": 29.0,
+    "Sparse infill": 512.5,
+    "Top surface": 115.5,
+    "Travel": 293.6,
+    "Undefined": 276.8
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.052,
+    "Inner wall": 1.888,
+    "Outer wall": 1.811,
+    "Bottom surface": 0.124,
+    "Internal solid infill": 3.681,
+    "Sparse infill": 2.856,
+    "Overhang wall": 0.037,
+    "Gap infill": 0.053,
+    "Bridge": 1.732,
+    "Floating vertical shell": 0.093,
+    "Top surface": 0.736
+   },
+   "support_volume_cm3": 0,
+   "support_g": 0.0,
+   "support_regions": [],
+   "support_landing": {
+    "regions_on_bed": 0,
+    "regions_on_part": 0,
+    "volume_on_bed_cm3": 0,
+    "volume_on_part_cm3": 0
+   },
+   "settings": {
+    "printer_model": "Bambu Lab A1",
+    "filament_settings_id": "\"Generic PETG @BBL A1\"",
+    "print_settings_id": "0.20mm Standard @BBL A1",
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "elefant_foot_compensation": "0.075",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "",
+    "extruder_offset": "0x0",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "80",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "8"
+   },
+   "slice_wall_seconds": 22,
+   "cli_note": "output complete; the process did not exit within 20 s and was abandoned"
+  },
+  {
+   "run": "a1_std_nosup",
+   "part": "adjustable_crimp_b",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "It seems object adjustable_crimp_b has floating regions. Please re-orient the object or enable support generation.",
+   "mesh_footprint_mm": [
+    80.0,
+    52.0
+   ],
+   "mesh_height_mm": 17.6,
+   "mesh_bed_bounds_mm": [
+    [
+     88.0,
+     102.0
+    ],
+    [
+     168.0,
+     154.0
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 88.0,
+    "right": 88.0,
+    "front": 102.0,
+    "back": 102.0
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     88.21,
+     102.21
+    ],
+    [
+     167.79,
+     153.79
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 88.21,
+    "right": 88.21,
+    "front": 102.21,
+    "back": 102.21
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     88.21,
+     102.21
+    ],
+    [
+     167.79,
+     153.79
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     108.0,
+     1.0
+    ],
+    "xy_max": [
+     153.0,
+     1.0
+    ],
+    "volume_cm3": 0.029,
+    "gap_to_part_bounding_box_mm": 101.0
+   },
+   "layers": 88,
+   "model_print_time": "42m 22s",
+   "total_estimated_time": "48m 43s",
+   "slicer_prediction_s": 2924,
+   "slicer_model_prediction_s": 2518,
+   "filament_g": 16.6,
+   "filament_main_g": 16.6,
+   "feature_times_s": {
+    "Bottom surface": 59.4,
+    "Bridge": 369.1,
+    "Custom": 372.7,
+    "Flush": 25.0,
+    "Gap infill": 9.4,
+    "Inner wall": 288.0,
+    "Internal solid infill": 567.1,
+    "Outer wall": 297.9,
+    "Overhang wall": 29.0,
+    "Sparse infill": 509.5,
+    "Top surface": 115.7,
+    "Travel": 297.7,
+    "Undefined": 280.9
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.052,
+    "Inner wall": 1.888,
+    "Outer wall": 1.811,
+    "Bottom surface": 0.124,
+    "Internal solid infill": 3.681,
+    "Sparse infill": 2.856,
+    "Overhang wall": 0.037,
+    "Gap infill": 0.053,
+    "Bridge": 1.737,
+    "Floating vertical shell": 0.093,
+    "Top surface": 0.736
+   },
+   "support_volume_cm3": 0,
+   "support_g": 0.0,
+   "support_regions": [],
+   "support_landing": {
+    "regions_on_bed": 0,
+    "regions_on_part": 0,
+    "volume_on_bed_cm3": 0,
+    "volume_on_part_cm3": 0
+   },
+   "settings": {
+    "printer_model": "Bambu Lab A1",
+    "filament_settings_id": "\"Generic PETG @BBL A1\"",
+    "print_settings_id": "0.20mm Standard @BBL A1",
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "elefant_foot_compensation": "0.075",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "",
+    "extruder_offset": "0x0",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "80",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "8"
+   },
+   "slice_wall_seconds": 1,
+   "cli_note": ""
+  }
+ ],
+ "a1_std_sup": [
+  {
+   "run": "a1_std_sup",
+   "part": "compact_frame_a",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "",
+   "mesh_footprint_mm": [
+    234.0,
+    139.0
+   ],
+   "mesh_height_mm": 33.8,
+   "mesh_bed_bounds_mm": [
+    [
+     11.0,
+     58.5
+    ],
+    [
+     245.0,
+     197.5
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 11.0,
+    "right": 11.0,
+    "front": 58.5,
+    "back": 58.5
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     11.21,
+     58.71
+    ],
+    [
+     244.79,
+     197.29
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 11.21,
+    "right": 11.21,
+    "front": 58.71,
+    "back": 58.71
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     11.21,
+     58.71
+    ],
+    [
+     244.79,
+     197.29
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     108.0,
+     1.0
+    ],
+    "xy_max": [
+     153.0,
+     1.0
+    ],
+    "volume_cm3": 0.029,
+    "gap_to_part_bounding_box_mm": 57.5
+   },
+   "layers": 201,
+   "model_print_time": "3h 20m 42s",
+   "total_estimated_time": "3h 27m 3s",
+   "slicer_prediction_s": 12423,
+   "slicer_model_prediction_s": 12017,
+   "filament_g": 93.37,
+   "filament_main_g": 93.37,
+   "feature_times_s": {
+    "Bottom surface": 547.9,
+    "Bridge": 884.0,
+    "Custom": 372.6,
+    "Flush": 25.0,
+    "Gap infill": 7.1,
+    "Inner wall": 1240.4,
+    "Internal solid infill": 2651.7,
+    "Outer wall": 1260.4,
+    "Overhang wall": 73.4,
+    "Sparse infill": 3699.4,
+    "Support": 132.3,
+    "Support interface": 99.7,
+    "Support transition": 34.0,
+    "Top surface": 483.6,
+    "Travel": 926.9,
+    "Undefined": 910.0
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.052,
+    "Support": 0.769,
+    "Inner wall": 8.853,
+    "Outer wall": 8.255,
+    "Bottom surface": 3.195,
+    "Overhang wall": 0.057,
+    "Internal solid infill": 16.187,
+    "Sparse infill": 24.846,
+    "Floating vertical shell": 2.264,
+    "Bridge": 5.05,
+    "Top surface": 3.109,
+    "Gap infill": 0.018,
+    "Support interface": 0.703,
+    "Support transition": 0.158
+   },
+   "support_volume_cm3": 1.63,
+   "support_g": 2.07,
+   "support_regions": [
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      40.3,
+      45.8
+     ],
+     "assembly_y_mm": [
+      -109.9,
+      -0.6
+     ],
+     "first_support_layer_print_z_mm": [
+      5.4,
+      5.4
+     ],
+     "lands_at_assembly_z_mm": 5.2,
+     "top_print_z_mm": 9.8,
+     "supports_surface_at_assembly_z_mm": 9.8,
+     "volume_cm3": 0.755
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      -45.8,
+      -40.3
+     ],
+     "assembly_y_mm": [
+      -109.9,
+      -0.6
+     ],
+     "first_support_layer_print_z_mm": [
+      5.4,
+      5.4
+     ],
+     "lands_at_assembly_z_mm": 5.2,
+     "top_print_z_mm": 9.8,
+     "supports_surface_at_assembly_z_mm": 9.8,
+     "volume_cm3": 0.747
+    },
+    {
+     "lands_on": "bed",
+     "assembly_x_mm": [
+      -48.0,
+      -38.3
+     ],
+     "assembly_y_mm": [
+      -0.3,
+      4.6
+     ],
+     "first_support_layer_print_z_mm": [
+      0.2,
+      0.2
+     ],
+     "lands_at_assembly_z_mm": null,
+     "top_print_z_mm": 9.8,
+     "supports_surface_at_assembly_z_mm": 9.8,
+     "volume_cm3": 0.064
+    },
+    {
+     "lands_on": "bed",
+     "assembly_x_mm": [
+      38.3,
+      48.0
+     ],
+     "assembly_y_mm": [
+      -0.3,
+      4.6
+     ],
+     "first_support_layer_print_z_mm": [
+      0.2,
+      0.2
+     ],
+     "lands_at_assembly_z_mm": null,
+     "top_print_z_mm": 9.8,
+     "supports_surface_at_assembly_z_mm": 9.8,
+     "volume_cm3": 0.064
+    }
+   ],
+   "support_landing": {
+    "regions_on_bed": 2,
+    "regions_on_part": 2,
+    "volume_on_bed_cm3": 0.128,
+    "volume_on_part_cm3": 1.502
+   },
+   "settings": {
+    "printer_model": "Bambu Lab A1",
+    "filament_settings_id": "\"Generic PETG @BBL A1\"",
+    "print_settings_id": "0.20mm Standard @BBL A1",
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "elefant_foot_compensation": "0.075",
+    "enable_support": "1",
+    "support_type": "normal(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "",
+    "extruder_offset": "0x0",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "80",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "8"
+   },
+   "slice_wall_seconds": 22,
+   "cli_note": "output complete; the process did not exit within 20 s and was abandoned"
+  },
+  {
+   "run": "a1_std_sup",
+   "part": "compact_frame_b",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "",
+   "mesh_footprint_mm": [
+    234.0,
+    133.0
+   ],
+   "mesh_height_mm": 33.8,
+   "mesh_bed_bounds_mm": [
+    [
+     11.0,
+     61.5
+    ],
+    [
+     245.0,
+     194.5
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 11.0,
+    "right": 11.0,
+    "front": 61.5,
+    "back": 61.5
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     11.21,
+     57.012
+    ],
+    [
+     244.79,
+     194.29
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 11.21,
+    "right": 11.21,
+    "front": 57.012,
+    "back": 61.71
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     11.21,
+     61.71
+    ],
+    [
+     244.79,
+     194.29
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     108.0,
+     1.0
+    ],
+    "xy_max": [
+     153.0,
+     1.0
+    ],
+    "volume_cm3": 0.029,
+    "gap_to_part_bounding_box_mm": 60.5
+   },
+   "layers": 201,
+   "model_print_time": "3h 16m 26s",
+   "total_estimated_time": "3h 22m 46s",
+   "slicer_prediction_s": 12167,
+   "slicer_model_prediction_s": 11761,
+   "filament_g": 90.6,
+   "filament_main_g": 90.6,
+   "feature_times_s": {
+    "Bottom surface": 537.9,
+    "Bridge": 864.3,
+    "Custom": 372.7,
+    "Flush": 25.0,
+    "Gap infill": 7.3,
+    "Inner wall": 1245.4,
+    "Internal solid infill": 2612.2,
+    "Outer wall": 1266.1,
+    "Overhang wall": 68.8,
+    "Sparse infill": 3503.3,
+    "Support": 131.4,
+    "Support interface": 99.6,
+    "Support transition": 33.9,
+    "Top surface": 475.6,
+    "Travel": 939.6,
+    "Undefined": 922.4
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.052,
+    "Support": 0.766,
+    "Inner wall": 8.859,
+    "Outer wall": 8.26,
+    "Bottom surface": 3.128,
+    "Overhang wall": 0.057,
+    "Internal solid infill": 15.881,
+    "Sparse infill": 23.199,
+    "Floating vertical shell": 2.264,
+    "Bridge": 4.941,
+    "Top surface": 3.048,
+    "Gap infill": 0.019,
+    "Support interface": 0.702,
+    "Support transition": 0.158
+   },
+   "support_volume_cm3": 1.626,
+   "support_g": 2.07,
+   "support_regions": [
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      -45.8,
+      -40.3
+     ],
+     "assembly_y_mm": [
+      0.6,
+      109.9
+     ],
+     "first_support_layer_print_z_mm": [
+      5.4,
+      5.4
+     ],
+     "lands_at_assembly_z_mm": 5.2,
+     "top_print_z_mm": 9.8,
+     "supports_surface_at_assembly_z_mm": 9.8,
+     "volume_cm3": 0.754
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      40.3,
+      45.8
+     ],
+     "assembly_y_mm": [
+      0.6,
+      109.9
+     ],
+     "first_support_layer_print_z_mm": [
+      5.4,
+      5.4
+     ],
+     "lands_at_assembly_z_mm": 5.2,
+     "top_print_z_mm": 9.8,
+     "supports_surface_at_assembly_z_mm": 9.8,
+     "volume_cm3": 0.746
+    },
+    {
+     "lands_on": "bed",
+     "assembly_x_mm": [
+      38.3,
+      48.0
+     ],
+     "assembly_y_mm": [
+      -4.5,
+      0.4
+     ],
+     "first_support_layer_print_z_mm": [
+      0.2,
+      0.2
+     ],
+     "lands_at_assembly_z_mm": null,
+     "top_print_z_mm": 9.8,
+     "supports_surface_at_assembly_z_mm": 9.8,
+     "volume_cm3": 0.064
+    },
+    {
+     "lands_on": "bed",
+     "assembly_x_mm": [
+      -48.0,
+      -38.3
+     ],
+     "assembly_y_mm": [
+      -4.5,
+      0.4
+     ],
+     "first_support_layer_print_z_mm": [
+      0.2,
+      0.2
+     ],
+     "lands_at_assembly_z_mm": null,
+     "top_print_z_mm": 9.8,
+     "supports_surface_at_assembly_z_mm": 9.8,
+     "volume_cm3": 0.063
+    }
+   ],
+   "support_landing": {
+    "regions_on_bed": 2,
+    "regions_on_part": 2,
+    "volume_on_bed_cm3": 0.127,
+    "volume_on_part_cm3": 1.5
+   },
+   "settings": {
+    "printer_model": "Bambu Lab A1",
+    "filament_settings_id": "\"Generic PETG @BBL A1\"",
+    "print_settings_id": "0.20mm Standard @BBL A1",
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "elefant_foot_compensation": "0.075",
+    "enable_support": "1",
+    "support_type": "normal(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "",
+    "extruder_offset": "0x0",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "80",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "8"
+   },
+   "slice_wall_seconds": 2,
+   "cli_note": ""
+  },
+  {
+   "run": "a1_std_sup",
+   "part": "low_captured_sled",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "",
+   "mesh_footprint_mm": [
+    91.738,
+    110.0
+   ],
+   "mesh_height_mm": 13.7,
+   "mesh_bed_bounds_mm": [
+    [
+     82.131,
+     73.0
+    ],
+    [
+     173.869,
+     183.0
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 82.131,
+    "right": 82.131,
+    "front": 73.0,
+    "back": 73.0
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     82.341,
+     73.21
+    ],
+    [
+     173.659,
+     182.79
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 82.341,
+    "right": 82.341,
+    "front": 73.21,
+    "back": 73.21
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     82.341,
+     73.21
+    ],
+    [
+     173.659,
+     182.79
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     108.0,
+     1.0
+    ],
+    "xy_max": [
+     153.0,
+     1.0
+    ],
+    "volume_cm3": 0.029,
+    "gap_to_part_bounding_box_mm": 72.0
+   },
+   "layers": 69,
+   "model_print_time": "1h 39m 38s",
+   "total_estimated_time": "1h 45m 59s",
+   "slicer_prediction_s": 6359,
+   "slicer_model_prediction_s": 5953,
+   "filament_g": 42.61,
+   "filament_main_g": 42.61,
+   "feature_times_s": {
+    "Bottom surface": 296.6,
+    "Bridge": 688.3,
+    "Custom": 372.6,
+    "Flush": 25.0,
+    "Gap infill": 4.5,
+    "Inner wall": 430.5,
+    "Internal solid infill": 1811.7,
+    "Outer wall": 586.4,
+    "Overhang wall": 5.4,
+    "Sparse infill": 1228.3,
+    "Support interface": 11.5,
+    "Top surface": 464.7,
+    "Travel": 451.4,
+    "Undefined": 434.8
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.052,
+    "Inner wall": 2.978,
+    "Outer wall": 2.837,
+    "Bottom surface": 1.845,
+    "Internal solid infill": 10.059,
+    "Sparse infill": 8.2,
+    "Floating vertical shell": 1.343,
+    "Bridge": 3.943,
+    "Top surface": 2.245,
+    "Gap infill": 0.001,
+    "Support interface": 0.04,
+    "Overhang wall": 0.01
+   },
+   "support_volume_cm3": 0.04,
+   "support_g": 0.05,
+   "support_regions": [
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      15.8,
+      23.7
+     ],
+     "assembly_y_mm": [
+      2.5,
+      6.2
+     ],
+     "first_support_layer_print_z_mm": [
+      5.2,
+      5.2
+     ],
+     "lands_at_assembly_z_mm": 10.4,
+     "top_print_z_mm": 5.4,
+     "supports_surface_at_assembly_z_mm": 10.8,
+     "volume_cm3": 0.006
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      15.8,
+      23.7
+     ],
+     "assembly_y_mm": [
+      -6.0,
+      -2.4
+     ],
+     "first_support_layer_print_z_mm": [
+      5.2,
+      5.2
+     ],
+     "lands_at_assembly_z_mm": 10.4,
+     "top_print_z_mm": 5.4,
+     "supports_surface_at_assembly_z_mm": 10.8,
+     "volume_cm3": 0.006
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      -23.7,
+      -15.8
+     ],
+     "assembly_y_mm": [
+      2.5,
+      6.2
+     ],
+     "first_support_layer_print_z_mm": [
+      5.2,
+      5.2
+     ],
+     "lands_at_assembly_z_mm": 10.4,
+     "top_print_z_mm": 5.4,
+     "supports_surface_at_assembly_z_mm": 10.8,
+     "volume_cm3": 0.006
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      -23.7,
+      -15.8
+     ],
+     "assembly_y_mm": [
+      -6.0,
+      -2.4
+     ],
+     "first_support_layer_print_z_mm": [
+      5.2,
+      5.2
+     ],
+     "lands_at_assembly_z_mm": 10.4,
+     "top_print_z_mm": 5.4,
+     "supports_surface_at_assembly_z_mm": 10.8,
+     "volume_cm3": 0.006
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      -39.5,
+      -34.2
+     ],
+     "assembly_y_mm": [
+      -6.2,
+      -2.4
+     ],
+     "first_support_layer_print_z_mm": [
+      5.2,
+      5.2
+     ],
+     "lands_at_assembly_z_mm": 10.4,
+     "top_print_z_mm": 5.4,
+     "supports_surface_at_assembly_z_mm": 10.8,
+     "volume_cm3": 0.004
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      -39.5,
+      -34.2
+     ],
+     "assembly_y_mm": [
+      2.4,
+      6.2
+     ],
+     "first_support_layer_print_z_mm": [
+      5.2,
+      5.2
+     ],
+     "lands_at_assembly_z_mm": 10.4,
+     "top_print_z_mm": 5.4,
+     "supports_surface_at_assembly_z_mm": 10.8,
+     "volume_cm3": 0.004
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      34.2,
+      39.5
+     ],
+     "assembly_y_mm": [
+      -6.2,
+      -2.4
+     ],
+     "first_support_layer_print_z_mm": [
+      5.2,
+      5.2
+     ],
+     "lands_at_assembly_z_mm": 10.4,
+     "top_print_z_mm": 5.4,
+     "supports_surface_at_assembly_z_mm": 10.8,
+     "volume_cm3": 0.004
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      34.2,
+      39.5
+     ],
+     "assembly_y_mm": [
+      2.4,
+      6.2
+     ],
+     "first_support_layer_print_z_mm": [
+      5.2,
+      5.2
+     ],
+     "lands_at_assembly_z_mm": 10.4,
+     "top_print_z_mm": 5.4,
+     "supports_surface_at_assembly_z_mm": 10.8,
+     "volume_cm3": 0.004
+    }
+   ],
+   "support_landing": {
+    "regions_on_bed": 0,
+    "regions_on_part": 8,
+    "volume_on_bed_cm3": 0,
+    "volume_on_part_cm3": 0.04
+   },
+   "settings": {
+    "printer_model": "Bambu Lab A1",
+    "filament_settings_id": "\"Generic PETG @BBL A1\"",
+    "print_settings_id": "0.20mm Standard @BBL A1",
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "elefant_foot_compensation": "0.075",
+    "enable_support": "1",
+    "support_type": "normal(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "",
+    "extruder_offset": "0x0",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "80",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "8"
+   },
+   "slice_wall_seconds": 3,
+   "cli_note": ""
+  },
+  {
+   "run": "a1_std_sup",
+   "part": "adjustable_crimp_a",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "",
+   "mesh_footprint_mm": [
+    80.0,
+    52.0
+   ],
+   "mesh_height_mm": 17.6,
+   "mesh_bed_bounds_mm": [
+    [
+     88.0,
+     102.0
+    ],
+    [
+     168.0,
+     154.0
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 88.0,
+    "right": 88.0,
+    "front": 102.0,
+    "back": 102.0
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     88.21,
+     97.291
+    ],
+    [
+     167.79,
+     158.709
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 88.21,
+    "right": 88.21,
+    "front": 97.291,
+    "back": 97.291
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     88.21,
+     102.21
+    ],
+    [
+     167.79,
+     153.79
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     108.0,
+     1.0
+    ],
+    "xy_max": [
+     153.0,
+     1.0
+    ],
+    "volume_cm3": 0.029,
+    "gap_to_part_bounding_box_mm": 101.0
+   },
+   "layers": 97,
+   "model_print_time": "55m 0s",
+   "total_estimated_time": "1h 1m 20s",
+   "slicer_prediction_s": 3681,
+   "slicer_model_prediction_s": 3275,
+   "filament_g": 21.31,
+   "filament_main_g": 21.31,
+   "feature_times_s": {
+    "Bottom surface": 59.0,
+    "Bridge": 367.9,
+    "Custom": 372.4,
+    "Flush": 25.0,
+    "Gap infill": 9.3,
+    "Inner wall": 287.0,
+    "Internal solid infill": 567.6,
+    "Outer wall": 297.8,
+    "Overhang wall": 29.0,
+    "Sparse infill": 511.0,
+    "Support": 493.2,
+    "Support interface": 121.5,
+    "Support transition": 90.0,
+    "Top surface": 115.5,
+    "Travel": 351.5,
+    "Undefined": 334.6
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.052,
+    "Support": 2.684,
+    "Inner wall": 1.888,
+    "Outer wall": 1.811,
+    "Bottom surface": 0.124,
+    "Internal solid infill": 3.681,
+    "Sparse infill": 2.856,
+    "Support interface": 0.686,
+    "Support transition": 0.343,
+    "Overhang wall": 0.037,
+    "Gap infill": 0.053,
+    "Bridge": 1.732,
+    "Floating vertical shell": 0.093,
+    "Top surface": 0.736
+   },
+   "support_volume_cm3": 3.713,
+   "support_g": 4.72,
+   "support_regions": [
+    {
+     "lands_on": "bed",
+     "assembly_x_mm": [
+      -39.3,
+      39.3
+     ],
+     "assembly_y_mm": [
+      -66.7,
+      -5.3
+     ],
+     "first_support_layer_print_z_mm": [
+      0.2,
+      0.2
+     ],
+     "lands_at_assembly_z_mm": null,
+     "top_print_z_mm": 5.2,
+     "supports_surface_at_assembly_z_mm": 16.4,
+     "volume_cm3": 3.636
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      -22.9,
+      -22.2
+     ],
+     "assembly_y_mm": [
+      -21.0,
+      -10.0
+     ],
+     "first_support_layer_print_z_mm": [
+      0.6,
+      1.0
+     ],
+     "lands_at_assembly_z_mm": 11.6,
+     "top_print_z_mm": 5.2,
+     "supports_surface_at_assembly_z_mm": 16.4,
+     "volume_cm3": 0.021
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      35.1,
+      35.8
+     ],
+     "assembly_y_mm": [
+      -20.8,
+      -10.1
+     ],
+     "first_support_layer_print_z_mm": [
+      0.6,
+      1.0
+     ],
+     "lands_at_assembly_z_mm": 11.6,
+     "top_print_z_mm": 5.2,
+     "supports_surface_at_assembly_z_mm": 16.4,
+     "volume_cm3": 0.019
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      22.2,
+      22.9
+     ],
+     "assembly_y_mm": [
+      -20.8,
+      -10.1
+     ],
+     "first_support_layer_print_z_mm": [
+      0.6,
+      1.0
+     ],
+     "lands_at_assembly_z_mm": 11.6,
+     "top_print_z_mm": 5.2,
+     "supports_surface_at_assembly_z_mm": 16.4,
+     "volume_cm3": 0.018
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      -35.8,
+      -35.1
+     ],
+     "assembly_y_mm": [
+      -20.8,
+      -10.1
+     ],
+     "first_support_layer_print_z_mm": [
+      0.6,
+      1.0
+     ],
+     "lands_at_assembly_z_mm": 11.6,
+     "top_print_z_mm": 5.2,
+     "supports_surface_at_assembly_z_mm": 16.4,
+     "volume_cm3": 0.018
+    }
+   ],
+   "support_landing": {
+    "regions_on_bed": 1,
+    "regions_on_part": 4,
+    "volume_on_bed_cm3": 3.636,
+    "volume_on_part_cm3": 0.076
+   },
+   "settings": {
+    "printer_model": "Bambu Lab A1",
+    "filament_settings_id": "\"Generic PETG @BBL A1\"",
+    "print_settings_id": "0.20mm Standard @BBL A1",
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "elefant_foot_compensation": "0.075",
+    "enable_support": "1",
+    "support_type": "normal(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "",
+    "extruder_offset": "0x0",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "80",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "8"
+   },
+   "slice_wall_seconds": 1,
+   "cli_note": ""
+  },
+  {
+   "run": "a1_std_sup",
+   "part": "adjustable_crimp_b",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "",
+   "mesh_footprint_mm": [
+    80.0,
+    52.0
+   ],
+   "mesh_height_mm": 17.6,
+   "mesh_bed_bounds_mm": [
+    [
+     88.0,
+     102.0
+    ],
+    [
+     168.0,
+     154.0
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 88.0,
+    "right": 88.0,
+    "front": 102.0,
+    "back": 102.0
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     88.21,
+     97.291
+    ],
+    [
+     167.79,
+     158.709
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 88.21,
+    "right": 88.21,
+    "front": 97.291,
+    "back": 97.291
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     88.21,
+     102.21
+    ],
+    [
+     167.79,
+     153.79
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     108.0,
+     1.0
+    ],
+    "xy_max": [
+     153.0,
+     1.0
+    ],
+    "volume_cm3": 0.029,
+    "gap_to_part_bounding_box_mm": 101.0
+   },
+   "layers": 97,
+   "model_print_time": "55m 1s",
+   "total_estimated_time": "1h 1m 22s",
+   "slicer_prediction_s": 3682,
+   "slicer_model_prediction_s": 3277,
+   "filament_g": 21.32,
+   "filament_main_g": 21.32,
+   "feature_times_s": {
+    "Bottom surface": 59.1,
+    "Bridge": 368.8,
+    "Custom": 372.4,
+    "Flush": 25.0,
+    "Gap infill": 9.4,
+    "Inner wall": 285.3,
+    "Internal solid infill": 566.8,
+    "Outer wall": 296.4,
+    "Overhang wall": 29.0,
+    "Sparse infill": 508.6,
+    "Support": 494.7,
+    "Support interface": 121.8,
+    "Support transition": 90.4,
+    "Top surface": 115.7,
+    "Travel": 355.6,
+    "Undefined": 338.8
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.052,
+    "Support": 2.693,
+    "Inner wall": 1.888,
+    "Outer wall": 1.811,
+    "Bottom surface": 0.124,
+    "Internal solid infill": 3.681,
+    "Sparse infill": 2.856,
+    "Support interface": 0.686,
+    "Support transition": 0.343,
+    "Overhang wall": 0.037,
+    "Gap infill": 0.053,
+    "Bridge": 1.737,
+    "Floating vertical shell": 0.093,
+    "Top surface": 0.736
+   },
+   "support_volume_cm3": 3.722,
+   "support_g": 4.73,
+   "support_regions": [
+    {
+     "lands_on": "bed",
+     "assembly_x_mm": [
+      -39.3,
+      39.3
+     ],
+     "assembly_y_mm": [
+      5.3,
+      66.7
+     ],
+     "first_support_layer_print_z_mm": [
+      0.2,
+      0.2
+     ],
+     "lands_at_assembly_z_mm": null,
+     "top_print_z_mm": 5.2,
+     "supports_surface_at_assembly_z_mm": 16.4,
+     "volume_cm3": 3.645
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      -22.9,
+      -22.2
+     ],
+     "assembly_y_mm": [
+      10.1,
+      20.8
+     ],
+     "first_support_layer_print_z_mm": [
+      0.6,
+      1.0
+     ],
+     "lands_at_assembly_z_mm": 11.6,
+     "top_print_z_mm": 5.2,
+     "supports_surface_at_assembly_z_mm": 16.4,
+     "volume_cm3": 0.02
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      22.2,
+      22.9
+     ],
+     "assembly_y_mm": [
+      10.1,
+      20.8
+     ],
+     "first_support_layer_print_z_mm": [
+      0.6,
+      1.0
+     ],
+     "lands_at_assembly_z_mm": 11.6,
+     "top_print_z_mm": 5.2,
+     "supports_surface_at_assembly_z_mm": 16.4,
+     "volume_cm3": 0.019
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      -35.8,
+      -35.1
+     ],
+     "assembly_y_mm": [
+      10.1,
+      20.8
+     ],
+     "first_support_layer_print_z_mm": [
+      0.6,
+      1.0
+     ],
+     "lands_at_assembly_z_mm": 11.6,
+     "top_print_z_mm": 5.2,
+     "supports_surface_at_assembly_z_mm": 16.4,
+     "volume_cm3": 0.019
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      35.1,
+      35.8
+     ],
+     "assembly_y_mm": [
+      10.1,
+      20.8
+     ],
+     "first_support_layer_print_z_mm": [
+      0.6,
+      1.0
+     ],
+     "lands_at_assembly_z_mm": 11.6,
+     "top_print_z_mm": 5.2,
+     "supports_surface_at_assembly_z_mm": 16.4,
+     "volume_cm3": 0.018
+    }
+   ],
+   "support_landing": {
+    "regions_on_bed": 1,
+    "regions_on_part": 4,
+    "volume_on_bed_cm3": 3.645,
+    "volume_on_part_cm3": 0.076
+   },
+   "settings": {
+    "printer_model": "Bambu Lab A1",
+    "filament_settings_id": "\"Generic PETG @BBL A1\"",
+    "print_settings_id": "0.20mm Standard @BBL A1",
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "elefant_foot_compensation": "0.075",
+    "enable_support": "1",
+    "support_type": "normal(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "",
+    "extruder_offset": "0x0",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "80",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "8"
+   },
+   "slice_wall_seconds": 1,
+   "cli_note": ""
+  }
+ ],
+ "a1_strength_nosup": [
+  {
+   "run": "a1_strength_nosup",
+   "part": "compact_frame_a",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "",
+   "mesh_footprint_mm": [
+    234.0,
+    139.0
+   ],
+   "mesh_height_mm": 33.8,
+   "mesh_bed_bounds_mm": [
+    [
+     11.0,
+     58.5
+    ],
+    [
+     245.0,
+     197.5
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 11.0,
+    "right": 11.0,
+    "front": 58.5,
+    "back": 58.5
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     11.21,
+     58.71
+    ],
+    [
+     244.79,
+     197.29
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 11.21,
+    "right": 11.21,
+    "front": 58.71,
+    "back": 58.71
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     11.21,
+     58.71
+    ],
+    [
+     244.79,
+     197.29
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     108.0,
+     1.0
+    ],
+    "xy_max": [
+     153.0,
+     1.0
+    ],
+    "volume_cm3": 0.029,
+    "gap_to_part_bounding_box_mm": 57.5
+   },
+   "layers": 169,
+   "model_print_time": "5h 5m 35s",
+   "total_estimated_time": "5h 12m 4s",
+   "slicer_prediction_s": 18725,
+   "slicer_model_prediction_s": 18310,
+   "filament_g": 141.83,
+   "filament_main_g": 141.83,
+   "feature_times_s": {
+    "Bottom surface": 483.9,
+    "Bridge": 833.4,
+    "Custom": 381.2,
+    "Flush": 25.0,
+    "Gap infill": 16.5,
+    "Inner wall": 6137.9,
+    "Internal solid infill": 2489.1,
+    "Outer wall": 2017.1,
+    "Overhang wall": 162.5,
+    "Sparse infill": 4752.4,
+    "Top surface": 501.0,
+    "Travel": 939.2,
+    "Undefined": 922.4
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.052,
+    "Inner wall": 44.02,
+    "Outer wall": 8.255,
+    "Bottom surface": 2.82,
+    "Overhang wall": 0.126,
+    "Internal solid infill": 14.915,
+    "Sparse infill": 31.14,
+    "Floating vertical shell": 2.297,
+    "Gap infill": 0.078,
+    "Bridge": 4.754,
+    "Top surface": 3.219
+   },
+   "support_volume_cm3": 0,
+   "support_g": 0.0,
+   "support_regions": [],
+   "support_landing": {
+    "regions_on_bed": 0,
+    "regions_on_part": 0,
+    "volume_on_bed_cm3": 0,
+    "volume_on_part_cm3": 0
+   },
+   "settings": {
+    "printer_model": "Bambu Lab A1",
+    "filament_settings_id": "\"Generic PETG @BBL A1\"",
+    "print_settings_id": "0.20mm Strength @BBL A1",
+    "layer_height": "0.2",
+    "wall_loops": "6",
+    "sparse_infill_density": "25%",
+    "elefant_foot_compensation": "0.075",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "",
+    "extruder_offset": "0x0",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "80",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "8"
+   },
+   "slice_wall_seconds": 2,
+   "cli_note": ""
+  },
+  {
+   "run": "a1_strength_nosup",
+   "part": "compact_frame_b",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "",
+   "mesh_footprint_mm": [
+    234.0,
+    133.0
+   ],
+   "mesh_height_mm": 33.8,
+   "mesh_bed_bounds_mm": [
+    [
+     11.0,
+     61.5
+    ],
+    [
+     245.0,
+     194.5
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 11.0,
+    "right": 11.0,
+    "front": 61.5,
+    "back": 61.5
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     11.21,
+     61.71
+    ],
+    [
+     244.79,
+     194.29
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 11.21,
+    "right": 11.21,
+    "front": 61.71,
+    "back": 61.71
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     11.21,
+     61.71
+    ],
+    [
+     244.79,
+     194.29
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     108.0,
+     1.0
+    ],
+    "xy_max": [
+     153.0,
+     1.0
+    ],
+    "volume_cm3": 0.029,
+    "gap_to_part_bounding_box_mm": 60.5
+   },
+   "layers": 169,
+   "model_print_time": "5h 2m 50s",
+   "total_estimated_time": "5h 9m 19s",
+   "slicer_prediction_s": 18560,
+   "slicer_model_prediction_s": 18145,
+   "filament_g": 138.8,
+   "filament_main_g": 138.8,
+   "feature_times_s": {
+    "Bottom surface": 472.6,
+    "Bridge": 814.2,
+    "Custom": 381.6,
+    "Flush": 25.0,
+    "Gap infill": 17.2,
+    "Inner wall": 6161.8,
+    "Internal solid infill": 2459.9,
+    "Outer wall": 2021.2,
+    "Overhang wall": 157.9,
+    "Sparse infill": 4540.3,
+    "Top surface": 493.5,
+    "Travel": 1031.4,
+    "Undefined": 1014.2
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.052,
+    "Inner wall": 43.682,
+    "Outer wall": 8.26,
+    "Bottom surface": 2.763,
+    "Overhang wall": 0.126,
+    "Internal solid infill": 14.597,
+    "Sparse infill": 29.669,
+    "Floating vertical shell": 2.28,
+    "Gap infill": 0.08,
+    "Bridge": 4.623,
+    "Top surface": 3.158
+   },
+   "support_volume_cm3": 0,
+   "support_g": 0.0,
+   "support_regions": [],
+   "support_landing": {
+    "regions_on_bed": 0,
+    "regions_on_part": 0,
+    "volume_on_bed_cm3": 0,
+    "volume_on_part_cm3": 0
+   },
+   "settings": {
+    "printer_model": "Bambu Lab A1",
+    "filament_settings_id": "\"Generic PETG @BBL A1\"",
+    "print_settings_id": "0.20mm Strength @BBL A1",
+    "layer_height": "0.2",
+    "wall_loops": "6",
+    "sparse_infill_density": "25%",
+    "elefant_foot_compensation": "0.075",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "",
+    "extruder_offset": "0x0",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "80",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "8"
+   },
+   "slice_wall_seconds": 2,
+   "cli_note": ""
+  },
+  {
+   "run": "a1_strength_nosup",
+   "part": "low_captured_sled",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "",
+   "mesh_footprint_mm": [
+    91.738,
+    110.0
+   ],
+   "mesh_height_mm": 13.7,
+   "mesh_bed_bounds_mm": [
+    [
+     82.131,
+     73.0
+    ],
+    [
+     173.869,
+     183.0
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 82.131,
+    "right": 82.131,
+    "front": 73.0,
+    "back": 73.0
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     82.341,
+     73.21
+    ],
+    [
+     173.659,
+     182.79
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 82.341,
+    "right": 82.341,
+    "front": 73.21,
+    "back": 73.21
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     82.341,
+     73.21
+    ],
+    [
+     173.659,
+     182.79
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     108.0,
+     1.0
+    ],
+    "xy_max": [
+     153.0,
+     1.0
+    ],
+    "volume_cm3": 0.029,
+    "gap_to_part_bounding_box_mm": 72.0
+   },
+   "layers": 69,
+   "model_print_time": "2h 10m 18s",
+   "total_estimated_time": "2h 16m 47s",
+   "slicer_prediction_s": 8208,
+   "slicer_model_prediction_s": 7793,
+   "filament_g": 58.58,
+   "filament_main_g": 58.58,
+   "feature_times_s": {
+    "Bottom surface": 276.8,
+    "Bridge": 612.2,
+    "Custom": 381.0,
+    "Flush": 25.0,
+    "Gap infill": 22.9,
+    "Inner wall": 1848.4,
+    "Internal solid infill": 1759.4,
+    "Outer wall": 815.0,
+    "Overhang wall": 11.7,
+    "Sparse infill": 1568.7,
+    "Top surface": 491.5,
+    "Travel": 412.4,
+    "Undefined": 395.9
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.052,
+    "Inner wall": 13.179,
+    "Outer wall": 2.837,
+    "Bottom surface": 1.711,
+    "Internal solid infill": 10.193,
+    "Sparse infill": 10.633,
+    "Floating vertical shell": 1.368,
+    "Bridge": 3.528,
+    "Top surface": 2.563,
+    "Gap infill": 0.041,
+    "Overhang wall": 0.02
+   },
+   "support_volume_cm3": 0,
+   "support_g": 0.0,
+   "support_regions": [],
+   "support_landing": {
+    "regions_on_bed": 0,
+    "regions_on_part": 0,
+    "volume_on_bed_cm3": 0,
+    "volume_on_part_cm3": 0
+   },
+   "settings": {
+    "printer_model": "Bambu Lab A1",
+    "filament_settings_id": "\"Generic PETG @BBL A1\"",
+    "print_settings_id": "0.20mm Strength @BBL A1",
+    "layer_height": "0.2",
+    "wall_loops": "6",
+    "sparse_infill_density": "25%",
+    "elefant_foot_compensation": "0.075",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "",
+    "extruder_offset": "0x0",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "80",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "8"
+   },
+   "slice_wall_seconds": 2,
+   "cli_note": ""
+  },
+  {
+   "run": "a1_strength_nosup",
+   "part": "adjustable_crimp_a",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "It seems object adjustable_crimp_a has floating regions. Please re-orient the object or enable support generation.",
+   "mesh_footprint_mm": [
+    80.0,
+    52.0
+   ],
+   "mesh_height_mm": 17.6,
+   "mesh_bed_bounds_mm": [
+    [
+     88.0,
+     102.0
+    ],
+    [
+     168.0,
+     154.0
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 88.0,
+    "right": 88.0,
+    "front": 102.0,
+    "back": 102.0
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     88.21,
+     102.21
+    ],
+    [
+     167.79,
+     153.79
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 88.21,
+    "right": 88.21,
+    "front": 102.21,
+    "back": 102.21
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     88.21,
+     102.21
+    ],
+    [
+     167.79,
+     153.79
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     108.0,
+     1.0
+    ],
+    "xy_max": [
+     153.0,
+     1.0
+    ],
+    "volume_cm3": 0.029,
+    "gap_to_part_bounding_box_mm": 101.0
+   },
+   "layers": 88,
+   "model_print_time": "56m 32s",
+   "total_estimated_time": "1h 3m 2s",
+   "slicer_prediction_s": 3782,
+   "slicer_model_prediction_s": 3367,
+   "filament_g": 23.57,
+   "filament_main_g": 23.57,
+   "feature_times_s": {
+    "Bottom surface": 2.4,
+    "Bridge": 355.5,
+    "Custom": 381.5,
+    "Flush": 25.0,
+    "Gap infill": 45.4,
+    "Inner wall": 1098.6,
+    "Internal solid infill": 510.9,
+    "Outer wall": 441.2,
+    "Overhang wall": 38.8,
+    "Sparse infill": 459.0,
+    "Top surface": 118.3,
+    "Travel": 322.2,
+    "Undefined": 305.3
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.052,
+    "Inner wall": 7.832,
+    "Outer wall": 1.811,
+    "Gap infill": 0.28,
+    "Bottom surface": 0.003,
+    "Internal solid infill": 3.278,
+    "Sparse infill": 2.693,
+    "Overhang wall": 0.074,
+    "Bridge": 1.662,
+    "Floating vertical shell": 0.12,
+    "Top surface": 0.756
+   },
+   "support_volume_cm3": 0,
+   "support_g": 0.0,
+   "support_regions": [],
+   "support_landing": {
+    "regions_on_bed": 0,
+    "regions_on_part": 0,
+    "volume_on_bed_cm3": 0,
+    "volume_on_part_cm3": 0
+   },
+   "settings": {
+    "printer_model": "Bambu Lab A1",
+    "filament_settings_id": "\"Generic PETG @BBL A1\"",
+    "print_settings_id": "0.20mm Strength @BBL A1",
+    "layer_height": "0.2",
+    "wall_loops": "6",
+    "sparse_infill_density": "25%",
+    "elefant_foot_compensation": "0.075",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "",
+    "extruder_offset": "0x0",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "80",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "8"
+   },
+   "slice_wall_seconds": 3,
+   "cli_note": ""
+  },
+  {
+   "run": "a1_strength_nosup",
+   "part": "adjustable_crimp_b",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "It seems object adjustable_crimp_b has floating regions. Please re-orient the object or enable support generation.",
+   "mesh_footprint_mm": [
+    80.0,
+    52.0
+   ],
+   "mesh_height_mm": 17.6,
+   "mesh_bed_bounds_mm": [
+    [
+     88.0,
+     102.0
+    ],
+    [
+     168.0,
+     154.0
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 88.0,
+    "right": 88.0,
+    "front": 102.0,
+    "back": 102.0
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     88.21,
+     102.21
+    ],
+    [
+     167.79,
+     153.79
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 88.21,
+    "right": 88.21,
+    "front": 102.21,
+    "back": 102.21
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     88.21,
+     102.21
+    ],
+    [
+     167.79,
+     153.79
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     108.0,
+     1.0
+    ],
+    "xy_max": [
+     153.0,
+     1.0
+    ],
+    "volume_cm3": 0.029,
+    "gap_to_part_bounding_box_mm": 101.0
+   },
+   "layers": 88,
+   "model_print_time": "56m 29s",
+   "total_estimated_time": "1h 2m 58s",
+   "slicer_prediction_s": 3779,
+   "slicer_model_prediction_s": 3364,
+   "filament_g": 23.57,
+   "filament_main_g": 23.57,
+   "feature_times_s": {
+    "Bottom surface": 2.5,
+    "Bridge": 357.1,
+    "Custom": 381.5,
+    "Flush": 25.0,
+    "Gap infill": 45.2,
+    "Inner wall": 1097.6,
+    "Internal solid infill": 509.7,
+    "Outer wall": 441.2,
+    "Overhang wall": 38.5,
+    "Sparse infill": 462.8,
+    "Top surface": 118.6,
+    "Travel": 316.1,
+    "Undefined": 299.3
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.052,
+    "Inner wall": 7.832,
+    "Outer wall": 1.811,
+    "Gap infill": 0.28,
+    "Bottom surface": 0.003,
+    "Internal solid infill": 3.273,
+    "Sparse infill": 2.693,
+    "Overhang wall": 0.074,
+    "Bridge": 1.663,
+    "Floating vertical shell": 0.12,
+    "Top surface": 0.756
+   },
+   "support_volume_cm3": 0,
+   "support_g": 0.0,
+   "support_regions": [],
+   "support_landing": {
+    "regions_on_bed": 0,
+    "regions_on_part": 0,
+    "volume_on_bed_cm3": 0,
+    "volume_on_part_cm3": 0
+   },
+   "settings": {
+    "printer_model": "Bambu Lab A1",
+    "filament_settings_id": "\"Generic PETG @BBL A1\"",
+    "print_settings_id": "0.20mm Strength @BBL A1",
+    "layer_height": "0.2",
+    "wall_loops": "6",
+    "sparse_infill_density": "25%",
+    "elefant_foot_compensation": "0.075",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "",
+    "extruder_offset": "0x0",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "80",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "8"
+   },
+   "slice_wall_seconds": 1,
+   "cli_note": ""
+  }
+ ],
+ "p1s_std_nosup": [
+  {
+   "run": "p1s_std_nosup",
+   "part": "compact_frame_a",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "",
+   "mesh_footprint_mm": [
+    234.0,
+    139.0
+   ],
+   "mesh_height_mm": 33.8,
+   "mesh_bed_bounds_mm": [
+    [
+     11.0,
+     58.5
+    ],
+    [
+     245.0,
+     197.5
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 11.0,
+    "right": 11.0,
+    "front": 58.5,
+    "back": 58.5
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     11.21,
+     58.71
+    ],
+    [
+     244.79,
+     197.29
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 11.21,
+    "right": 11.21,
+    "front": 58.71,
+    "back": 58.71
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     11.21,
+     58.71
+    ],
+    [
+     244.79,
+     197.29
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     18.0,
+     3.0
+    ],
+    "xy_max": [
+     240.0,
+     13.0
+    ],
+    "volume_cm3": 0.076,
+    "gap_to_part_bounding_box_mm": 45.5
+   },
+   "layers": 169,
+   "model_print_time": "2h 24m 21s",
+   "total_estimated_time": "2h 30m 37s",
+   "slicer_prediction_s": 9038,
+   "slicer_model_prediction_s": 8633,
+   "filament_g": 91.3,
+   "filament_main_g": 91.3,
+   "feature_times_s": {
+    "Bottom surface": 483.8,
+    "Bridge": 876.7,
+    "Custom": 362.7,
+    "Flush": 29.0,
+    "Gap infill": 7.8,
+    "Inner wall": 918.2,
+    "Internal solid infill": 1886.7,
+    "Outer wall": 998.2,
+    "Overhang wall": 73.4,
+    "Sparse infill": 2627.0,
+    "Top surface": 380.0,
+    "Travel": 410.8,
+    "Undefined": 395.3
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.076,
+    "Inner wall": 8.853,
+    "Outer wall": 8.255,
+    "Bottom surface": 3.176,
+    "Overhang wall": 0.057,
+    "Internal solid infill": 16.187,
+    "Sparse infill": 24.846,
+    "Floating vertical shell": 2.264,
+    "Bridge": 5.05,
+    "Top surface": 3.109,
+    "Gap infill": 0.018
+   },
+   "support_volume_cm3": 0,
+   "support_g": 0.0,
+   "support_regions": [],
+   "support_landing": {
+    "regions_on_bed": 0,
+    "regions_on_part": 0,
+    "volume_on_bed_cm3": 0,
+    "volume_on_part_cm3": 0
+   },
+   "settings": {
+    "printer_model": "Bambu Lab P1S",
+    "filament_settings_id": "\"Generic PETG\"",
+    "print_settings_id": "0.20mm Standard @BBL X1C",
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "elefant_foot_compensation": "0.15",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "0x0,18x0,18x28,0x28",
+    "extruder_offset": "0x2",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "70",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "12"
+   },
+   "slice_wall_seconds": 22,
+   "cli_note": "output complete; the process did not exit within 20 s and was abandoned"
+  },
+  {
+   "run": "p1s_std_nosup",
+   "part": "compact_frame_b",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "",
+   "mesh_footprint_mm": [
+    234.0,
+    133.0
+   ],
+   "mesh_height_mm": 33.8,
+   "mesh_bed_bounds_mm": [
+    [
+     11.0,
+     61.5
+    ],
+    [
+     245.0,
+     194.5
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 11.0,
+    "right": 11.0,
+    "front": 61.5,
+    "back": 61.5
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     11.21,
+     61.71
+    ],
+    [
+     244.79,
+     194.29
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 11.21,
+    "right": 11.21,
+    "front": 61.71,
+    "back": 61.71
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     11.21,
+     61.71
+    ],
+    [
+     244.79,
+     194.29
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     18.0,
+     3.0
+    ],
+    "xy_max": [
+     240.0,
+     13.0
+    ],
+    "volume_cm3": 0.076,
+    "gap_to_part_bounding_box_mm": 48.5
+   },
+   "layers": 169,
+   "model_print_time": "2h 22m 3s",
+   "total_estimated_time": "2h 28m 19s",
+   "slicer_prediction_s": 8900,
+   "slicer_model_prediction_s": 8494,
+   "filament_g": 88.54,
+   "filament_main_g": 88.54,
+   "feature_times_s": {
+    "Bottom surface": 475.7,
+    "Bridge": 856.8,
+    "Custom": 362.6,
+    "Flush": 29.0,
+    "Gap infill": 7.7,
+    "Inner wall": 919.4,
+    "Internal solid infill": 1859.2,
+    "Outer wall": 1000.4,
+    "Overhang wall": 68.8,
+    "Sparse infill": 2492.3,
+    "Top surface": 374.4,
+    "Travel": 468.9,
+    "Undefined": 453.5
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.076,
+    "Inner wall": 8.859,
+    "Outer wall": 8.26,
+    "Bottom surface": 3.115,
+    "Overhang wall": 0.057,
+    "Internal solid infill": 15.881,
+    "Sparse infill": 23.199,
+    "Floating vertical shell": 2.264,
+    "Bridge": 4.941,
+    "Top surface": 3.048,
+    "Gap infill": 0.019
+   },
+   "support_volume_cm3": 0,
+   "support_g": 0.0,
+   "support_regions": [],
+   "support_landing": {
+    "regions_on_bed": 0,
+    "regions_on_part": 0,
+    "volume_on_bed_cm3": 0,
+    "volume_on_part_cm3": 0
+   },
+   "settings": {
+    "printer_model": "Bambu Lab P1S",
+    "filament_settings_id": "\"Generic PETG\"",
+    "print_settings_id": "0.20mm Standard @BBL X1C",
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "elefant_foot_compensation": "0.15",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "0x0,18x0,18x28,0x28",
+    "extruder_offset": "0x2",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "70",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "12"
+   },
+   "slice_wall_seconds": 3,
+   "cli_note": ""
+  },
+  {
+   "run": "p1s_std_nosup",
+   "part": "low_captured_sled",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "",
+   "mesh_footprint_mm": [
+    91.738,
+    110.0
+   ],
+   "mesh_height_mm": 13.7,
+   "mesh_bed_bounds_mm": [
+    [
+     82.131,
+     73.0
+    ],
+    [
+     173.869,
+     183.0
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 82.131,
+    "right": 82.131,
+    "front": 73.0,
+    "back": 73.0
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     82.341,
+     73.21
+    ],
+    [
+     173.659,
+     182.79
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 82.341,
+    "right": 82.341,
+    "front": 73.21,
+    "back": 73.21
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     82.341,
+     73.21
+    ],
+    [
+     173.659,
+     182.79
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     18.0,
+     3.0
+    ],
+    "xy_max": [
+     240.0,
+     13.0
+    ],
+    "volume_cm3": 0.076,
+    "gap_to_part_bounding_box_mm": 60.0
+   },
+   "layers": 69,
+   "model_print_time": "1h 16m 58s",
+   "total_estimated_time": "1h 23m 14s",
+   "slicer_prediction_s": 4995,
+   "slicer_model_prediction_s": 4590,
+   "filament_g": 42.58,
+   "filament_main_g": 42.58,
+   "feature_times_s": {
+    "Bottom surface": 261.9,
+    "Bridge": 677.6,
+    "Custom": 362.4,
+    "Flush": 29.0,
+    "Gap infill": 3.5,
+    "Inner wall": 310.9,
+    "Internal solid infill": 1276.1,
+    "Outer wall": 494.9,
+    "Overhang wall": 5.1,
+    "Sparse infill": 867.6,
+    "Top surface": 430.4,
+    "Travel": 290.1,
+    "Undefined": 274.8
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.076,
+    "Inner wall": 2.978,
+    "Outer wall": 2.836,
+    "Bottom surface": 1.839,
+    "Internal solid infill": 10.059,
+    "Sparse infill": 8.2,
+    "Floating vertical shell": 1.343,
+    "Bridge": 3.943,
+    "Top surface": 2.245,
+    "Gap infill": 0.001,
+    "Overhang wall": 0.01
+   },
+   "support_volume_cm3": 0,
+   "support_g": 0.0,
+   "support_regions": [],
+   "support_landing": {
+    "regions_on_bed": 0,
+    "regions_on_part": 0,
+    "volume_on_bed_cm3": 0,
+    "volume_on_part_cm3": 0
+   },
+   "settings": {
+    "printer_model": "Bambu Lab P1S",
+    "filament_settings_id": "\"Generic PETG\"",
+    "print_settings_id": "0.20mm Standard @BBL X1C",
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "elefant_foot_compensation": "0.15",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "0x0,18x0,18x28,0x28",
+    "extruder_offset": "0x2",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "70",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "12"
+   },
+   "slice_wall_seconds": 21,
+   "cli_note": "output complete; the process did not exit within 20 s and was abandoned"
+  },
+  {
+   "run": "p1s_std_nosup",
+   "part": "adjustable_crimp_a",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "It seems object adjustable_crimp_a has floating regions. Please re-orient the object or enable support generation.",
+   "mesh_footprint_mm": [
+    80.0,
+    52.0
+   ],
+   "mesh_height_mm": 17.6,
+   "mesh_bed_bounds_mm": [
+    [
+     88.0,
+     102.0
+    ],
+    [
+     168.0,
+     154.0
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 88.0,
+    "right": 88.0,
+    "front": 102.0,
+    "back": 102.0
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     88.21,
+     102.21
+    ],
+    [
+     167.79,
+     153.79
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 88.21,
+    "right": 88.21,
+    "front": 102.21,
+    "back": 102.21
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     88.21,
+     102.21
+    ],
+    [
+     167.79,
+     153.79
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     18.0,
+     3.0
+    ],
+    "xy_max": [
+     240.0,
+     13.0
+    ],
+    "volume_cm3": 0.076,
+    "gap_to_part_bounding_box_mm": 89.0
+   },
+   "layers": 88,
+   "model_print_time": "34m 7s",
+   "total_estimated_time": "40m 23s",
+   "slicer_prediction_s": 2424,
+   "slicer_model_prediction_s": 2018,
+   "filament_g": 16.61,
+   "filament_main_g": 16.61,
+   "feature_times_s": {
+    "Bottom surface": 53.8,
+    "Bridge": 363.6,
+    "Custom": 362.5,
+    "Flush": 29.0,
+    "Gap infill": 6.8,
+    "Inner wall": 253.7,
+    "Internal solid infill": 397.3,
+    "Outer wall": 274.4,
+    "Overhang wall": 29.0,
+    "Sparse infill": 467.9,
+    "Top surface": 92.2,
+    "Travel": 108.7,
+    "Undefined": 93.3
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.076,
+    "Inner wall": 1.888,
+    "Outer wall": 1.811,
+    "Bottom surface": 0.118,
+    "Internal solid infill": 3.681,
+    "Sparse infill": 2.856,
+    "Overhang wall": 0.037,
+    "Gap infill": 0.053,
+    "Bridge": 1.732,
+    "Floating vertical shell": 0.093,
+    "Top surface": 0.736
+   },
+   "support_volume_cm3": 0,
+   "support_g": 0.0,
+   "support_regions": [],
+   "support_landing": {
+    "regions_on_bed": 0,
+    "regions_on_part": 0,
+    "volume_on_bed_cm3": 0,
+    "volume_on_part_cm3": 0
+   },
+   "settings": {
+    "printer_model": "Bambu Lab P1S",
+    "filament_settings_id": "\"Generic PETG\"",
+    "print_settings_id": "0.20mm Standard @BBL X1C",
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "elefant_foot_compensation": "0.15",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "0x0,18x0,18x28,0x28",
+    "extruder_offset": "0x2",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "70",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "12"
+   },
+   "slice_wall_seconds": 2,
+   "cli_note": ""
+  },
+  {
+   "run": "p1s_std_nosup",
+   "part": "adjustable_crimp_b",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "It seems object adjustable_crimp_b has floating regions. Please re-orient the object or enable support generation.",
+   "mesh_footprint_mm": [
+    80.0,
+    52.0
+   ],
+   "mesh_height_mm": 17.6,
+   "mesh_bed_bounds_mm": [
+    [
+     88.0,
+     102.0
+    ],
+    [
+     168.0,
+     154.0
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 88.0,
+    "right": 88.0,
+    "front": 102.0,
+    "back": 102.0
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     88.21,
+     102.21
+    ],
+    [
+     167.79,
+     153.79
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 88.21,
+    "right": 88.21,
+    "front": 102.21,
+    "back": 102.21
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     88.21,
+     102.21
+    ],
+    [
+     167.79,
+     153.79
+    ]
+   ],
+   "slicer_added_brim_cm3": 0,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     18.0,
+     3.0
+    ],
+    "xy_max": [
+     240.0,
+     13.0
+    ],
+    "volume_cm3": 0.076,
+    "gap_to_part_bounding_box_mm": 89.0
+   },
+   "layers": 88,
+   "model_print_time": "34m 8s",
+   "total_estimated_time": "40m 24s",
+   "slicer_prediction_s": 2425,
+   "slicer_model_prediction_s": 2020,
+   "filament_g": 16.62,
+   "filament_main_g": 16.62,
+   "feature_times_s": {
+    "Bottom surface": 53.8,
+    "Bridge": 364.5,
+    "Custom": 362.2,
+    "Flush": 29.0,
+    "Gap infill": 6.9,
+    "Inner wall": 251.9,
+    "Internal solid infill": 397.1,
+    "Outer wall": 272.4,
+    "Overhang wall": 29.0,
+    "Sparse infill": 463.8,
+    "Top surface": 95.1,
+    "Travel": 114.1,
+    "Undefined": 98.9
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.076,
+    "Inner wall": 1.888,
+    "Outer wall": 1.811,
+    "Bottom surface": 0.118,
+    "Internal solid infill": 3.681,
+    "Sparse infill": 2.856,
+    "Overhang wall": 0.037,
+    "Gap infill": 0.053,
+    "Bridge": 1.737,
+    "Floating vertical shell": 0.093,
+    "Top surface": 0.736
+   },
+   "support_volume_cm3": 0,
+   "support_g": 0.0,
+   "support_regions": [],
+   "support_landing": {
+    "regions_on_bed": 0,
+    "regions_on_part": 0,
+    "volume_on_bed_cm3": 0,
+    "volume_on_part_cm3": 0
+   },
+   "settings": {
+    "printer_model": "Bambu Lab P1S",
+    "filament_settings_id": "\"Generic PETG\"",
+    "print_settings_id": "0.20mm Standard @BBL X1C",
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "elefant_foot_compensation": "0.15",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "0x0,18x0,18x28,0x28",
+    "extruder_offset": "0x2",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "70",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "12"
+   },
+   "slice_wall_seconds": 1,
+   "cli_note": ""
+  }
+ ],
+ "a1_std_nosup_grip_on_side": [
+  {
+   "run": "a1_std_nosup_grip_on_side",
+   "part": "adjustable_crimp_a",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "It seems object adjustable_crimp_a has floating regions. Please re-orient the object or enable support generation.",
+   "mesh_footprint_mm": [
+    17.6,
+    52.0
+   ],
+   "mesh_height_mm": 80.0,
+   "mesh_bed_bounds_mm": [
+    [
+     119.2,
+     102.0
+    ],
+    [
+     136.8,
+     154.0
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 119.2,
+    "right": 119.2,
+    "front": 102.0,
+    "back": 102.0
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     111.101,
+     95.282
+    ],
+    [
+     136.59,
+     160.718
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 111.101,
+    "right": 119.41,
+    "front": 95.282,
+    "back": 95.282
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     119.389,
+     102.21
+    ],
+    [
+     136.59,
+     153.811
+    ]
+   ],
+   "slicer_added_brim_cm3": 0.219,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     108.0,
+     1.0
+    ],
+    "xy_max": [
+     153.0,
+     1.0
+    ],
+    "volume_cm3": 0.029,
+    "gap_to_part_bounding_box_mm": 101.0
+   },
+   "layers": 400,
+   "model_print_time": "1h 32m 30s",
+   "total_estimated_time": "1h 38m 51s",
+   "slicer_prediction_s": 5931,
+   "slicer_model_prediction_s": 5526,
+   "filament_g": 17.46,
+   "filament_main_g": 17.46,
+   "feature_times_s": {
+    "Bottom surface": 19.5,
+    "Bridge": 122.0,
+    "Brim": 52.6,
+    "Custom": 372.5,
+    "Flush": 25.0,
+    "Gap infill": 213.4,
+    "Inner wall": 1296.0,
+    "Internal solid infill": 228.7,
+    "Outer wall": 1363.9,
+    "Overhang wall": 39.9,
+    "Sparse infill": 1002.1,
+    "Top surface": 55.3,
+    "Travel": 1157.4,
+    "Undefined": 1140.5
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.052,
+    "Brim": 0.219,
+    "Inner wall": 3.964,
+    "Outer wall": 3.779,
+    "Bottom surface": 0.051,
+    "Overhang wall": 0.032,
+    "Internal solid infill": 1.052,
+    "Sparse infill": 2.894,
+    "Bridge": 0.58,
+    "Floating vertical shell": 0.19,
+    "Gap infill": 0.682,
+    "Top surface": 0.253
+   },
+   "support_volume_cm3": 0,
+   "support_g": 0.0,
+   "support_regions": [],
+   "support_landing": {
+    "regions_on_bed": 0,
+    "regions_on_part": 0,
+    "volume_on_bed_cm3": 0,
+    "volume_on_part_cm3": 0
+   },
+   "settings": {
+    "printer_model": "Bambu Lab A1",
+    "filament_settings_id": "\"Generic PETG @BBL A1\"",
+    "print_settings_id": "0.20mm Standard @BBL A1",
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "elefant_foot_compensation": "0.075",
+    "enable_support": "0",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "",
+    "extruder_offset": "0x0",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "80",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "8"
+   },
+   "slice_wall_seconds": 2,
+   "cli_note": ""
+  }
+ ],
+ "a1_std_sup_grip_on_side": [
+  {
+   "run": "a1_std_sup_grip_on_side",
+   "part": "adjustable_crimp_a",
+   "slicer_return_code": 0,
+   "slicer_error_string": "Success.",
+   "warning_message": "",
+   "mesh_footprint_mm": [
+    17.6,
+    52.0
+   ],
+   "mesh_height_mm": 80.0,
+   "mesh_bed_bounds_mm": [
+    [
+     119.2,
+     102.0
+    ],
+    [
+     136.8,
+     154.0
+    ]
+   ],
+   "mesh_margin_to_bed_edge_mm": {
+    "left": 119.2,
+    "right": 119.2,
+    "front": 102.0,
+    "back": 102.0
+   },
+   "printed_centreline_bounds_mm": [
+    [
+     111.101,
+     95.282
+    ],
+    [
+     141.447,
+     160.718
+    ]
+   ],
+   "printed_centreline_margin_mm": {
+    "left": 111.101,
+    "right": 114.553,
+    "front": 95.282,
+    "back": 95.282
+   },
+   "part_only_centreline_bounds_mm": [
+    [
+     119.389,
+     102.21
+    ],
+    [
+     136.59,
+     153.811
+    ]
+   ],
+   "slicer_added_brim_cm3": 0.102,
+   "startup_purge_outside_part": {
+    "xy_min": [
+     108.0,
+     1.0
+    ],
+    "xy_max": [
+     153.0,
+     1.0
+    ],
+    "volume_cm3": 0.029,
+    "gap_to_part_bounding_box_mm": 101.0
+   },
+   "layers": 649,
+   "model_print_time": "1h 40m 59s",
+   "total_estimated_time": "1h 47m 20s",
+   "slicer_prediction_s": 6440,
+   "slicer_model_prediction_s": 6035,
+   "filament_g": 24.56,
+   "filament_main_g": 24.56,
+   "feature_times_s": {
+    "Bottom surface": 19.5,
+    "Bridge": 122.0,
+    "Brim": 26.7,
+    "Custom": 372.5,
+    "Flush": 25.0,
+    "Gap infill": 151.1,
+    "Inner wall": 888.2,
+    "Internal solid infill": 225.5,
+    "Outer wall": 942.7,
+    "Overhang wall": 39.9,
+    "Sparse infill": 745.8,
+    "Support": 927.8,
+    "Support interface": 89.2,
+    "Support transition": 42.4,
+    "Top surface": 55.3,
+    "Travel": 1783.4,
+    "Undefined": 1766.4
+   },
+   "volume_by_feature_cm3": {
+    "Custom": 0.052,
+    "Support": 5.038,
+    "Brim": 0.102,
+    "Inner wall": 3.964,
+    "Outer wall": 3.779,
+    "Bottom surface": 0.051,
+    "Support transition": 0.161,
+    "Overhang wall": 0.032,
+    "Internal solid infill": 1.052,
+    "Support interface": 0.507,
+    "Sparse infill": 2.894,
+    "Bridge": 0.58,
+    "Floating vertical shell": 0.19,
+    "Gap infill": 0.682,
+    "Top surface": 0.253
+   },
+   "support_volume_cm3": 5.706,
+   "support_g": 7.25,
+   "support_regions": [
+    {
+     "lands_on": "bed",
+     "assembly_x_mm": [
+      4.2,
+      31.0
+     ],
+     "assembly_y_mm": [
+      -30.7,
+      30.7
+     ],
+     "first_support_layer_print_z_mm": [
+      0.2,
+      0.2
+     ],
+     "lands_at_assembly_z_mm": null,
+     "top_print_z_mm": 76.2,
+     "supports_surface_at_assembly_z_mm": 76.2,
+     "volume_cm3": 3.362
+    },
+    {
+     "lands_on": "part",
+     "assembly_x_mm": [
+      8.6,
+      13.7
+     ],
+     "assembly_y_mm": [
+      -24.9,
+      24.9
+     ],
+     "first_support_layer_print_z_mm": [
+      4.2,
+      17.8
+     ],
+     "lands_at_assembly_z_mm": 4.0,
+     "top_print_z_mm": 76.2,
+     "supports_surface_at_assembly_z_mm": 76.2,
+     "volume_cm3": 2.344
+    }
+   ],
+   "support_landing": {
+    "regions_on_bed": 1,
+    "regions_on_part": 1,
+    "volume_on_bed_cm3": 3.362,
+    "volume_on_part_cm3": 2.344
+   },
+   "settings": {
+    "printer_model": "Bambu Lab A1",
+    "filament_settings_id": "\"Generic PETG @BBL A1\"",
+    "print_settings_id": "0.20mm Standard @BBL A1",
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "elefant_foot_compensation": "0.075",
+    "enable_support": "1",
+    "support_type": "normal(auto)",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.2",
+    "support_object_xy_distance": "0.35",
+    "brim_type": "auto_brim",
+    "brim_width": "5",
+    "bed_exclude_area": "",
+    "extruder_offset": "0x0",
+    "nozzle_temperature": "255",
+    "textured_plate_temp": "80",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_max_volumetric_speed": "8"
+   },
+   "slice_wall_seconds": 2,
+   "cli_note": ""
+  }
+ ]
+}

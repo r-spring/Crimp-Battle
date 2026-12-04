@@ -1,0 +1,79 @@
+{
+ "error_string": "Success.",
+ "export_time": 0,
+ "layer_height": 0.20000000298023224,
+ "plate_index": 0,
+ "prepare_time": 43,
+ "return_code": 0,
+ "sliced_plates": [
+  {
+   "feature_type_times": {
+    "Bottom surface": 53.82632064819336,
+    "Bridge": 364.4540100097656,
+    "Custom": 362.2194519042969,
+    "Flush": 29.0,
+    "Gap infill": 6.873361587524414,
+    "Inner wall": 251.9293975830078,
+    "Internal solid infill": 397.111328125,
+    "Outer wall": 272.41217041015625,
+    "Overhang wall": 29.00990104675293,
+    "Sparse infill": 463.77105712890625,
+    "Top surface": 95.13609313964844,
+    "Travel": 114.11241149902344,
+    "Undefined": 98.91743469238281
+   },
+   "filament_change_times": 0,
+   "filaments": [
+    {
+     "filament_id": "GFG99",
+     "id": 1,
+     "main_used_g": 16.6176815032959,
+     "total_used_g": 16.6176815032959
+    }
+   ],
+   "generate_support_material_time": 9,
+   "id": 1,
+   "infill_time": 29,
+   "layer_filament_change": 0,
+   "main_predication": 2019.69287109375,
+   "make_perimeters_time": 18,
+   "obj_cached_cnt": 0,
+   "objects": [
+    {
+     "bbox": {
+      "depth": 52.0,
+      "height": 17.599998474121094,
+      "width": 80.0,
+      "x": 88.0,
+      "y": 102.0,
+      "z": 0.0
+     },
+     "id": 5,
+     "name": "adjustable_crimp_b",
+     "triangle_count": 580
+    }
+   ],
+   "sliced_time": 233,
+   "sliced_time_with_cache": 162,
+   "total_predication": 2424.686767578125,
+   "triangle_count": 580,
+   "warning_message": "It seems object adjustable_crimp_b has floating regions. Please re-orient the object or enable support generation."
+  }
+ ],
+ "sparse_infill_density": 15.0,
+ "upward_compatible_machine": [
+  "Bambu Lab P1P 0.4 nozzle",
+  "Bambu Lab X1 0.4 nozzle",
+  "Bambu Lab X1 Carbon 0.4 nozzle",
+  "Bambu Lab X1E 0.4 nozzle",
+  "Bambu Lab A1 0.4 nozzle",
+  "Bambu Lab H2D 0.4 nozzle",
+  "Bambu Lab H2D Pro 0.4 nozzle",
+  "Bambu Lab H2S 0.4 nozzle",
+  "Bambu Lab P2S 0.4 nozzle",
+  "Bambu Lab H2C 0.4 nozzle",
+  "Bambu Lab X2D 0.4 nozzle",
+  "Bambu Lab A2L 0.4 nozzle"
+ ],
+ "wall_loops": 2
+}

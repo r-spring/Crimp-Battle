@@ -1,0 +1,74 @@
+{
+ "error_string": "Success.",
+ "export_time": 0,
+ "layer_height": 0.20000000298023224,
+ "plate_index": 0,
+ "prepare_time": 32,
+ "return_code": 0,
+ "sliced_plates": [
+  {
+   "feature_type_times": {
+    "Bottom surface": 59.01935958862305,
+    "Bridge": 367.9454650878906,
+    "Custom": 372.8052062988281,
+    "Flush": 25.0,
+    "Gap infill": 9.257532119750977,
+    "Inner wall": 289.6529235839844,
+    "Internal solid infill": 567.8831787109375,
+    "Outer wall": 299.2640686035156,
+    "Overhang wall": 29.009889602661133,
+    "Sparse infill": 512.4811401367188,
+    "Top surface": 115.49955749511719,
+    "Travel": 293.6343994140625,
+    "Undefined": 276.75897216796875
+   },
+   "filament_change_times": 0,
+   "filaments": [
+    {
+     "filament_id": "GFG99",
+     "id": 1,
+     "main_used_g": 16.590368270874023,
+     "total_used_g": 16.590368270874023
+    }
+   ],
+   "generate_support_material_time": 6,
+   "id": 1,
+   "infill_time": 26,
+   "layer_filament_change": 0,
+   "main_predication": 2518.58203125,
+   "make_perimeters_time": 14,
+   "obj_cached_cnt": 0,
+   "objects": [
+    {
+     "bbox": {
+      "depth": 52.0,
+      "height": 17.599998474121094,
+      "width": 80.0,
+      "x": 88.0,
+      "y": 102.0,
+      "z": 0.0
+     },
+     "id": 5,
+     "name": "adjustable_crimp_a",
+     "triangle_count": 580
+    }
+   ],
+   "sliced_time": 213,
+   "sliced_time_with_cache": 152,
+   "total_predication": 2924.51171875,
+   "triangle_count": 580,
+   "warning_message": "It seems object adjustable_crimp_a has floating regions. Please re-orient the object or enable support generation."
+  }
+ ],
+ "sparse_infill_density": 15.0,
+ "upward_compatible_machine": [
+  "Bambu Lab H2D 0.4 nozzle",
+  "Bambu Lab H2D Pro 0.4 nozzle",
+  "Bambu Lab H2S 0.4 nozzle",
+  "Bambu Lab P2S 0.4 nozzle",
+  "Bambu Lab H2C 0.4 nozzle",
+  "Bambu Lab X2D 0.4 nozzle",
+  "Bambu Lab A2L 0.4 nozzle"
+ ],
+ "wall_loops": 2
+}

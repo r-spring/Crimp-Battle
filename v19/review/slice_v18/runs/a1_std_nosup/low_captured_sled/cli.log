@@ -1,0 +1,2 @@
+exit 0 after 21 s. output complete; the process did not exit within 20 s and was abandoned
+The Bambu Studio CLI writes nothing to stdout or stderr on this installation; see result.json.

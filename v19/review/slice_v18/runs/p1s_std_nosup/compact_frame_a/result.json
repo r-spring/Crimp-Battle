@@ -1,0 +1,79 @@
+{
+ "error_string": "Success.",
+ "export_time": 0,
+ "layer_height": 0.20000000298023224,
+ "plate_index": 0,
+ "prepare_time": 55,
+ "return_code": 0,
+ "sliced_plates": [
+  {
+   "feature_type_times": {
+    "Bottom surface": 483.75250244140625,
+    "Bridge": 876.654541015625,
+    "Custom": 362.6539306640625,
+    "Flush": 29.0,
+    "Gap infill": 7.766262054443359,
+    "Inner wall": 918.1723022460938,
+    "Internal solid infill": 1886.6568603515625,
+    "Outer wall": 998.1714477539062,
+    "Overhang wall": 73.37744140625,
+    "Sparse infill": 2626.982421875,
+    "Top surface": 380.0108947753906,
+    "Travel": 410.7591857910156,
+    "Undefined": 395.26123046875
+   },
+   "filament_change_times": 0,
+   "filaments": [
+    {
+     "filament_id": "GFG99",
+     "id": 1,
+     "main_used_g": 91.3022232055664,
+     "total_used_g": 91.3022232055664
+    }
+   ],
+   "generate_support_material_time": 22,
+   "id": 1,
+   "infill_time": 94,
+   "layer_filament_change": 0,
+   "main_predication": 8632.65625,
+   "make_perimeters_time": 41,
+   "obj_cached_cnt": 0,
+   "objects": [
+    {
+     "bbox": {
+      "depth": 139.0,
+      "height": 33.79999923706055,
+      "width": 234.0,
+      "x": 11.0,
+      "y": 58.5,
+      "z": 0.0
+     },
+     "id": 5,
+     "name": "compact_frame_a",
+     "triangle_count": 3048
+    }
+   ],
+   "sliced_time": 729,
+   "sliced_time_with_cache": 546,
+   "total_predication": 9037.78125,
+   "triangle_count": 3048,
+   "warning_message": ""
+  }
+ ],
+ "sparse_infill_density": 15.0,
+ "upward_compatible_machine": [
+  "Bambu Lab P1P 0.4 nozzle",
+  "Bambu Lab X1 0.4 nozzle",
+  "Bambu Lab X1 Carbon 0.4 nozzle",
+  "Bambu Lab X1E 0.4 nozzle",
+  "Bambu Lab A1 0.4 nozzle",
+  "Bambu Lab H2D 0.4 nozzle",
+  "Bambu Lab H2D Pro 0.4 nozzle",
+  "Bambu Lab H2S 0.4 nozzle",
+  "Bambu Lab P2S 0.4 nozzle",
+  "Bambu Lab H2C 0.4 nozzle",
+  "Bambu Lab X2D 0.4 nozzle",
+  "Bambu Lab A2L 0.4 nozzle"
+ ],
+ "wall_loops": 2
+}
