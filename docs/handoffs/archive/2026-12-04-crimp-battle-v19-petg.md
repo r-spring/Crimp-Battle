@@ -1,5 +1,7 @@
 # Handoff: Crimp Battle v19, v18 made ready to print in PETG
 
+**Archived 4 December 2026 by Entomatical: card 347276 (Crimp Battle v19 PETG Prototype), started from this handoff, is Done.**
+
 2026-12-04 00:33, America/Vancouver · written by root card b07ac0 ("Entomatical Orchestrator Run Guidelines") · branch `task/b07ac0` at `58ef268`, base `main` `88139d3` · status: partial
 
 ## Goal
