@@ -31,6 +31,7 @@ committed on this branch. Nothing in the main folder outside git is changed.
 | 2 | 74f3f5 | v18 PETG Printability Review | Done, integrated at 3418fef: 13 findings (2 critical: seam teeth 0.10 mm real clearance so the halves will not drop together; grip teeth print in mid-air). All five parts sliced on A1 and P1S profiles; frames fit with 11 mm per side |
 | 3 | 705b93 | v18 Independent Review (Grok) | Done, integrated at e15d6a1: 11 findings (3 critical: floating grip teeth, flat 5.1 mm guide lips, seam bosses pinch the sled) |
 | 4 | bfcb4b | v18 PETG Strength Review | cancelled: launch refused, model id `claude-opus-5-5-high` not advertised |
+| 4a | aa267a | v19 Findings and Design Panel | running (Fable max, bottobot) |
 | 4 | 9c7a72 | v18 PETG Strength Review | Done, integrated at 85f7dbe: 12 findings (3 critical, all in the grip lock: tooth roots bend across layers, lock lets go at about 270 to 525 N; sled notch lands; tail hook on layers 1 to 3) |
 
 ## In-session workflows (native subagents, not board cards)
@@ -39,6 +40,12 @@ committed on this branch. Nothing in the main folder outside git is changed.
   cover: ergonomics and hand safety (`v19/review/ergonomics_safety.md`, E-), CAD and check integrity
   (`v19/review/cad_integrity.md`, C-), as-printed PETG fit simulation (`v19/review/as_printed_fit.md`, F-). Root commits
   their files. Ultracode was switched on mid-run; the user's original brief asked for as many subagents as possible.
+  Finished 2026-12-03 19:54 after 92 minutes, 3 agents, about 795k subagent tokens; committed at 75850b6.
+  E-: 16 findings (1 critical: the pocket between crimp and palm wall closes to zero, a crush point; 9 major).
+  C-: 18 findings (1 critical: `printable: true` is a constant; 7 major, mostly checks that cannot see clearance).
+  F-: 14 findings (3 critical as printed: seam teeth become a press fit, bosses pinch the sled, grip teeth in mid-air).
+  Cost note: these three took robertacspring's Fable allowance from 47 % to 74 %, so the consolidation and design
+  panel runs as card aa267a on bottobot (reset to 0 % at 20:00).
 
 ## Notes
 
