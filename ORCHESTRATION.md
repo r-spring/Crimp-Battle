@@ -50,4 +50,8 @@ committed on this branch. Nothing in the main folder outside git is changed.
 ## Notes
 
 - Run limits requested: 4 open, 30 total, depth 2.
+- 2026-12-03 20:35: card aa267a's first attempt produced nothing. It started its panel as a background Workflow and
+  ended its turn at 20:09; the headless session exited at 20:19 and took the workflow with it; the board moved the
+  card to Review at 20:34. Woken with a message to rerun every leg in the foreground with the Agent tool and not to
+  end its turn until the plan is committed.
 - Checks: one named check, `v19-build`. Reviews are judged by the root, not by checks.
