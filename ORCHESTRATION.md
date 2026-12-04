@@ -26,11 +26,18 @@ committed on this branch. Nothing in the main folder outside git is changed.
 
 | Step | Card | Title | Outcome |
 |---|---|---|---|
-| 1 | a18e41 | v18 Mechanics and Assembly Review | running (Fable max, saltandsauna) |
+| 1 | a18e41 | v18 Mechanics and Assembly Review | Done, integrated at 3bdfb12: 19 findings (1 critical: sled is the only vertical seam lock and lets go at the 90 mm win stop) |
 | 2 | 74f3f5 | v18 PETG Printability Review | running (Fable max, robertacspring) |
-| 3 | 705b93 | v18 Independent Review (Grok) | running |
+| 3 | 705b93 | v18 Independent Review (Grok) | Done, integrated at e15d6a1: 11 findings (3 critical: floating grip teeth, flat 5.1 mm guide lips, seam bosses pinch the sled) |
 | 4 | bfcb4b | v18 PETG Strength Review | cancelled: launch refused, model id `claude-opus-5-5-high` not advertised |
 | 4 | 9c7a72 | v18 PETG Strength Review | running (Antigravity claude-opus-5-5, high) |
+
+## In-session workflows (native subagents, not board cards)
+
+- wf_d5ac268c-8ea "crimp-v18-extra-review-lenses": three more blind reviewers (Fable max) on lenses the cards do not
+  cover: ergonomics and hand safety (`v19/review/ergonomics_safety.md`, E-), CAD and check integrity
+  (`v19/review/cad_integrity.md`, C-), as-printed PETG fit simulation (`v19/review/as_printed_fit.md`, F-). Root commits
+  their files. Ultracode was switched on mid-run; the user's original brief asked for as many subagents as possible.
 
 ## Notes
 
