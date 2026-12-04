@@ -37,7 +37,7 @@ committed on this branch. Nothing in the main folder outside git is changed.
 | 2 | 74f3f5 | v18 PETG Printability Review | Done, integrated at 3418fef: 13 findings (2 critical: seam teeth 0.10 mm real clearance so the halves will not drop together; grip teeth print in mid-air). All five parts sliced on A1 and P1S profiles; frames fit with 11 mm per side |
 | 3 | 705b93 | v18 Independent Review (Grok) | Done, integrated at e15d6a1: 11 findings (3 critical: floating grip teeth, flat 5.1 mm guide lips, seam bosses pinch the sled) |
 | 4 | bfcb4b | v18 PETG Strength Review | cancelled: launch refused, model id `claude-opus-5-5-high` not advertised |
-| 4a | aa267a | v19 Findings and Design Panel | running (Fable max, bottobot) |
+| 4a | aa267a | v19 Findings and Design Panel | stopped 2026-12-04 00:24 at the user's request, partial: consolidation (a0b28b3), 13 of 14 skeptic reports and 1 of 7 designs (a29bfff), fix-everything addendum (53cd537); now on the saltandsauna account |
 | 4 | 9c7a72 | v18 PETG Strength Review | Done, integrated at 85f7dbe: 12 findings (3 critical, all in the grip lock: tooth roots bend across layers, lock lets go at about 270 to 525 N; sled notch lands; tail hook on layers 1 to 3) |
 
 ## In-session workflows (native subagents, not board cards)
@@ -77,3 +77,10 @@ committed on this branch. Nothing in the main folder outside git is changed.
   began committing. Plan for it: rerun the lost legs and the hands_table designer on Opus max, judges on Fable
   max, critic on Opus max. Lesson: `switch` refuses a card whose session is still live ("busy: stop it first"),
   and a `stop` with messages queued resumes the card on the same account.
+- 2026-12-04 00:24: the user asked for a handoff document and for everything in the background to stop. Stopped
+  aa267a (`board.js stop`) about five minutes into its Opus rerun of the six designers and skeptic C7; none had
+  written output, so that rerun is lost. Its session wrote nothing after 00:24:13, though `list` still showed it
+  running at 00:26. Stopped the root's Monitor and waits. Handoff:
+  `docs/handoffs/2026-12-04-crimp-battle-v19-petg.md` in the main checkout.
+- Before `finish self` pushes: every commit on this branch up to f37747b carries three email addresses in its
+  version of this file (scrubbed in the commit after f37747b). Rewrite them out of the unpushed history first.
