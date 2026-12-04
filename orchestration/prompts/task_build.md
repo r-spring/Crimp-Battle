@@ -1,15 +1,28 @@
-# Task: build Crimp Battle v19 from v18 and the four reviews
+# Task: build Crimp Battle v19 from v18, the seven reviews and the design plan
 
-Four reviews of v18 are in your worktree (they reached your branch before you started):
-`v19/review/mechanics.md` (M-), `v19/review/petg_print.md` (P-), `v19/review/independent_grok.md` (G-),
-`v19/review/strength_petg.md` (S-), with their scripts beside them. Read all four in full.
+Seven independent reviews of v18 are in your worktree, with their scripts beside them:
+`v19/review/mechanics.md` (M-), `v19/review/independent_grok.md` (G-), `v19/review/petg_print.md` (P-),
+`v19/review/strength_petg.md` (S-), `v19/review/ergonomics_safety.md` (E-), `v19/review/cad_integrity.md` (C-),
+`v19/review/as_printed_fit.md` (F-).
+
+Two files sit on top of them and are your starting point:
+- `v19/review/CONSOLIDATED.md`: every finding merged into clusters, each serious one re-measured and
+  challenged by two independent verifiers (confirmed, partly, refuted or overstated, with numbers).
+- `v19/review/DESIGN_PLAN.md`: for each problem area, the design chosen by a judge from three independent
+  proposals, with parameter changes, how each cluster is resolved, risks, and the items that need the user's
+  decision.
+
+Read both in full, then the reviews where you need the detail. Follow the design plan unless the geometry
+shows it is wrong; where you depart from it, say so and why in `FINDINGS_RESOLUTION.md`. Do not make a
+change the plan lists under "needs the user's decision"; build the default the plan names and list the
+decision in your final reply.
 
 1. **Copy v18 into `v19/`** in your worktree: `cad/build.py`, `cad/cadlib.py`, `cad/threads.py`,
    `structural_screen.py`, `build_viewer.py`, `viewer_template.html`, `viewer_layout.js`,
    `verify_viewer.cjs`, `verify_exported.py`, `DESIGN_DECISIONS.md`. Do not copy `__pycache__`, the stale
    v16/v17 STLs or `index.html` (it is regenerated). Commit that copy first as "v19: copy of v18" so the diff of
    your changes reads cleanly.
-2. **Triage every finding** from the four reviews into `v19/FINDINGS_RESOLUTION.md`: one row per finding ID,
+2. **Triage every finding** from the seven reviews into `v19/FINDINGS_RESOLUTION.md`: one row per finding ID,
    with decision (fixed / partly fixed / rejected / needs a test print), the change made, and the before and
    after number that shows it. Where reviewers disagree, decide and say why. Reject a finding only with a
    reason grounded in the geometry. A duplicate points to the row it duplicates.
