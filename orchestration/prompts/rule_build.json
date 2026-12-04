@@ -7,7 +7,7 @@
     },
     {
       "text": "v19/FINDINGS_RESOLUTION.md has one row per review finding with its decision and before and after numbers",
-      "evidence": "The committed file against the four review files"
+      "evidence": "The committed file against the seven review files and v19/review/CONSOLIDATED.md"
     },
     {
       "text": "model.json and DESIGN_DECISIONS.md match the v19 geometry and give PETG print settings and the hand assembly and disassembly steps",

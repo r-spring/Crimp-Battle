@@ -46,7 +46,20 @@ decision in your final reply.
    (orientation, walls, infill, layer height, brim, supports or none, expected time and grams if the reviews
    measured them) and the assembly and disassembly steps a person follows by hand.
 
+7. **First print tests.** If `DESIGN_PLAN.md` names small test prints (for example a short section of the seam
+   joint, or the grip lock on a stub of sled, to check a fit before the long frame prints), generate them in
+   `build.py` from the same parameters as the real parts, export them to `v19/print/` as `test_*.stl`, and list
+   them in `DESIGN_DECISIONS.md` with what each one tells the user.
+
 Leave `v19/review/` as the reviewers wrote it, and do not create `v19/bambu/` (a later card slices v19).
+
+**Working method.** The user asked for as much effort and as many subagents as possible. You may use subagents
+for work that does not edit `build.py` at the same time as you (for example drafting `FINDINGS_RESOLUTION.md`
+rows from the reviews, or the `model.json` and `DESIGN_DECISIONS.md` text); only one agent edits `build.py`.
+Run subagents in the foreground with the Agent tool (several Agent calls in one message run in parallel). Do
+not use background agents or background workflows, and do not end your turn until your work is committed: this
+card runs headless, and background work dies when the turn ends. Commit after each numbered step so nothing is
+lost if the session stops.
 
 Final reply: the path of `FINDINGS_RESOLUTION.md`, counts of fixed / rejected / needs test print, the part
 list with print size and bed margin, and the exit code and summary line of `python v19/cad/build.py`.

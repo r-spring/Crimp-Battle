@@ -5,7 +5,7 @@ v19 is built and committed in your worktree: `v19/DESIGN_DECISIONS.md`, `v19/FIN
 you find a defect, stop and report it with evidence; the root card will send it back to the builder.
 
 1. **Bambu Studio project** `v19/bambu/crimp_battle_v19_petg.3mf`: plate 1 = frame half A alone, plate 2 =
-   frame half B alone, plate 3 = sled and both grips. Each in its print orientation from `model.json`, on a
+   frame half B alone, plate 3 = sled and both grips, plate 4 = any `v19/print/test_*.stl` test prints. Each in its print orientation from `model.json`, on a
    256 x 256 mm A1-class machine, 0.4 mm nozzle, Generic PETG, the per-part settings in
    `v19/DESIGN_DECISIONS.md` (walls, infill, layer height, brim). Adapt `v17\bambu\build_bambu_package.py`
    from `C:\Users\rober\Documents\3D Designs\Crimp Battle\v17\bambu\` (copy, never edit in place).
@@ -35,9 +35,14 @@ you find a defect, stop and report it with evidence; the root card will send it 
    checked (for example, no physical print). Write `v19/bambu/PRINT_README.txt` for the user: which plate,
    which filament settings, brim, expected time, and how to assemble and take apart.
 
+**Working method.** The user asked for as much effort and as many subagents as possible. Steps 4 (as-printed
+fit) and 5 (separation sweep) do not depend on the slicer and can run as subagents beside your own slicing.
+Run subagents in the foreground with the Agent tool (several Agent calls in one message run in parallel). Do not
+use background agents or background workflows, and do not end your turn until your work is committed: this card
+runs headless, and background work dies when the turn ends. Commit after each numbered step.
+
 Final reply: the 3MF path, per plate time, grams, margin and warnings, the support check result, the
 separation sweep's worst overlap, and any defect found.
-
 
 ## Shared context (read first)
 
@@ -82,4 +87,3 @@ one line what you did not check. Never call unchecked work verified.
 
 **Git.** Write only inside your own worktree. Commit your output on your branch (plain commit message, no
 `Co-Authored-By` or "Generated with" lines, no email addresses in files). Never push.
-
