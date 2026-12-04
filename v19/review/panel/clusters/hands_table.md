@@ -52,7 +52,7 @@ Severity is the consolidator's rating before verification.
 ### K-36 The thumb rest face is 15 to 42 mm behind where the thumb pad lands and only 11 mm high, and the wall's front face is a catch the thumb can pull on
 
 - **Area:** `hands_table`
-- **Severity:** major
+- **Severity:** minor after verification (consolidator's rating: major)
 - **Why this severity:** One review's hand-proxy study on the meshes: in 22 touching postures the natural thumb pad is 15 to 42 mm in front of the face and reaching it takes 61 to 86 degrees of abduction against the brief's 30 to 60; the flat is 11.0 mm high. G-09 reaches the same direction from mesh positions and the research digest (thumb face 71 mm behind the grip face against 25 to 60 mm). No real hand was used and soft tissue is not modelled, so it needs a mock-up. The part works badly for its purpose; E-02 rated it major.
 - **Sources:** E-02; also touched by G-09, E-01, S-11, P-08, P-09, E-12, C-08
 - **Where:** All four thumb rests: wall, brace and root (build.py lines 124 to 133; parameters lines 29 to 37; checks lines 286 to 321). Contact face plane Y = 133, X 58 to 115.5, flat from Z 1.5 to 12.5 (57.5 x 11.0 mm); wall Y 123 to 133, top Z 14.0, edge radius 1.5; in front of it an open window of 755.9 mm2 (X 57 to 95.93, Y 86 to 123) with the table as its floor.
@@ -103,7 +103,7 @@ Severity is the consolidator's rating before verification.
 ### K-38 In the flat posture the 90 mm reach is the limit for an average hand and too short for a large one; the shorter settings fit only small hands
 
 - **Area:** `hands_table`
-- **Severity:** major
+- **Severity:** minor after verification (consolidator's rating: major)
 - **Why this severity:** One review's hand-proxy table: flat, the 50th percentile male palm touches the block only at reach 90 (0.3 to 0.9 mm), and the 95th never does (5.1 to 5.9 mm off at 90). In the heel-on-slope posture every hand reaches every setting. So whether it is a defect depends on the posture, which needs a hands-on test; the fix would exceed the 90 mm maximum the owner set. E-06 rated it major.
 - **Sources:** E-06; also touched by G-09, E-05, E-01, E-10, M-01
 - **Where:** Reach settings and palm block position. build.py lines 23 to 24 and 385 to 386; requested_max_hand_reach_mm = 90 at line 38; palm_rear_y_mm = 133.
