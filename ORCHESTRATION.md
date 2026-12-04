@@ -9,6 +9,12 @@ two grips stay separate small parts that drop in, and the four reach settings st
 fit 256 x 256 x 256 mm in an orientation suited to PETG. Printer model unknown: design for a Bambu Lab
 256 mm class machine (A1 / P1S / X1C), 0.4 mm nozzle, Generic PETG.
 
+User, 2026-12-04 00:10: "fix everything". Read as: every confirmed problem gets a fix, none waits on him; a fix
+that changes an approved feature (palm shape, thumb faces, crimp ledge, height difference, crimp width) is built,
+changing the feature only as far as the fix needs, and is listed under "Changed approved features". Still binding:
+two frame halves, sled and two grips as drop-in parts, four reach settings, 256 mm with 5 mm margin, no metal
+hardware or fasteners. Passed to aa267a and written into the builder's brief.
+
 Source v18 lives untracked in the main folder (`v18\`); it is read only. All new work goes in `v19\`,
 committed on this branch. Nothing in the main folder outside git is changed.
 
@@ -63,3 +69,11 @@ committed on this branch. Nothing in the main folder outside git is changed.
   Account plan from here: if aa267a stops, `board.js switch aa267a --account <robertacspring label>` (its 25 %
   Fable left resets at 13:00 anyway); builder on the saltandsauna account (Fable 50 % used, resets Dec 5 04:00);
   slicer on robertacspring after its 13:00 reset. Builder and slicer briefs now put drafting subagents on Opus.
+- 2026-12-04 00:15: aa267a hit the limit ("You've hit your Fable limit · resets Dec 10, 8pm"). Five designers
+  (frame_seam robust prototype and print first, all three sled_grips) and skeptic C7 died with no output; kept:
+  13 skeptic files and frame_seam_least_change.md. `stop` let the queued messages resume it on bottobot, which
+  failed again at once and consumed the messages; a second `stop`, then `switch aa267a --account
+  <saltandsauna label>`, resumed it with "Continue." at 00:18. It picked up the notes from its history and
+  began committing. Plan for it: rerun the lost legs and the hands_table designer on Opus max, judges on Fable
+  max, critic on Opus max. Lesson: `switch` refuses a card whose session is still live ("busy: stop it first"),
+  and a `stop` with messages queued resumes the card on the same account.

@@ -13,9 +13,16 @@ Two files sit on top of them and are your starting point:
   decision.
 
 Read both in full, then the reviews where you need the detail. Follow the design plan unless the geometry
-shows it is wrong; where you depart from it, say so and why in `FINDINGS_RESOLUTION.md`. Do not make a
-change the plan lists under "needs the user's decision"; build the default the plan names and list the
-decision in your final reply.
+shows it is wrong; where you depart from it, say so and why in `FINDINGS_RESOLUTION.md`.
+
+**The user said "fix everything"** (2026-12-04). Every confirmed problem gets a fix; none is left as it is to
+wait on him. Where a fix changes a feature he approved earlier (palm shape, the thumb faces and their place, the
+10 mm crimp ledge, the 5 mm crimp-to-palm height difference, crimp width), build the fix the plan names, change
+the feature only as far as the fix needs, and list each such change in `DESIGN_DECISIONS.md` under "Changed
+approved features" (old, new, why). For a real either-or choice the plan leaves under "Needs the user's
+decision", build the default it names and list the choice in your final reply. Still binding: the two frame
+halves are the two pieces, the sled and two grips stay separate drop-in parts, the four reach settings stay, and
+there is no metal hardware and no fastener.
 
 1. **Copy v18 into `v19/`** in your worktree: `cad/build.py`, `cad/cadlib.py`, `cad/threads.py`,
    `structural_screen.py`, `build_viewer.py`, `viewer_template.html`, `viewer_layout.js`,
@@ -27,8 +34,9 @@ decision in your final reply.
    after number that shows it. Where reviewers disagree, decide and say why. Reject a finding only with a
    reason grounded in the geometry. A duplicate points to the row it duplicates.
 3. **Fix the accepted findings in `v19/cad/build.py`.** Keep: exactly two frame halves as the two large pieces,
-   the sled and two grips as separate drop-in parts, the four reach settings, the approved palm shape, the
-   low flat thumb faces, the 10 mm crimp ledge and 5 mm height difference, no metal hardware. Every part must
+   the sled and two grips as separate drop-in parts, the four reach settings, no metal hardware; keep the
+   approved palm shape, low flat thumb faces, 10 mm crimp ledge and 5 mm height difference except where a fix
+   needs to change them (see "fix everything" above). Every part must
    fit 256 x 256 x 256 mm in its print orientation with at least 5 mm margin to each bed edge on the XY
    footprint (state the margin per part). The two frame halves must assemble and come apart along a path a
    person can follow by hand, and the meshes must prove it.
