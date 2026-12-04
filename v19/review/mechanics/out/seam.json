@@ -1,0 +1,90 @@
+{
+  "seated_overlap_mm3": 0.0,
+  "seated_min_gap_mm": 0.0,
+  "tooth_A_past_seam": {
+    "x_at_tip": [
+      50.0,
+      66.0
+    ],
+    "reach_y": 6.0,
+    "z": [
+      0.0,
+      19.0
+    ]
+  },
+  "tooth_A_width_at_seam_plane_mm": 10.0,
+  "tooth_A_x_at_seam_plane": [
+    53.0,
+    63.0
+  ],
+  "socket_B": {
+    "depth_y": 6.199999809265137,
+    "x_at_tip": [
+      49.79999923706055,
+      66.19999694824219
+    ],
+    "x_at_mouth": [
+      49.969,
+      52.824,
+      63.176,
+      66.767
+    ]
+  },
+  "socket_outer_wall_mm": {
+    "at_root_y6": 3.8,
+    "note": "boss outer face is X=70; root of the outer finger is at the socket tip"
+  },
+  "socket_inner_wall_to_boss_inner_face_mm": 3.8,
+  "slack_y_apart_mm": 0.213134765625,
+  "slack_y_together_mm": 0,
+  "slack_x_mm": 0.104736328125,
+  "slack_x_with_A_drawn_back_half_slack_mm": 0.052734375,
+  "block_volume_at_1mm_apart_mm3": 134.8538576121634,
+  "block_volume_at_2mm_apart_mm3": 258.029405883504,
+  "hinge_x_bottom_edge_z0_pos_deg": 0.6976318359375,
+  "hinge_x_bottom_edge_z0_neg_deg": 0,
+  "hinge_x_top_edge_z19_pos_deg": 0,
+  "hinge_x_top_edge_z19_neg_deg": 0.6976318359375,
+  "hinge_x_mid_z9.5_pos_deg": 0,
+  "hinge_x_mid_z9.5_neg_deg": 0,
+  "roll_y_pos_deg": 0.72509765625,
+  "yaw_z_pos_deg": 0,
+  "roll_y_neg_deg": 0.72509765625,
+  "yaw_z_neg_deg": 0,
+  "lift_no_sled_max_overlap_mm3": 0.0,
+  "lift_free_before_A_floor_meets_sled_mm": 0.39990234375,
+  "sled_free_rise_under_lip_mm": 0.49951171875,
+  "total_vertical_play_between_halves_sled_centred_mm": 0.8994140625,
+  "sled_lock_at_win_stop": [
+    {
+      "setting_mm": 50,
+      "reach_mm": 90,
+      "win_travel_mm": 54.787,
+      "sled_length_left_in_losing_half_mm": 0.213,
+      "flange_under_lip_engagement_mm3_at_0p3": 0.297
+    },
+    {
+      "setting_mm": 55,
+      "reach_mm": 85,
+      "win_travel_mm": 49.787,
+      "sled_length_left_in_losing_half_mm": 5.213,
+      "flange_under_lip_engagement_mm3_at_0p3": 13.19
+    },
+    {
+      "setting_mm": 60,
+      "reach_mm": 80,
+      "win_travel_mm": 44.787,
+      "sled_length_left_in_losing_half_mm": 10.213,
+      "flange_under_lip_engagement_mm3_at_0p3": 26.957
+    },
+    {
+      "setting_mm": 65,
+      "reach_mm": 75,
+      "win_travel_mm": 39.787,
+      "sled_length_left_in_losing_half_mm": 15.213,
+      "flange_under_lip_engagement_mm3_at_0p3": 40.724
+    }
+  ],
+  "sled_parked_clear_of_seam_mm": 0.2867965644035735,
+  "sled_parked_min_gap_to_other_half_mm": 0.49219137096016574
+}
