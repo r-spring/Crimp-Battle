@@ -1,0 +1,1249 @@
+{
+ "parts": {
+  "compact_frame_a": {
+   "bounds_mm": [
+    [
+     -117.0,
+     -133.0,
+     0.0
+    ],
+    [
+     117.0,
+     6.0,
+     33.8
+    ]
+   ],
+   "volume_cm3": 208.32,
+   "solid_petg_mass_g": 264.6,
+   "watertight": true
+  },
+  "compact_frame_b": {
+   "bounds_mm": [
+    [
+     -117.0,
+     0.0,
+     0.0
+    ],
+    [
+     117.0,
+     133.0,
+     33.8
+    ]
+   ],
+   "volume_cm3": 202.2,
+   "solid_petg_mass_g": 256.8,
+   "watertight": true
+  },
+  "low_captured_sled": {
+   "bounds_mm": [
+    [
+     -45.869,
+     -55.0,
+     5.4
+    ],
+    [
+     45.869,
+     55.0,
+     19.1
+    ]
+   ],
+   "volume_cm3": 79.13,
+   "solid_petg_mass_g": 100.5,
+   "watertight": true
+  },
+  "adjustable_crimp_a": {
+   "bounds_mm": [
+    [
+     -40.0,
+     -62.0,
+     11.2
+    ],
+    [
+     40.0,
+     -10.0,
+     28.8
+    ]
+   ],
+   "volume_cm3": 26.76,
+   "solid_petg_mass_g": 34.0,
+   "watertight": true
+  },
+  "adjustable_crimp_b": {
+   "bounds_mm": [
+    [
+     -40.0,
+     10.0,
+     11.2
+    ],
+    [
+     40.0,
+     62.0,
+     28.8
+    ]
+   ],
+   "volume_cm3": 26.76,
+   "solid_petg_mass_g": 34.0,
+   "watertight": true
+  }
+ },
+ "mass": {
+  "density_g_cm3": 1.27,
+  "note": "solid CAD volume, so an upper bound; a sliced part with infill is lighter",
+  "moving_sled_and_two_grips_g": 168.5,
+  "two_frame_halves_g": 521.4,
+  "whole_device_g": 689.9,
+  "whole_device_weight_N": 6.77
+ },
+ "underside": {
+  "compact_frame_a": {
+   "flat_contact_area_at_z0_mm2": 17483.9,
+   "contact_bounds_xy_mm": [
+    [
+     -117.0,
+     -133.0
+    ],
+    [
+     117.0,
+     6.0
+    ]
+   ],
+   "downward_flat_faces_between_z0_05_and_z4_9": 0,
+   "downward_flat_area_by_z_mm2": {
+    "0.0": 17483.9,
+    "9.9": 1111.8
+   }
+  },
+  "compact_frame_b": {
+   "flat_contact_area_at_z0_mm2": 17162.0,
+   "contact_bounds_xy_mm": [
+    [
+     -117.0,
+     0.0
+    ],
+    [
+     117.0,
+     133.0
+    ]
+   ],
+   "downward_flat_faces_between_z0_05_and_z4_9": 0,
+   "downward_flat_area_by_z_mm2": {
+    "0.0": 17162.0,
+    "9.9": 1111.8
+   }
+  }
+ },
+ "palm_section_x0": {
+  "profile_yz_turn": [
+   [
+    110.287,
+    5.0,
+    90.0
+   ],
+   [
+    110.287,
+    10.0,
+    -90.0
+   ],
+   [
+    111.787,
+    10.0,
+    90.0
+   ],
+   [
+    111.787,
+    31.8,
+    -5.62
+   ],
+   [
+    111.825,
+    32.19,
+    -11.25
+   ],
+   [
+    111.939,
+    32.565,
+    -11.25
+   ],
+   [
+    112.124,
+    32.911,
+    -11.25
+   ],
+   [
+    112.373,
+    33.214,
+    -11.25
+   ],
+   [
+    112.676,
+    33.463,
+    -11.25
+   ],
+   [
+    113.021,
+    33.648,
+    -11.25
+   ],
+   [
+    113.397,
+    33.762,
+    -11.25
+   ],
+   [
+    113.787,
+    33.8,
+    -11.25
+   ],
+   [
+    114.177,
+    33.762,
+    -11.25
+   ],
+   [
+    114.552,
+    33.648,
+    -11.25
+   ],
+   [
+    114.898,
+    33.463,
+    -11.25
+   ],
+   [
+    115.201,
+    33.214,
+    -5.63
+   ],
+   [
+    132.414,
+    16.001,
+    -1.88
+   ],
+   [
+    132.504,
+    15.905,
+    -3.75
+   ],
+   [
+    132.587,
+    15.804,
+    -3.75
+   ],
+   [
+    132.663,
+    15.698,
+    -3.75
+   ],
+   [
+    132.732,
+    15.587,
+    -3.76
+   ],
+   [
+    132.794,
+    15.471,
+    -3.75
+   ],
+   [
+    132.848,
+    15.352,
+    -3.75
+   ],
+   [
+    132.894,
+    15.23,
+    -3.75
+   ],
+   [
+    132.932,
+    15.104,
+    -3.76
+   ],
+   [
+    132.962,
+    14.977,
+    -3.74
+   ],
+   [
+    132.983,
+    14.848,
+    -3.76
+   ],
+   [
+    132.996,
+    14.718,
+    -3.74
+   ],
+   [
+    133.0,
+    14.587,
+    -1.88
+   ],
+   [
+    133.0,
+    0.0,
+    -90.0
+   ]
+  ],
+  "fillets": [
+   {
+    "from_yz": [
+     111.787,
+     31.8
+    ],
+    "to_yz": [
+     115.201,
+     33.214
+    ],
+    "total_turn_deg": 135.0,
+    "steps": 13,
+    "fitted_radius_mm": 2.0
+   },
+   {
+    "from_yz": [
+     132.414,
+     16.001
+    ],
+    "to_yz": [
+     133.0,
+     14.587
+    ],
+    "total_turn_deg": 45.0,
+    "steps": 13,
+    "fitted_radius_mm": 2.0
+   }
+  ],
+  "sharp_corners": [
+   {
+    "yz": [
+     110.287,
+     5.0
+    ],
+    "turn_deg": 90.0
+   },
+   {
+    "yz": [
+     110.287,
+     10.0
+    ],
+    "turn_deg": -90.0
+   },
+   {
+    "yz": [
+     111.787,
+     10.0
+    ],
+    "turn_deg": 90.0
+   },
+   {
+    "yz": [
+     133.0,
+     0.0
+    ],
+    "turn_deg": -90.0
+   }
+  ],
+  "crest_top_z_mm": 33.8,
+  "crest_top_y_mm": 113.787,
+  "rear_face_y_mm": 133.0,
+  "inner_wall_y_mm": 111.787,
+  "inner_wall_flat_z_mm": [
+   10.0,
+   31.8
+  ],
+  "rear_face_flat_top_z_mm": 14.587,
+  "block_depth_at_base_mm": 21.213
+ },
+ "crimp_section_x0": {
+  "exported_hold_centre_mm": 55.0,
+  "profile_yz_turn": [
+   [
+    48.0,
+    26.8,
+    -3.75
+   ],
+   [
+    48.017,
+    27.061,
+    -7.5
+   ],
+   [
+    48.068,
+    27.318,
+    -7.5
+   ],
+   [
+    48.152,
+    27.565,
+    -7.5
+   ],
+   [
+    48.268,
+    27.8,
+    -7.5
+   ],
+   [
+    48.413,
+    28.018,
+    -7.5
+   ],
+   [
+    48.586,
+    28.214,
+    -7.5
+   ],
+   [
+    48.782,
+    28.387,
+    -7.5
+   ],
+   [
+    49.0,
+    28.532,
+    -7.5
+   ],
+   [
+    49.235,
+    28.648,
+    -7.5
+   ],
+   [
+    49.482,
+    28.732,
+    -7.5
+   ],
+   [
+    49.739,
+    28.783,
+    -7.5
+   ],
+   [
+    50.0,
+    28.8,
+    -3.75
+   ],
+   [
+    60.0,
+    28.8,
+    -3.75
+   ],
+   [
+    60.261,
+    28.783,
+    -7.5
+   ],
+   [
+    60.518,
+    28.732,
+    -7.5
+   ],
+   [
+    60.765,
+    28.648,
+    -7.5
+   ],
+   [
+    61.0,
+    28.532,
+    -7.5
+   ],
+   [
+    61.218,
+    28.387,
+    -7.5
+   ],
+   [
+    61.414,
+    28.214,
+    -7.5
+   ],
+   [
+    61.587,
+    28.018,
+    -7.5
+   ],
+   [
+    61.732,
+    27.8,
+    -7.5
+   ],
+   [
+    61.848,
+    27.565,
+    -7.5
+   ],
+   [
+    61.932,
+    27.318,
+    -7.5
+   ],
+   [
+    61.983,
+    27.061,
+    -7.5
+   ],
+   [
+    62.0,
+    26.8,
+    -3.75
+   ],
+   [
+    62.0,
+    19.0,
+    -3.75
+   ],
+   [
+    61.996,
+    18.935,
+    -7.5
+   ],
+   [
+    61.983,
+    18.871,
+    -7.5
+   ],
+   [
+    61.962,
+    18.809,
+    -7.51
+   ],
+   [
+    61.958,
+    18.8,
+    116.26
+   ],
+   [
+    62.0,
+    18.8,
+    -90.0
+   ],
+   [
+    10.0,
+    18.8,
+    -90.0
+   ],
+   [
+    48.042,
+    18.8,
+    116.26
+   ],
+   [
+    48.038,
+    18.809,
+    -7.51
+   ],
+   [
+    48.017,
+    18.871,
+    -7.5
+   ],
+   [
+    48.004,
+    18.935,
+    -7.5
+   ],
+   [
+    48.0,
+    19.0,
+    -3.75
+   ]
+  ],
+  "fillets": [
+   {
+    "from_yz": [
+     48.038,
+     18.809
+    ],
+    "to_yz": [
+     48.0,
+     19.0
+    ],
+    "total_turn_deg": 26.26,
+    "steps": 4,
+    "fitted_radius_mm": 0.5
+   },
+   {
+    "from_yz": [
+     48.0,
+     26.8
+    ],
+    "to_yz": [
+     50.0,
+     28.8
+    ],
+    "total_turn_deg": 90.0,
+    "steps": 13,
+    "fitted_radius_mm": 2.0
+   },
+   {
+    "from_yz": [
+     60.0,
+     28.8
+    ],
+    "to_yz": [
+     62.0,
+     26.8
+    ],
+    "total_turn_deg": 90.0,
+    "steps": 13,
+    "fitted_radius_mm": 2.0
+   },
+   {
+    "from_yz": [
+     62.0,
+     19.0
+    ],
+    "to_yz": [
+     61.962,
+     18.809
+    ],
+    "total_turn_deg": 26.26,
+    "steps": 4,
+    "fitted_radius_mm": 0.5
+   }
+  ],
+  "sharp_corners": [
+   {
+    "yz": [
+     61.958,
+     18.8
+    ],
+    "turn_deg": 116.3
+   },
+   {
+    "yz": [
+     62.0,
+     18.8
+    ],
+    "turn_deg": -90.0
+   },
+   {
+    "yz": [
+     10.0,
+     18.8
+    ],
+    "turn_deg": -90.0
+   },
+   {
+    "yz": [
+     48.042,
+     18.8
+    ],
+    "turn_deg": 116.3
+   }
+  ],
+  "top_z_mm": 28.8,
+  "far_finger_face_y_mm": 48.0,
+  "terminal_face_y_mm": 62.0,
+  "finger_face_flat_z_mm": [
+   19.0,
+   26.8
+  ],
+  "terminal_face_flat_z_mm": [
+   16.0,
+   26.8
+  ],
+  "bar_depth_mm": 14.0,
+  "bar_x_extent_mm": [
+   -39.0,
+   39.0
+  ]
+ },
+ "sharp_convex_edges_over_30deg": {
+  "compact_frame_b": {
+   "palm ramp side edges, crest to wrist (|X| 50.9 to 57, Z over 14.2)": {
+    "note": "",
+    "edges": 60,
+    "total_length_mm": 61.1,
+    "dihedral_deg": [
+     31.2,
+     90.0
+    ],
+    "longest_straight_mm": 16.69,
+    "bounds_min": [
+     -57.0,
+     111.939,
+     15.471
+    ],
+    "bounds_max": [
+     57.0,
+     132.794,
+     33.8
+    ]
+   },
+   "palm inner wall vertical corners (|X| = 57, Y = wall)": {
+    "note": "",
+    "edges": 2,
+    "total_length_mm": 31.6,
+    "dihedral_deg": [
+     90.0,
+     90.0
+    ],
+    "longest_straight_mm": 15.8,
+    "bounds_min": [
+     -57.0,
+     111.787,
+     16.0
+    ],
+    "bounds_max": [
+     57.0,
+     111.787,
+     31.8
+    ]
+   },
+   "thumb wall outer rear corner: top edges (Z over 12)": {
+    "note": "",
+    "edges": 32,
+    "total_length_mm": 30.17,
+    "dihedral_deg": [
+     47.4,
+     90.0
+    ],
+    "longest_straight_mm": 8.24,
+    "bounds_min": [
+     -117.0,
+     130.03,
+     12.5
+    ],
+    "bounds_max": [
+     117.0,
+     133.0,
+     14.0
+    ]
+   },
+   "thumb wall outer rear corner: vertical edge at |X| = 117, Y = 133": {
+    "note": "",
+    "edges": 2,
+    "total_length_mm": 28.0,
+    "dihedral_deg": [
+     90.0,
+     90.0
+    ],
+    "longest_straight_mm": 14.0,
+    "bounds_min": [
+     -117.0,
+     133.0,
+     0.0
+    ],
+    "bounds_max": [
+     117.0,
+     133.0,
+     14.0
+    ]
+   },
+   "thumb wall outer rear corner: bottom edges on the table (Z under 2)": {
+    "note": "",
+    "edges": 32,
+    "total_length_mm": 30.17,
+    "dihedral_deg": [
+     47.4,
+     90.0
+    ],
+    "longest_straight_mm": 8.24,
+    "bounds_min": [
+     -117.0,
+     130.03,
+     0.0
+    ],
+    "bounds_max": [
+     117.0,
+     133.0,
+     1.5
+    ]
+   },
+   "guide wall top edges (Z = 16), inner and outer": {
+    "note": "",
+    "edges": 4,
+    "total_length_mm": 411.15,
+    "dihedral_deg": [
+     90.0,
+     90.0
+    ],
+    "longest_straight_mm": 111.79,
+    "bounds_min": [
+     -57.0,
+     0.0,
+     16.0
+    ],
+    "bounds_max": [
+     57.0,
+     111.787,
+     16.0
+    ]
+   },
+   "seam boss top perimeter (Z = 19)": {
+    "note": "",
+    "edges": 80,
+    "total_length_mm": 204.25,
+    "dihedral_deg": [
+     90.0,
+     90.0
+    ],
+    "longest_straight_mm": 20.0,
+    "bounds_min": [
+     -70.0,
+     0.0,
+     19.0
+    ],
+    "bounds_max": [
+     70.0,
+     18.0,
+     19.0
+    ]
+   },
+   "seam, edges on the split face and socket walls (Y under 6.5, Z over 5.05)": {
+    "note": "",
+    "edges": 9,
+    "total_length_mm": 42.51,
+    "dihedral_deg": [
+     90.0,
+     116.0
+    ],
+    "longest_straight_mm": 6.1,
+    "bounds_min": [
+     -46.0,
+     0.0,
+     9.9
+    ],
+    "bounds_max": [
+     52.824,
+     0.0,
+     19.0
+    ]
+   },
+   "all other sharp convex edges": {
+    "note": "floor perimeter, channel, stops, brace roots",
+    "edges": 94,
+    "total_length_mm": 1051.98,
+    "dihedral_deg": [
+     90.0,
+     116.0
+    ],
+    "longest_straight_mm": 110.29,
+    "bounds_min": [
+     -70.0,
+     0.0,
+     0.0
+    ],
+    "bounds_max": [
+     70.0,
+     133.0,
+     32.565
+    ]
+   }
+  },
+  "adjustable_crimp_b": {
+   "crimp bar end faces (|X| = 39, Z over 18.9)": {
+    "note": "",
+    "edges": 58,
+    "total_length_mm": 64.02,
+    "dihedral_deg": [
+     90.0,
+     90.0
+    ],
+    "longest_straight_mm": 10.0,
+    "bounds_min": [
+     -39.0,
+     48.0,
+     18.935
+    ],
+    "bounds_max": [
+     39.0,
+     62.0,
+     28.8
+    ]
+   },
+   "grip deck perimeter (Z = 18.8)": {
+    "note": "",
+    "edges": 66,
+    "total_length_mm": 259.3,
+    "dihedral_deg": [
+     90.0,
+     90.0
+    ],
+    "longest_straight_mm": 76.0,
+    "bounds_min": [
+     -40.0,
+     10.0,
+     18.8
+    ],
+    "bounds_max": [
+     40.0,
+     62.0,
+     18.809
+    ]
+   },
+   "grip terminal face vertical corners and slot edges (Y = terminal face)": {
+    "note": "",
+    "edges": 15,
+    "total_length_mm": 107.59,
+    "dihedral_deg": [
+     90.0,
+     90.0
+    ],
+    "longest_straight_mm": 31.0,
+    "bounds_min": [
+     -38.196,
+     61.99,
+     11.2
+    ],
+    "bounds_max": [
+     38.196,
+     62.0,
+     16.6
+    ]
+   },
+   "all other sharp convex edges": {
+    "note": "underside, teeth, grooves",
+    "edges": 135,
+    "total_length_mm": 694.37,
+    "dihedral_deg": [
+     90.0,
+     143.7
+    ],
+    "longest_straight_mm": 52.0,
+    "bounds_min": [
+     -40.0,
+     10.0,
+     11.2
+    ],
+    "bounds_max": [
+     40.0,
+     62.0,
+     18.935
+    ]
+   }
+  }
+ },
+ "channel_section_y60": {
+  "profile_xz": [
+   [
+    41.2725,
+    16.0
+   ],
+   [
+    41.2725,
+    9.9
+   ],
+   [
+    46.369,
+    9.9
+   ],
+   [
+    46.369,
+    5.0
+   ],
+   [
+    57.0,
+    0.0
+   ],
+   [
+    57.0,
+    16.0
+   ]
+  ]
+ },
+ "closing_gap": {
+  "palm_inner_wall_y_mm": 111.787,
+  "settings": [
+   {
+    "hold_centre_mm": 50,
+    "reach_mm": 90.0,
+    "gap_at_start_mm": 54.787,
+    "win_travel_mm": 54.7868,
+    "gap_at_win_stop_mm": 0.0002,
+    "travel_spent_inside_the_25_to_0_mm_band_mm": 25.0
+   },
+   {
+    "hold_centre_mm": 55,
+    "reach_mm": 85.0,
+    "gap_at_start_mm": 49.787,
+    "win_travel_mm": 49.7868,
+    "gap_at_win_stop_mm": 0.0002,
+    "travel_spent_inside_the_25_to_0_mm_band_mm": 25.0
+   },
+   {
+    "hold_centre_mm": 60,
+    "reach_mm": 80.0,
+    "gap_at_start_mm": 44.787,
+    "win_travel_mm": 44.7868,
+    "gap_at_win_stop_mm": 0.0002,
+    "travel_spent_inside_the_25_to_0_mm_band_mm": 25.0
+   },
+   {
+    "hold_centre_mm": 65,
+    "reach_mm": 75.0,
+    "gap_at_start_mm": 39.787,
+    "win_travel_mm": 39.7868,
+    "gap_at_win_stop_mm": 0.0002,
+    "travel_spent_inside_the_25_to_0_mm_band_mm": 25.0
+   }
+  ],
+  "pocket_width_between_guide_lips_mm": 82.545,
+  "pocket_width_below_lips_mm": 92.738,
+  "pocket_depth_crimp_top_to_floor_mm": 23.8,
+  "flat_on_flat_contact_z_mm": [
+   16.0,
+   26.8
+  ],
+  "contact_area_mm2": 879.519890861513,
+  "notch_above_the_contact_at_the_stop": [
+   {
+    "z_mm": 26.8,
+    "gap_mm": 0.0
+   },
+   {
+    "z_mm": 27.3,
+    "gap_mm": 0.064
+   },
+   {
+    "z_mm": 27.8,
+    "gap_mm": 0.268
+   },
+   {
+    "z_mm": 28.3,
+    "gap_mm": 0.677
+   },
+   {
+    "z_mm": 28.8,
+    "gap_mm": 2.0
+   }
+  ],
+  "step_crimp_top_to_wall_flat_top_mm": 3.0,
+  "step_crimp_top_to_palm_crest_mm": 5.0,
+  "en349": {
+   "finger_min_gap_mm": 25.0,
+   "cannot_enter_mm": 4.0
+  }
+ },
+ "side_slot": {
+  "grip_half_width_mm": 40.0,
+  "guide_lip_inner_x_mm": 41.2725,
+  "slot_width_each_side_mm": 1.2725,
+  "guide_lip_top_z_mm": 16.0,
+  "grip_side_face_z_mm": [
+   11.2,
+   18.8
+  ],
+  "slot_depth_mm": 4.8,
+  "bar_end_x_mm": 39.0,
+  "ledge_beside_bar_end_mm": 2.272
+ },
+ "seam_lock": {
+  "note": "Half A is the loser's half when B wins. The seam teeth have vertical walls, so only sled lying in both halves stops one half lifting off the other.",
+  "sled_length_mm": 110.0,
+  "cases": [
+   {
+    "case": "centred start",
+    "sled_y_mm": 0.0,
+    "sled_length_left_in_half_a_mm": 55.0,
+    "half_a_lifted_2mm_overlap_with_sled_mm3": 8066.73,
+    "half_a_lowered_2mm_overlap_with_sled_mm3": 752.59
+   },
+   {
+    "case": "B wins at reach 90",
+    "sled_y_mm": 54.7868,
+    "sled_length_left_in_half_a_mm": 0.2132,
+    "half_a_lifted_2mm_overlap_with_sled_mm3": 29.75,
+    "half_a_lowered_2mm_overlap_with_sled_mm3": 1.49
+   },
+   {
+    "case": "B wins at reach 85",
+    "sled_y_mm": 49.7868,
+    "sled_length_left_in_half_a_mm": 5.2132,
+    "half_a_lifted_2mm_overlap_with_sled_mm3": 758.98,
+    "half_a_lowered_2mm_overlap_with_sled_mm3": 66.06
+   },
+   {
+    "case": "B wins at reach 80",
+    "sled_y_mm": 44.7868,
+    "sled_length_left_in_half_a_mm": 10.2132,
+    "half_a_lifted_2mm_overlap_with_sled_mm3": 1492.88,
+    "half_a_lowered_2mm_overlap_with_sled_mm3": 135.01
+   },
+   {
+    "case": "B wins at reach 75",
+    "sled_y_mm": 39.7868,
+    "sled_length_left_in_half_a_mm": 15.2132,
+    "half_a_lifted_2mm_overlap_with_sled_mm3": 2226.79,
+    "half_a_lowered_2mm_overlap_with_sled_mm3": 203.95
+   },
+   {
+    "case": "sled at the backup stop (the open position)",
+    "sled_y_mm": 55.2868,
+    "sled_length_left_in_half_a_mm": 0.0,
+    "half_a_lifted_2mm_overlap_with_sled_mm3": 0.0,
+    "half_a_lowered_2mm_overlap_with_sled_mm3": 0.0
+   }
+  ],
+  "seam_slack_before_teeth_bite_mm": 0.3
+ },
+ "tail_to_bridge_gap_mm": {
+  "90.0": 1.0,
+  "85.0": 6.0,
+  "80.0": 11.0,
+  "75.0": 16.0
+ },
+ "start_mark": {
+  "mark_x_mm": [
+   -18.0,
+   18.0
+  ],
+  "mark_y_mm": [
+   -0.35,
+   0.35
+  ],
+  "mark_top_z_mm": 19.1,
+  "mark_height_above_bridge_mm": 0.3,
+  "bridge_half_width_x_mm": 40.772,
+  "seam_reference_nearest_to_the_mark": {
+   "guide_lip_top_z_mm": 16.0,
+   "guide_lip_inner_x_mm": 41.272,
+   "lateral_gap_from_mark_end_mm": 23.272,
+   "height_below_mark_mm": 3.1
+  },
+  "seam_on_boss_top_z19": {
+   "boss_x_mm": [
+    46.0,
+    70.0
+   ],
+   "half_a_tooth_crosses_seam_to_y_mm": 6.0,
+   "tooth_x_mm": [
+    50.0,
+    66.0
+   ]
+  },
+  "parallax_mm_per_10deg": {
+   "20": 8.52,
+   "30": 5.37,
+   "45": 3.1,
+   "60": 1.79
+  }
+ },
+ "layer_steps": {
+  "orientation": "as exported in print/: assembled Z up, so every hand surface is built from horizontal layers",
+  "crimp_crest_r2": {
+   "0.2 mm layers": [
+    {
+     "layer_below_top": 1,
+     "tread_mm": 0.872,
+     "riser_mm": 0.2
+    },
+    {
+     "layer_below_top": 2,
+     "tread_mm": 0.328,
+     "riser_mm": 0.2
+    },
+    {
+     "layer_below_top": 3,
+     "tread_mm": 0.228,
+     "riser_mm": 0.2
+    },
+    {
+     "layer_below_top": 4,
+     "tread_mm": 0.172,
+     "riser_mm": 0.2
+    },
+    {
+     "layer_below_top": 5,
+     "tread_mm": 0.132,
+     "riser_mm": 0.2
+    }
+   ],
+   "0.12 mm layers": [
+    {
+     "layer_below_top": 1,
+     "tread_mm": 0.682,
+     "riser_mm": 0.12
+    },
+    {
+     "layer_below_top": 2,
+     "tread_mm": 0.268,
+     "riser_mm": 0.12
+    },
+    {
+     "layer_below_top": 3,
+     "tread_mm": 0.195,
+     "riser_mm": 0.12
+    },
+    {
+     "layer_below_top": 4,
+     "tread_mm": 0.155,
+     "riser_mm": 0.12
+    },
+    {
+     "layer_below_top": 5,
+     "tread_mm": 0.128,
+     "riser_mm": 0.12
+    }
+   ],
+   "0.08 mm layers": [
+    {
+     "layer_below_top": 1,
+     "tread_mm": 0.56,
+     "riser_mm": 0.08
+    },
+    {
+     "layer_below_top": 2,
+     "tread_mm": 0.224,
+     "riser_mm": 0.08
+    },
+    {
+     "layer_below_top": 3,
+     "tread_mm": 0.166,
+     "riser_mm": 0.08
+    },
+    {
+     "layer_below_top": 4,
+     "tread_mm": 0.135,
+     "riser_mm": 0.08
+    },
+    {
+     "layer_below_top": 5,
+     "tread_mm": 0.115,
+     "riser_mm": 0.08
+    }
+   ]
+  },
+  "palm_crest_r2": {
+   "0.2 mm layers": [
+    {
+     "layer_below_top": 1,
+     "tread_mm": 0.872,
+     "riser_mm": 0.2
+    },
+    {
+     "layer_below_top": 2,
+     "tread_mm": 0.328,
+     "riser_mm": 0.2
+    },
+    {
+     "layer_below_top": 3,
+     "tread_mm": 0.228,
+     "riser_mm": 0.2
+    },
+    {
+     "layer_below_top": 4,
+     "tread_mm": 0.172,
+     "riser_mm": 0.2
+    },
+    {
+     "layer_below_top": 5,
+     "tread_mm": 0.132,
+     "riser_mm": 0.2
+    }
+   ]
+  },
+  "palm_slope_45deg": {
+   "planar_rise_mm": 17.213,
+   "planar_length_mm": 24.343,
+   "riser_mm": 0.2,
+   "tread_mm": 0.2,
+   "pitch_along_slope_mm": 0.283,
+   "steps_at_0_2mm": 86,
+   "ridge_direction": "along X, across the pull"
+  },
+  "finger_face": "vertical, so no steps: layer lines run along the bar",
+  "thumb_face": "vertical, so no steps"
+ }
+}

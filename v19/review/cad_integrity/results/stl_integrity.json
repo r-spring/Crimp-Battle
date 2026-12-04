@@ -1,0 +1,3252 @@
+{
+ "tolerances": {
+  "plane_mm": 2e-05,
+  "overlap_len_mm": 0.0001,
+  "coplanar_sat_mm": 0.0001,
+  "deep_cross_mm": 0.001,
+  "near_vertex_mm": 0.001,
+  "zero_area_mm2": 1e-09
+ },
+ "files": [
+  {
+   "file": "v18/assembly/adjustable_crimp_a.stl",
+   "bytes": 29084,
+   "facets": 580,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 292,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 870,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": 2,
+   "genus_if_closed": 0.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 26759.7489,
+   "area_mm2": 13415.5624,
+   "bounds_mm": [
+    [
+     -40.0,
+     -62.0,
+     11.2
+    ],
+    [
+     40.0,
+     -10.0,
+     28.8
+    ]
+   ],
+   "extents_mm": [
+    80.0,
+    52.0,
+    17.6
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 2.091309789151873e-06,
+   "shortest_edge_mm": 0.009656007790112586,
+   "edges_shorter_than_0.01mm": 4,
+   "faces_min_altitude_below_0.001mm": 0,
+   "faces_min_altitude_below_0.01mm": 24,
+   "faces_min_altitude_below_0.1mm": 153,
+   "smallest_altitude_mm": 0.002209167233907175,
+   "largest_aspect_ratio": 19682.967741935485,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 0.002209167233907175,
+     "longest_edge_mm": 0.08805754561838766,
+     "at": [
+      -39.0,
+      -61.761,
+      18.576
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0038938074492967122,
+     "longest_edge_mm": 76.40576581603975,
+     "at": [
+      12.932,
+      -61.973,
+      18.8
+     ],
+     "normal": [
+      0.0,
+      -0.0,
+      1.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.003902435302734375,
+     "longest_edge_mm": 76.81150817871094,
+     "at": [
+      -12.797,
+      -61.959,
+      18.8
+     ],
+     "normal": [
+      0.0,
+      -0.0,
+      1.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.004143999590979853,
+     "longest_edge_mm": 7.601103923832834,
+     "at": [
+      39.037,
+      -61.707,
+      16.186
+     ],
+     "normal": [
+      0.514,
+      -0.858,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.006174381735409875,
+     "longest_edge_mm": 0.1529508929152017,
+     "at": [
+      -39.0,
+      -61.796,
+      18.602
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 0,
+   "near_vertex_examples": [],
+   "self_intersection": {
+    "candidate_pairs": 6880,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 2,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": [
+     {
+      "kind": "touching",
+      "length_mm": 7.548975392979111,
+      "at": [
+       38.555,
+       -61.92,
+       16.224
+      ],
+      "other": [
+       38.459,
+       -61.944,
+       16.267
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 7.549824064689643,
+      "at": [
+       -38.492,
+       -61.936,
+       13.717
+      ],
+      "other": [
+       -38.395,
+       -61.96,
+       16.267
+      ]
+     }
+    ]
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 26759.7489,
+   "manifold3d_genus": 0,
+   "manifold3d_bodies": 1
+  },
+  {
+   "file": "v18/assembly/adjustable_crimp_b.stl",
+   "bytes": 29084,
+   "facets": 580,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 292,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 870,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": 2,
+   "genus_if_closed": 0.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 26759.7489,
+   "area_mm2": 13415.5624,
+   "bounds_mm": [
+    [
+     -40.0,
+     10.0,
+     11.2
+    ],
+    [
+     40.0,
+     62.0,
+     28.8
+    ]
+   ],
+   "extents_mm": [
+    80.0,
+    52.0,
+    17.6
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 2.091309789151873e-06,
+   "shortest_edge_mm": 0.009656007790112586,
+   "edges_shorter_than_0.01mm": 4,
+   "faces_min_altitude_below_0.001mm": 0,
+   "faces_min_altitude_below_0.01mm": 24,
+   "faces_min_altitude_below_0.1mm": 153,
+   "smallest_altitude_mm": 0.002209167233907175,
+   "largest_aspect_ratio": 19682.967741935485,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 0.002209167233907175,
+     "longest_edge_mm": 0.08805754561838766,
+     "at": [
+      39.0,
+      61.761,
+      18.576
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0038938074492967122,
+     "longest_edge_mm": 76.40576581603975,
+     "at": [
+      -12.932,
+      61.973,
+      18.8
+     ],
+     "normal": [
+      -0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.003902435302734375,
+     "longest_edge_mm": 76.81150817871094,
+     "at": [
+      12.797,
+      61.959,
+      18.8
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.004143999590979853,
+     "longest_edge_mm": 7.601103923832834,
+     "at": [
+      -39.037,
+      61.707,
+      16.186
+     ],
+     "normal": [
+      -0.514,
+      0.858,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.006174381735409875,
+     "longest_edge_mm": 0.1529508929152017,
+     "at": [
+      39.0,
+      61.796,
+      18.602
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 0,
+   "near_vertex_examples": [],
+   "self_intersection": {
+    "candidate_pairs": 6880,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 2,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": [
+     {
+      "kind": "touching",
+      "length_mm": 7.548975392979111,
+      "at": [
+       -38.555,
+       61.92,
+       16.224
+      ],
+      "other": [
+       -38.459,
+       61.944,
+       16.267
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 7.549824064689643,
+      "at": [
+       38.492,
+       61.936,
+       13.717
+      ],
+      "other": [
+       38.395,
+       61.96,
+       16.267
+      ]
+     }
+    ]
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 26759.7489,
+   "manifold3d_genus": 0,
+   "manifold3d_bodies": 1
+  },
+  {
+   "file": "v18/assembly/centre_stitch_key_left.stl",
+   "bytes": 441884,
+   "facets": 8836,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 4420,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 13254,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": 2,
+   "genus_if_closed": 0.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 3112.3807,
+   "area_mm2": 1629.3365,
+   "bounds_mm": [
+    [
+     -57.6,
+     -14.0,
+     5.8
+    ],
+    [
+     -48.0,
+     14.0,
+     18.8
+    ]
+   ],
+   "extents_mm": [
+    9.6,
+    28.0,
+    13.0
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 2.561320938754782e-06,
+   "shortest_edge_mm": 0.036708831787109375,
+   "edges_shorter_than_0.01mm": 0,
+   "faces_min_altitude_below_0.001mm": 0,
+   "faces_min_altitude_below_0.01mm": 7,
+   "faces_min_altitude_below_0.1mm": 4248,
+   "smallest_altitude_mm": 0.004384731626591507,
+   "largest_aspect_ratio": 2240.2513947694247,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 0.004384731626591507,
+     "longest_edge_mm": 9.822901142161232,
+     "at": [
+      -57.6,
+      5.252,
+      12.445
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.005647323721734639,
+     "longest_edge_mm": 6.412520525823513,
+     "at": [
+      -57.6,
+      9.875,
+      6.734
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0057583267525722235,
+     "longest_edge_mm": 6.275534118085766,
+     "at": [
+      -57.6,
+      9.96,
+      6.719
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.008133473506020974,
+     "longest_edge_mm": 0.21550662030950057,
+     "at": [
+      -57.6,
+      5.881,
+      9.267
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.008186362414672202,
+     "longest_edge_mm": 0.21230160837753026,
+     "at": [
+      -57.6,
+      5.849,
+      9.903
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 0,
+   "near_vertex_examples": [],
+   "self_intersection": {
+    "candidate_pairs": 66236,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 0,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": []
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 3112.3807,
+   "manifold3d_genus": 0,
+   "manifold3d_bodies": 1
+  },
+  {
+   "file": "v18/assembly/centre_stitch_key_right.stl",
+   "bytes": 441884,
+   "facets": 8836,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 4420,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 13254,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": 2,
+   "genus_if_closed": 0.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 3112.3807,
+   "area_mm2": 1629.3365,
+   "bounds_mm": [
+    [
+     48.0,
+     -14.0,
+     5.8
+    ],
+    [
+     57.6,
+     14.0,
+     18.8
+    ]
+   ],
+   "extents_mm": [
+    9.6,
+    28.0,
+    13.0
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 2.561320938754782e-06,
+   "shortest_edge_mm": 0.036708831787109375,
+   "edges_shorter_than_0.01mm": 0,
+   "faces_min_altitude_below_0.001mm": 0,
+   "faces_min_altitude_below_0.01mm": 3,
+   "faces_min_altitude_below_0.1mm": 4253,
+   "smallest_altitude_mm": 0.005079243912149373,
+   "largest_aspect_ratio": 932.9803786132741,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 0.005079243912149373,
+     "longest_edge_mm": 4.7388349082262895,
+     "at": [
+      57.6,
+      6.957,
+      6.777
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.005287352793821256,
+     "longest_edge_mm": 4.6035851558290855,
+     "at": [
+      57.6,
+      6.875,
+      6.753
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.008735880828293775,
+     "longest_edge_mm": 4.989596456987091,
+     "at": [
+      57.6,
+      4.89,
+      8.912
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.017294057097598313,
+     "longest_edge_mm": 6.777413009911869,
+     "at": [
+      57.6,
+      11.257,
+      9.348
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.018109728541738403,
+     "longest_edge_mm": 4.347749072353271,
+     "at": [
+      57.6,
+      6.707,
+      6.719
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 0,
+   "near_vertex_examples": [],
+   "self_intersection": {
+    "candidate_pairs": 66740,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 0,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": []
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 3112.3807,
+   "manifold3d_genus": 0,
+   "manifold3d_bodies": 1
+  },
+  {
+   "file": "v18/assembly/compact_frame_a.stl",
+   "bytes": 152484,
+   "facets": 3048,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 1522,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 4572,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": -2,
+   "genus_if_closed": 2.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 208316.8003,
+   "area_mm2": 59959.1557,
+   "bounds_mm": [
+    [
+     -117.0,
+     -133.0,
+     0.0
+    ],
+    [
+     117.0,
+     6.0,
+     33.8
+    ]
+   ],
+   "extents_mm": [
+    234.0,
+    139.0,
+    33.8
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 2.831646840510158e-06,
+   "shortest_edge_mm": 0.00019073724745214004,
+   "edges_shorter_than_0.01mm": 10,
+   "faces_min_altitude_below_0.001mm": 7,
+   "faces_min_altitude_below_0.01mm": 21,
+   "faces_min_altitude_below_0.1mm": 329,
+   "smallest_altitude_mm": 3.34311331397577e-06,
+   "largest_aspect_ratio": 7891994.262547255,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 3.34311331397577e-06,
+     "longest_edge_mm": 26.383831092942113,
+     "at": [
+      -57.0,
+      -103.248,
+      0.493
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 7.782032201732306e-06,
+     "longest_edge_mm": 26.385700593674166,
+     "at": [
+      -57.0,
+      -103.248,
+      0.493
+     ],
+     "normal": [
+      -1.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 1.2214596912962013e-05,
+     "longest_edge_mm": 26.389287043956756,
+     "at": [
+      -57.0,
+      -103.25,
+      0.493
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 1.650956995010302e-05,
+     "longest_edge_mm": 26.394575184179335,
+     "at": [
+      -57.0,
+      -103.253,
+      0.493
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.00014523786700719457,
+     "longest_edge_mm": 0.38845730274160006,
+     "at": [
+      -57.0,
+      -111.956,
+      0.196
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 2,
+   "near_vertex_examples": [
+    {
+     "a": [
+      -57.0,
+      -112.03989,
+      0.29453
+     ],
+     "b": [
+      -57.0,
+      -112.04008,
+      0.29453
+     ],
+     "gap_mm": 0.00019073724745214004
+    },
+    {
+     "a": [
+      -56.7278,
+      -127.04321,
+      0.0
+     ],
+     "b": [
+      -56.72716,
+      -127.04316,
+      0.0
+     ],
+     "gap_mm": 0.0006425019308907257
+    }
+   ],
+   "self_intersection": {
+    "candidate_pairs": 30071,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 38,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": [
+     {
+      "kind": "touching",
+      "length_mm": 1.0042144325196833,
+      "at": [
+       -55.054,
+       -131.413,
+       0.537
+      ],
+      "other": [
+       -54.871,
+       -131.58,
+       3.333
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 0.252041838460233,
+      "at": [
+       -55.851,
+       -130.519,
+       0.038
+      ],
+      "other": [
+       -55.648,
+       -130.794,
+       0.176
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 0.01841869471862978,
+      "at": [
+       -51.392,
+       -132.981,
+       1.667
+      ],
+      "other": [
+       -51.145,
+       -132.993,
+       11.522
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 0.006726832478828548,
+      "at": [
+       53.052,
+       -132.631,
+       3.333
+      ],
+      "other": [
+       53.009,
+       -132.646,
+       12.095
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 9.933537637448104,
+      "at": [
+       51.782,
+       -132.942,
+       8.306
+      ],
+      "other": [
+       51.892,
+       -132.926,
+       11.694
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 10.576405175467261,
+      "at": [
+       52.867,
+       -132.697,
+       8.523
+      ],
+      "other": [
+       53.009,
+       -132.646,
+       12.095
+      ]
+     }
+    ]
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 208316.8003,
+   "manifold3d_genus": 2,
+   "manifold3d_bodies": 1
+  },
+  {
+   "file": "v18/assembly/compact_frame_b.stl",
+   "bytes": 154884,
+   "facets": 3096,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 1546,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 4644,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": -2,
+   "genus_if_closed": 2.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 202201.507,
+   "area_mm2": 59331.7437,
+   "bounds_mm": [
+    [
+     -117.0,
+     0.0,
+     0.0
+    ],
+    [
+     117.0,
+     133.0,
+     33.8
+    ]
+   ],
+   "extents_mm": [
+    234.0,
+    133.0,
+    33.8
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 2.831646840510158e-06,
+   "shortest_edge_mm": 0.0002331439337580642,
+   "edges_shorter_than_0.01mm": 8,
+   "faces_min_altitude_below_0.001mm": 5,
+   "faces_min_altitude_below_0.01mm": 18,
+   "faces_min_altitude_below_0.1mm": 363,
+   "smallest_altitude_mm": 4.949555921181356e-05,
+   "largest_aspect_ratio": 533101.9333736614,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 4.949555921181356e-05,
+     "longest_edge_mm": 26.38617830922834,
+     "at": [
+      57.0,
+      103.249,
+      0.494
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 6.298370518795599e-05,
+     "longest_edge_mm": 26.388115250225976,
+     "at": [
+      57.0,
+      103.25,
+      0.495
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 7.497099412983306e-05,
+     "longest_edge_mm": 26.39179186153153,
+     "at": [
+      57.0,
+      103.252,
+      0.495
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 8.508484642916756e-05,
+     "longest_edge_mm": 26.39719292235042,
+     "at": [
+      57.0,
+      103.255,
+      0.495
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0001446064421395399,
+     "longest_edge_mm": 0.3921569964668,
+     "at": [
+      57.0,
+      111.957,
+      0.198
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 1,
+   "near_vertex_examples": [
+    {
+     "a": [
+      57.0,
+      112.04226,
+      0.29729
+     ],
+     "b": [
+      57.0,
+      112.04249,
+      0.29734
+     ],
+     "gap_mm": 0.0002331439337580642
+    }
+   ],
+   "self_intersection": {
+    "candidate_pairs": 30108,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 38,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": [
+     {
+      "kind": "touching",
+      "length_mm": 0.252041838460233,
+      "at": [
+       -55.851,
+       130.519,
+       0.038
+      ],
+      "other": [
+       -55.648,
+       130.794,
+       0.176
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 1.0042144325196833,
+      "at": [
+       -55.054,
+       131.413,
+       0.537
+      ],
+      "other": [
+       -54.871,
+       131.58,
+       2.167
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 0.016844583942982272,
+      "at": [
+       -51.196,
+       132.99,
+       1.667
+      ],
+      "other": [
+       -51.341,
+       132.983,
+       11.522
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 3.7428241907904756,
+      "at": [
+       -55.648,
+       130.794,
+       15.027
+      ],
+      "other": [
+       -55.851,
+       130.519,
+       15.133
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 10.10787991561876,
+      "at": [
+       51.956,
+       132.917,
+       8.41
+      ],
+      "other": [
+       51.698,
+       132.955,
+       11.694
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 10.353124949806602,
+      "at": [
+       52.482,
+       132.807,
+       8.49
+      ],
+      "other": [
+       52.22,
+       132.872,
+       11.869
+      ]
+     }
+    ]
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 202201.507,
+   "manifold3d_genus": 2,
+   "manifold3d_bodies": 1
+  },
+  {
+   "file": "v18/assembly/frame_key_retainer_left.stl",
+   "bytes": 356084,
+   "facets": 7120,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 3562,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 10680,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": 2,
+   "genus_if_closed": 0.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 211.9607,
+   "area_mm2": 261.0047,
+   "bounds_mm": [
+    [
+     -63.6,
+     4.0,
+     8.5
+    ],
+    [
+     -52.6,
+     12.0,
+     13.8
+    ]
+   ],
+   "extents_mm": [
+    11.0,
+    8.0,
+    5.3
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 2.699869328381916e-06,
+   "shortest_edge_mm": 0.0004764335831827791,
+   "edges_shorter_than_0.01mm": 50,
+   "faces_min_altitude_below_0.001mm": 4,
+   "faces_min_altitude_below_0.01mm": 57,
+   "faces_min_altitude_below_0.1mm": 3641,
+   "smallest_altitude_mm": 0.0002629731681528432,
+   "largest_aspect_ratio": 12849.869025120815,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 0.0002629731681528432,
+     "longest_edge_mm": 3.3791707678851077,
+     "at": [
+      -55.308,
+      7.178,
+      8.5
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.00039985239909354957,
+     "longest_edge_mm": 0.23314997544359412,
+     "at": [
+      -55.361,
+      6.004,
+      8.56
+     ],
+     "normal": [
+      -0.792,
+      -0.473,
+      -0.385
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0006747248959459596,
+     "longest_edge_mm": 0.13148316539912433,
+     "at": [
+      -55.387,
+      6.083,
+      8.519
+     ],
+     "normal": [
+      -0.8,
+      -0.461,
+      -0.384
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0007621602191418286,
+     "longest_edge_mm": 3.378773494753947,
+     "at": [
+      -55.308,
+      7.179,
+      8.5
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0010887959837917306,
+     "longest_edge_mm": 3.3258788093365776,
+     "at": [
+      -55.782,
+      8.831,
+      8.5
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 1,
+   "near_vertex_examples": [
+    {
+     "a": [
+      -55.36056,
+      6.05278,
+      8.5
+     ],
+     "b": [
+      -55.36081,
+      6.05319,
+      8.5
+     ],
+     "gap_mm": 0.0004764335831827791
+    }
+   ],
+   "self_intersection": {
+    "candidate_pairs": 55905,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 2,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": [
+     {
+      "kind": "touching",
+      "length_mm": 0.19961570597332923,
+      "at": [
+       -56.675,
+       9.678,
+       8.599
+      ],
+      "other": [
+       -56.728,
+       9.59,
+       8.581
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 0.23289103888809182,
+      "at": [
+       -55.341,
+       5.97,
+       8.56
+      ],
+      "other": [
+       -55.387,
+       5.986,
+       8.637
+      ]
+     }
+    ]
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 211.9607,
+   "manifold3d_genus": 0,
+   "manifold3d_bodies": 1
+  },
+  {
+   "file": "v18/assembly/frame_key_retainer_right.stl",
+   "bytes": 356084,
+   "facets": 7120,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 3562,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 10680,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": 2,
+   "genus_if_closed": 0.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 211.9607,
+   "area_mm2": 261.0047,
+   "bounds_mm": [
+    [
+     52.6,
+     4.0,
+     8.5
+    ],
+    [
+     63.6,
+     12.0,
+     13.8
+    ]
+   ],
+   "extents_mm": [
+    11.0,
+    8.0,
+    5.3
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 2.699869328381916e-06,
+   "shortest_edge_mm": 0.00047561488856527894,
+   "edges_shorter_than_0.01mm": 50,
+   "faces_min_altitude_below_0.001mm": 4,
+   "faces_min_altitude_below_0.01mm": 57,
+   "faces_min_altitude_below_0.1mm": 3641,
+   "smallest_altitude_mm": 0.00026292865164633455,
+   "largest_aspect_ratio": 12852.042827622732,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 0.00026292865164633455,
+     "longest_edge_mm": 3.3791702915677897,
+     "at": [
+      55.308,
+      8.822,
+      8.5
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.00039926768548841253,
+     "longest_edge_mm": 0.23314997544359412,
+     "at": [
+      55.361,
+      9.996,
+      8.56
+     ],
+     "normal": [
+      0.792,
+      0.474,
+      -0.386
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0006752779604176378,
+     "longest_edge_mm": 0.13148348453304212,
+     "at": [
+      55.387,
+      9.917,
+      8.519
+     ],
+     "normal": [
+      0.8,
+      0.461,
+      -0.385
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0007622048045493799,
+     "longest_edge_mm": 3.3787739710695313,
+     "at": [
+      55.308,
+      8.821,
+      8.5
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0010887732116378166,
+     "longest_edge_mm": 3.325879285628908,
+     "at": [
+      55.782,
+      7.169,
+      8.5
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 1,
+   "near_vertex_examples": [
+    {
+     "a": [
+      55.36056,
+      9.94722,
+      8.5
+     ],
+     "b": [
+      55.36081,
+      9.94681,
+      8.5
+     ],
+     "gap_mm": 0.00047561488856527894
+    }
+   ],
+   "self_intersection": {
+    "candidate_pairs": 55905,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 3,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": [
+     {
+      "kind": "touching",
+      "length_mm": 0.19961473458124068,
+      "at": [
+       56.675,
+       6.322,
+       8.599
+      ],
+      "other": [
+       56.728,
+       6.41,
+       8.581
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 0.09377483290602129,
+      "at": [
+       58.062,
+       6.014,
+       8.596
+      ],
+      "other": [
+       58.068,
+       6.06,
+       8.51
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 0.23289154005788504,
+      "at": [
+       55.341,
+       10.03,
+       8.56
+      ],
+      "other": [
+       55.387,
+       10.014,
+       8.637
+      ]
+     }
+    ]
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 211.9607,
+   "manifold3d_genus": 0,
+   "manifold3d_bodies": 1
+  },
+  {
+   "file": "v18/assembly/low_captured_sled.stl",
+   "bytes": 54284,
+   "facets": 1084,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 544,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 1626,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": 2,
+   "genus_if_closed": 0.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 79133.7246,
+   "area_mm2": 30283.6089,
+   "bounds_mm": [
+    [
+     -45.869,
+     -55.0,
+     5.4
+    ],
+    [
+     45.869,
+     55.0,
+     19.1
+    ]
+   ],
+   "extents_mm": [
+    91.738,
+    110.0,
+    13.7
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 2.091309789151873e-06,
+   "shortest_edge_mm": 0.0010004043579101562,
+   "edges_shorter_than_0.01mm": 32,
+   "faces_min_altitude_below_0.001mm": 0,
+   "faces_min_altitude_below_0.01mm": 32,
+   "faces_min_altitude_below_0.1mm": 134,
+   "smallest_altitude_mm": 0.0010002041768254546,
+   "largest_aspect_ratio": 5858.183430937169,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 0.0010002041768254546,
+     "longest_edge_mm": 0.050010197784072334,
+     "at": [
+      -15.033,
+      4.0,
+      11.0
+     ],
+     "normal": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0010002041768254546,
+     "longest_edge_mm": 0.050010197784072334,
+     "at": [
+      15.033,
+      -4.0,
+      11.0
+     ],
+     "normal": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0010002041768254546,
+     "longest_edge_mm": 0.050010197784072334,
+     "at": [
+      -15.033,
+      -4.0,
+      11.0
+     ],
+     "normal": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0010002041768254546,
+     "longest_edge_mm": 0.050010197784072334,
+     "at": [
+      15.033,
+      4.0,
+      11.0
+     ],
+     "normal": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.001000309126808316,
+     "longest_edge_mm": 0.07250522349466298,
+     "at": [
+      -40.724,
+      4.0,
+      11.0
+     ],
+     "normal": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 0,
+   "near_vertex_examples": [],
+   "self_intersection": {
+    "candidate_pairs": 12164,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 0,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": []
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 79133.7246,
+   "manifold3d_genus": 0,
+   "manifold3d_bodies": 1
+  },
+  {
+   "file": "v18/print/adjustable_crimp_a.stl",
+   "bytes": 29084,
+   "facets": 580,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 292,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 870,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": 2,
+   "genus_if_closed": 0.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 26759.7479,
+   "area_mm2": 13415.5618,
+   "bounds_mm": [
+    [
+     -40.0,
+     -26.0,
+     0.0
+    ],
+    [
+     40.0,
+     26.0,
+     17.6
+    ]
+   ],
+   "extents_mm": [
+    80.0,
+    52.0,
+    17.6
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 1.7075472925031877e-06,
+   "shortest_edge_mm": 0.009654742223932424,
+   "edges_shorter_than_0.01mm": 4,
+   "faces_min_altitude_below_0.001mm": 0,
+   "faces_min_altitude_below_0.01mm": 24,
+   "faces_min_altitude_below_0.1mm": 153,
+   "smallest_altitude_mm": 0.0022094263264960394,
+   "largest_aspect_ratio": 19692.592665036675,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 0.0022094263264960394,
+     "longest_edge_mm": 0.08805592480692757,
+     "at": [
+      -39.0,
+      -25.761,
+      7.376
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.003891900489730591,
+     "longest_edge_mm": 76.40576581498303,
+     "at": [
+      12.932,
+      -25.973,
+      7.6
+     ],
+     "normal": [
+      0.0,
+      -0.0,
+      1.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0039005279541015625,
+     "longest_edge_mm": 76.81150817871094,
+     "at": [
+      -12.797,
+      -25.959,
+      7.6
+     ],
+     "normal": [
+      0.0,
+      -0.0,
+      1.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.004144030941368262,
+     "longest_edge_mm": 7.601103940548116,
+     "at": [
+      39.037,
+      -25.707,
+      4.986
+     ],
+     "normal": [
+      0.514,
+      -0.858,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0061732651119641236,
+     "longest_edge_mm": 0.1529508929152017,
+     "at": [
+      -39.0,
+      -25.796,
+      7.402
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 0,
+   "near_vertex_examples": [],
+   "self_intersection": {
+    "candidate_pairs": 6880,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 0,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": []
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 26759.7479,
+   "manifold3d_genus": 0,
+   "manifold3d_bodies": 1
+  },
+  {
+   "file": "v18/print/adjustable_crimp_b.stl",
+   "bytes": 29084,
+   "facets": 580,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 292,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 870,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": 2,
+   "genus_if_closed": 0.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 26759.7479,
+   "area_mm2": 13415.5618,
+   "bounds_mm": [
+    [
+     -40.0,
+     -26.0,
+     0.0
+    ],
+    [
+     40.0,
+     26.0,
+     17.6
+    ]
+   ],
+   "extents_mm": [
+    80.0,
+    52.0,
+    17.6
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 1.7075472925031877e-06,
+   "shortest_edge_mm": 0.009654742223932424,
+   "edges_shorter_than_0.01mm": 4,
+   "faces_min_altitude_below_0.001mm": 0,
+   "faces_min_altitude_below_0.01mm": 24,
+   "faces_min_altitude_below_0.1mm": 153,
+   "smallest_altitude_mm": 0.0022094263264960394,
+   "largest_aspect_ratio": 19692.592665036675,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 0.0022094263264960394,
+     "longest_edge_mm": 0.08805592480692757,
+     "at": [
+      39.0,
+      25.761,
+      7.376
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.003891900489730591,
+     "longest_edge_mm": 76.40576581498303,
+     "at": [
+      -12.932,
+      25.973,
+      7.6
+     ],
+     "normal": [
+      -0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0039005279541015625,
+     "longest_edge_mm": 76.81150817871094,
+     "at": [
+      12.797,
+      25.959,
+      7.6
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.004144030941368262,
+     "longest_edge_mm": 7.601103940548116,
+     "at": [
+      -39.037,
+      25.707,
+      4.986
+     ],
+     "normal": [
+      -0.514,
+      0.858,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0061732651119641236,
+     "longest_edge_mm": 0.1529508929152017,
+     "at": [
+      39.0,
+      25.796,
+      7.402
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 0,
+   "near_vertex_examples": [],
+   "self_intersection": {
+    "candidate_pairs": 6880,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 0,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": []
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 26759.7479,
+   "manifold3d_genus": 0,
+   "manifold3d_bodies": 1
+  },
+  {
+   "file": "v18/print/centre_stitch_key_left.stl",
+   "bytes": 441884,
+   "facets": 8836,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 4420,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 13254,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": 2,
+   "genus_if_closed": 0.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 3112.3816,
+   "area_mm2": 1629.3367,
+   "bounds_mm": [
+    [
+     -4.8,
+     -14.0,
+     0.0
+    ],
+    [
+     4.8,
+     14.0,
+     13.0
+    ]
+   ],
+   "extents_mm": [
+    9.6,
+    28.0,
+    13.0
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 2.699869328381916e-06,
+   "shortest_edge_mm": 0.036708831787109375,
+   "edges_shorter_than_0.01mm": 0,
+   "faces_min_altitude_below_0.001mm": 0,
+   "faces_min_altitude_below_0.01mm": 7,
+   "faces_min_altitude_below_0.1mm": 4248,
+   "smallest_altitude_mm": 0.004384727587784137,
+   "largest_aspect_ratio": 2240.253671689473,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 0.004384727587784137,
+     "longest_edge_mm": 9.82290207789154,
+     "at": [
+      -4.8,
+      5.252,
+      6.645
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.005647672548668083,
+     "longest_edge_mm": 6.412520525823513,
+     "at": [
+      -4.8,
+      9.875,
+      0.934
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.005758217257993097,
+     "longest_edge_mm": 6.2755341972505425,
+     "at": [
+      -4.8,
+      9.96,
+      0.919
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.00813355603221666,
+     "longest_edge_mm": 0.21550662030950057,
+     "at": [
+      -4.8,
+      5.881,
+      3.467
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.008186366553134131,
+     "longest_edge_mm": 0.21230208515391763,
+     "at": [
+      -4.8,
+      5.849,
+      4.103
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 0,
+   "near_vertex_examples": [],
+   "self_intersection": {
+    "candidate_pairs": 66236,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 0,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": []
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 3112.3816,
+   "manifold3d_genus": 0,
+   "manifold3d_bodies": 1
+  },
+  {
+   "file": "v18/print/centre_stitch_key_right.stl",
+   "bytes": 441884,
+   "facets": 8836,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 4420,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 13254,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": 2,
+   "genus_if_closed": 0.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 3112.3816,
+   "area_mm2": 1629.3367,
+   "bounds_mm": [
+    [
+     -4.8,
+     -14.0,
+     0.0
+    ],
+    [
+     4.8,
+     14.0,
+     13.0
+    ]
+   ],
+   "extents_mm": [
+    9.6,
+    28.0,
+    13.0
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 2.561320938754782e-06,
+   "shortest_edge_mm": 0.036708831787109375,
+   "edges_shorter_than_0.01mm": 0,
+   "faces_min_altitude_below_0.001mm": 0,
+   "faces_min_altitude_below_0.01mm": 3,
+   "faces_min_altitude_below_0.1mm": 4253,
+   "smallest_altitude_mm": 0.005079253605831793,
+   "largest_aspect_ratio": 932.9786200845291,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 0.005079253605831793,
+     "longest_edge_mm": 4.738835020228315,
+     "at": [
+      4.8,
+      6.957,
+      0.977
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.005287022138897031,
+     "longest_edge_mm": 4.603585268205773,
+     "at": [
+      4.8,
+      6.875,
+      0.953
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.008735873758815644,
+     "longest_edge_mm": 4.9895969155411,
+     "at": [
+      4.8,
+      4.89,
+      3.112
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.01729434388260206,
+     "longest_edge_mm": 6.777413387542546,
+     "at": [
+      4.8,
+      11.257,
+      3.548
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.018109624963549727,
+     "longest_edge_mm": 4.347749186619583,
+     "at": [
+      4.8,
+      6.707,
+      0.919
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 0,
+   "near_vertex_examples": [],
+   "self_intersection": {
+    "candidate_pairs": 66740,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 0,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": []
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 3112.3816,
+   "manifold3d_genus": 0,
+   "manifold3d_bodies": 1
+  },
+  {
+   "file": "v18/print/compact_frame_a.stl",
+   "bytes": 152484,
+   "facets": 3048,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 1522,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 4572,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": -2,
+   "genus_if_closed": 2.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 208316.8003,
+   "area_mm2": 59959.1557,
+   "bounds_mm": [
+    [
+     -117.0,
+     -69.5,
+     0.0
+    ],
+    [
+     117.0,
+     69.5,
+     33.8
+    ]
+   ],
+   "extents_mm": [
+    234.0,
+    139.0,
+    33.8
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 2.831646840510158e-06,
+   "shortest_edge_mm": 0.00019073724745214004,
+   "edges_shorter_than_0.01mm": 10,
+   "faces_min_altitude_below_0.001mm": 7,
+   "faces_min_altitude_below_0.01mm": 21,
+   "faces_min_altitude_below_0.1mm": 329,
+   "smallest_altitude_mm": 3.34311331397577e-06,
+   "largest_aspect_ratio": 7891994.262547255,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 3.34311331397577e-06,
+     "longest_edge_mm": 26.383831092942113,
+     "at": [
+      -57.0,
+      -39.748,
+      0.493
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 7.782032201732306e-06,
+     "longest_edge_mm": 26.385700593674166,
+     "at": [
+      -57.0,
+      -39.748,
+      0.493
+     ],
+     "normal": [
+      -1.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 1.2214596912962013e-05,
+     "longest_edge_mm": 26.389287043956756,
+     "at": [
+      -57.0,
+      -39.75,
+      0.493
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 1.650956995010302e-05,
+     "longest_edge_mm": 26.394575184179335,
+     "at": [
+      -57.0,
+      -39.753,
+      0.493
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.00014523786700719457,
+     "longest_edge_mm": 0.38845730274160006,
+     "at": [
+      -57.0,
+      -48.456,
+      0.196
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 2,
+   "near_vertex_examples": [
+    {
+     "a": [
+      -56.7278,
+      -63.54321,
+      0.0
+     ],
+     "b": [
+      -56.72716,
+      -63.54316,
+      0.0
+     ],
+     "gap_mm": 0.0006425019308907257
+    },
+    {
+     "a": [
+      -57.0,
+      -48.54008,
+      0.29453
+     ],
+     "b": [
+      -57.0,
+      -48.53989,
+      0.29453
+     ],
+     "gap_mm": 0.00019073724745214004
+    }
+   ],
+   "self_intersection": {
+    "candidate_pairs": 30071,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 38,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": [
+     {
+      "kind": "touching",
+      "length_mm": 1.0042144325196851,
+      "at": [
+       -55.054,
+       -67.913,
+       0.537
+      ],
+      "other": [
+       -54.871,
+       -68.08,
+       3.333
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 0.25204183846023476,
+      "at": [
+       -55.851,
+       -67.019,
+       0.038
+      ],
+      "other": [
+       -55.648,
+       -67.294,
+       0.176
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 0.01841869471862978,
+      "at": [
+       -51.392,
+       -69.481,
+       1.667
+      ],
+      "other": [
+       -51.145,
+       -69.493,
+       11.522
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 0.006726832478828548,
+      "at": [
+       53.052,
+       -69.131,
+       3.333
+      ],
+      "other": [
+       53.009,
+       -69.146,
+       12.095
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 9.933537637448104,
+      "at": [
+       51.782,
+       -69.442,
+       8.306
+      ],
+      "other": [
+       51.892,
+       -69.426,
+       11.694
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 10.576405175467263,
+      "at": [
+       52.867,
+       -69.197,
+       8.523
+      ],
+      "other": [
+       53.009,
+       -69.146,
+       12.095
+      ]
+     }
+    ]
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 208316.8003,
+   "manifold3d_genus": 2,
+   "manifold3d_bodies": 1
+  },
+  {
+   "file": "v18/print/compact_frame_b.stl",
+   "bytes": 154884,
+   "facets": 3096,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 1546,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 4644,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": -2,
+   "genus_if_closed": 2.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 202201.5065,
+   "area_mm2": 59331.7437,
+   "bounds_mm": [
+    [
+     -117.0,
+     -66.5,
+     0.0
+    ],
+    [
+     117.0,
+     66.5,
+     33.8
+    ]
+   ],
+   "extents_mm": [
+    234.0,
+    133.0,
+    33.8
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 2.831646840510158e-06,
+   "shortest_edge_mm": 0.0002331439337580642,
+   "edges_shorter_than_0.01mm": 8,
+   "faces_min_altitude_below_0.001mm": 5,
+   "faces_min_altitude_below_0.01mm": 18,
+   "faces_min_altitude_below_0.1mm": 363,
+   "smallest_altitude_mm": 4.949555921181356e-05,
+   "largest_aspect_ratio": 533101.9333736614,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 4.949555921181356e-05,
+     "longest_edge_mm": 26.38617830922834,
+     "at": [
+      57.0,
+      36.749,
+      0.494
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 6.298370518795599e-05,
+     "longest_edge_mm": 26.388115250225976,
+     "at": [
+      57.0,
+      36.75,
+      0.495
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 7.497099412983306e-05,
+     "longest_edge_mm": 26.39179186153153,
+     "at": [
+      57.0,
+      36.752,
+      0.495
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 8.508484642916756e-05,
+     "longest_edge_mm": 26.39719292235042,
+     "at": [
+      57.0,
+      36.755,
+      0.495
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0001446064421395399,
+     "longest_edge_mm": 0.3921569964668,
+     "at": [
+      57.0,
+      45.457,
+      0.198
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 1,
+   "near_vertex_examples": [
+    {
+     "a": [
+      57.0,
+      45.54226,
+      0.29729
+     ],
+     "b": [
+      57.0,
+      45.54249,
+      0.29734
+     ],
+     "gap_mm": 0.0002331439337580642
+    }
+   ],
+   "self_intersection": {
+    "candidate_pairs": 30108,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 38,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": [
+     {
+      "kind": "touching",
+      "length_mm": 0.25204183846023476,
+      "at": [
+       -55.851,
+       64.019,
+       0.038
+      ],
+      "other": [
+       -55.648,
+       64.294,
+       0.176
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 1.0042144325196833,
+      "at": [
+       -55.054,
+       64.913,
+       0.537
+      ],
+      "other": [
+       -54.871,
+       65.08,
+       2.167
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 0.016844583942981828,
+      "at": [
+       -51.196,
+       66.49,
+       1.667
+      ],
+      "other": [
+       -51.341,
+       66.483,
+       11.522
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 3.7428241907904756,
+      "at": [
+       -55.648,
+       64.294,
+       15.027
+      ],
+      "other": [
+       -55.851,
+       64.019,
+       15.133
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 10.10787991561876,
+      "at": [
+       51.956,
+       66.417,
+       8.41
+      ],
+      "other": [
+       51.698,
+       66.455,
+       11.694
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 10.353124949806602,
+      "at": [
+       52.482,
+       66.307,
+       8.49
+      ],
+      "other": [
+       52.22,
+       66.372,
+       11.869
+      ]
+     }
+    ]
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 202201.5065,
+   "manifold3d_genus": 2,
+   "manifold3d_bodies": 1
+  },
+  {
+   "file": "v18/print/frame_key_retainer_left.stl",
+   "bytes": 356084,
+   "facets": 7120,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 3562,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 10680,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": 2,
+   "genus_if_closed": 0.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 211.9607,
+   "area_mm2": 261.0047,
+   "bounds_mm": [
+    [
+     -5.5,
+     -4.0,
+     0.0
+    ],
+    [
+     5.5,
+     4.0,
+     5.3
+    ]
+   ],
+   "extents_mm": [
+    11.0,
+    8.0,
+    5.3
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 2.699869328381916e-06,
+   "shortest_edge_mm": 0.0004746473815036885,
+   "edges_shorter_than_0.01mm": 50,
+   "faces_min_altitude_below_0.001mm": 4,
+   "faces_min_altitude_below_0.01mm": 57,
+   "faces_min_altitude_below_0.1mm": 3641,
+   "smallest_altitude_mm": 0.0002598659771142793,
+   "largest_aspect_ratio": 13003.512684695988,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 0.0002598659771142793,
+     "longest_edge_mm": 3.3791705297264487,
+     "at": [
+      2.792,
+      -0.822,
+      0.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.00039782477110469894,
+     "longest_edge_mm": 0.23314974677698905,
+     "at": [
+      2.739,
+      -1.996,
+      0.06
+     ],
+     "normal": [
+      -0.796,
+      -0.469,
+      -0.382
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0006747848813936122,
+     "longest_edge_mm": 0.13148496049980926,
+     "at": [
+      2.713,
+      -1.917,
+      0.019
+     ],
+     "normal": [
+      -0.8,
+      -0.463,
+      -0.382
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0007650337451976053,
+     "longest_edge_mm": 3.3787733498272656,
+     "at": [
+      2.792,
+      -0.821,
+      0.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0010875719091528123,
+     "longest_edge_mm": 3.3258791095861304,
+     "at": [
+      2.318,
+      0.831,
+      0.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 1,
+   "near_vertex_examples": [
+    {
+     "a": [
+      2.73944,
+      -1.94722,
+      0.0
+     ],
+     "b": [
+      2.7392,
+      -1.94681,
+      0.0
+     ],
+     "gap_mm": 0.0004746473815036885
+    }
+   ],
+   "self_intersection": {
+    "candidate_pairs": 55904,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 2,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": [
+     {
+      "kind": "touching",
+      "length_mm": 0.19961833439768117,
+      "at": [
+       1.425,
+       1.678,
+       0.099
+      ],
+      "other": [
+       1.372,
+       1.59,
+       0.081
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 0.23289119296919258,
+      "at": [
+       2.759,
+       -2.03,
+       0.06
+      ],
+      "other": [
+       2.713,
+       -2.014,
+       0.137
+      ]
+     }
+    ]
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 211.9607,
+   "manifold3d_genus": 0,
+   "manifold3d_bodies": 1
+  },
+  {
+   "file": "v18/print/frame_key_retainer_right.stl",
+   "bytes": 356084,
+   "facets": 7120,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 3562,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 10680,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": 2,
+   "genus_if_closed": 0.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 211.9607,
+   "area_mm2": 261.0047,
+   "bounds_mm": [
+    [
+     -5.5,
+     -4.0,
+     0.0
+    ],
+    [
+     5.5,
+     4.0,
+     5.3
+    ]
+   ],
+   "extents_mm": [
+    11.0,
+    8.0,
+    5.3
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 2.699869328381916e-06,
+   "shortest_edge_mm": 0.0004746473815036885,
+   "edges_shorter_than_0.01mm": 50,
+   "faces_min_altitude_below_0.001mm": 4,
+   "faces_min_altitude_below_0.01mm": 57,
+   "faces_min_altitude_below_0.1mm": 3641,
+   "smallest_altitude_mm": 0.0002598659771142793,
+   "largest_aspect_ratio": 13003.512684695988,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 0.0002598659771142793,
+     "longest_edge_mm": 3.3791705297264487,
+     "at": [
+      -2.792,
+      0.822,
+      0.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.00039782477110469894,
+     "longest_edge_mm": 0.23314974677698905,
+     "at": [
+      -2.739,
+      1.996,
+      0.06
+     ],
+     "normal": [
+      0.796,
+      0.469,
+      -0.382
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0006747848813936122,
+     "longest_edge_mm": 0.13148496049980926,
+     "at": [
+      -2.713,
+      1.917,
+      0.019
+     ],
+     "normal": [
+      0.8,
+      0.463,
+      -0.382
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0007650337451976053,
+     "longest_edge_mm": 3.3787733498272656,
+     "at": [
+      -2.792,
+      0.821,
+      0.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0010875719091528123,
+     "longest_edge_mm": 3.3258791095861304,
+     "at": [
+      -2.318,
+      -0.831,
+      0.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 1,
+   "near_vertex_examples": [
+    {
+     "a": [
+      -2.73944,
+      1.94722,
+      0.0
+     ],
+     "b": [
+      -2.7392,
+      1.94681,
+      0.0
+     ],
+     "gap_mm": 0.0004746473815036885
+    }
+   ],
+   "self_intersection": {
+    "candidate_pairs": 55904,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 2,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": [
+     {
+      "kind": "touching",
+      "length_mm": 0.19961833439768117,
+      "at": [
+       -1.425,
+       -1.678,
+       0.099
+      ],
+      "other": [
+       -1.372,
+       -1.59,
+       0.081
+      ]
+     },
+     {
+      "kind": "touching",
+      "length_mm": 0.23289119296919258,
+      "at": [
+       -2.759,
+       2.03,
+       0.06
+      ],
+      "other": [
+       -2.713,
+       2.014,
+       0.137
+      ]
+     }
+    ]
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 211.9607,
+   "manifold3d_genus": 0,
+   "manifold3d_bodies": 1
+  },
+  {
+   "file": "v18/print/low_captured_sled.stl",
+   "bytes": 54284,
+   "facets": 1084,
+   "size_matches_facet_count": true,
+   "header": "",
+   "nonzero_attribute_words": 0,
+   "non_finite_values": 0,
+   "unique_vertices": 544,
+   "degenerate_faces_repeated_vertex": 0,
+   "degenerate_faces_zero_area": 0,
+   "degenerate_examples": [],
+   "duplicate_faces": 0,
+   "directed_edges_used_twice": 0,
+   "boundary_directed_edges": 0,
+   "undirected_edges": 1626,
+   "edges_with_1_face": 0,
+   "edges_with_more_than_2_faces": 0,
+   "bodies_by_shared_edges": 1,
+   "euler_characteristic": 2,
+   "genus_if_closed": 0.0,
+   "non_manifold_vertices": 0,
+   "non_manifold_vertex_examples": [],
+   "watertight": true,
+   "winding_consistent": true,
+   "signed_volume_mm3": 79133.7272,
+   "area_mm2": 30283.6096,
+   "bounds_mm": [
+    [
+     -45.869,
+     -55.0,
+     0.0
+    ],
+    [
+     45.869,
+     55.0,
+     13.7
+    ]
+   ],
+   "extents_mm": [
+    91.738,
+    110.0,
+    13.7
+   ],
+   "stored_normals_zero": 0,
+   "stored_normals_flipped": 0,
+   "stored_normals_max_deviation_deg": 2.091309789151873e-06,
+   "shortest_edge_mm": 0.0010004043579101562,
+   "edges_shorter_than_0.01mm": 32,
+   "faces_min_altitude_below_0.001mm": 0,
+   "faces_min_altitude_below_0.01mm": 32,
+   "faces_min_altitude_below_0.1mm": 134,
+   "smallest_altitude_mm": 0.0010002041768254546,
+   "largest_aspect_ratio": 5858.183430937169,
+   "sliver_examples": [
+    {
+     "min_altitude_mm": 0.0010002041768254546,
+     "longest_edge_mm": 0.050010197784072334,
+     "at": [
+      -15.033,
+      4.0,
+      5.6
+     ],
+     "normal": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0010002041768254546,
+     "longest_edge_mm": 0.050010197784072334,
+     "at": [
+      15.033,
+      -4.0,
+      5.6
+     ],
+     "normal": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0010002041768254546,
+     "longest_edge_mm": 0.050010197784072334,
+     "at": [
+      -15.033,
+      -4.0,
+      5.6
+     ],
+     "normal": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.0010002041768254546,
+     "longest_edge_mm": 0.050010197784072334,
+     "at": [
+      15.033,
+      4.0,
+      5.6
+     ],
+     "normal": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "min_altitude_mm": 0.001000309126808316,
+     "longest_edge_mm": 0.07250522349466298,
+     "at": [
+      -40.724,
+      4.0,
+      5.6
+     ],
+     "normal": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   ],
+   "unmerged_vertex_pairs_within_0.001mm": 0,
+   "near_vertex_examples": [],
+   "self_intersection": {
+    "candidate_pairs": 12164,
+    "crossing_pairs": 0,
+    "deep_crossing_pairs": 0,
+    "touching_pairs": 0,
+    "coplanar_overlap_pairs": 0,
+    "folded_edge_pairs": 0,
+    "max_cross_depth_mm": 0.0,
+    "examples": []
+   },
+   "manifold3d_status": "Error.NoError",
+   "manifold3d_volume_mm3": 79133.7272,
+   "manifold3d_genus": 0,
+   "manifold3d_bodies": 1
+  }
+ ]
+}

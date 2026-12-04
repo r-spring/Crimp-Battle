@@ -1,0 +1,441 @@
+{
+ "provenance": {
+  "checks_json_source_hashes_match_files": {
+   "build.py": {
+    "recorded": "3d4f3db3c3fe5027",
+    "actual": "3d4f3db3c3fe5027",
+    "match": true
+   },
+   "cadlib.py": {
+    "recorded": "8d72ff36fa71256e",
+    "actual": "8d72ff36fa71256e",
+    "match": true
+   },
+   "threads.py": {
+    "recorded": "7829f041bb8e30d6",
+    "actual": "7829f041bb8e30d6",
+    "match": true
+   }
+  },
+  "run_log_summary_equals_checks_json_summary": true,
+  "viewer_manifest_hash_matches_model_json": true,
+  "viewer_parts": [
+   {
+    "name": "compact_frame_a",
+    "assembly_hash_matches": true,
+    "print_bytes_match": true
+   },
+   {
+    "name": "compact_frame_b",
+    "assembly_hash_matches": true,
+    "print_bytes_match": true
+   },
+   {
+    "name": "low_captured_sled",
+    "assembly_hash_matches": true,
+    "print_bytes_match": true
+   },
+   {
+    "name": "adjustable_crimp_a",
+    "assembly_hash_matches": true,
+    "print_bytes_match": true
+   },
+   {
+    "name": "adjustable_crimp_b",
+    "assembly_hash_matches": true,
+    "print_bytes_match": true
+   }
+  ],
+  "viewer_static_text_naming_old_range": [
+   "10 mm",
+   "60 mm reach",
+   "60 mm reach",
+   "Example: A at 90 mm reach pulls 54.8 mm; B at 60 mm reach pulls 24.8 mm. Unload and centre the sled before adjusting the real holds."
+  ],
+  "viewer_links_missing_files": [
+   "strength-review.html",
+   "thumb-brace.svg",
+   "reach-reference.svg",
+   "palm-slope.svg",
+   "printing.html"
+  ],
+  "stl_files_not_in_model_json": [
+   "assembly/centre_stitch_key_left.stl",
+   "assembly/centre_stitch_key_right.stl",
+   "assembly/frame_key_retainer_left.stl",
+   "assembly/frame_key_retainer_right.stl",
+   "print/centre_stitch_key_left.stl",
+   "print/centre_stitch_key_right.stl",
+   "print/frame_key_retainer_left.stl",
+   "print/frame_key_retainer_right.stl"
+  ],
+  "verify_exported_output_present": false
+ },
+ "parameters": {
+  "total": 123,
+  "drive_the_exported_solids": [
+   "backup_stop_clearance_mm",
+   "channel_lower_width_mm",
+   "channel_upper_width_mm",
+   "floor_thickness_mm",
+   "frame_length_mm",
+   "frame_main_width_mm",
+   "frame_overall_width_mm",
+   "guide_end_y_mm",
+   "guide_lip_bottom_z_mm",
+   "guide_top_z_mm",
+   "hold_base_length_mm",
+   "hold_positions_mm",
+   "hold_terminal_face_local_y_mm",
+   "hook_lip_drop_mm",
+   "hook_local_y0_mm",
+   "hook_local_y1_mm",
+   "hook_roof_z_mm",
+   "index_channel_roof_z_mm",
+   "index_notch_floor_z_mm",
+   "index_positions_mm",
+   "index_rib_top_z_mm",
+   "index_teeth_local_y_mm",
+   "index_tooth_fit_mm",
+   "index_tooth_half_x_mm",
+   "index_tooth_heights_mm",
+   "index_tooth_width_mm",
+   "palm_actual_max_z_mm",
+   "palm_front_top_z_mm",
+   "palm_front_y_mm",
+   "palm_horizontal_run_mm",
+   "palm_inner_crest_radius_mm",
+   "palm_nominal_slope_length_mm",
+   "palm_rear_top_z_mm",
+   "palm_rear_y_mm",
+   "palm_vertical_rise_mm",
+   "palm_virtual_apex_z_mm",
+   "palm_wrist_edge_radius_mm",
+   "seam_boss_half_y_mm",
+   "seam_boss_top_z_mm",
+   "seam_boss_x_mm",
+   "seam_fit_mm",
+   "seam_tooth_centres_x_mm",
+   "seam_tooth_head_half_mm",
+   "seam_tooth_neck_half_mm",
+   "seam_tooth_reach_mm",
+   "sled_deck_top_z_mm",
+   "sled_length_mm",
+   "stop_inner_y_mm",
+   "stop_top_z_mm",
+   "tail_recess_floor_z_mm",
+   "tail_recess_x_bands_mm",
+   "tail_recess_y_mm",
+   "travel_each_mm"
+  ],
+  "count_drive_the_solids": 53,
+  "never_read_anywhere": [
+   "centreline_depth_mm",
+   "centreline_raised_height_mm",
+   "centreline_width_mm",
+   "channel_length_mm",
+   "crimp_height_mm",
+   "crimp_to_palm_height_difference_mm",
+   "crimp_width_mm",
+   "dovetail_roof_thickness_mm",
+   "extra_travel_total_mm",
+   "fastener_free_grip",
+   "fastening",
+   "frame_max_height_mm",
+   "grip_boss_top_z_mm",
+   "grip_boss_width_mm",
+   "palm_measurement_assumption",
+   "palm_width_mm",
+   "previous_v11_max_travel_total_mm",
+   "primary_stop",
+   "provisional_print_bed_mm",
+   "reach_reference",
+   "reach_revision_status",
+   "requested_max_hand_reach_mm",
+   "sled_base_top_z_mm",
+   "sled_bottom_z_mm",
+   "sled_central_bridge_top_z_mm",
+   "sled_deck_width_mm",
+   "thumb_brace_height_mm",
+   "thumb_brace_plan_angle_deg",
+   "thumb_brace_root_xy_mm",
+   "thumb_brace_tip_xy_mm",
+   "thumb_brace_width_mm",
+   "thumb_contact_center_z_mm",
+   "thumb_contact_surface",
+   "thumb_extension_from_frame_side_mm",
+   "thumb_flange_front_y_mm",
+   "thumb_flange_inner_x_mm",
+   "thumb_flange_rear_y_mm",
+   "thumb_flange_support",
+   "thumb_pitch_deg",
+   "thumb_platform_top_z_mm",
+   "thumb_wall_back_y_mm",
+   "thumb_wall_front_y_mm",
+   "thumb_wall_thickness_mm",
+   "travel_semantics"
+  ],
+  "count_never_read": 44,
+  "read_only_by_checks_reports_or_sweeps": [
+   "crimp_depth_mm",
+   "crimp_top_z_mm",
+   "default_travel_total_mm",
+   "dovetail_centres_x_mm",
+   "dovetail_end_y_mm",
+   "dovetail_start_y_mm",
+   "dovetail_top_z_mm",
+   "hold_base_bottom_z_mm",
+   "hold_base_top_z_mm",
+   "hold_base_width_mm",
+   "hold_defaults",
+   "hold_pitch_mm",
+   "hold_tail_inner_y_mm",
+   "minimum_configured_travel_mm",
+   "original_travel_total_mm",
+   "palm_pitch_deg",
+   "palm_planar_tangent_length_mm",
+   "reach_mm",
+   "sled_base_width_mm",
+   "sled_body_width_mm",
+   "thumb_contact_face_y_mm",
+   "thumb_outer_x_mm",
+   "thumb_recess_depth_mm",
+   "thumb_wall_edge_radius_mm",
+   "thumb_wall_height_mm",
+   "travel_total_mm"
+  ],
+  "literals_in_geometry_functions": [
+   0.0,
+   0.35,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   3.0,
+   4.0,
+   4.8,
+   5.0,
+   5.4,
+   6.0,
+   7.0,
+   7.3,
+   8.0,
+   9.1,
+   9.4,
+   9.8,
+   10.0,
+   10.8,
+   11.0,
+   11.2,
+   12.0,
+   14.0,
+   15.0,
+   15.5,
+   18.0,
+   18.5,
+   18.7,
+   18.8,
+   19.0,
+   19.1,
+   20.0,
+   28.8,
+   29.0,
+   32.0,
+   39.0,
+   40.0,
+   40.7725,
+   45.0,
+   46.0,
+   48.0,
+   54.0,
+   55.0,
+   57.0,
+   60.0,
+   63.0,
+   66.0,
+   80.0,
+   81.545,
+   83.0,
+   86.0,
+   91.738,
+   103.0,
+   117.0,
+   123.0,
+   133.0
+  ]
+ },
+ "hook_and_teeth": {
+  "tooth_tip_z13.0": {
+   "x": [
+    -15.0,
+    15.0
+   ],
+   "y": [
+    34.0,
+    36.0
+   ],
+   "height_above_grip_bottom_mm": 1.8
+  },
+  "tooth_tip_z14.0": {
+   "x": [
+    -15.0,
+    15.0
+   ],
+   "y": [
+    24.0,
+    26.0
+   ],
+   "height_above_grip_bottom_mm": 2.8
+  },
+  "sled_notch_floor_y_edges_mm": [
+   18.75,
+   21.25,
+   23.75,
+   26.25,
+   28.75,
+   31.25,
+   33.75,
+   36.25,
+   38.75,
+   41.25,
+   43.75,
+   46.25
+  ],
+  "sled_notch_floor_z_mm": 13.0,
+  "seated_engagement_mm": {
+   "tooth_z13": 2.0,
+   "tooth_z14": 1.0
+  },
+  "loaded_pose_tail_lifted_to_hook_catch": [
+   {
+    "setting_mm": 50,
+    "tail_up_limit_deg": 1.55,
+    "engagement_tooth_z13_mm": 1.551,
+    "engagement_tooth_z14_mm": 0.281,
+    "projected_bearing_area_mm2": 55.0,
+    "share_of_reported_90mm2": 0.61
+   },
+   {
+    "setting_mm": 55,
+    "tail_up_limit_deg": 1.72,
+    "engagement_tooth_z13_mm": 1.631,
+    "engagement_tooth_z14_mm": 0.331,
+    "projected_bearing_area_mm2": 58.8,
+    "share_of_reported_90mm2": 0.65
+   },
+   {
+    "setting_mm": 60,
+    "tail_up_limit_deg": 1.94,
+    "engagement_tooth_z13_mm": 1.727,
+    "engagement_tooth_z14_mm": 0.389,
+    "projected_bearing_area_mm2": 63.5,
+    "share_of_reported_90mm2": 0.71
+   },
+   {
+    "setting_mm": 65,
+    "tail_up_limit_deg": 2.21,
+    "engagement_tooth_z13_mm": 1.854,
+    "engagement_tooth_z14_mm": 0.469,
+    "projected_bearing_area_mm2": 69.7,
+    "share_of_reported_90mm2": 0.77
+   }
+  ],
+  "reindex_slide_teeth_to_sled_min_gap_mm": {
+   "position_mm": 52.25,
+   "gap_mm": 0.062,
+   "samples": 61
+  }
+ },
+ "sweeps": {
+  "cartridge_volume_mm3": 26759.749,
+  "cartridge_outside_its_own_zero_span_sweep_mm3": 22.708,
+  "reindex_sweep_vs_true_tilted_pose": [
+   {
+    "position_mm": 50,
+    "true_pose_volume_mm3": 26759.75,
+    "true_pose_outside_swept_solid_mm3": 22.71,
+    "true_pose_lowest_z_mm": 10.6452
+   },
+   {
+    "position_mm": 57.5,
+    "true_pose_volume_mm3": 26759.75,
+    "true_pose_outside_swept_solid_mm3": 3061.0,
+    "true_pose_lowest_z_mm": 10.6452
+   },
+   {
+    "position_mm": 65,
+    "true_pose_volume_mm3": 26759.75,
+    "true_pose_outside_swept_solid_mm3": 6086.56,
+    "true_pose_lowest_z_mm": 10.6452
+   }
+  ],
+  "tooth_lowest_z_true_at_hmax_mm": 15.062,
+  "tooth_lowest_z_in_swept_solid_at_hmax_end_mm": 16.815
+ },
+ "thresholds": {
+  "rows": [
+   {
+    "check": "seam_teeth_block_horizontal_separation",
+    "at_mm": 0.1,
+    "measured_mm3": 0.0,
+    "threshold": "> 0.1 mm3 only if displacement > bite + 0.2, otherwise always True"
+   },
+   {
+    "check": "seam_teeth_block_horizontal_separation",
+    "at_mm": 1.0,
+    "measured_mm3": 134.85,
+    "threshold": "> 0.1 mm3 only if displacement > bite + 0.2, otherwise always True"
+   },
+   {
+    "check": "seam_teeth_block_horizontal_separation",
+    "at_mm": 2.0,
+    "measured_mm3": 258.03,
+    "threshold": "> 0.1 mm3 only if displacement > bite + 0.2, otherwise always True"
+   },
+   {
+    "check": "seam_interlock_projected_area",
+    "measured_mm2": 151.8,
+    "threshold": "> 150 mm2"
+   },
+   {
+    "check": "centred_sled_blocks_vertical_separation",
+    "measured_mm3": 8066.7,
+    "threshold": "> 1.0 mm3 at 2 mm lift"
+   },
+   {
+    "check": "teeth_index_cartridge_pull",
+    "measured_mm3": 22.5,
+    "threshold": "> 0.1 mm3 at 0.5 mm"
+   },
+   {
+    "check": "tail_hook_catches_cartridge_uplift",
+    "measured_mm": 1.2,
+    "needs_mm": 0.706,
+    "threshold": "catch between hook_lift_needed and 1.6 mm, scanned in 0.1 mm steps"
+   },
+   {
+    "check": "positive_stop_checks",
+    "measured_mm3": 93.04,
+    "threshold": "> 0.1 mm3 at 0.1 mm past the limit"
+   },
+   {
+    "check": "backup_stop_checks",
+    "measured_mm3": 39.28,
+    "threshold": "> 0.1 mm3 at 0.1 mm past the limit"
+   }
+  ],
+  "largest_overlap_recorded_by_any_interference_check_mm3": {
+   "collision_tests": 0.0,
+   "continuous_sweep_tests": 0.0,
+   "fastener_and_adjustment_paths": 0.0,
+   "fixed_part_intersections": 0.0
+  },
+  "counts": {
+   "collision_tests": 232,
+   "continuous_sweep_tests": 54,
+   "paths": 244,
+   "retention": 38,
+   "retention_rows_that_cannot_fail": 1
+  }
+ }
+}

@@ -1,0 +1,439 @@
+{
+ "palm_brace": {
+  "note": "flat posture: the palm line touches the crest arc, so the contact slope equals the palm pitch; heel on the slope: 45 degrees",
+  "postures_with_palm_within_1mm": 22,
+  "of": 48,
+  "palm_pitch_deg_min_median_max": [
+   17.0,
+   22.5,
+   26.5
+  ],
+  "friction_needed": {
+   "push 400 N, down 100 N": {
+    "crest_at_min_pitch": 1.66,
+    "crest_at_max_pitch": 1.17,
+    "slope_45deg": 0.6
+   },
+   "push 400 N, down 190 N": {
+    "crest_at_min_pitch": 1.09,
+    "crest_at_max_pitch": 0.78,
+    "slope_45deg": 0.36
+   },
+   "push 200 N, down 100 N": {
+    "crest_at_min_pitch": 1.05,
+    "crest_at_max_pitch": 0.75,
+    "slope_45deg": 0.33
+   },
+   "push 200 N, down 50 N": {
+    "crest_at_min_pitch": 1.66,
+    "crest_at_max_pitch": 1.17,
+    "slope_45deg": 0.6
+   }
+  },
+  "down_force_needed_for_400N_push": {
+   "mu 0.3": {
+    "crest_at_max_pitch_N": 426.0,
+    "slope_45deg_N": 215.0
+   },
+   "mu 0.5": {
+    "crest_at_max_pitch_N": 301.0,
+    "slope_45deg_N": 133.0
+   },
+   "mu 0.8": {
+    "crest_at_max_pitch_N": 185.0,
+    "slope_45deg_N": 44.0
+   }
+  }
+ },
+ "contact_pressure_estimates": {
+  "crest": {
+   "assumption": "line contact across the hand breadth; band width along the palm 4 mm (wrapped on the 2 mm arc) to 8 mm (soft tissue spread)",
+   "crest_radius_mm": 2.0,
+   "kPa": {
+    "p5m": {
+     "200 N on 4 mm band": 617.0,
+     "200 N on 8 mm band": 309.0,
+     "400 N on 4 mm band": 1235.0,
+     "400 N on 8 mm band": 617.0
+    },
+    "p50m": {
+     "200 N on 4 mm band": 568.0,
+     "200 N on 8 mm band": 284.0,
+     "400 N on 4 mm band": 1136.0,
+     "400 N on 8 mm band": 568.0
+    },
+    "p95m": {
+     "200 N on 4 mm band": 521.0,
+     "200 N on 8 mm band": 260.0,
+     "400 N on 4 mm band": 1042.0,
+     "400 N on 8 mm band": 521.0
+    }
+   }
+  },
+  "slope": {
+   "assumption": "heel on the slope: full planar slope length times 0.8 of the hand breadth",
+   "slope_length_mm": 24.343,
+   "kPa": {
+    "p5m": {
+     "200 N": 127.0,
+     "400 N": 254.0
+    },
+    "p50m": {
+     "200 N": 117.0,
+     "400 N": 233.0
+    },
+    "p95m": {
+     "200 N": 107.0,
+     "400 N": 214.0
+    }
+   }
+  },
+  "thumb_wall": {
+   "assumption": "pad bears on the flat only: flat height times thumb IP breadth",
+   "flat_height_mm": 11.0,
+   "area_cm2": {
+    "p5m": 2.42,
+    "p50m": 2.64,
+    "p95m": 2.86
+   },
+   "kPa_at_110N": {
+    "p5m": 455.0,
+    "p50m": 417.0,
+    "p95m": 385.0
+   },
+   "brief_minimum_area_cm2": 5.0
+  }
+ },
+ "grip_release_under_upward_pull": {
+  "model": "moments about the tail hook: the upward part of the finger force lifts the front, the pull couple (finger force above, tooth reaction below) and tooth friction hold it down; the front lifts when up/pull exceeds the ratio",
+  "hook_pivot_local_y_mm": -40.0,
+  "finger_face_local_y_mm": -7.0,
+  "upward_force_lever_mm": 33.0,
+  "tooth_bearing_height_z_mm": 14.167,
+  "tooth_friction_lever_mm": 16.667,
+  "solved_pad_centre_z_mm_min_max": [
+   24.78,
+   28.79
+  ],
+  "threshold": {
+   "middle of the flat face": {
+    "force_height_z_mm": 22.9,
+    "tooth friction 0.0": {
+     "up_over_pull_ratio": 0.265,
+     "pull_angle_above_level_deg": 14.8
+    },
+    "tooth friction 0.25": {
+     "up_over_pull_ratio": 0.391,
+     "pull_angle_above_level_deg": 21.4
+    }
+   },
+   "lowest solved pad centre": {
+    "force_height_z_mm": 24.78,
+    "tooth friction 0.0": {
+     "up_over_pull_ratio": 0.322,
+     "pull_angle_above_level_deg": 17.8
+    },
+    "tooth friction 0.25": {
+     "up_over_pull_ratio": 0.448,
+     "pull_angle_above_level_deg": 24.1
+    }
+   },
+   "top of the flat face": {
+    "force_height_z_mm": 26.8,
+    "tooth friction 0.0": {
+     "up_over_pull_ratio": 0.383,
+     "pull_angle_above_level_deg": 20.9
+    },
+    "tooth friction 0.25": {
+     "up_over_pull_ratio": 0.509,
+     "pull_angle_above_level_deg": 27.0
+    }
+   },
+   "crimp top": {
+    "force_height_z_mm": 28.8,
+    "tooth friction 0.0": {
+     "up_over_pull_ratio": 0.443,
+     "pull_angle_above_level_deg": 23.9
+    },
+    "tooth friction 0.25": {
+     "up_over_pull_ratio": 0.57,
+     "pull_angle_above_level_deg": 29.7
+    }
+   }
+  },
+  "lift_at_the_bar_to_clear_both_teeth_mm": 3.88,
+  "lift_at_the_front_edge_mm": 5.53,
+  "after_release_with_the_sled_centred": {
+   "50": {
+    "slide_to_the_palm_wall_mm": 54.787,
+    "tail_hook_fully_off_the_rails_after_mm": 50.0,
+    "loose_before_the_wall": true
+   },
+   "55": {
+    "slide_to_the_palm_wall_mm": 49.787,
+    "tail_hook_fully_off_the_rails_after_mm": 45.0,
+    "loose_before_the_wall": true
+   },
+   "60": {
+    "slide_to_the_palm_wall_mm": 44.787,
+    "tail_hook_fully_off_the_rails_after_mm": 40.0,
+    "loose_before_the_wall": true
+   },
+   "65": {
+    "slide_to_the_palm_wall_mm": 39.787,
+    "tail_hook_fully_off_the_rails_after_mm": 35.0,
+    "loose_before_the_wall": true
+   }
+  },
+  "bounding_pull_directions_deg": {
+   "note": "not measured: directions from the lowest solved pad centre to two possible anchors of the hand",
+   "toward_the_palm_crest_at_start": {
+    "50": 7.3,
+    "55": 7.8,
+    "60": 8.4,
+    "65": 9.2
+   },
+   "toward_the_palm_crest_at_the_stop": 29.4,
+   "toward_a_wrist_30_to_60_above_the_crest_and_120_behind_the_face": [
+    18.0,
+    29.9
+   ]
+  }
+ },
+ "lifting_an_end": {
+  "model": "vertical forces only, body lying flat on the table: an upward finger force at the crimp far face against the solid weight and any palm down-force on a crest. Player B is at +Y, so the high-Y end is the wrist end of B. The horizontal squeeze forces of two players squeezing equally cancel and are left out; one hand squeezing alone adds a couple of its push times the lever below.",
+  "corrected": "an earlier version counted the palm push as an outside force without the finger pull that opposes it, and looked at one pivot only",
+  "one_hand_squeeze_couple_lever_mm": [
+   5.01,
+   9.02
+  ],
+  "palm_down_force_acts_at_y_mm": 113.787,
+  "solid_weight_N": {
+   "half_b_with_sled_and_grips": 4.17,
+   "whole_device": 6.77
+  },
+  "centre_of_mass_y_mm": {
+   "compact_frame_a": -81.98,
+   "compact_frame_b": 84.45,
+   "low_captured_sled": 0.0,
+   "adjustable_crimp_a": -43.58,
+   "adjustable_crimp_b": 43.58,
+   "half_b_with_sled_and_grips_at_the_reach_90_stop": 72.7,
+   "whole_device": -0.0
+  },
+  "winner_half_b_alone_at_the_reach_90_stop": {
+   "note": "sled and both grips lie in half B (0.21 mm of sled left in half A); half B lies from Y 0 to 133; fingers on the bar at the stop",
+   "finger_face_y_mm": 97.787,
+   "palm_off": {
+    "carried_off_the_table_N": 4.17,
+    "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 3.1,
+    "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 7.14,
+    "first_to_happen_N": 3.1
+   },
+   "palm_pressing_50_N": {
+    "carried_off_the_table_N": 54.17,
+    "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 61.28,
+    "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 34.42,
+    "first_to_happen_N": 34.42
+   },
+   "palm_pressing_100_N": {
+    "carried_off_the_table_N": 104.17,
+    "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 119.46,
+    "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 61.71,
+    "first_to_happen_N": 61.71
+   }
+  },
+  "whole_device_sled_centred_player_b_pulls_up": {
+   "50": {
+    "finger_face_y_mm": 43.0,
+    "no_palm_on_it": {
+     "carried_off_the_table_N": 6.77,
+     "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 5.11,
+     "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 10.0,
+     "first_to_happen_N": 5.11
+    },
+    "only_player_b_palm_pressing_100_N": {
+     "carried_off_the_table_N": 106.77,
+     "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 145.33,
+     "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 31.35,
+     "first_to_happen_N": 31.35
+    },
+    "both_palms_pressing_100_N": {
+     "carried_off_the_table_N": 206.77,
+     "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 156.25,
+     "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 305.56,
+     "first_to_happen_N": 156.25
+    },
+    "both_palms_pressing_190_N": {
+     "carried_off_the_table_N": 386.77,
+     "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 292.27,
+     "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 571.56,
+     "first_to_happen_N": 292.27
+    }
+   },
+   "55": {
+    "finger_face_y_mm": 48.0,
+    "no_palm_on_it": {
+     "carried_off_the_table_N": 6.77,
+     "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 4.97,
+     "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 10.59,
+     "first_to_happen_N": 4.97
+    },
+    "only_player_b_palm_pressing_100_N": {
+     "carried_off_the_table_N": 106.77,
+     "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 141.32,
+     "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 33.19,
+     "first_to_happen_N": 33.19
+    },
+    "both_palms_pressing_100_N": {
+     "carried_off_the_table_N": 206.77,
+     "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 151.93,
+     "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 323.53,
+     "first_to_happen_N": 151.93
+    },
+    "both_palms_pressing_190_N": {
+     "carried_off_the_table_N": 386.77,
+     "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 284.2,
+     "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 605.18,
+     "first_to_happen_N": 284.2
+    }
+   },
+   "60": {
+    "finger_face_y_mm": 53.0,
+    "no_palm_on_it": {
+     "carried_off_the_table_N": 6.77,
+     "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 4.84,
+     "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 11.25,
+     "first_to_happen_N": 4.84
+    },
+    "only_player_b_palm_pressing_100_N": {
+     "carried_off_the_table_N": 106.77,
+     "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 137.52,
+     "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 35.27,
+     "first_to_happen_N": 35.27
+    },
+    "both_palms_pressing_100_N": {
+     "carried_off_the_table_N": 206.77,
+     "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 147.85,
+     "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 343.75,
+     "first_to_happen_N": 147.85
+    },
+    "both_palms_pressing_190_N": {
+     "carried_off_the_table_N": 386.77,
+     "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 276.56,
+     "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 643.0,
+     "first_to_happen_N": 276.56
+    }
+   },
+   "65": {
+    "finger_face_y_mm": 58.0,
+    "no_palm_on_it": {
+     "carried_off_the_table_N": 6.77,
+     "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 4.71,
+     "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 12.0,
+     "first_to_happen_N": 4.71
+    },
+    "only_player_b_palm_pressing_100_N": {
+     "carried_off_the_table_N": 106.77,
+     "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 133.92,
+     "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 37.62,
+     "first_to_happen_N": 37.62
+    },
+    "both_palms_pressing_100_N": {
+     "carried_off_the_table_N": 206.77,
+     "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 143.98,
+     "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 366.67,
+     "first_to_happen_N": 143.98
+    },
+    "both_palms_pressing_190_N": {
+     "carried_off_the_table_N": 386.77,
+     "high_Y_end_rises_pivot_on_the_low_Y_edge_N": 269.32,
+     "low_Y_end_rises_pivot_on_the_high_Y_edge_N": 685.87,
+     "first_to_happen_N": 269.32
+    }
+   }
+  }
+ },
+ "seam_when_the_sled_has_left": {
+  "vertical_play_of_the_sled_in_the_channel_mm": 0.9,
+  "cases": [
+   {
+    "case": "centred start",
+    "sled_left_in_the_losing_half_mm": 55.0,
+    "free_hinge_angle_deg": 0.9,
+    "blocking_volume_mm3": 8066.73
+   },
+   {
+    "case": "B wins at reach 90",
+    "sled_left_in_the_losing_half_mm": 0.2132,
+    "free_hinge_angle_deg": 76.7,
+    "blocking_volume_mm3": 29.75
+   },
+   {
+    "case": "B wins at reach 85",
+    "sled_left_in_the_losing_half_mm": 5.2132,
+    "free_hinge_angle_deg": 9.8,
+    "blocking_volume_mm3": 758.98
+   },
+   {
+    "case": "B wins at reach 80",
+    "sled_left_in_the_losing_half_mm": 10.2132,
+    "free_hinge_angle_deg": 5.0,
+    "blocking_volume_mm3": 1492.88
+   },
+   {
+    "case": "B wins at reach 75",
+    "sled_left_in_the_losing_half_mm": 15.2132,
+    "free_hinge_angle_deg": 3.4,
+    "blocking_volume_mm3": 2226.79
+   },
+   {
+    "case": "sled at the backup stop (the open position)",
+    "sled_left_in_the_losing_half_mm": 0.0,
+    "free_hinge_angle_deg": 90.0,
+    "blocking_volume_mm3": 0.0
+   }
+  ],
+  "seam_tooth_height_mm": 19.0
+ },
+ "sliding_on_the_table": {
+  "underside": "flat PETG, no feet, no pad, no recess (measure_geometry.py underside)",
+  "assumed_friction_coefficients": [
+   0.2,
+   0.3,
+   0.4
+  ],
+  "arm_pull_that_slides_it_N": {
+   "no palm pressing down, mu 0.2": 1.35,
+   "no palm pressing down, mu 0.3": 2.03,
+   "no palm pressing down, mu 0.4": 2.71,
+   "both palms pressing 100 N each, mu 0.2": 41.0,
+   "both palms pressing 100 N each, mu 0.4": 83.0,
+   "both palms pressing 190 N each, mu 0.2": 77.0,
+   "both palms pressing 190 N each, mu 0.4": 155.0
+  },
+  "brief": "DESIGN_BRIEF.md line 266: rubber feet alone slip at about 72 N; line 297 (F11): the frame is clamped to the table"
+ },
+ "hit_at_the_stop": {
+  "note": "energy the unopposed finger force puts into the sled and hand before the stop: force times remaining travel. Assumed forces.",
+  "moving_mass_solid_kg": 0.1685,
+  "energy_J": {
+   "50 N over 15 mm": 0.75,
+   "50 N over 30 mm": 1.5,
+   "50 N over 54.8 mm": 2.74,
+   "100 N over 15 mm": 1.5,
+   "100 N over 30 mm": 3.0,
+   "100 N over 54.8 mm": 5.48,
+   "200 N over 15 mm": 3.0,
+   "200 N over 30 mm": 6.0,
+   "200 N over 54.8 mm": 10.96
+  },
+  "sled_speed_if_all_of_it_went_into_the_sled_m_s": {
+   "50 N over 15 mm": 3.0,
+   "50 N over 30 mm": 4.2,
+   "100 N over 15 mm": 4.2,
+   "100 N over 30 mm": 6.0
+  },
+  "stop": "flat PETG on flat PETG, 879.5 mm2, no bumper; backup stop 0.5 mm behind"
+ }
+}
