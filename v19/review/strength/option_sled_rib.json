@@ -1,0 +1,32 @@
+[
+ {
+  "rib_top": 15.0,
+  "notch_floor": 13.0,
+  "area_mm2": 645.9,
+  "centroid": 9.33,
+  "I": 4473,
+  "top_fibre_z": 15.5,
+  "stress_top_MPa_force_z28p8": 28.4,
+  "stress_notch_floor_MPa": 17.52
+ },
+ {
+  "rib_top": 15.8,
+  "notch_floor": 14.0,
+  "area_mm2": 675.9,
+  "centroid": 9.52,
+  "I": 4974,
+  "top_fibre_z": 15.5,
+  "stress_top_MPa_force_z28p8": 24.68,
+  "stress_notch_floor_MPa": 18.87
+ },
+ {
+  "rib_top": 15.8,
+  "notch_floor": 13.0,
+  "area_mm2": 645.9,
+  "centroid": 9.33,
+  "I": 4473,
+  "top_fibre_z": 15.5,
+  "stress_top_MPa_force_z28p8": 28.4,
+  "stress_notch_floor_MPa": 17.52
+ }
+]
