@@ -30,7 +30,7 @@ committed on this branch. Nothing in the main folder outside git is changed.
 | 2 | 74f3f5 | v18 PETG Printability Review | running (Fable max, robertacspring) |
 | 3 | 705b93 | v18 Independent Review (Grok) | Done, integrated at e15d6a1: 11 findings (3 critical: floating grip teeth, flat 5.1 mm guide lips, seam bosses pinch the sled) |
 | 4 | bfcb4b | v18 PETG Strength Review | cancelled: launch refused, model id `claude-opus-5-5-high` not advertised |
-| 4 | 9c7a72 | v18 PETG Strength Review | running (Antigravity claude-opus-5-5, high) |
+| 4 | 9c7a72 | v18 PETG Strength Review | Done, integrated at 85f7dbe: 12 findings (3 critical, all in the grip lock: tooth roots bend across layers, lock lets go at about 270 to 525 N; sled notch lands; tail hook on layers 1 to 3) |
 
 ## In-session workflows (native subagents, not board cards)
 
