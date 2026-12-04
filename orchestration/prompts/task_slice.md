@@ -36,7 +36,8 @@ you find a defect, stop and report it with evidence; the root card will send it 
    which filament settings, brim, expected time, and how to assemble and take apart.
 
 **Working method.** The user asked for as much effort and as many subagents as possible. Steps 4 (as-printed
-fit) and 5 (separation sweep) do not depend on the slicer and can run as subagents beside your own slicing.
+fit) and 5 (separation sweep) do not depend on the slicer and can run as subagents beside your own slicing;
+give them model `opus` at max effort through the Agent tool's model parameter (the Fable allowance is short).
 Run subagents in the foreground with the Agent tool (several Agent calls in one message run in parallel). Do not
 use background agents or background workflows, and do not end your turn until your work is committed: this card
 runs headless, and background work dies when the turn ends. Commit after each numbered step.

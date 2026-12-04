@@ -56,6 +56,8 @@ Leave `v19/review/` as the reviewers wrote it, and do not create `v19/bambu/` (a
 **Working method.** The user asked for as much effort and as many subagents as possible. You may use subagents
 for work that does not edit `build.py` at the same time as you (for example drafting `FINDINGS_RESOLUTION.md`
 rows from the reviews, or the `model.json` and `DESIGN_DECISIONS.md` text); only one agent edits `build.py`.
+Give those drafting subagents model `opus` at max effort through the Agent tool's model parameter: the Fable
+allowance is short this week and the geometry work in `build.py` needs it most.
 Run subagents in the foreground with the Agent tool (several Agent calls in one message run in parallel). Do
 not use background agents or background workflows, and do not end your turn until your work is committed: this
 card runs headless, and background work dies when the turn ends. Commit after each numbered step so nothing is
