@@ -35,8 +35,10 @@ Nothing in this plan has been sliced or printed.
    The bare sled stops on the palm wall and parks 1.787 mm clear of the seam.
 3. **Grip lock:** v18's two thin square teeth become a rack of three buttress teeth across the rib and both
    rails, all three in mesh at every setting. Tooth and land are each thickest at their own root, which is what
-   the 5 mm pitch had prevented: 5.5 to 8.7 MPa at 1000 N on one tooth, against 67 to 100 in v18 (target 9).
-   Nothing on the grip or sled prints in mid-air or needs support.
+   the 5 mm pitch had prevented: 5.5 to 8.7 MPa at 1000 N on one tooth by the reviews' formula, against 67 to
+   100 in v18 (target 9). With friction on the tooth faces added, the target holds while the three teeth share
+   the pull, but not on one tooth alone (11.3 and 13.2 MPa): section 3. Nothing on the grip or sled prints in
+   mid-air or needs support.
 4. **Heights:** the grip deck, the crimp and the palm crest all rise 2.0 mm (crimp top Z 30.8, palm crest
    Z 35.8), which gives the grip body, the sled and the lock their sections. The 10 mm ledge and the 5 mm
    crimp-to-palm difference are kept.
@@ -75,8 +77,13 @@ design turned 0.55 mm of fit into 1.23 mm of seam slack.
 - **Guide lip (from the sled and grips design, K-13).** The lip's underside becomes a 45 degree face from the
   channel wall at Z 7.4 to the lip edge at Z 12.4965, over a bevelled sled flange. No support under the lip.
 
-**Printing.** Both halves flat, table face down, 0.2 mm layers, no supports, no slicer brim. Seam bosses solid
-(modifier box). With ears: A 242 x 148 x 35.8, B 242 x 134 x 35.8 (2 mm taller than the frame judge's 33.8,
+**Printing.** Both halves flat, table face down, 0.2 mm layers, no supports, no slicer brim. Fill (the lead's
+rule, added after the critic pass; the frame judge specified only the boss box): at least 4 perimeters and 5 top
+and bottom layers everywhere, and 100 percent infill inside three boxes on each half, in assembly coordinates:
+the seam zone (X 30 to 73.4 on each side, 30 mm each side of the seam, Z 0 to 19: bosses, hooks, sockets, the
+guide wall and lip beside them and the 15 mm of floor the stress rows count); the palm wall's stop band (X -45
+to 45, from the wall face 6 mm into the block, Z 5 to 22); and the thumb wing roots (X 45 to 75, 60 to 90 mm
+from the seam, Z 0 to 18). With ears: A 242 x 148 x 35.8, B 242 x 134 x 35.8 (2 mm taller than the frame judge's 33.8,
 because the palm crest rises with the crimp: R11): 7.0 mm to the bed edges in X, clear of the front left zone.
 
 **Strength.** On a table the seam is in compression: pads 3.2 MPa at 1000 N. At 1000 N of seam tension the worst
@@ -142,10 +149,23 @@ bridge 30.8 mm (v18: 31.0). Every flat height is on the 0.2 mm layer grid (K-31)
 | grip rocked as far as the hook allows | 7.6 | 8.7 |
 | rocked, with friction 0.25 on the tooth faces (the judge's added term) | 11.3 | 13.2 |
 | rocked, friction 0.25, three teeth sharing with the worst at twice its even share | 7.6 | 8.8 |
+| outer bound: the whole 1000 N as a line on the far edge of the overlap (not reached while the faces touch over their height) | 10.3 | 12.3 |
 
 So the target is met by the formula the reviews and skeptics used. With friction added it is met while the teeth
-share, and on one tooth alone up to 790 N (tooth) and 680 N (land). That miss is stated, not relabelled; the
-pull test (test 14) is what settles it.
+share, and on one tooth alone only up to 790 N (tooth) and 680 N (land); in the outer bound up to 870 N and
+730 N. Those misses are stated, not relabelled; the pull tests (7a and 14) are what settle them.
+
+**Other sections over their target, each in one stated case.**
+
+- Hook lip root at the win stop, setting 75, the other hand off, no friction on the stop face: 18.1 MPa in-plane
+  (target 17; met there up to 940 N). In play: 11.6 to 14.9.
+- Rail neck at the win stop: 7.2 MPa across layers, or 10.3 if only 7 mm of neck works (target 9).
+
+**The 2000 N proof load.** The targets of 17 and 9 MPa at 1000 N are the proof requirement (34 and 18 MPa at
+2000 N) halved, so every section that meets its target at 1000 N also meets the proof, and every stated miss is
+a miss of the proof as well. Doubled (calculated): the lock on one tooth alone with friction 22.6 and 26.4 MPa
+against 18; the hook lip at the stop 36.2 against 34; the frame held in the air with the palm load on the crest
+38.2 and 43.2 against 34. No print test in section 11 goes above 1000 N.
 
 **What the lock gives up.** Sloped backs hold one way only. Pulled toward the palm wall a grip is locked. Pushed
 toward the centre it clicks over the notches, 5 mm a click, as far as setting 90. This is a changed approved
@@ -154,10 +174,21 @@ feature (section 9) and the owner's decision 4 (section 10).
 **Clusters.** Resolved: K-10 to K-19, K-22 to K-32. Partly: K-21 (major), K-20, K-33, K-34 (minor).
 
 - **K-21, a pull angled upward.** The angle at which the nose starts to lift is not raised: 11 to 14 degrees
-  above level with no friction, 18 to 21 with friction (calculated; v18 reads the same by this formula). What
-  changes is the result: a grip that lifts out slides until its nose is on the palm wall, with the bar still
-  25 mm from the wall. Raising the angle needs hooked tooth faces, which add about 8 MPa at the roots and undo
-  the K-11 and K-12 fix: decision 5.
+  above level with no friction, 18 to 21 with friction (calculated; v18 reads the same by this formula). The
+  verification found that a braced squeeze does not reach it; an arm pull with the hand off the palm block can.
+  What changes is the result, and it depends on where the sled is:
+  - Sled within 20.2 mm of the centre: the grip slides until its nose is on the palm wall, with the bar still
+    25 mm from the wall and 20 mm of tail on the rails.
+  - Sled more than 20.2 mm toward the other player (possible only while the other grip is at 90 or 85, whose
+    stops are at 29.787 and 24.787 mm): the tail leaves the rib and rails before the nose reaches the wall, and
+    **the grip comes off in the hand** under load (the judge's calculation: slide to the wall 79.787 - hold + d,
+    slide off the rails 100 - hold). Once a grip lets go the sled runs toward the other player, so it can pass
+    20.2 mm during the release itself (the critic's reasoning; not calculated).
+  - In both cases the other player's nose still stops the sled with his bar 25 mm from his wall: the crush that
+    made this outcome critical in v18 does not happen.
+  Raising the angle needs hooked tooth faces, which add about 8 MPa at the roots and undo the K-11 and K-12 fix:
+  decision 5. No geometry was found that keeps a lifted grip on the rails without also blocking the way grips
+  are fitted and removed, which is the same motion.
 
 ## 4. Hands and table (K-35 to K-48)
 
@@ -211,7 +242,8 @@ Full text: `panel/docs_checks_design.md`. In short:
 - The grip lock is tested at every setting with the sled at the centre and at both win stops; frame paths are
   swept with the grips on; a forbidden shortcut must be shown blocked (K-52, K-49).
 - The tail hook is measured (K-54); straight slides are sampled with a distance bound (K-55).
-- One parameter table; a scan fails the build on a new typed number in a geometry function (K-56).
+- One parameter table; a scan fails the build on a new typed number in a geometry function, measured against a
+  baseline recorded at the first v19 build (K-56, R19).
 - The build writes into emptied folders and asserts the file list (K-57); dead code and stale names go (K-58);
   meshes are cleaned before export (K-59); the independent verifier is the last build step (K-60).
 - The assembly and opening instructions are written from section 8.3 of this file (K-49).
@@ -350,6 +382,7 @@ Each line is a place where two designs disagreed or overlapped, and what the bui
 | R16 | Hook at the win stop. Hands and table: "the tail hook sees nothing new at the stop". | It is a load case of its own: the stop couple is 11.1 to 13.6 times the pull (N mm per N) against 8.7 to 11.2 in play. Lip root up to 18.1 MPa at setting 75 with the other hand off and no friction on the stop face (target 17, met there up to 940 N). | The stop face's middle is at Z 14.7 and the teeth at Z 17.1 on the raised grip. Test 15 looks at the lips. |
 | R17 | Fifth-seat scan range. Hands and table: no flat seat between hold 65.25 and 86. | The check scans hold 65.5 to 80. | With the sled centred the nose is on the wall at hold 79.787. Past about hold 83 the grip can lie flat and unlocked, but only on the fitting path with the sled pushed to the other end. |
 | R18 | Guide wall under the new lip. | Built as designed. | A 45 degree lip turns sled uplift into an outward push: 259 N per wall over 110 mm, with both players pulling 15 degrees above level at 1000 N (the sled and grips judge's figure). The lead checked the wall by hand: it is 10.63 mm thick (X 46.369 to 57), and 259 N acting 5 mm above its root gives 259 x 5 / (110 x 10.63^2 / 6) = 0.6 MPa across layers, against a target of 9. |
+| R19 | The number scan (K-56) against the area functions. Section 5 fails the build on a typed number in a geometry function; the three area files' functions are full of them (corner radii, ear positions, `box(-40.7725, 40.7725, -4, 4, 10.8, 18.8)`, tick positions). | The builder pastes the area functions as written. Any number in them that already exists in `P`, or is derived from one, is read from `P` (the builder does this while merging). Every other typed number goes on a baseline list recorded at the first v19 build, and the scan fails the build only on a typed number that is not on that list. | Naming about a hundred detail numbers before the first build is work with no check behind it, and renaming is where merge errors come from. The baseline keeps the scan's purpose: no new second source of truth after v19. |
 
 ## 8. Cross-area interfaces
 
@@ -370,7 +403,7 @@ Each line is a place where two designs disagreed or overlapped, and what the bui
 | Palm wall at the stop | rigid and flat for X -16 to 16 up to Z 17.6 (rib end) and Z 5.4 to 11.2 over the full width (sled end); strips at X 16 to 30 each side, Z 12.2 to 17.2 | hands_table | sled_grips (rails end at 54.0) |
 | Reach settings | 90 / 85 / 80 / 75 at hold centres 50 / 55 / 60 / 65; the grip seats flat at these four only (nowhere from 65.5 to 80); ticks at Y 43 / 48 / 53 / 58 | sled_grips (rack), hands_table (marks) | docs_checks |
 | Sled rib, rails and centre mark | rib end 55.0, flush with the sled end; rails end 54.0; centre mark X -40.27 to 40.27, 1.2 wide, Z 18.8 to 19.2; centre bridge top Z 18.8, level with the start pointers | hands_table, sled_grips | frame_seam |
-| Slicer | 0.2 mm layers everywhere; frames: no slicer brim, bosses solid, 0.08 mm variable layers only over Z 33.4 to 35.8; sled and grips: solid, supports off, bridges slow with full fan, first-layer compensation at most 0.1 mm | all areas | the print notes |
+| Slicer | 0.2 mm layers everywhere; frames: no slicer brim, 4 perimeters, 5 top and bottom layers, three solid boxes per half (section 2), 0.08 mm variable layers only over Z 33.4 to 35.8; sled and grips: solid, supports off, bridges slow with full fan, first-layer compensation at most 0.1 mm | all areas | the print notes |
 
 ### 8.2 Checks and text that follow from the interfaces
 
@@ -414,7 +447,8 @@ each half and two strips into the recesses in each palm wall.
 **Change a setting** (either grip, any time).
 
 1. Hands off both bars.
-2. Lift the nose 5 to 8 mm, gently, until the hook stops it. Do not lever past the stop.
+2. Lift the nose 5 to 8 mm, gently, until the hook stops it. Do not lever past the stop: the nose is a 15 to 1
+   lever on the four hook lips, and about 30 N at the nose end already loads them to their target (calculated).
 3. Slide the grip until the bar's finger face is at the setting tick on the guide wall (one pit = 90, four
    pits = 75; true with the sled centred).
 4. Lower the nose. Push the bar toward the palm wall until it stops (up to 0.75 mm).
@@ -431,12 +465,18 @@ nose 5 to 8 mm and slide the grip toward its own palm wall until the tail has le
 1. Remove the grip at the end where the sled will park. The other grip may stay on.
 2. Push the sled fully to that end. It stops on the palm wall, 1.787 mm clear of the seam. That half is now
    "the half that holds the sled".
-3. Pick the frame up, that end slightly low. At each side of the seam put the fingertips under the seam boss of
-   the half that holds the sled and the thumb on top of the other half's boss. Squeeze both hands: each side
-   unclicks at 11 to 13 N (calculated).
-4. Lift the half that holds the sled straight up 19 mm, with the sled and the kept grip in it. Lift this half
-   and not the empty one.
-5. Slide the sled out.
+3. Slide the frame until the half that holds the sled hangs over the table edge as far as the seam. The empty
+   half stays flat on the table and carries the frame.
+4. At each side of the seam put the fingertips under the seam boss of the half that holds the sled and the thumb
+   on top of the empty half's boss (if the empty half is B, press behind the socket, 15 to 28 mm from the seam;
+   if it is A, anywhere on its boss top). Squeeze both hands: each side unclicks at 11 to 13 N (calculated).
+5. Lift the half that holds the sled straight up 19 mm, level, with the sled and the kept grip in it. If that
+   half is B, its ridges rub along the hooks for about 14 mm (about 4 N). Lift this half and not the empty one:
+   the kept grip reaches 25 to 40 mm over the empty half and rises with the sled.
+6. Slide the sled out.
+
+(The frame judge's version had the whole frame held in the air, which leaves the empty half held by nothing once
+the ridges unclick. The table-edge version above is the lead's; it has not been tried by hand: test 10.)
 
 **What holds the halves together:** in play, the two pads in compression and both palms; carried or with a grip
 off, the two snap ridges (22 to 26 N to release against 4.2 N hanging); at a win stop, the ridges and at least
@@ -444,8 +484,10 @@ off, the two snap ridges (22 to 26 N to release against 4.2 N hanging); at a win
 
 **Rules for the instructions:** nothing goes into the channel between a grip and its palm wall (K-35 residual);
 brace the palm in the arched posture (K-37); play on a table that does not slide, or on a mat (K-39); keep the
-device out of a hot car and off a sunny sill, since PETG softens at 68 to 71 C (K-33); do not pull at more than
-a slight upward angle (K-21).
+device out of a hot car and off a sunny sill, since PETG softens at 68 to 71 C (K-33); keep the forearm on the
+table and the palm on its block, and never pull upward with the hand off the block, because a grip can then lift
+out and come off in the hand (K-21); a white line at a notch floor, a tooth root or a hook lip means that part
+is finished: the sled and the grips are replaceable parts, reprint them (K-20).
 
 ## 9. Changed approved features
 
@@ -459,7 +501,7 @@ the default and the feature changes only as far as the fix needs.
 | Fitting a grip | a grip dropped in at any time | a grip goes on or off only while the other grip is at 90 or 85, or off | the 25 mm stop nose makes the grip 77 mm long | K-35 |
 | Palm shape | crest radius 2 at Y 113.787; wrist edge radius 2; planar slope 24.34 mm | crest radius 4 at Y 115.787; wrist edge radius 6; planar slope 17.86 mm. 45 degrees and the 30 mm nominal slope kept; the crest stays 5 mm above the crimp (now Z 35.8, row 1) | The arched brace meets the crest at 38 degrees and the wrist edge at 54. Radius 4 widens the crest band to about 8 mm at 2 mm of palm indentation, against 2 to 3 mm. Keeping the crest height is what moves the slope out 2.0 mm | K-37, K-42 |
 | Crimp width | 78 mm, square ends | 88 mm, plan corners radius 3, top end edges radius 2, 45 degree end undersides | Four fingers of a large hand; round ends for the little finger | K-40 |
-| Thumb faces (place kept, Y 133) | flat X 56.5 to 115.5, Z 1.5 to 12.5; edges radius 1.5; rounded bottom edge | flat X 51 to 114, Z 0 to 11; edges radius 3; square bottom edge | The rounded bottom printed its second layer over air and left the thumb tips with 80 percent of their bed contact; rounder top edges are the cheap fix the verification allows. The place does not move | K-09, K-05, K-36, K-44 |
+| Thumb faces (place kept, Y 133) | flat X 58 to 115.5, Z 1.5 to 12.5; edges radius 1.5; rounded bottom edge | flat X 58 to 114 on the wing, Z 0 to 11 (the palm block's rear face is in the same plane from X 45, so the hands and table design measured 51 to 114); edges radius 3; square bottom edge. Because the crimp and palm rise 2.0 mm (row 1) while the face's flat top drops from Z 12.5 to 11.0, the face sits 3.5 mm lower relative to the hand than in v18 | The rounded bottom printed its second layer over air and left the thumb tips with 80 percent of their bed contact; rounder top edges are the cheap fix the verification allows. The place does not move. One review already called the face low: test 16 (thumb landing) decides whether it must be raised | K-09, K-05, K-36, K-44 |
 | Win stroke (approved behaviour) | per player 54.787 / 49.787 / 44.787 / 39.787 mm | 29.787 / 24.787 / 19.787 / 14.787 mm | The stop nose (section 10, decision 1) | K-35 |
 | Thumb wing height near the root | 14 mm | 18 mm from X 55 to 73, in front of the wall; the thumb face stays 14 mm | Wing root under a hard lean | K-48 |
 
@@ -478,6 +520,11 @@ both.
   players on the same setting share 59.6 / 49.6 / 39.6 / 29.6 mm of stroke (v18: 109.6 / 99.6 / 89.6 / 79.6).
   That is under the 40 mm the owner once rejected as too short, at the 80 and 75 settings. Grips go on and off
   only with the other grip at 90 or 85.
+  - At reach 75 one player's win travel is 14.787 mm. That is 0.21 mm under the 15 mm the project brief gives
+    as the least travel for the loser's fingers to let go, and first contact with the soft strips comes at
+    about 14.3 mm.
+  - 25 mm clears a finger and most thumbs. The largest thumbs (26 mm joint breadth) need
+    `stop_nose_length_mm = 26`: 1 mm less win travel per player at every setting (reach 75: 13.787 mm).
 - Otherwise: v18's stroke, and the confirmed critical pinch of a thumb or dropped little finger. A shorter nose
   is one parameter (`stop_nose_length_mm`), but under 25 mm it no longer clears a finger.
 
@@ -500,18 +547,30 @@ palm wall (K-45) are bought, not printed.
 **4. One-way lock or two-way lock (K-11, K-12).**
 
 - **Default: the one-way buttress rack.** It is the only lock found that meets the strength target inside the
-  5 mm pitch (5.5 to 8.7 MPa on one tooth at 1000 N; target 9). The price: a grip is not held against a push
+  5 mm pitch by the panel's formula (5.5 to 8.7 MPa on one tooth at 1000 N; target 9). With friction 0.25 on
+  the tooth faces it meets the target only while the three teeth share the pull (7.6 / 8.8 MPa); one tooth
+  alone then reads 11.3 / 13.2 MPa, met up to 790 / 680 N. The price: a grip is not held against a push
   toward the centre. A nudge can lengthen a reach by a click, and at the end of a hard round a grip nobody is
   holding can click inward when the sled stops. Neither can pass setting 90. The rule that goes with it: check
   both ticks before each round.
 - Otherwise: a two-way square rack (the robust-prototype design's). A seated grip stays put both ways, but one
-  tooth alone at 1000 N reads 13.6 MPa: the target is then met only up to about 660 N on one tooth.
+  tooth alone at 1000 N reads 13.6 MPa: the target is then met only up to about 660 N on one tooth. Friction
+  adds more to these thinner roots (about 7 to 8 MPa, against 4 to 4.5 on the buttress roots).
 
 **5. Vertical or hooked tooth faces, for a pull angled upward (K-21).**
 
-- **Default: vertical faces.** K-11 and K-12 are met. A pull more than 11 to 14 degrees above level (18 to 21
-  with friction) can lift a grip out; it then slides until its nose is on the palm wall, with the bar still
-  25 mm from the wall. The pull test measures the real angle.
+- **Default: vertical faces.** K-11 and K-12 are met as decision 4 states. A pull more than 11 to 14 degrees
+  above level (18 to 21 with friction) can start to lift a grip out. Only an arm pull with the hand off the
+  palm block reaches that angle (verified); a braced squeeze does not. What happens next depends on the sled:
+  - sled within 20.2 mm of the centre: the grip slides until its nose is on the palm wall, with the bar still
+    25 mm from the wall and 20 mm of tail on the rails;
+  - sled more than 20.2 mm toward the other player (possible only with the other grip at 90 or 85, whose win
+    travel is 29.787 / 24.787 mm): the tail leaves the rib and rails first and **the grip comes off in the
+    hand**. The sled can pass 20.2 mm during the release itself, since the other player's pull is then
+    unopposed (reasoning, not calculated). Nothing is crushed: the other player's nose still stops the sled.
+  No geometry was found that holds a lifted grip on the rails without also blocking fitting and removal, which
+  are the same motion. The guard is the rule (forearm on the table, palm on the block). Test 14 measures the
+  real angle and where the grip ends up.
 - Otherwise: about 10 degrees of hook on the tooth faces. The angle rises by about 5 to 6 degrees, but the teeth
   then also hold the grip down, which adds about 8 MPa at the roots: one tooth alone reads 13.5 and 14.3 MPa,
   and a setting is harder to change.
@@ -540,12 +599,23 @@ section 8, SG = `sled_grips_judge.md` section 8, HT = `hands_table_design.md` se
    each slot, no hanging loops. At each setting the base lies flat and the grip has 0.15 to 0.75 mm of play.
    Measure the tooth tips from the grip's bed face (5.4 mm in CAD): what is missing is bridge sag.
 5. **Changing a setting** (SG 2; K-22). Nose up 5 to 8 mm, slide through all four settings both ways, drop in
-   flat each time. Tail lift 0.4 to 0.9 mm before the lips catch.
+   flat each time. Tail lift 0.4 to 0.9 mm before the lips catch. Then, once, at one setting: lift the nose end
+   against the hook stop through a scale to 30 N and look at the four lips for whitening. The nose is a 15 to 1
+   lever on the lips; about 26 to 36 N puts their roots at the 17 MPa target and 52 to 72 N at their strength
+   (the critic's calculation from the judge's lip row). If 30 N marks them, stop and report before any
+   frame print: the lips then need more root.
 6. **The one-way lock** (SG 3; decision 4). It holds against a hand pull at each setting and clicks toward the
    centre. Slide the sled fast and stop it dead ten times each way with the grip loose: count the clicks the
    grip makes on its own. This is the evidence for decision 4.
 7. **No fifth seat** (SG 4, HT 6; K-27, K-41). The grip lies flat nowhere past setting 75 while its tail is on
    the rails.
+
+7a. **Lock pull without a frame** (added after the critic pass; K-11, K-12, K-17, K-18). Print the second grip.
+   Sled and both grips alone, flat on a table: one bar anchored, the other pulled level through a scale at 250,
+   500, 750 and 1000 N, ten seconds each, with both grips at 90 and then both at 75. After each step look at the
+   tooth roots, the land roots and the notch sections. Pass: no crack, no white line, each grip still drops in
+   flat. If a root breaks below 1000 N: stop, report the pull and which root, and print no frame half until the
+   owner has seen the note at the end of section 10. This is the lock's first real load, and it needs no frame.
 
 **Full frame halves.**
 
@@ -571,8 +641,11 @@ section 8, SG = `sled_grips_judge.md` section 8, HT = `hands_table_design.md` se
 14. **Pull test** (SG 7; K-11, K-12, K-14, K-17, K-18, K-21). Frame closed on a table, one bar anchored, the
     other pulled level through a scale: 250, 500, 750, 1000 N, ten seconds each, at setting 90 and at 75. After
     each step look at the tooth roots and land roots. Pass: no crack, no white line, the grip still drops in
-    flat. Then pull 15 to 20 degrees above level up to 500 N and note the angle at which the nose lifts (decision
-    5). If a root breaks below 1000 N: stop and report the pull and which root.
+    flat. (Test 7a has already loaded the lock alone; this repeats it in the frame.) Then pull 15 to 20 degrees
+    above level up to 500 N and note the angle at which the nose lifts (decision 5). Then the off-centre case:
+    anchored grip at 90, sled held 25 mm toward it, the other grip pulled 15 to 20 degrees above level, building
+    up to 500 N. Note where that grip ends up: nose on the wall, or off the rails. Keep hands and face out of
+    its line. If a root breaks below 1000 N: stop and report the pull and which root.
 15. **Twenty hard wins** (SG 8, HT 4; K-35, K-45, R16). One player lets go at full pull. After every five: both
     grips still on their settings, stop face, strips and the four hook lips unmarked. Repeat with the strips
     peeled off if decision 3 is open.
@@ -587,7 +660,8 @@ section 8, SG = `sled_grips_judge.md` section 8, HT = `hands_table_design.md` se
 ## 12. Every cluster: where the plan handles it
 
 "Yes" = the fix is in the design. "Partly" = the fix is in, but a print or hand test must confirm it, or a
-stated part is left. No confirmed critical or major cluster is left without a fix.
+stated part is left. No confirmed critical cluster is left without a fix. One confirmed major cluster, K-21, is
+left open in one case (its row).
 
 | cluster | severity | what it is | handled | where and how |
 |---|---|---|---|---|
@@ -601,7 +675,7 @@ stated part is left. No confirmed critical or major cluster is left without a fi
 | K-08 | minor | seam shear and hinge when carried | partly | section 2: shear held to 0.45 mm; droop about 1.0 degree (v18 0.70), accepted for the print window; test 11 |
 | K-09 | minor | rounded thumb wall bottoms overhang | yes | R2: square at the bed |
 | K-10 | critical | grip teeth start in mid-air | yes | section 3: each tooth is a bridge between two legs |
-| K-11 | critical | tooth roots 67 to 100 MPa across layers | yes, by the panel's formula | section 3: buttress teeth, 5.5 to 7.6 MPa on one tooth. With friction added, 11.3 on one tooth alone and 7.6 shared: stated in section 3, settled by test 14, decision 4 |
+| K-11 | critical | tooth roots 67 to 100 MPa across layers | yes, by the panel's formula | section 3: buttress teeth, 5.5 to 7.6 MPa on one tooth. With friction added, 11.3 on one tooth alone and 7.6 shared: stated in section 3, settled by tests 7a and 14, decision 4 |
 | K-12 | critical | notch lands crack at 310 to 600 N | yes, by the panel's formula | section 3: buttress lands, 6.3 to 8.7 MPa. With friction added, 13.2 alone and 8.8 shared: as K-11 |
 | K-13 | major | flat 5.1 mm guide lip overhang | yes | section 3, R12: 45 degree lip over a bevelled flange, no support |
 | K-14 | major | tail hook is four first-layer wedges | yes | section 3: four lips on the inner legs, root 2.5 mm high, 11.6 to 14.9 MPa in play. One case over: 18.1 MPa at the win stop at setting 75 (R16), met up to 940 N |
@@ -611,7 +685,7 @@ stated part is left. No confirmed critical or major cluster is left without a fi
 | K-18 | major | sled notch section 21.5 to 28.4 MPa | yes | section 3, R11: taller heads, 14.6 to 16.7 MPa |
 | K-19 | major (four of nine corners) | sharp corners at stressed sections | yes | section 3: 45 degree fills at the four loaded corners; seam corners have plan radii (section 2); wing root raised (section 4) |
 | K-20 | minor | fatigue estimate | partly | no requirement beyond the 17 / 9 targets (verified); lock roots 5.1 to 5.8 MPa shared; body and sled run at 13 to 16.7 MPa at a full 1000 N |
-| K-21 | major | an upward-angled pull lifts the grip | partly | section 3: the angle is not raised; the stop nose bounds the result (bar stays 25 mm from the wall); decision 5; test 14 measures the angle; a rule in the instructions |
+| K-21 | major | an upward-angled pull lifts the grip | partly, and left open in one case | section 3: the angle is not raised. With the sled within 20.2 mm of the centre the stop nose bounds the result (bar stays 25 mm from the wall). With the sled further toward the other player (other grip at 90 or 85) the grip comes off in the hand. Only an arm pull with the hand off the palm block reaches the angle. Guarded by a rule (forearm on the table, palm on the block), not by geometry; decision 5; test 14 measures the angle and the off-centre case |
 | K-22 | major | no tilt angle clears rib and rails as printed | yes | section 3: tilt window 3.1 to 7.0 degrees in CAD, at least 0.6 degrees wide in the worst print case; test 5 |
 | K-23 | major | tooth-in-notch clearance closes as printed | yes | section 3: 0.75 mm of play in CAD; if it closes the teeth ride high and do not jam; test 4 gives the adjustment |
 | K-24 | major | grip grooves need 0.40 mm per side | yes | section 3: 0.40 mm per side on rail and rib heads |
@@ -639,9 +713,9 @@ stated part is left. No confirmed critical or major cluster is left without a fi
 | K-46 | minor | square seam edges | yes | section 2 (seam outline chamfers), section 4 (boss ramps), R3 |
 | K-47 | minor | V notch above the stop contact | yes | section 4: the bar no longer reaches the wall |
 | K-48 | minor | thumb wing root under a hard lean | yes | section 4: root 18 mm tall; 17 to 24 MPa at the 300 N misuse load only |
-| K-49 | major | assembly and opening instructions cannot be followed | yes | section 8.3 is the one sequence; section 5: each step backed by a path check |
+| K-49 | major | assembly and opening instructions cannot be followed | yes | section 8.3 is the one sequence (the take-apart steps were rewritten after the critic pass: the empty half stays on the table); section 5: each step backed by a path check; test 10 tries it by hand |
 | K-50 | major | interference rows cannot see a clearance | yes | section 5: minimum-distance rows per interface |
-| K-51 | major | checks that cannot fail | yes | section 5: no typed results; named minimums; each row family shown able to fail |
+| K-51 | major | checks that cannot fail | yes | section 5: no typed results; every value measured from the written STLs against a named minimum set close to the expected value. No planted faults: the owner's rule forbids them |
 | K-52 | major | checks pass for the wrong reasons | yes | section 5: lock tested at each win stop; paths with grips on; seam by bisection |
 | K-53 | minor | stale user-facing text | yes | section 5: all text generated from parameters and measurements |
 | K-54 | minor | tail hook engagement is arithmetic | yes | section 5: hook measured from the meshes |
@@ -649,14 +723,15 @@ stated part is left. No confirmed critical or major cluster is left without a fi
 | K-56 | minor | two sources of truth in build.py | yes | section 5: one parameter table; a scan as a build step |
 | K-57 | minor | stale STLs in the print folders | yes | section 5: the build writes into emptied folders |
 | K-58 | minor | check names for parts that are gone | yes | section 5: renamed; dead code deleted |
-| K-59 | minor | needle triangles in the meshes | yes | section 5: cut order changed; vertex merge before export |
+| K-59 | minor | needle triangles in the meshes | yes | section 5: the tail recesses that made them are gone (K-28); vertex merge before export |
 | K-60 | minor | independent verifier not part of the build | yes | section 5: it is the last build step |
 
 Counts: 60 clusters. Handled 50; partly 10 (K-05, K-08, K-20, K-21, K-33, K-34, K-36, K-37, K-39, K-43). K-03
 drops to partly only if the snap arms are ruled out. Of the partly handled, four are major: K-05, K-21, K-37 and
-K-39. Each has its fix built in and a named print or hand test; K-21 also has decision 5. All six critical
-clusters are handled; three of them carry a stated limit (K-11 and K-12 with friction on one tooth alone; K-35
-below the deck).
+K-39. K-05, K-37 and K-39 each have their fix built in and a named print or hand test. **K-21 is the one
+confirmed major cluster without a geometric fix**: its harm is bounded in one case and guarded only by a rule
+in the other (decision 5, section 14). All six critical clusters are handled; three of them carry a stated
+limit (K-11 and K-12 with friction on one tooth alone; K-35 below the deck).
 
 ## 13. Not checked
 
@@ -670,7 +745,7 @@ below the deck).
 - Stresses are hand formulas on sections measured from the meshes: no finite element run, no stress
   concentration factors.
 - In the lock: friction on the tooth faces (0.25 assumed), how three teeth share the pull, and the sag of the
-  bridged tooth tips and backs. The pull test (test 14) is the only real check.
+  bridged tooth tips and backs. The pull tests (7a and 14) are the only real check.
 - The one-way lock under the jolt at the stop: one figure only (the sled must push with about 0.52 of the
   winner's pull to jump his grip). Test 6 and test 15 are the check.
 - The crest-load figures in section 2 (19.1 and 21.6 MPa) are the lead's scaling of the frame judge's rows to
@@ -678,3 +753,53 @@ below the deck).
 - Warp, shrink, creep, wear and impact at the stop are not modelled.
 - Hand comfort, thumb reach, table slide and stop harshness need hands: section 11.
 - The documents and checks design is a specification; none of it is written as code.
+- Lifting the nose hard against the hook stop: the 26 to 36 N figure is the critic's hand calculation from the
+  judge's lever ratio and lip formula. Nothing tests it before test 5.
+- The table-edge take-apart steps (section 8.3) are the lead's and have not been tried: test 10.
+- The frame fill rule (4 perimeters, three solid boxes per half) is the lead's choice. It was not sliced, and
+  no stress row was recalculated for it.
+- The 2000 N proof load: no section was designed to it and no test goes above 1000 N (section 3).
+- Where a lifted grip ends up when the sled is off centre (K-21) is calculated from lengths only; the motion
+  during the release is reasoning. Test 14 is the check.
+- The seven reviews were consolidated by finding ID. The critic sampled them and found two sub-items no cluster
+  fix carried (both now in the rules of section 8.3); others may exist.
+
+## 14. Critic pass
+
+One fresh critic read this plan against `CONSOLIDATED.md`, the brief and the panel files, looking only for what
+is missing or wrong. Its full text is `panel/critic.md`.
+
+**Its verdict.** No confirmed critical cluster is left without a fix. One confirmed major cluster, K-21, is
+partly unresolved, and the plan misstated what is left. Two claims were overstated: the lock's strength with
+friction (K-11, K-12) and the take-apart steps (K-49).
+
+**The twelve gaps and what was changed.**
+
+| gap | what the critic found | what was changed |
+|---|---|---|
+| G1 (blocking) | The plan said a lifted grip always stops with its nose on the palm wall. With the sled more than 20.2 mm toward the other player it comes off in the hand. | Corrected in section 3, decision 5 and the K-21 row. New rule in section 8.3 (forearm on the table, palm on the block). Test 14 gains the off-centre case. **The outcome itself is not designed out.** |
+| G2 | The lock was called "met" where the plan's own friction row misses; two judge rows and the 2000 N proof load were missing. | Friction caveat in section 1 and decision 4; outer-bound row, rail neck and hook lip figures, and a proof-load paragraph in section 3. |
+| G3 | The lock was first loaded only after both frame halves were printed. | New test 7a: sled and two grips pulled alone, before any frame half. |
+| G4 | The take-apart step left the empty half held by nothing. | Section 8.3 rewritten: the empty half stays on the table; thumb places and the ridge rub restored. Untried: test 10. |
+| G5 | Decision 1 left out the 15 mm let-go travel and the largest thumbs. | Both added to decision 1, with the cost of a 26 mm nose. |
+| G6 | Lifting the nose hard can overload the hook lips; no figure, no test. | Reason and the 30 N figure in section 8.3; a 30 N lift in test 5; listed in section 13. |
+| G7 | The number scan would fail the build on the area files' own code. | R19: functions pasted as written, numbers already in `P` read from it, the rest on a recorded baseline. |
+| G8 | One check rule planted faults, which the owner's rule forbids. | Removed from `docs_checks_design.md`. A measured value against a named minimum is the proof. |
+| G9 | The frames had no fill rule outside the seam bosses. | Section 2: 4 perimeters, 5 top and bottom layers, three solid boxes per half. The lead's choice, not sliced. |
+| G10 | The check spec left thresholds to invent and kept a stale instruction. | `docs_checks_design.md`: a threshold per path, three derived clearances named, the stale line replaced. |
+| G11 | Two figures for one thumb face; the height change's effect on the thumb unstated. | Section 9: one figure (X 58 to 114) and the 3.5 mm relative drop; test 16 decides. |
+| G12 | Two instruction lines from the reviews were missing. | Section 8.3: the white-line rule (reprint) and forearm on the table. |
+
+**Still open after the pass.**
+
+- **K-21 (major, confirmed in part).** A grip lifted out by an upward arm pull, with the sled more than 20.2 mm
+  toward the other player, comes off in the hand. It needs the hand off the palm block and the other grip at 90
+  or 85. Nothing is crushed. It is guarded by a rule, measured by test 14 and put to the owner as decision 5.
+- **K-11 and K-12 (critical).** Fixed by the panel's formula. With friction on the tooth faces, one tooth alone
+  misses the 9 MPa target (11.3 / 13.2 MPa). Tests 7a and 14 settle it; the note at the end of section 10 says
+  what follows a break.
+- **K-35 (critical).** Fixed above the deck. A fingertip below the deck at the nose end is guarded by a chamfer
+  and a rule: test 13.
+- The 2000 N proof load is not met on paper at three sections (section 3) and is not tested.
+
+No second critic was run on the changes.

@@ -34,6 +34,9 @@ value can miss. A number that cannot be measured is not printed.
   asserts contact: gap at most 0.02 mm and contact area at least a named minimum.
 - The interfaces, each with its own row. The declared values are the ones in the parameter table of
   `DESIGN_PLAN.md`; none is typed into the check.
+- Three clearances in the plan have no parameter of their own. The builder adds each to `P` as a derived
+  value, computed from the parameters it follows from, and the row reads it from there: grip side to guide lip
+  edge (1.27 mm), tooth tip to notch floor (0.75 mm), seam boss to sled flange (1.131 mm).
 
 | interface | pose | cluster it guards |
 |---|---|---|
@@ -55,9 +58,11 @@ value can miss. A number that cannot be measured is not printed.
 - Replace each v18 row as the CAD review's "Check by check" table lists (`v19/review/cad_integrity.md`), so
   that the value is read from a written STL.
 - Thresholds are named minimums close to the expected value, in `P`, for example stop contact area at least
-  600 mm2 against 879.5 measured in v18. A threshold far below the measured value is a defect.
-- Each check must be shown able to fail once: the builder edits one parameter in a build copy so the row
-  should fail, and records that it did. One edit per row family, not per row.
+  300 mm2 against about 324 expected in v19. A threshold far below the measured value is a defect.
+- A row can fail because its value is measured from a written STL and its minimum sits close to the expected
+  value. That is the whole proof. No fault is planted to show a row failing: the owner's rule forbids planted
+  faults and tests written to prove other tests. (An earlier draft asked for one planted fault per row family;
+  removed after the critic pass.)
 
 ### C3. The lock, the paths and the seam (K-52)
 
@@ -83,8 +88,13 @@ value can miss. A number that cannot be measured is not printed.
 ### C5. Motion (K-55)
 
 - Drop the tilted "continuous" sweeps.
-- For a straight slide, sample the true pose every 0.25 mm and record the smallest distance `g`; assert `g`
-  of at least 0.4 mm (between samples the distance cannot fall below `g` minus half a step).
+- For a straight slide, sample the true pose every 0.25 mm and record the smallest distance `g` (between
+  samples the distance cannot fall below `g` minus half a step). Assert `g` against that path's own threshold:
+  the declared clearance of the tightest interface on the path, less 0.05 mm. That gives 0.30 mm where the
+  loaded tooth face (0.35) is on the path, and 0.35 mm on the rail heads, the relieved seam faces and the sled
+  bevel (0.40 each).
+- A path that ends in contact by design (seam pads, palm stop, a seated grip) is asserted up to 0.5 mm before
+  the contact; the contact itself is a C1 row.
 - Certify the grip release at the **measured stop** of the lift, not at the minimum angle plus one degree.
 - Any swept solid that stays must first pass a containment test: (pose minus sweep) volume under 0.01 mm3 at
   three poses.
@@ -109,6 +119,11 @@ areas:
 - Delete the 44 parameters nothing reads.
 - Run the AST scan from the CAD review (`check_audit_measurements.py`) as a build step: it fails the build on
   a new typed number inside a geometry function. Allowed literals: 0, 1, 2, 0.5 and tolerances named in `P`.
+- The v19 area functions are pasted as their designers wrote them, typed detail numbers included
+  (`DESIGN_PLAN.md` R19). While merging, the builder reads from `P` any number that already exists there or
+  follows from one. The numbers left are written to a baseline file at the first v19 build
+  (`v19/checks/typed_numbers_baseline.json`: function name, value, count). From then on the scan fails the
+  build only on a typed number that is not on the baseline.
 
 ## Files and names (K-57, K-58, K-59, K-60)
 
@@ -118,9 +133,10 @@ areas:
 - **K-58:** rename the check groups to what they test: `assembly_and_adjustment_paths`, `opposing_grips`,
   `tail_hook_checks`, `grip_swap_path`. Delete the dead branches, the bolt and key functions and
   `threads.py`.
-- **K-59:** cut the tail recess from the deck slab before the rails and bridge are added, with the cut box
-  1 mm proud, so no `+0.001` is needed. Before export, merge vertices closer than 0.0001 mm and collapse
-  faces under 0.0001 mm tall; record the count of needle triangles left (`stl_integrity.py`).
+- **K-59:** the tail recesses that made v18's needle triangles are deleted in v19 (K-28). Any remaining cut
+  box stands 1 mm proud of the face it cuts, so no `+0.001` is needed. Before export, merge vertices closer
+  than 0.0001 mm and collapse faces under 0.0001 mm tall; record the count of needle triangles left
+  (`stl_integrity.py`).
 - **K-60:** `verify_exported.py` is the last step of the build, fails the build if it fails, and its output
   is kept in `v19/checks/`. Extend it with the measurements in the CAD review's `stl_integrity.py`,
   `print_vs_assembly.py`, `assembly_clearances.py`, `thin_features.py` and `overhang_audit.py`.
@@ -129,8 +145,8 @@ areas:
 
 ### K-49: assembly and opening
 
-- The strings in `model.json` are written from the hand steps in `DESIGN_PLAN.md` (frame and seam section,
-  and sled and grips section), not typed separately.
+- The strings in `model.json` are written from the hand steps in `DESIGN_PLAN.md` section 8.3 (the one
+  sequence for the whole device), not typed separately.
 - Each step is backed by a path row in C3: the allowed order sweeps clear, and the forbidden shortcut
   (opening with a grip where the instructions say it must be off) is asserted blocked.
 - The verified v18 facts the wording must respect unless the v19 seam changes them: the sled parks only with
@@ -151,15 +167,15 @@ areas:
 |---|---|---|
 | K-49 | major | instructions written from the judged hand steps, backed by path rows (C3) |
 | K-50 | major | minimum-distance rows per interface (C1) |
-| K-51 | major | no typed results; named minimums; each row family shown able to fail (C2) |
+| K-51 | major | no typed results; values measured from the written STLs against named minimums close to the expected value (C2) |
 | K-52 | major | lock at each win stop, paths with grips, seam by bisection (C3) |
 | K-53 | minor | all text generated from parameters and measurements |
 | K-54 | minor | hook measured from the meshes; one derived parameter (C4) |
 | K-55 | minor | sampled straight slides with a distance bound; release certified at the stop (C5) |
-| K-56 | minor | one parameter table; AST scan as a build step |
+| K-56 | minor | one parameter table; AST scan as a build step, against a recorded baseline |
 | K-57 | minor | build writes into emptied folders and asserts the file list |
 | K-58 | minor | renamed groups; dead code deleted |
-| K-59 | minor | cut order changed; vertex merge before export |
+| K-59 | minor | tail recesses gone; cut boxes proud; vertex merge before export |
 | K-60 | minor | independent verifier is the last build step |
 
 ## Not checked
