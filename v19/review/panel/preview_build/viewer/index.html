@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crimp Battle v19, built together</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f5,#111315);--ink:light-dark(#15171a,#e8eaec);--mute:light-dark(#5d636a,#9aa1a8);--rule:light-dark(#d4d7db,#2c3136);--panel:light-dark(#ffffff,#1a1d20);--acc:#e8590c;--head:"Barlow Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr);height:100%}
+header{grid-column:1/-1;padding:12px max(2vw,16px);display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;border-bottom:1px solid var(--rule);background:var(--panel)}
+h1{font:700 clamp(26px,3vw,34px)/1.05 var(--head);margin:0}
+header p{margin:0;color:var(--mute);font-size:15px}
+.stage{position:relative;background:#16191c;min-height:420px}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.hint{position:absolute;left:12px;bottom:10px;color:#c9ced3;font-size:13px;pointer-events:none}
+.read{position:absolute;left:12px;top:10px;color:#e8eaec;font-size:14px;line-height:1.45;pointer-events:none;background:rgba(22,25,28,.72);padding:6px 10px;border-radius:6px;font-variant-numeric:tabular-nums}
+.read b{font-weight:600}
+.load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#e8eaec;background:#16191c;padding:24px;text-align:center}
+.load[hidden]{display:none}
+aside{border-left:1px solid var(--rule);background:var(--panel);padding:16px;overflow-y:auto}
+h2{font:700 20px/1.1 var(--head);margin:18px 0 6px}
+h2:first-child{margin-top:0}
+.warn{border-left:4px solid var(--acc);padding:6px 10px;font-size:14px;background:color-mix(in srgb,var(--acc) 10%,transparent);margin:0 0 4px}
+.parts{list-style:none;margin:0;padding:0}
+.parts label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font-size:15px;border-bottom:1px solid var(--rule)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);flex:none}
+.sw{width:16px;height:16px;border-radius:3px;flex:none}
+.dim{margin-left:auto;color:var(--mute);font-size:13px;white-space:nowrap}
+.ctl{display:grid;gap:12px}
+.ctl>label,.ctl .lab{font-size:14px;color:var(--mute);display:grid;gap:4px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+button{font:600 14px Barlow,"Segoe UI",system-ui,sans-serif;min-height:40px;padding:4px 12px;border:1.5px solid var(--rule);background:transparent;color:var(--ink);border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:-6px}
+.check{display:flex!important;grid-template-columns:none;align-items:center;gap:10px;min-height:36px;color:var(--ink)!important;font-size:15px!important;cursor:pointer}
+.small{font-size:13px;color:var(--mute);margin:6px 0}
+ul.notes{margin:0;padding-left:18px;font-size:14px}
+ul.notes li{margin:3px 0}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 62vh auto;height:auto}aside{border-left:0;border-top:1px solid var(--rule)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <h1>Crimp Battle v19, built together</h1>
+  <p>Frame, sled and grips from the three v19 designs in one model. Preview build, 5 Dec 2026.</p>
+</header>
+<div class="stage" id="stage">
+  <div class="load" id="load">Loading model…</div>
+  <div class="read" id="read" hidden></div>
+  <div class="hint">Drag to turn · right-drag to pan · scroll or pinch to zoom</div>
+</div>
+<aside>
+  <p class="warn">A preview, not the builder's v19. It has not been sliced or printed, and the build's own checks were not run on it.</p>
+
+  <h2>Parts</h2>
+  <ul class="parts" id="parts"></ul>
+
+  <h2>Move it</h2>
+  <div class="ctl">
+    <div class="lab">Grip A reach <div class="seg" id="reachA"></div></div>
+    <div class="lab">Grip B reach <div class="seg" id="reachB"></div></div>
+    <label for="slide">Slide the sled <input type="range" id="slide" min="-1000" max="1000" value="0"></label>
+    <div class="ends"><span>A wins</span><span>start</span><span>B wins</span></div>
+    <label for="explode">Pull apart <input type="range" id="explode" min="0" max="100" value="0"></label>
+    <label class="check"><input type="checkbox" id="cut">Cut through the middle</label>
+    <label class="check"><input type="checkbox" id="ghost">See-through frame</label>
+    <div class="seg"><button id="v-iso">3/4 view</button><button id="v-top">Top</button><button id="v-side">Side</button><button id="v-end">End</button><button id="v-lock">Lock close-up</button></div>
+  </div>
+
+  <h2>What is in it</h2>
+  <ul class="notes">
+    <li>Seam: one hook per side with snap arms, with the stronger hooks from the 5 Dec fix.</li>
+    <li>Grips: 25 mm stop nose, 88 mm bar, three-tooth one-way lock, four hook lips.</li>
+    <li>Sled: 45 degree flange under a 45 degree guide lip; notched rib and rails.</li>
+    <li>Hands: rounder palm crest at Z 35.8, setting marks, start pointers, strip recesses, pad pockets.</li>
+  </ul>
+
+  <h2>Checked once</h2>
+  <ul class="notes">
+    <li>Each part is one solid.</li>
+    <li>No part cuts into another: 0.000 mm³ overlap with the sled at the start and at a win stop, grips at 90 and 75.</li>
+  </ul>
+  <p class="small">Not checked: slicing, printing, strength, clearances as printed, the assembly path. Millimetres; Y runs along the pull (half A negative, half B positive), Z up; bed grid 10 mm.</p>
+  <p class="small" id="stats"></p>
+</aside>
+</div>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script>
+{
+const HOLDS=[50,55,60,65],REACH=[90,85,80,75],PALM=111.787,NOSE=32,NOSE_LEN=25;
+const DEF=[
+ {id:"frame_a",src:"frame_a",name:"Frame half A",col:0x8a949e},
+ {id:"frame_b",src:"frame_b",name:"Frame half B",col:0xb9c1c8},
+ {id:"sled",src:"sled",name:"Sled",col:0xe8590c},
+ {id:"grip_a",src:"grip",name:"Grip A",col:0x1aa39a},
+ {id:"grip_b",src:"grip",name:"Grip B",col:0x3fc7bd}];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),load=$("load"),read=$("read");
+const state={holdA:55,holdB:55,d:0,explode:0,cut:false,ghost:false};
+const travel=h=>PALM-(h+NOSE);
+
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true})}catch(e){load.textContent="This browser could not start 3D graphics (WebGL).";throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.localClippingEnabled=true;
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x16191c);
+const cam=new THREE.PerspectiveCamera(35,1,1,5000);cam.up.set(0,0,1);
+const ctrl=new THREE.OrbitControls(cam,renderer.domElement);ctrl.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x30363c,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(-300,-400,600);scene.add(sun);
+const fill=new THREE.DirectionalLight(0xffffff,0.3);fill.position.set(400,300,200);scene.add(fill);
+const grid=new THREE.GridHelper(400,40,0x4a525a,0x2a3036);grid.rotation.x=Math.PI/2;grid.position.z=-0.05;scene.add(grid);
+const group=new THREE.Group();scene.add(group);
+const plane=new THREE.Plane(new THREE.Vector3(-1,0,0),0);
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+new ResizeObserver(size).observe(stage);
+const decode=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Float32Array(u.buffer)};
+const shade=(c,f)=>{const k=new THREE.Color(c);return k.multiplyScalar(f)};
+
+const parts={};
+function build(data){
+ const geo={};
+ for(const p of data.parts){const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(decode(p.pos),3));g.computeVertexNormals();geo[p.name]={g,p}}
+ for(const d of DEF){
+  const {g,p}=geo[d.src];
+  const node=new THREE.Group();
+  const front=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:d.col,roughness:0.6,metalness:0.05,flatShading:true}));
+  const back=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:shade(d.col,0.42),side:THREE.BackSide}));back.visible=false;
+  const edges=new THREE.LineSegments(new THREE.EdgesGeometry(g,28),new THREE.LineBasicMaterial({color:shade(d.col,0.38),transparent:true,opacity:0.55}));
+  node.add(front,back,edges);if(d.id==="grip_a")node.rotation.z=Math.PI;
+  group.add(node);parts[d.id]={node,front,back,edges,def:d,p};
+ }
+ const tris=data.parts.reduce((a,p)=>a+p.tris,0);
+ $("stats").textContent="Four meshes, five parts, "+tris.toLocaleString()+" triangles.";
+ $("parts").innerHTML=DEF.map(d=>{const p=parts[d.id].p,s=[0,1,2].map(a=>(p.max[a]-p.min[a]).toFixed(0)).join(" × ");
+  return `<li><label><input type="checkbox" checked data-id="${d.id}"><span class="sw" style="background:#${d.col.toString(16).padStart(6,"0")}"></span>${d.name}<span class="dim">${s} mm</span></label></li>`}).join("");
+}
+$("parts").addEventListener("change",e=>{const id=e.target.dataset.id;if(id)parts[id].node.visible=e.target.checked});
+
+function seg(el,key){
+ el.innerHTML=HOLDS.map((h,i)=>`<button data-h="${h}" aria-pressed="${state[key]===h}">${REACH[i]}</button>`).join("");
+ el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state[key]=+b.dataset.h;
+  for(const x of el.children)x.setAttribute("aria-pressed",x===b);pose()});
+}
+seg($("reachA"),"holdA");seg($("reachB"),"holdB");
+const slide=$("slide"),ex=$("explode");
+slide.addEventListener("input",pose);ex.addEventListener("input",pose);
+$("cut").addEventListener("change",e=>{state.cut=e.target.checked;look()});
+$("ghost").addEventListener("change",e=>{state.ghost=e.target.checked;look()});
+
+function pose(){
+ const tA=travel(state.holdA),tB=travel(state.holdB),v=slide.value/1000;
+ const d=state.d=v<0?v*tA:v*tB,f=state.explode=ex.value/100;
+ parts.frame_a.node.position.set(0,-70*f,0);parts.frame_b.node.position.set(0,70*f,0);
+ parts.sled.node.position.set(0,d,45*f);
+ parts.grip_a.node.position.set(0,d-state.holdA,105*f);
+ parts.grip_b.node.position.set(0,d+state.holdB,105*f);
+ const rA=tA+d,rB=tB-d,n=x=>Math.max(0,x).toFixed(1);
+ read.innerHTML=`<b>Grip A</b> reach ${REACH[HOLDS.indexOf(state.holdA)]}: ${n(rA)} mm to its stop, bar ${n(rA+NOSE_LEN)} mm from the palm wall<br><b>Grip B</b> reach ${REACH[HOLDS.indexOf(state.holdB)]}: ${n(rB)} mm to its stop, bar ${n(rB+NOSE_LEN)} mm from the palm wall`;
+}
+function look(){
+ for(const id in parts){const q=parts[id],isFrame=id.startsWith("frame"),ghost=state.ghost&&isFrame,clip=state.cut?[plane]:null;
+  q.front.material.clippingPlanes=clip;q.back.material.clippingPlanes=clip;q.edges.material.clippingPlanes=clip;
+  q.front.material.transparent=ghost;q.front.material.opacity=ghost?0.28:1;q.front.material.depthWrite=!ghost;
+  q.back.visible=state.cut&&!ghost;
+  q.front.material.needsUpdate=q.back.material.needsUpdate=q.edges.material.needsUpdate=true;
+  q.front.renderOrder=ghost?2:0;q.edges.material.opacity=ghost?0.25:0.55}
+}
+function view(k){
+ const V={iso:{c:[0,0,14],v:[0.9,-1.1,0.9],r:400},top:{c:[0,0,14],v:[0,-0.001,1],r:400},side:{c:[0,0,14],v:[1,0,0.14],r:400},end:{c:[0,0,14],v:[0,-1,0.14],r:400},lock:{c:[0,30,15],v:[1,-0.35,0.3],r:105}}[k];
+ const c=new THREE.Vector3(...V.c),dist=V.r/(2*Math.tan(cam.fov*Math.PI/360));
+ cam.position.copy(c).add(new THREE.Vector3(...V.v).normalize().multiplyScalar(dist));ctrl.target.copy(c);ctrl.update();
+}
+["iso","top","side","end"].forEach(k=>$("v-"+k).addEventListener("click",()=>view(k)));
+$("v-lock").addEventListener("click",()=>{$("cut").checked=true;state.cut=true;look();view("lock")});
+
+const loop=()=>{ctrl.update();renderer.render(scene,cam);requestAnimationFrame(loop)};
+fetch("models/v19.json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(data=>{
+ build(data);pose();look();size();view("iso");load.hidden=true;read.hidden=false;
+ const q=new URLSearchParams(location.search);
+ if(q.get("view")==="lock")$("v-lock").click();
+ if(q.has("explode")){ex.value=q.get("explode");pose()}
+ loop();
+}).catch(err=>{load.textContent="Could not load the model ("+err.message+"). Open this page from the local artifact server, not as a file."});
+}
+</script>
+</body>
+</html>

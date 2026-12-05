@@ -260,16 +260,16 @@ only shape a feature in detail (plan radii, mark positions) are in the area file
 
 | name | v18 | v19 | why | area |
 |---|---|---|---|---|
-| `seam_boss_x_mm` | [46.0, 70.0] typed | derived [47.000, 73.4] | inner face follows the channel wall, outer face follows the snap arm (K-02, K-06) | frame_seam |
+| `seam_boss_x_mm` | [46.0, 70.0] typed | derived [47.000, 73.4]; **[47.000, 83.4] after the 5 Dec fix (R20)** | inner face follows the channel wall, outer face follows the snap arm (K-02, K-06) | frame_seam |
 | `seam_boss_channel_clear_mm` | none (boss 0.369 inside the channel) | 0.631 | boss stands outside the channel by more than the 0.45 mm sideways play (K-02) | frame_seam |
 | `seam_boss_half_y_mm` | 18.0 | 18.0 (half A) | unchanged | frame_seam |
 | `seam_boss_half_y_b_mm` | none | 28.0 | half B's boss reaches past the snap arm root (K-03) | frame_seam |
 | `seam_boss_end_y_b_mm` | none | derived: 28.0 with the catch, 18.0 without | boss length follows the switch | frame_seam |
 | `seam_tooth_*`, `seam_fit_mm` | [58.0], 4.0, 8.0, 6.0, 0.2 | deleted | tapered tooth replaced by the hook (K-01) | frame_seam |
-| `seam_key_out_x_mm` | none | 70.95 | hook's outboard face; leaves 7.131 mm of guide wall beside the socket | frame_seam |
-| `seam_key_neck_w_mm` | none (tooth 10.0 at the seam) | 12.0 | neck section for the off-centre hook load (K-06, K-07) | frame_seam |
+| `seam_key_out_x_mm` | none | 70.95 as judged; **80.95 after the 5 Dec fix (R20)** | hook's outboard face; leaves 7.131 mm of guide wall beside the socket | frame_seam |
+| `seam_key_neck_w_mm` | none (tooth 10.0 at the seam) | 12.0 as judged; **14.0 after the 5 Dec fix (R20)** | neck section for the off-centre hook load (K-06, K-07) | frame_seam |
 | `seam_key_head_over_mm` | none | 5.0 | 2.45 mm of flat shoulder contact | frame_seam |
-| `seam_key_neck_len_mm`, `seam_key_head_len_mm` | none | 7.0, 7.0 | 6.3 mm jaw in half B | frame_seam |
+| `seam_key_neck_len_mm`, `seam_key_head_len_mm` | none | 7.0, 7.0 as judged; **8.0, 8.0 after the 5 Dec fix (R20)** | 6.3 mm jaw in half B | frame_seam |
 | `seam_fit_x_mm` | 0.2 (0.09 to 0.10 in the mesh) | 0.45 | sideways faces 0.25 / 0.15 mm as printed (K-01) | frame_seam |
 | `seam_fit_shoulder_mm` | none (0.21 slack from the taper) | 0.70 | four faces grow: must exceed 0.60; slack 0.30 typical (K-01, K-05) | frame_seam |
 | `seam_fit_tip_mm` | 0.2 | 0.90 | never a contact face | frame_seam |
@@ -383,6 +383,7 @@ Each line is a place where two designs disagreed or overlapped, and what the bui
 | R17 | Fifth-seat scan range. Hands and table: no flat seat between hold 65.25 and 86. | The check scans hold 65.5 to 80. | With the sled centred the nose is on the wall at hold 79.787. Past about hold 83 the grip can lie flat and unlocked, but only on the fitting path with the sled pushed to the other end. |
 | R18 | Guide wall under the new lip. | Built as designed. | A 45 degree lip turns sled uplift into an outward push: 259 N per wall over 110 mm, with both players pulling 15 degrees above level at 1000 N (the sled and grips judge's figure). The lead checked the wall by hand: it is 10.63 mm thick (X 46.369 to 57), and 259 N acting 5 mm above its root gives 259 x 5 / (110 x 10.63^2 / 6) = 0.6 MPa across layers, against a target of 9. |
 | R19 | The number scan (K-56) against the area functions. Section 5 fails the build on a typed number in a geometry function; the three area files' functions are full of them (corner radii, ear positions, `box(-40.7725, 40.7725, -4, 4, 10.8, 18.8)`, tick positions). | The builder pastes the area functions as written. Any number in them that already exists in `P`, or is derived from one, is read from `P` (the builder does this while merging). Every other typed number goes on a baseline list recorded at the first v19 build, and the scan fails the build only on a typed number that is not on that list. | Naming about a hundred detail numbers before the first build is work with no check behind it, and renaming is where merge errors come from. The baseline keeps the scan's purpose: no new second source of truth after v19. |
+| R20 | A seam fix made after the judged design. On 2026-12-05 the card "Investigate Claude Session F9684C Status" strengthened the hooks on a copy of the judged frame build (`v19/fix/` on that card's branch, commit `d711e97`): `seam_key_out_x_mm` 70.95 to 80.95, `seam_key_neck_w_mm` 12.0 to 14.0, neck and head each 7.0 to 8.0 long, and 3 mm fillets in the inside corners where the brace root and the thumb wall meet the frame side. | The builder takes the fix's values. What follows from them: boss outer face X 83.4 (derived), hook tip at Y 16, half A 149 mm deep on the bed, 20.2 mm of wall beside the socket (was 7.131), boss keep-out X 47 to 83.4, and the seam-zone solid box of section 2 runs to X 83.4. Its thumb wall change (inner end at X 45) is already R2. Wherever sections 1, 2 and 8 give the judged hook's numbers, these replace them. | It answers the one frame case this plan left over its target, the hand-held pull (section 2). That card reports the weakest section at 14.0 MPa, against 19.2 before, at 1380 N on the 33.8 crest. Scaled by the lead to the 35.8 crest that is about 15.8 MPa (calculated, linear), under the 17 target. The figures are that card's own; this panel and the critic did not review them. The click force, the snap arm figures and tests 1 and 2 were worked out for the judged hook and were not redone. |
 
 ## 8. Cross-area interfaces
 
@@ -737,11 +738,17 @@ limit (K-11 and K-12 with friction on one tooth alone; K-35 below the deck).
 
 - Nothing was sliced, printed or pulled. Every as-printed figure is calculated from the verified deviation band
   (wall growth 0.05 to 0.15 mm per face, first-layer foot up to 0.15 mm).
-- The area designs were each built on their own copy of v18. **They have never been built together.** The
-  builder's first full build is that test; R9 names what to read from it.
+- The area designs were each built on their own copy of v18. **They were built together once, as a preview, on
+  2026-12-05** (`panel/preview_build/`): the fixed seam build (R20) merged with the hands and table build, the
+  crest at 35.8 (R11), the 45 degree lip and `seam_mouth()` polygon (R12), the hands and table `seam_boss()`
+  (R9), and the sled and grips judge's sled and grip. Result, read once: each part is one solid, and no part
+  overlaps another (0.000 mm3) with the sled at the centre and at the reach 90 win stop, grips at 90 and 75.
+  That is all it shows. The build's own checks (`main()`), the seam play rows, the lowering path, clearances
+  and the print copies with ears were not run on it. The builder's first full build is still that test.
 - The sled and grips judge built its sled and grip against a stand-in frame with plain palm walls, and its
   functions ran in its own script, not inside a copy of `build.py`. `seam_mouth()` with the new channel polygon
-  (R12), the palm on a 35.8 crest (R11) and the merged `seam_boss()` (R9) exist only as text.
+  (R12), the palm on a 35.8 crest (R11) and the merged `seam_boss()` (R9) exist as code only in the preview
+  build above.
 - Stresses are hand formulas on sections measured from the meshes: no finite element run, no stress
   concentration factors.
 - In the lock: friction on the tooth faces (0.25 assumed), how three teeth share the pull, and the sag of the
