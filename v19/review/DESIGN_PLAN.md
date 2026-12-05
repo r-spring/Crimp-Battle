@@ -33,10 +33,16 @@ Nothing in this plan has been sliced or printed.
    arm that holds the halves together vertically whether or not the sled is across the seam.
 2. **Channel:** the seam bosses are derived from the channel wall, so they cannot sit in the sled's path again.
    The bare sled stops on the palm wall and parks 1.787 mm clear of the seam.
-3. **Sled and grips:** see section 3.
-4. **Hands:** each grip gets a 25 mm stop nose, so the bar can never close on the palm wall; the palm crest and
+3. **Grip lock:** v18's two thin square teeth become a rack of three buttress teeth across the rib and both
+   rails, all three in mesh at every setting. Tooth and land are each thickest at their own root, which is what
+   the 5 mm pitch had prevented: 5.5 to 8.7 MPa at 1000 N on one tooth, against 67 to 100 in v18 (target 9).
+   Nothing on the grip or sled prints in mid-air or needs support.
+4. **Heights:** the grip deck, the crimp and the palm crest all rise 2.0 mm (crimp top Z 30.8, palm crest
+   Z 35.8), which gives the grip body, the sled and the lock their sections. The 10 mm ledge and the 5 mm
+   crimp-to-palm difference are kept.
+5. **Hands:** each grip gets a 25 mm stop nose, so the bar can never close on the palm wall; the palm crest and
    wrist edge are rounder; the crimp bar is 88 mm wide with rounded ends; the settings are marked.
-5. **Checks:** every number in `checks.json` and in the instructions is measured from the exported STLs, and
+6. **Checks:** every number in `checks.json` and in the instructions is measured from the exported STLs, and
    every check has a named minimum it can miss.
 
 ## 2. Frame and seam (K-01 to K-09)
@@ -66,25 +72,92 @@ design turned 0.55 mm of fit into 1.23 mm of seam slack.
 - **Bed adhesion.** Thumb walls, braces and root blocks are square at the bed. Each print STL carries four
   one-layer ears (12 mm), two of them at the seam bosses.
 
+- **Guide lip (from the sled and grips design, K-13).** The lip's underside becomes a 45 degree face from the
+  channel wall at Z 7.4 to the lip edge at Z 12.4965, over a bevelled sled flange. No support under the lip.
+
 **Printing.** Both halves flat, table face down, 0.2 mm layers, no supports, no slicer brim. Seam bosses solid
-(modifier box). With ears: A 242 x 148 x 33.8, B 242 x 134 x 33.8: 7.0 mm to the bed edges in X, clear of the
-front left zone.
+(modifier box). With ears: A 242 x 148 x 35.8, B 242 x 134 x 35.8 (2 mm taller than the frame judge's 33.8,
+because the palm crest rises with the crimp: R11): 7.0 mm to the bed edges in X, clear of the front left zone.
 
 **Strength.** On a table the seam is in compression: pads 3.2 MPa at 1000 N. At 1000 N of seam tension the worst
-hook section is 13.9 MPa, in the layer plane (target 17). The only miss: held in the air with the palm on the
-crest at a 1000 N pull, the section beside the socket reaches 19.2 MPa if no floor is counted (9.8 with 15 mm
-of floor) and the hook neck sits at 17.0.
+hook section is 13.9 MPa, in the layer plane (target 17). The only miss is the device held in the air with the
+whole palm load on the crest at a 1000 N pull. With the crest at Z 35.8 that case rises from the frame judge's
+1.38 to 1.55 times the pull (calculated by the lead with the judge's formula): hook neck 19.1 MPa, and the
+section beside the socket 21.6 MPa if no floor is counted (11.0 with 15 mm of floor). The hand-held pull is the
+last print test for that reason.
 
 **Hand steps.** Section 8.3 gives the one sequence for the whole device.
 
 **Clusters.** K-01, K-02, K-03, K-04, K-06, K-07, K-09 resolved. K-05 (warp) has its fixes built in, but the
-lift itself can only be read on the first print (test 3 in section 11). K-08 (minor) partly: vertical shear is
+lift itself can only be read on the first print (test 8 in section 11). K-08 (minor) partly: vertical shear is
 now held to 0.45 mm in CAD at every sled position, but the droop when carried by one end is about 1.0 degree
 against v18's 0.70; a tighter shoulder would close the print window K-01 needs.
 
 ## 3. Sled and grips (K-10 to K-34)
 
-SLED_GRIPS_PENDING
+Chosen: the **print-first** design as the base (26 of 35 points; robust prototype 25, least change 22), with the
+judge's own lock in place of its tooth row. Full text, functions, stress table and print notes:
+`panel/sled_grips_judge.md`.
+
+**Why a new lock.** None of the three designs reached the 9 MPa target across layers for the two critical lock
+clusters with one tooth carrying 1000 N (25.6, 14.7 to 29.2 and 13.6 to 16.4 MPa). All three treated the 5 mm
+pitch as a ceiling. The judge found the way round it: in one row, tooth thickness plus land thickness is always
+5 mm less the play, and the earlier designs spent that as two thin rectangles. Sloping the backs gives the same
+4.25 mm to the tooth where the tooth bends and to the land where the land bends.
+
+**The design.**
+
+- **Rack (K-10, K-11, K-12).** Three teeth on the grip, loaded faces vertical at local Y -15, -20, -25, each a
+  strip across all three slots (bearing width 60.4 mm). Six notches per sled half across the rib and both rail
+  heads (58.0 mm). Backs slope 2.0 along Y per 1.0 of height: tooth 1.2 thick at the tip and 4.4 at the roof,
+  land 1.05 at the top and 3.85 at the foot. All three teeth are in mesh at each of the four settings. Each tooth
+  prints as a bridge between two legs that stand on the bed.
+- **Seat (K-15, K-16).** The grip's bed face sits on the sled deck (Z 11.2). Nothing else touches at rest: 0.6 mm
+  over the land tops, 0.75 mm under the tooth tips. Under load the grip rocks 1.06 to 1.50 degrees until the hook
+  catches (v18: 1.6 to 2.2), and the lock is sized for that rocked state.
+- **Hook (K-14, K-22).** Four lips, all on the two inner legs, one each side, so their sideways pushes cancel.
+  They sit 1.0 mm under 45 degree flanks, start 1.1 mm above the bed, and have a root 2.5 mm high. Free lift
+  0.9 mm over the first 5 mm (carries the load), opening to 1.7 mm (lets the grip tilt). Clear tilt window 3.1 to
+  7.0 degrees in CAD (measured).
+- **Sections (K-17, K-18).** The 2.0 mm of extra height goes into taller legs and taller rib and rail heads:
+  grip body I 2552 mm4 (v18 1292), sled at a notch I 6651 mm4. Body 13.2 to 16.3 MPa, sled 14.6 to 16.7 MPa at
+  1000 N (target 17).
+- **Fits (K-23, K-24, K-25).** 0.40 mm per side on the rib and rail heads; 0.35 + 0.40 mm along the pull; a
+  0.4 mm x 45 degree relief on every bed edge that is a fit.
+- **Sled and guide lip (K-13, K-26).** The sled flange is bevelled at 45 degrees under a 45 degree guide lip,
+  0.40 mm apart square to the faces; rail and rib flanks at 45 degrees. No face on the sled is flatter than 45
+  degrees and nothing needs support. The tail recesses are gone (K-28).
+- **Carried from hands and table.** The 25 mm stop nose (with a 3 mm chamfer on its top end edge), the 88 mm bar,
+  the rib ended flush at 55.0.
+
+**Printing.** Sled flat, bottom on the bed (91.7 x 110.0 x 13.8 mm, 119.5 g). Grips flat, bar up (88.0 x 77.0 x
+19.6 mm, 62.3 g each). No supports, no brim. Solid sections (100 percent infill or enough perimeters). Longest
+bridge 30.8 mm (v18: 31.0). Every flat height is on the 0.2 mm layer grid (K-31).
+
+**Strength at 1000 N on one tooth alone** (the panel's formula; target 9 MPa across layers).
+
+| case | tooth root | land root |
+|---|---|---|
+| grip level | 5.5 | 6.3 |
+| grip rocked as far as the hook allows | 7.6 | 8.7 |
+| rocked, with friction 0.25 on the tooth faces (the judge's added term) | 11.3 | 13.2 |
+| rocked, friction 0.25, three teeth sharing with the worst at twice its even share | 7.6 | 8.8 |
+
+So the target is met by the formula the reviews and skeptics used. With friction added it is met while the teeth
+share, and on one tooth alone up to 790 N (tooth) and 680 N (land). That miss is stated, not relabelled; the
+pull test (test 14) is what settles it.
+
+**What the lock gives up.** Sloped backs hold one way only. Pulled toward the palm wall a grip is locked. Pushed
+toward the centre it clicks over the notches, 5 mm a click, as far as setting 90. This is a changed approved
+feature (section 9) and the owner's decision 4 (section 10).
+
+**Clusters.** Resolved: K-10 to K-19, K-22 to K-32. Partly: K-21 (major), K-20, K-33, K-34 (minor).
+
+- **K-21, a pull angled upward.** The angle at which the nose starts to lift is not raised: 11 to 14 degrees
+  above level with no friction, 18 to 21 with friction (calculated; v18 reads the same by this formula). What
+  changes is the result: a grip that lifts out slides until its nose is on the palm wall, with the bar still
+  25 mm from the wall. Raising the angle needs hooked tooth faces, which add about 8 MPa at the roots and undo
+  the K-11 and K-12 fix: decision 5.
 
 ## 4. Hands and table (K-35 to K-48)
 
@@ -92,16 +165,17 @@ One design (`panel/hands_table_design.md`), fitted to the frame decision, then r
 
 **The design.**
 
-- **Stop nose (K-35, critical).** Each grip's base runs on 25 mm past the bar at deck height (Z 11.2 to 18.8),
-  solid. The nose end is the win stop, so above the deck the bar stops 25.0 mm from the palm wall at all eight
-  stops (measured). 25 mm is the finger gap of ISO 13854.
+- **Stop nose (K-35, critical).** Each grip's base runs on 25 mm past the bar at deck height (Z 11.2 to 20.8
+  on the raised deck), solid. The nose end is the win stop, so above the deck the bar stops 25.0 mm from the
+  palm wall at all eight stops (measured by this designer and again by the sled and grips judge). 25 mm is the
+  finger gap of ISO 13854.
 - **Cost of the nose.** Win travel per player falls from 54.787 / 49.787 / 44.787 / 39.787 mm to 29.787 /
   24.787 / 19.787 / 14.787 mm (reach 90 / 85 / 80 / 75). A grip goes on or off only while the other grip is at
   90 or 85, or off. This is the one real trade in the plan: section 10, decision 1.
 - **Palm (K-37, K-42).** Crest radius 2 to 4, wrist edge radius 2 to 6, for the arched brace every hand can
-  reach. Crest top stays at Z 33.8 (5 mm above the crimp), 45 degrees stays.
+  reach. The crest stays 5 mm above the crimp, which puts it at Z 35.8 (R11); 45 degrees stays.
 - **Crimp bar (K-40).** 78 to 88 mm wide, plan corners radius 3, top end edges radius 2, end undersides at 45
-  degrees. It clears the seam bosses by 3.0 mm.
+  degrees. It clears the seam bosses by 3.0 mm in X.
 - **Thumb rests (K-36, K-44, K-48).** Place kept (Y 133). Edges radius 3, square at the bed, wing root 18 mm
   tall from X 55 to 73.
 - **Settings (K-41, K-43).** Ticks on the guide wall tops with 1 to 4 pits (one pit = reach 90), a
@@ -117,9 +191,9 @@ One design (`panel/hands_table_design.md`), fitted to the frame decision, then r
 | point | finding |
 |---|---|
 | Thumb rest place and reach settings | Kept, as the skeptics' downgrade of K-36 and K-38 requires. No relocation is designed on the strength of the simple hand model. |
-| K-35 fix built | Yes, and measured at all eight stops. A smaller closing gap remains below the deck: the nose end (7.6 mm tall, Z 11.2 to 18.8) still closes on the palm wall inside the channel. It needs a fingertip pushed into the channel in front of the nose. Stated as a residual, tested in section 11 (test 8), and the nose end shape is settled in section 7. |
-| Does anything block assembly | No, but fitting has a rule (other grip at 90 or 85). Opening with one grip left on was measured clear at hold 50 and 65. |
-| Bed fit | Unchanged: the frame outline is the frame design's; the grip is 88 x 77 x 17.6 mm. |
+| K-35 fix built | Yes, and measured at all eight stops. A smaller closing gap remains below the deck: the nose end still closes on the palm wall inside the channel, on a flat band 6.2 mm high. It needs a finger pushed more than 3 mm below the deck in front of the nose. The lead asked the sled and grips judge to reduce it: the nose's top end edge is now a 3 mm x 45 degree chamfer, so a fingertip lying on that edge meets a wedge, not a square corner. What is left is stated as a residual, guarded by a rule (nothing goes into the channel between a grip and its wall) and tested in section 11 (test 13). |
+| Does anything block assembly | No, but fitting has a rule (other grip at 90 or 85). The tilt path of the longer grip was swept clear by the sled and grips judge. |
+| Bed fit | The frame outline is the frame design's, 2 mm taller; the grip is 88 x 77 x 19.6 mm. |
 | Stick-on pads and strips | They are bought parts, not printed. The plan builds the pockets and recesses and makes the pads optional: section 10, decision 3. |
 | Not built together | This design was built on v18's seam, not on the judged seam. The builder's first build is the first time the two meet (section 13). |
 
@@ -211,14 +285,46 @@ only shape a feature in detail (plan radii, mark positions) are in the area file
 
 ### 6.3 Sled and grips
 
-SLED_GRIPS_PARAMETERS_PENDING
+| name | v18 | v19 | why | area |
+|---|---|---|---|---|
+| `sled_deck_top_z_mm` | 11.0 | 11.2 | the grip's bed face seats on the deck (K-15) | sled_grips |
+| `dovetail_top_z_mm` | 15.5 | 17.6 | taller rail head: the notch stays above the flanks (K-11, K-12, K-18, K-31) | sled_grips |
+| `index_rib_top_z_mm` | 15.0 | 17.6 | rib and both rails carry the same lands | sled_grips |
+| `index_notch_floor_z_mm` | 13.0 | 15.8 | foot of the notch (K-12, K-19) | sled_grips |
+| `index_channel_roof_z_mm`, `hook_roof_z_mm` | 16.0, 16.6 | 18.2, 18.2 (asserted equal) | 0.6 mm over the land tops; each tooth runs across all three slots (K-10, K-15) | sled_grips |
+| `hold_base_top_z_mm` | 18.8 | 20.8 | grip body section (K-17) | sled_grips |
+| `crimp_top_z_mm` | 28.8 | 30.8 | follows the deck: the crimp ledge stays 10.0 | sled_grips |
+| `palm_actual_max_z_mm` | 33.8 | 35.8 | keeps the 5 mm crimp-to-palm difference; the frame is 35.8 tall | sled_grips, on the frame |
+| `hold_base_length_mm` | 52.0 | derived 77.0 | the stop nose (K-35) | sled_grips, hands_table |
+| `guide_lip_bottom_z_mm` | 9.9 (flat underside) | 7.4, new meaning: where the 45 degree underside leaves the channel wall | support-free lip (K-13) | sled_grips, on the frame |
+| `v19_flange_edge_top_z_mm`, `v19_flange_bevel_top_x_mm` | flat flange top at 9.4 | 7.334, 42.0 | bevelled flange, 0.40 mm square to the lip (K-13) | sled_grips |
+| `index_positions_mm` | [20 .. 45] | not read; `notch_positions()` gives 25, 30, 35, 40, 45, 50 | one notch for each tooth at each setting | sled_grips |
+| `index_teeth_*`, `index_tooth_*` | two teeth, 2.0 and 1.0 high, 2.0 thick, fit 0.25 | not read | replaced by the `v19_tooth_*` and `v19_fit_*` names | sled_grips |
+| `hook_local_y0_mm`, `hook_local_y1_mm`, `hook_lip_drop_mm` | -46.0, -34.0, 0.55 | not read | replaced by the `v19_lip_*` names | sled_grips |
+| `v19_tooth_face_local_y_mm` | teeth centred at -20 and -30 | [-15.0, -20.0, -25.0] | three teeth at the notch pitch (K-11) | sled_grips |
+| `v19_tooth_tip_mm`, `v19_tooth_tip_z_mm`, `v19_tooth_back_slope` | 2.0 thick, square | 1.2, 16.6, 2.0 | buttress tooth, 4.4 thick at the roof (K-11) | sled_grips |
+| `v19_tooth_root_fill_mm`, `v19_notch_fill_mm`, `v19_corner_fill_mm` | none | 0.3, 0.4, 0.4 | 45 degree fills at the loaded corners (K-19) | sled_grips |
+| `v19_fit_loaded_mm`, `v19_fit_back_mm` | 0.25, 0.25 | 0.35, 0.40 | 0.75 mm of play along the pull (K-23) | sled_grips |
+| `v19_groove_half_mm`, `v19_channel_half_mm` | 7.3, 15.5 | 7.4, 15.4 | 0.40 mm per side on rail and rib heads (K-24) | sled_grips |
+| `v19_bed_relief_mm` | none | 0.4 | relief on every bed edge that is a fit (K-25) | sled_grips |
+| `v19_rail_x_mm`, `v19_rail_end_y_mm` | 29, 54 (typed) | 29.0, 54.0 | unchanged, now named; rails stay 0.5 mm short of the stop strips | sled_grips |
+| `v19_rail_neck_half_mm`, `v19_rail_head_half_mm` | 4.0, 7.0 | 4.8, 7.0 | 45 degree flank in place of 36 (K-26) | sled_grips |
+| `v19_rib_neck_half_mm`, `v19_rib_head_half_mm` | 15.0, plain rib | 12.8, 15.0 | the rib gets the same flanks, for the two lips in the channel (K-14) | sled_grips |
+| `v19_rail_flank_z_mm` | 10.8 to 13.0 | [12.0, 14.2] | on the 0.2 grid; lip root 2.5 high (K-14, K-26, K-31) | sled_grips |
+| `v19_rail_end_chamfer_mm` | none | 1.0 | lead-in on the head ends (K-32) | sled_grips |
+| `v19_slot_local_y_mm` | -46 to 8 (typed) | [-46.0, 8.0] | slots end at local 8, solid nose beyond | sled_grips |
+| `v19_lip_out_mm`, `v19_lip_local_y_mm`, `v19_lip_free_lift_mm` | 0.89 of overlap, -46 to -34, lift 1.151 | 1.4, [-45.0, -40.0, -34.0], [0.9, 1.7] | hook lips (K-14, K-16, K-22) | sled_grips |
+| `v19_nose_chamfer_mm` | none | 3.0 | top edge of the stop face (K-35 residual) | sled_grips |
+| `v19_centre_mark_mm` | 0.7 wide, 0.3 high | [1.2, 0.4] | two perimeters and two layers (K-30, K-31) | sled_grips |
+
+Deleted with their code: `tail_recess()`, v18's `index_notches()`, the 36 degree rail flanks.
 
 ### 6.4 Unchanged and relied on
 
 `channel_lower_width_mm` 92.738, `channel_upper_width_mm` 82.545, `floor_thickness_mm` 5.0, `guide_top_z_mm`
 16.0, `seam_boss_top_z_mm` 19.0, `sled_length_mm` 110.0, `palm_front_y_mm` 111.787, `frame_main_width_mm`
-114.0, the four reach settings (hold centres 50 / 55 / 60 / 65), the 10 mm crimp ledge and the 5 mm
-crimp-to-palm difference.
+114.0, the grip's bed face at Z 11.2, the four reach settings (hold centres 50 / 55 / 60 / 65), the 10 mm crimp
+ledge and the 5 mm crimp-to-palm difference.
 
 ## 7. Reconciliation
 
@@ -236,7 +342,14 @@ Each line is a place where two designs disagreed or overlapped, and what the bui
 | R8 | Hand steps. Each design wrote its own. | One sequence, section 8.3. | The frame steps did not know the nose's fitting rule; the hands steps did not know the catch. |
 | R9 | `seam_boss()` with the hands and table edges was written but not run on the judged seam. | The builder merges the two and treats the first build as the check: seated overlap 0.0 mm3, the seam play rows, and the lowering path, once. | Each was built only on its own copy. |
 | R10 | Stick-on pads and strips are not printed parts. | Pockets and recesses are built; pads and strips are optional (section 10, decision 3). | The device works without them; K-39 and K-45 are then handled by a mat and by the rigid stop band. |
-SLED_GRIPS_RECONCILIATION_PENDING
+| R11 | Heights. The frame and the hands and table designs kept the grip deck at Z 18.8, the crimp top at 28.8 and the palm crest at 33.8. The sled and grips design raises the deck and crimp by 2.0 mm. | Deck 20.8, crimp top 30.8, palm crest 35.8 (`palm_actual_max_z_mm`). The whole upper palm profile moves up 2.0 mm with its apex (virtual apex 41.457, wall flat ends Z 31.8, rear face flat top Z 17.758); crest radius 4, wrist radius 6, 45 degrees and the crest's place at Y 115.787 stay. Frame print height 35.8. Any cut box that stops at Z 35 must reach Z 45. The 0.08 mm crest layers move to Z 33.4 to 35.8. | The 2 mm is what closes K-17 and K-18 and gives the lock its roots. Moving the profile up as one piece is what the palm code does when that one parameter changes, and it changes the approved palm shape least. Not built: the palm on a 35.8 crest was not modelled by any designer. |
+| R12 | Guide lip. The frame design relied on a flat lip underside at Z 9.9. | The 45 degree lip: `guide_lip_bottom_z_mm` 7.4 with its new meaning, the `frame()` lip line of `sled_grips_judge.md` section 2.4 (g), and `seam_mouth()` rebuilt from the channel polygon in its section 5. | K-13. The seam design's mouth easing follows the channel section; the frame judge said to give it the new polygon. The up-and-down play of a half on the sled becomes 0.966 mm (v18 0.90), still under the 1.1 mm a snap ridge needs to cam out. |
+| R13 | Crimp bar. Both the hands and table design and the sled and grips design wrote `crimp_bar()` and the grip body. | The sled and grips versions (`cartridge()` and `crimp_bar()` in its section 2.4 (e)): 88 mm wide, end undersides rising from (X 39.5, Z 20.5) to (X 44, Z 25.0), bar square at the deck. | They are the ones built with the new lock and the raised deck. Width, end radii and the place of the finger face are as hands and table set them, so its ticks stay true. |
+| R14 | Stop face and contact. Hands and table: flat Z 11.2 to 18.0, 360.7 mm2. | Flat Z 11.6 to 17.8 with a 0.4 mm relief below and a 3.0 mm x 45 degree chamfer above. Contact about 324 mm2 with the two strip recesses (483.9 mm2 on a plain wall). The stop check asks for at least 300 mm2. | The chamfer is the K-35 residual measure. 1000 N on 324 mm2 is 3.1 MPa. |
+| R15 | Sled rails at the stop. An early sled build ran the rails to 55.0 with the rib. | Rib to 55.0 (flush), rails to 54.0. | Rail ends at 55.0 would rest on the stop strips and hold the parked sled off the wall (park clearance 1.287, under the 1.5 minimum). The palm wall stays rigid for X -16 to 16 up to Z 17.6, the height of the taller rib end. |
+| R16 | Hook at the win stop. Hands and table: "the tail hook sees nothing new at the stop". | It is a load case of its own: the stop couple is 11.1 to 13.6 times the pull (N mm per N) against 8.7 to 11.2 in play. Lip root up to 18.1 MPa at setting 75 with the other hand off and no friction on the stop face (target 17, met there up to 940 N). | The stop face's middle is at Z 14.7 and the teeth at Z 17.1 on the raised grip. Test 15 looks at the lips. |
+| R17 | Fifth-seat scan range. Hands and table: no flat seat between hold 65.25 and 86. | The check scans hold 65.5 to 80. | With the sled centred the nose is on the wall at hold 79.787. Past about hold 83 the grip can lie flat and unlocked, but only on the fitting path with the sled pushed to the other end. |
+| R18 | Guide wall under the new lip. | Built as designed. | A 45 degree lip turns sled uplift into an outward push: 259 N per wall over 110 mm, with both players pulling 15 degrees above level at 1000 N (the sled and grips judge's figure). The lead checked the wall by hand: it is 10.63 mm thick (X 46.369 to 57), and 259 N acting 5 mm above its root gives 259 x 5 / (110 x 10.63^2 / 6) = 0.6 MPa across layers, against a target of 9. |
 
 ## 8. Cross-area interfaces
 
@@ -249,14 +362,15 @@ SLED_GRIPS_RECONCILIATION_PENDING
 | Win travel per player | 29.787 / 24.787 / 19.787 / 14.787 mm at reach 90 / 85 / 80 / 75 | hands_table (stop nose) | sled_grips (lock checked at these stops), docs_checks |
 | Sled left in the losing half at a win | 25.213 / 30.213 / 35.213 / 40.213 mm | hands_table | frame_seam (only needed if the catch is ruled out) |
 | Seam boss | inner face X +/-47.000, outer X +/-73.4, top Z 19.0; keep-out X 47 to 73.4, Y -18 to 28 each side | frame_seam | hands_table (pockets, bar, chamfers), sled_grips (any lip support) |
-| Crimp bar | 88 mm wide (X +/-44), underside rising at 45 degrees from X 40 to 44; clears the bosses by 3.0 mm and the guide walls by 4.772 mm | hands_table | sled_grips (the bar is on the grip), frame_seam |
-| Grip base and stop nose | base local Y -45 to +32 (77 long), solid from local 8 to 32, Z 11.2 to 18.8; stop contact centroid Z 14.37 | hands_table | sled_grips (rail slots end at local 8) |
-| Grip drop-in | a 77 mm grip goes in with the sled pushed 21.2 mm or more toward the other end: the other grip at 90 (8.574 mm room) or 85 (3.574), or off | hands_table, frame_seam | sled_grips (fit steps), docs_checks |
-| Grip and palm heights | grip deck Z 18.8, crimp top Z 28.8, palm crest Z 33.8 (5.0 difference), crimp ledge 10.0 | sled_grips, hands_table | frame_seam (print height 33.8) |
-| Reach settings | 90 / 85 / 80 / 75 at hold centres 50 / 55 / 60 / 65; ticks at Y 43 / 48 / 53 / 58 | sled_grips (index), hands_table (marks) | docs_checks |
-| Sled rib and centre mark | rib end 55.0, flush with the sled end; centre mark X -40.27 to 40.27 | hands_table | sled_grips |
-| Slicer | 0.2 mm layers; frames: no slicer brim, bosses solid, 0.08 mm variable layers only above Z 31.4 | frame_seam, hands_table | all |
-SLED_GRIPS_INTERFACES_PENDING
+| Crimp bar | 88 mm wide (X +/-44), end undersides rising at 45 degrees from (X 39.5, Z 20.5) to (X 44, Z 25.0); clears the bosses by 3.0 mm in X and 6.0 mm above their tops, and the guide wall tops by 7.27 mm (calculated) | hands_table (width, ends), sled_grips (built) | frame_seam |
+| Grip base and stop nose | base local Y -45 to +32 (77 long), solid from local 8 to 32, Z 11.2 to 20.8; stop face flat Z 11.6 to 17.8, 3.0 mm chamfer above; contact about 324 mm2 with the strip recesses | hands_table, sled_grips | docs_checks (at least 300 mm2) |
+| Grip drop-in | a 77 mm grip needs 78 mm: the other grip at 90 (8.574 mm room) or 85 (3.574), or off; at 80 it collides (measured twice) | hands_table, sled_grips | docs_checks, the instructions |
+| Grip and palm heights | grip bed face Z 11.2, grip deck Z 20.8, crimp top Z 30.8, palm crest Z 35.8 (5.0 difference), crimp ledge 10.0 | sled_grips | frame_seam (print height 35.8), hands_table (palm profile, R11) |
+| Guide lip and sled flange | lip underside 45 degrees from (X 46.369, Z 7.4) to (X 41.2725, Z 12.4965); flange edge X 45.869 up to Z 7.334, then a 45 degree bevel to X 42.0 at Z 11.2; 0.50 mm per side, 0.40 mm square to the sloped faces (0.566 of lift); no lip support | sled_grips | frame_seam (`frame()` lip line, `seam_mouth()` polygon, R12) |
+| Palm wall at the stop | rigid and flat for X -16 to 16 up to Z 17.6 (rib end) and Z 5.4 to 11.2 over the full width (sled end); strips at X 16 to 30 each side, Z 12.2 to 17.2 | hands_table | sled_grips (rails end at 54.0) |
+| Reach settings | 90 / 85 / 80 / 75 at hold centres 50 / 55 / 60 / 65; the grip seats flat at these four only (nowhere from 65.5 to 80); ticks at Y 43 / 48 / 53 / 58 | sled_grips (rack), hands_table (marks) | docs_checks |
+| Sled rib, rails and centre mark | rib end 55.0, flush with the sled end; rails end 54.0; centre mark X -40.27 to 40.27, 1.2 wide, Z 18.8 to 19.2; centre bridge top Z 18.8, level with the start pointers | hands_table, sled_grips | frame_seam |
+| Slicer | 0.2 mm layers everywhere; frames: no slicer brim, bosses solid, 0.08 mm variable layers only over Z 33.4 to 35.8; sled and grips: solid, supports off, bridges slow with full fan, first-layer compensation at most 0.1 mm | all areas | the print notes |
 
 ### 8.2 Checks and text that follow from the interfaces
 
@@ -268,7 +382,70 @@ their 6.6 MPa rating: v19's copy is rewritten from this plan.
 
 ### 8.3 Hand steps for the whole device
 
-HAND_STEPS_PENDING
+One sequence, joined from the frame design (its section 2.6) and the sled and grips design (its section 2.6,
+steps A to E). The instructions in `model.json` are written from this list (K-49). "Nose" is a grip's solid
+end, toward its own palm wall; "tail" is its slotted end, toward the centre.
+
+**The fitting rule.** A grip goes on or comes off only while the other grip is at 90 or 85, or is off. The nose
+makes the grip 77 mm long; the sled can only make room for it by moving toward the other end, and the other
+grip's nose limits that.
+
+**Once, after printing** (if pads and strips are used: decision 3). Stick the pads into the three pockets under
+each half and two strips into the recesses in each palm wall.
+
+**Assemble.**
+
+1. Lay half B on the table. Slide the bare sled into its channel from the seam end, rails up, bevelled edges
+   under the guide lips, until it stops on B's palm wall. Its near end is then 1.787 mm inside half B. (The sled
+   is the same both ways round.)
+2. Hold half A level above half B with its two hooks over the two sockets and lower it straight down. It drops
+   freely until 2.7 mm above seated.
+3. Press down on half A's two seam bosses, one hand on each, until both sides click (22 to 26 N in total,
+   calculated).
+4. First grip. The sled is still parked in half B, so the open end is A's. Hold grip A bar up, tail toward the
+   centre, nose 5 to 8 mm higher than the tail. Lower it between the sled end and A's palm wall until the tail's
+   bottom edge is level with the sled deck. Push it toward the centre, nose still up: the rib and the two rails
+   enter the three slots. Slide to about setting 90 or 85 and lower the nose: three teeth drop into three
+   notches and the base lies flat.
+5. Second grip. Push the sled toward A until grip A's nose stops on A's wall. Fit grip B the same way at B's
+   end (8.574 mm of room with A at 90, 3.574 at 85).
+6. Slide the sled to the centre (centre mark between the start pointers) and set each grip (next list).
+
+**Change a setting** (either grip, any time).
+
+1. Hands off both bars.
+2. Lift the nose 5 to 8 mm, gently, until the hook stops it. Do not lever past the stop.
+3. Slide the grip until the bar's finger face is at the setting tick on the guide wall (one pit = 90, four
+   pits = 75; true with the sled centred).
+4. Lower the nose. Push the bar toward the palm wall until it stops (up to 0.75 mm).
+5. Check: the base lies flat, and a firm pull on the bar toward the palm wall does not move the grip.
+
+A longer reach can also be set without lifting: pushed toward the centre the grip clicks over, 5 mm a click.
+Because a nudge can do the same, **players check both ticks before each round** (decision 4).
+
+**Remove a grip.** Other grip at 90 or 85, or off. Push the sled toward the other end until it stops. Lift the
+nose 5 to 8 mm and slide the grip toward its own palm wall until the tail has left the rails. Lift it out.
+
+**Take apart.**
+
+1. Remove the grip at the end where the sled will park. The other grip may stay on.
+2. Push the sled fully to that end. It stops on the palm wall, 1.787 mm clear of the seam. That half is now
+   "the half that holds the sled".
+3. Pick the frame up, that end slightly low. At each side of the seam put the fingertips under the seam boss of
+   the half that holds the sled and the thumb on top of the other half's boss. Squeeze both hands: each side
+   unclicks at 11 to 13 N (calculated).
+4. Lift the half that holds the sled straight up 19 mm, with the sled and the kept grip in it. Lift this half
+   and not the empty one.
+5. Slide the sled out.
+
+**What holds the halves together:** in play, the two pads in compression and both palms; carried or with a grip
+off, the two snap ridges (22 to 26 N to release against 4.2 N hanging); at a win stop, the ridges and at least
+25.2 mm of sled across the seam.
+
+**Rules for the instructions:** nothing goes into the channel between a grip and its palm wall (K-35 residual);
+brace the palm in the arched posture (K-37); play on a table that does not slide, or on a mat (K-39); keep the
+device out of a hot car and off a sunny sill, since PETG softens at 68 to 71 C (K-33); do not pull at more than
+a slight upward angle (K-21).
 
 ## 9. Changed approved features
 
@@ -277,15 +454,17 @@ the default and the feature changes only as far as the fix needs.
 
 | feature | old (v18) | new (v19) | why | cluster |
 |---|---|---|---|---|
-| Palm shape | crest radius 2 at Y 113.787; wrist edge radius 2; planar slope 24.34 mm | crest radius 4 at Y 115.787; wrist edge radius 6; planar slope 17.86 mm. Crest top Z 33.8, 45 degrees and the 30 mm nominal slope kept | The arched brace meets the crest at 38 degrees and the wrist edge at 54. Radius 4 widens the crest band to about 8 mm at 2 mm of palm indentation, against 2 to 3 mm. Keeping the crest top at 33.8 is what moves the slope out 2.0 mm | K-37, K-42 |
+| Height of the crimp and the palm above the table | grip deck Z 18.8, crimp top Z 28.8, palm crest Z 33.8; frame 33.8 tall | grip deck Z 20.8, crimp top Z 30.8, palm crest Z 35.8; frame 35.8 tall. The 10 mm crimp ledge, the 5 mm crimp-to-palm difference and the 45 degree palm slope are kept; both hands sit 2 mm higher | The 2 mm gives the grip legs, the rib and rail heads and the lock their sections: grip body 13.2 to 16.3 MPa (v18 23 to 28), sled at a notch 14.6 to 16.7 (v18 21.5 to 28.4) | K-17, K-18, K-11, K-12, K-14 |
+| The grip lock holds one way | square teeth held a seated grip both ways along the sled | the buttress rack holds against the pull only. Pushed toward the centre a grip clicks over the notches, 5 mm a click, until its tail meets the centre bridge just inside setting 90. A grip left between settings seats itself under the pull at the next setting toward its palm wall | The sloped backs are what make tooth and land thick at their roots inside the 5 mm pitch: 5.5 and 6.3 MPa instead of 67 to 100 and 21 to 32. See decision 4 | K-11, K-12 |
+| Fitting a grip | a grip dropped in at any time | a grip goes on or off only while the other grip is at 90 or 85, or off | the 25 mm stop nose makes the grip 77 mm long | K-35 |
+| Palm shape | crest radius 2 at Y 113.787; wrist edge radius 2; planar slope 24.34 mm | crest radius 4 at Y 115.787; wrist edge radius 6; planar slope 17.86 mm. 45 degrees and the 30 mm nominal slope kept; the crest stays 5 mm above the crimp (now Z 35.8, row 1) | The arched brace meets the crest at 38 degrees and the wrist edge at 54. Radius 4 widens the crest band to about 8 mm at 2 mm of palm indentation, against 2 to 3 mm. Keeping the crest height is what moves the slope out 2.0 mm | K-37, K-42 |
 | Crimp width | 78 mm, square ends | 88 mm, plan corners radius 3, top end edges radius 2, 45 degree end undersides | Four fingers of a large hand; round ends for the little finger | K-40 |
 | Thumb faces (place kept, Y 133) | flat X 56.5 to 115.5, Z 1.5 to 12.5; edges radius 1.5; rounded bottom edge | flat X 51 to 114, Z 0 to 11; edges radius 3; square bottom edge | The rounded bottom printed its second layer over air and left the thumb tips with 80 percent of their bed contact; rounder top edges are the cheap fix the verification allows. The place does not move | K-09, K-05, K-36, K-44 |
 | Win stroke (approved behaviour) | per player 54.787 / 49.787 / 44.787 / 39.787 mm | 29.787 / 24.787 / 19.787 / 14.787 mm | The stop nose (section 10, decision 1) | K-35 |
 | Thumb wing height near the root | 14 mm | 18 mm from X 55 to 73, in front of the wall; the thumb face stays 14 mm | Wing root under a hard lean | K-48 |
-SLED_GRIPS_CHANGED_FEATURES_PENDING
 
 Unchanged: the 10 mm crimp ledge, the 5 mm crimp-to-palm height difference, the place of the thumb faces, the
-four reach settings.
+four reach settings, two frame halves, the sled and grips as separate drop-in parts.
 
 ## 10. Needs the user's decision
 
@@ -317,20 +496,167 @@ palm wall (K-45) are bought, not printed.
 - **Default: pockets and recesses are built, pads and strips fitted.** Pads only help a player who presses down;
   the hands-on slide test decides whether they are enough.
 - If ruled out: `pad_pocket_depth_mm = 0`, no strip recesses, and the instructions say to play on a mat.
-SLED_GRIPS_DECISIONS_PENDING
+
+**4. One-way lock or two-way lock (K-11, K-12).**
+
+- **Default: the one-way buttress rack.** It is the only lock found that meets the strength target inside the
+  5 mm pitch (5.5 to 8.7 MPa on one tooth at 1000 N; target 9). The price: a grip is not held against a push
+  toward the centre. A nudge can lengthen a reach by a click, and at the end of a hard round a grip nobody is
+  holding can click inward when the sled stops. Neither can pass setting 90. The rule that goes with it: check
+  both ticks before each round.
+- Otherwise: a two-way square rack (the robust-prototype design's). A seated grip stays put both ways, but one
+  tooth alone at 1000 N reads 13.6 MPa: the target is then met only up to about 660 N on one tooth.
+
+**5. Vertical or hooked tooth faces, for a pull angled upward (K-21).**
+
+- **Default: vertical faces.** K-11 and K-12 are met. A pull more than 11 to 14 degrees above level (18 to 21
+  with friction) can lift a grip out; it then slides until its nose is on the palm wall, with the bar still
+  25 mm from the wall. The pull test measures the real angle.
+- Otherwise: about 10 degrees of hook on the tooth faces. The angle rises by about 5 to 6 degrees, but the teeth
+  then also hold the grip down, which adds about 8 MPa at the roots: one tooth alone reads 13.5 and 14.3 MPa,
+  and a setting is harder to change.
+
+**If the pull test breaks a tooth or a land below 1000 N** there is no more section to find inside a 5 mm pitch.
+The next step would be a 10 mm pitch with a second pair of grips whose crimp sits 5 mm further out. That changes
+"two grips" and is the owner's to open; it is not designed here.
 
 ## 11. First print tests
 
 In order, cheapest first. Coupons come before any full part.
 
-FIRST_PRINT_TESTS_PENDING
+Each test names where its full method, pass figures and what-to-change are written (FS = `frame_seam_judge.md`
+section 8, SG = `sled_grips_judge.md` section 8, HT = `hands_table_design.md` section 12).
+
+**Coupons and small parts, before any frame half.**
+
+1. **Seam coupon** (FS 1; K-01, K-03). One side of the seam, both halves' pieces. The arm moves; the pieces drop
+   together to within 2.7 mm and click home at 11 to 13 N; pull-apart slack 0.2 to 0.4 mm; 50 clicks without
+   whitening at the arm root.
+2. **Fit ladder** (FS 2), only if test 1 is tight or sloppy: two more half B coupons, tight and loose.
+3. **Palm coupon** (HT 1; K-37). A 40 mm slice of the palm block with 0.08 mm crest layers. Brace the heel on it
+   in the arched posture as hard as a full pull, at the reach 90 and 75 hand positions. Pass: no pain at the
+   crest or wrist edge, no slip. Build it with the crest at Z 35.8 (R11).
+4. **The lock fits** (SG 1; K-10, K-15, K-23). Print the sled and one grip. Three straight tooth strips across
+   each slot, no hanging loops. At each setting the base lies flat and the grip has 0.15 to 0.75 mm of play.
+   Measure the tooth tips from the grip's bed face (5.4 mm in CAD): what is missing is bridge sag.
+5. **Changing a setting** (SG 2; K-22). Nose up 5 to 8 mm, slide through all four settings both ways, drop in
+   flat each time. Tail lift 0.4 to 0.9 mm before the lips catch.
+6. **The one-way lock** (SG 3; decision 4). It holds against a hand pull at each setting and clicks toward the
+   centre. Slide the sled fast and stop it dead ten times each way with the grip loose: count the clicks the
+   grip makes on its own. This is the evidence for decision 4.
+7. **No fifth seat** (SG 4, HT 6; K-27, K-41). The grip lies flat nowhere past setting 75 while its tail is on
+   the rails.
+
+**Full frame halves.**
+
+8. **Flatness before the ears are peeled** (FS 3; K-05). Feeler under a straightedge at each boss and thumb tip.
+   At the bosses: up to 0.15 mm assemble as is; 0.15 to 0.3 mm expect to press the seam flat; over 0.3 mm reprint
+   hotter or out of the draught, or raise `seam_fit_shoulder_mm` by 0.1.
+9. **On a flat table** (FS 4, SG 5, HT 10; K-02, K-04, K-13). Step between the floors at the seam 0.2 mm or
+   less. The bare sled slides freely under the 45 degree lips, lifts 0.1 to 0.6 mm, crosses the seam, and parks
+   at either end visibly inside the seam line, resting on rigid wall and not on the strips.
+10. **Fitting and opening** (SG 6, HT 7; K-32, K-49). Fit the second grip with the first at 90, then at 85;
+    confirm it cannot be done at 80. Open the frame with one grip left on, once at reach 90 and once at 75. Each
+    goes as section 8.3 says, with no forcing.
+11. **Carried** (FS 5; K-03, K-08). Assembled, sled parked and then centred, pick the frame up by one palm end:
+    note the droop (about 1 degree) and whether either side unclicks.
+12. **Bar ends and marks** (HT 8, HT 9; K-40, K-41). Run 90 / 90 and 75 / 75 through the full travel: no touch on
+    the guide wall tops or pointers. Ticks and pits readable at arm's length.
+13. **The gap at the stop** (SG 9, HT 3; K-35). A 25 mm block passes between the bar and the palm wall at each
+    stop. Then lay a soft 12 mm rod (foam or rolled cloth, not a finger) over the nose end's top edge and close
+    the stop by hand: does the chamfer push it out or nip it? If it nips, the rule is the only guard there.
+
+**Under load, in this order.**
+
+14. **Pull test** (SG 7; K-11, K-12, K-14, K-17, K-18, K-21). Frame closed on a table, one bar anchored, the
+    other pulled level through a scale: 250, 500, 750, 1000 N, ten seconds each, at setting 90 and at 75. After
+    each step look at the tooth roots and land roots. Pass: no crack, no white line, the grip still drops in
+    flat. Then pull 15 to 20 degrees above level up to 500 N and note the angle at which the nose lifts (decision
+    5). If a root breaks below 1000 N: stop and report the pull and which root.
+15. **Twenty hard wins** (SG 8, HT 4; K-35, K-45, R16). One player lets go at full pull. After every five: both
+    grips still on their settings, stop face, strips and the four hook lips unmarked. Repeat with the strips
+    peeled off if decision 3 is open.
+16. **Thumb landing** (HT 2; K-36). Mark where thumbs land over 10 hard pulls each. If they never reach the
+    face, moving it forward becomes design work.
+17. **Table slide** (HT 5; K-39). 10 full pulls each side on the usual table. Pass: under 2 mm of creep per
+    round; otherwise the mat.
+18. **Hand-held pull**, last (FS 6; K-06, K-07). Two people pull with the device off the table and the palms on
+    the crests, building up over several rounds; look for whitening at the hook necks and beside the sockets.
+    This is the one frame case over its target (section 2).
 
 ## 12. Every cluster: where the plan handles it
 
 "Yes" = the fix is in the design. "Partly" = the fix is in, but a print or hand test must confirm it, or a
 stated part is left. No confirmed critical or major cluster is left without a fix.
 
-CLUSTER_TABLE_PENDING
+| cluster | severity | what it is | handled | where and how |
+|---|---|---|---|---|
+| K-01 | critical | seam teeth with 0.09 to 0.10 mm of flank clearance, butt faces coincident | yes | section 2: hook with a gap per face, contact on two pads, bed chamfers |
+| K-02 | critical | seam bosses 0.369 mm inside the channel | yes | section 2: boss face derived at the channel wall + 0.631 |
+| K-03 | major | only the sled locks the halves vertically | yes | section 2: snap ridges hold at every sled position; R7 backs it up with 25.2 mm of sled at a win. Partly if decision 2 rules the arms out |
+| K-04 | major | parked sled clears the seam by 0.287 mm | yes | section 2, R1: 1.787 mm, minimum 1.5 asserted |
+| K-05 | major | warp and shrink at the seam | partly | section 2: ears, square wing bottoms, pads-only contact, 0.70 mm shoulder window; R4 moves the pad pockets. The lift is read on the print (test 8) |
+| K-06 | minor | socket outer wall 3.8 mm | yes | section 2: the outer wall is no longer a load path |
+| K-07 | minor | seam load in table play | yes | section 2: pads 3.2 MPa in compression; hooks sized for 1000 N of tension |
+| K-08 | minor | seam shear and hinge when carried | partly | section 2: shear held to 0.45 mm; droop about 1.0 degree (v18 0.70), accepted for the print window; test 11 |
+| K-09 | minor | rounded thumb wall bottoms overhang | yes | R2: square at the bed |
+| K-10 | critical | grip teeth start in mid-air | yes | section 3: each tooth is a bridge between two legs |
+| K-11 | critical | tooth roots 67 to 100 MPa across layers | yes, by the panel's formula | section 3: buttress teeth, 5.5 to 7.6 MPa on one tooth. With friction added, 11.3 on one tooth alone and 7.6 shared: stated in section 3, settled by test 14, decision 4 |
+| K-12 | critical | notch lands crack at 310 to 600 N | yes, by the panel's formula | section 3: buttress lands, 6.3 to 8.7 MPa. With friction added, 13.2 alone and 8.8 shared: as K-11 |
+| K-13 | major | flat 5.1 mm guide lip overhang | yes | section 3, R12: 45 degree lip over a bevelled flange, no support |
+| K-14 | major | tail hook is four first-layer wedges | yes | section 3: four lips on the inner legs, root 2.5 mm high, 11.6 to 14.9 MPa in play. One case over: 18.1 MPa at the win stop at setting 75 (R16), met up to 940 N |
+| K-15 | major | seated grip rests on a tooth tip | yes | section 3: seat is the bed face on the deck; plays set and measured |
+| K-16 | major | grip rocks 1.6 to 2.2 degrees under load | yes | section 3: 1.06 to 1.50 degrees; the lock is sized for the rocked state |
+| K-17 | major (low end) | grip body shell 13 to 23 MPa on top | yes | section 3, R11: taller legs, 13.2 to 16.3 MPa |
+| K-18 | major | sled notch section 21.5 to 28.4 MPa | yes | section 3, R11: taller heads, 14.6 to 16.7 MPa |
+| K-19 | major (four of nine corners) | sharp corners at stressed sections | yes | section 3: 45 degree fills at the four loaded corners; seam corners have plan radii (section 2); wing root raised (section 4) |
+| K-20 | minor | fatigue estimate | partly | no requirement beyond the 17 / 9 targets (verified); lock roots 5.1 to 5.8 MPa shared; body and sled run at 13 to 16.7 MPa at a full 1000 N |
+| K-21 | major | an upward-angled pull lifts the grip | partly | section 3: the angle is not raised; the stop nose bounds the result (bar stays 25 mm from the wall); decision 5; test 14 measures the angle; a rule in the instructions |
+| K-22 | major | no tilt angle clears rib and rails as printed | yes | section 3: tilt window 3.1 to 7.0 degrees in CAD, at least 0.6 degrees wide in the worst print case; test 5 |
+| K-23 | major | tooth-in-notch clearance closes as printed | yes | section 3: 0.75 mm of play in CAD; if it closes the teeth ride high and do not jam; test 4 gives the adjustment |
+| K-24 | major | grip grooves need 0.40 mm per side | yes | section 3: 0.40 mm per side on rail and rib heads |
+| K-25 | major | no first-layer relief on mating edges | yes | sections 2 and 3: 0.8 mm at the seam, 0.4 mm on every sled and grip fit edge |
+| K-26 | minor | 36 degree rail flanks | yes | section 3: 45 degrees |
+| K-27 | minor | no stop past the 65 setting | yes | section 3: the nose reaches the wall at hold 79.787 with 20 mm of tail on the rails |
+| K-28 | minor | slot under the bridge edge | yes | section 3: tail recesses deleted |
+| K-29 | minor | slivers and crevices | yes | section 3: by construction (overlaps of 0.2 to 0.4 mm); thumb wall crevice closed (R2). No slicer preview was run |
+| K-30 | minor | centre mark too small to print | yes | section 3: 1.2 wide, 0.4 high |
+| K-31 | minor | heights off the layer grid | yes | section 3: every flat height on the 0.2 mm grid |
+| K-32 | minor | fiddly grip drop-in | yes | section 8.3: tail rests on the sled end, head ends chamfered, path swept; test 10 |
+| K-33 | minor | creep and heat | partly | sections at or under half strength at 1000 N, nothing loaded at rest; heat is a rule in the instructions |
+| K-34 | minor | drop and impact | partly | teeth and lips are inside the slots; a grip can still slide off if the frame tumbles |
+| K-35 | critical | pocket between crimp and palm wall closes to 0 mm | yes, with a stated residual | section 4: 25 mm stop nose, measured at all eight stops. Residual below the deck reduced by the nose chamfer (R14), guarded by a rule, test 13. Decision 1 |
+| K-36 | minor | thumb rest behind the thumb pad | partly | section 4: place kept (verified downgrade), rounder edges; test 16 |
+| K-37 | major | palm crest and wrist edge | partly | section 4: crest radius 4, wrist radius 6, arched posture; test 3 (palm coupon) before any frame print |
+| K-38 | minor | reach limits by hand size | yes | no change (verified downgrade); a setting guide in the instructions |
+| K-39 | major | device slides on the table | partly | section 4: pad pockets; decision 3; a mat as fallback; test 17 |
+| K-40 | major | 78 mm bar with square ends | yes | section 4, R13: 88 mm, rounded ends |
+| K-41 | major | no setting marks; weak fifth seat | yes | section 4: ticks and pits; no flat seat from hold 65.5 to 80 (R17); test 7 |
+| K-42 | minor | stair-stepped crests | yes | section 4: radius 4 and 0.08 mm layers over the crest |
+| K-43 | minor | start line hard to line up | partly | section 4: full-width centre mark and seam pointers; starting at the centre stays a rule |
+| K-44 | minor | unrounded edges under the hands | yes | section 4: chamfers and radii; R3 |
+| K-45 | minor | harsh win stop | yes | section 4: two soft strips per wall (decision 3); 324 mm2 of rigid contact; test 15 |
+| K-46 | minor | square seam edges | yes | section 2 (seam outline chamfers), section 4 (boss ramps), R3 |
+| K-47 | minor | V notch above the stop contact | yes | section 4: the bar no longer reaches the wall |
+| K-48 | minor | thumb wing root under a hard lean | yes | section 4: root 18 mm tall; 17 to 24 MPa at the 300 N misuse load only |
+| K-49 | major | assembly and opening instructions cannot be followed | yes | section 8.3 is the one sequence; section 5: each step backed by a path check |
+| K-50 | major | interference rows cannot see a clearance | yes | section 5: minimum-distance rows per interface |
+| K-51 | major | checks that cannot fail | yes | section 5: no typed results; named minimums; each row family shown able to fail |
+| K-52 | major | checks pass for the wrong reasons | yes | section 5: lock tested at each win stop; paths with grips on; seam by bisection |
+| K-53 | minor | stale user-facing text | yes | section 5: all text generated from parameters and measurements |
+| K-54 | minor | tail hook engagement is arithmetic | yes | section 5: hook measured from the meshes |
+| K-55 | minor | tilted sweeps are not motion envelopes | yes | section 5: sampled slides with a distance bound |
+| K-56 | minor | two sources of truth in build.py | yes | section 5: one parameter table; a scan as a build step |
+| K-57 | minor | stale STLs in the print folders | yes | section 5: the build writes into emptied folders |
+| K-58 | minor | check names for parts that are gone | yes | section 5: renamed; dead code deleted |
+| K-59 | minor | needle triangles in the meshes | yes | section 5: cut order changed; vertex merge before export |
+| K-60 | minor | independent verifier not part of the build | yes | section 5: it is the last build step |
+
+Counts: 60 clusters. Handled 50; partly 10 (K-05, K-08, K-20, K-21, K-33, K-34, K-36, K-37, K-39, K-43). K-03
+drops to partly only if the snap arms are ruled out. Of the partly handled, four are major: K-05, K-21, K-37 and
+K-39. Each has its fix built in and a named print or hand test; K-21 also has decision 5. All six critical
+clusters are handled; three of them carry a stated limit (K-11 and K-12 with friction on one tooth alone; K-35
+below the deck).
 
 ## 13. Not checked
 
@@ -338,8 +664,17 @@ CLUSTER_TABLE_PENDING
   (wall growth 0.05 to 0.15 mm per face, first-layer foot up to 0.15 mm).
 - The area designs were each built on their own copy of v18. **They have never been built together.** The
   builder's first full build is that test; R9 names what to read from it.
+- The sled and grips judge built its sled and grip against a stand-in frame with plain palm walls, and its
+  functions ran in its own script, not inside a copy of `build.py`. `seam_mouth()` with the new channel polygon
+  (R12), the palm on a 35.8 crest (R11) and the merged `seam_boss()` (R9) exist only as text.
 - Stresses are hand formulas on sections measured from the meshes: no finite element run, no stress
   concentration factors.
+- In the lock: friction on the tooth faces (0.25 assumed), how three teeth share the pull, and the sag of the
+  bridged tooth tips and backs. The pull test (test 14) is the only real check.
+- The one-way lock under the jolt at the stop: one figure only (the sled must push with about 0.52 of the
+  winner's pull to jump his grip). Test 6 and test 15 are the check.
+- The crest-load figures in section 2 (19.1 and 21.6 MPa) are the lead's scaling of the frame judge's rows to
+  the 35.8 crest, not a new section measurement.
 - Warp, shrink, creep, wear and impact at the stop are not modelled.
 - Hand comfort, thumb reach, table slide and stop harshness need hands: section 11.
 - The documents and checks design is a specification; none of it is written as code.
