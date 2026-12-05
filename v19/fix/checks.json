@@ -1,0 +1,5574 @@
+{
+  "scope": "Nominal mesh integrity, sampled assembly paths and continuous conservative motion envelopes; no physical strength, comfort or retention certification.",
+  "parts": [
+    {
+      "name": "compact_frame_a",
+      "role": "frame",
+      "printable": true,
+      "degenerate_facet_cleanup": [],
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "print_watertight": true,
+      "print_components": 1,
+      "volume_mm3": 223923.215,
+      "bounds_mm": [
+        [
+          -117.0,
+          -133.0,
+          0.0
+        ],
+        [
+          117.0,
+          16.0,
+          33.8
+        ]
+      ],
+      "print_dimensions_mm": [
+        242.0,
+        150.0,
+        33.8
+      ],
+      "print_min_z_mm": 0.0,
+      "fits_provisional_256mm_cube": true
+    },
+    {
+      "name": "compact_frame_b",
+      "role": "frame",
+      "printable": true,
+      "degenerate_facet_cleanup": [],
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "print_watertight": true,
+      "print_components": 1,
+      "volume_mm3": 212657.38,
+      "bounds_mm": [
+        [
+          -117.0,
+          0.0,
+          0.0
+        ],
+        [
+          117.0,
+          133.0,
+          33.8
+        ]
+      ],
+      "print_dimensions_mm": [
+        242.0,
+        134.0,
+        33.8
+      ],
+      "print_min_z_mm": 0.0,
+      "fits_provisional_256mm_cube": true
+    },
+    {
+      "name": "low_captured_sled",
+      "role": "sled",
+      "printable": true,
+      "degenerate_facet_cleanup": [],
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "print_watertight": true,
+      "print_components": 1,
+      "volume_mm3": 79133.725,
+      "bounds_mm": [
+        [
+          -45.869,
+          -55.0,
+          5.4
+        ],
+        [
+          45.869,
+          55.0,
+          19.1
+        ]
+      ],
+      "print_dimensions_mm": [
+        91.738,
+        110.0,
+        13.7
+      ],
+      "print_min_z_mm": 0.0,
+      "fits_provisional_256mm_cube": true
+    },
+    {
+      "name": "adjustable_crimp_a",
+      "role": "hold_a",
+      "printable": true,
+      "degenerate_facet_cleanup": [],
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "print_watertight": true,
+      "print_components": 1,
+      "volume_mm3": 26759.749,
+      "bounds_mm": [
+        [
+          -40.0,
+          -62.0,
+          11.2
+        ],
+        [
+          40.0,
+          -10.0,
+          28.8
+        ]
+      ],
+      "print_dimensions_mm": [
+        80.0,
+        52.0,
+        17.6
+      ],
+      "print_min_z_mm": 0.0,
+      "fits_provisional_256mm_cube": true
+    },
+    {
+      "name": "adjustable_crimp_b",
+      "role": "hold_b",
+      "printable": true,
+      "degenerate_facet_cleanup": [],
+      "watertight": true,
+      "winding_consistent": true,
+      "components": 1,
+      "print_watertight": true,
+      "print_components": 1,
+      "volume_mm3": 26759.749,
+      "bounds_mm": [
+        [
+          -40.0,
+          10.0,
+          11.2
+        ],
+        [
+          40.0,
+          62.0,
+          28.8
+        ]
+      ],
+      "print_dimensions_mm": [
+        80.0,
+        52.0,
+        17.6
+      ],
+      "print_min_z_mm": 0.0,
+      "fits_provisional_256mm_cube": true
+    }
+  ],
+  "collision_tests": [
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 50,
+      "travel_mm": -54.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 50,
+      "travel_mm": -45.65566,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 50,
+      "travel_mm": -36.52453,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 50,
+      "travel_mm": -27.3934,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 50,
+      "travel_mm": -18.26227,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 50,
+      "travel_mm": -9.13113,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 50,
+      "travel_mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 50,
+      "travel_mm": 9.13113,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 50,
+      "travel_mm": 18.26227,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 50,
+      "travel_mm": 27.3934,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 50,
+      "travel_mm": 36.52453,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 50,
+      "travel_mm": 45.65566,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 50,
+      "travel_mm": 54.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "opposing_cartridges_and_pins",
+      "a_mm": 50,
+      "b_mm": 50,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 55,
+      "travel_mm": -54.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 55,
+      "travel_mm": -46.07233,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 55,
+      "travel_mm": -37.35786,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 55,
+      "travel_mm": -28.6434,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 55,
+      "travel_mm": -19.92893,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 55,
+      "travel_mm": -11.21447,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 55,
+      "travel_mm": -2.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 55,
+      "travel_mm": 6.21447,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 55,
+      "travel_mm": 14.92893,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 55,
+      "travel_mm": 23.6434,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 55,
+      "travel_mm": 32.35786,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 55,
+      "travel_mm": 41.07233,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 55,
+      "travel_mm": 49.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "opposing_cartridges_and_pins",
+      "a_mm": 50,
+      "b_mm": 55,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 60,
+      "travel_mm": -54.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 60,
+      "travel_mm": -46.489,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 60,
+      "travel_mm": -38.1912,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 60,
+      "travel_mm": -29.8934,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 60,
+      "travel_mm": -21.5956,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 60,
+      "travel_mm": -13.2978,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 60,
+      "travel_mm": -5.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 60,
+      "travel_mm": 3.2978,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 60,
+      "travel_mm": 11.5956,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 60,
+      "travel_mm": 19.8934,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 60,
+      "travel_mm": 28.1912,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 60,
+      "travel_mm": 36.489,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 60,
+      "travel_mm": 44.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "opposing_cartridges_and_pins",
+      "a_mm": 50,
+      "b_mm": 60,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 65,
+      "travel_mm": -54.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 65,
+      "travel_mm": -46.90566,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 65,
+      "travel_mm": -39.02453,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 65,
+      "travel_mm": -31.1434,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 65,
+      "travel_mm": -23.26227,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 65,
+      "travel_mm": -15.38113,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 65,
+      "travel_mm": -7.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 65,
+      "travel_mm": 0.38113,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 65,
+      "travel_mm": 8.26227,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 65,
+      "travel_mm": 16.1434,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 65,
+      "travel_mm": 24.02453,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 65,
+      "travel_mm": 31.90566,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 50,
+      "b_mm": 65,
+      "travel_mm": 39.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "opposing_cartridges_and_pins",
+      "a_mm": 50,
+      "b_mm": 65,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 50,
+      "travel_mm": -49.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 50,
+      "travel_mm": -41.07233,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 50,
+      "travel_mm": -32.35786,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 50,
+      "travel_mm": -23.6434,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 50,
+      "travel_mm": -14.92893,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 50,
+      "travel_mm": -6.21447,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 50,
+      "travel_mm": 2.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 50,
+      "travel_mm": 11.21447,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 50,
+      "travel_mm": 19.92893,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 50,
+      "travel_mm": 28.6434,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 50,
+      "travel_mm": 37.35786,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 50,
+      "travel_mm": 46.07233,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 50,
+      "travel_mm": 54.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "opposing_cartridges_and_pins",
+      "a_mm": 55,
+      "b_mm": 50,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 55,
+      "travel_mm": -49.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 55,
+      "travel_mm": -41.489,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 55,
+      "travel_mm": -33.1912,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 55,
+      "travel_mm": -24.8934,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 55,
+      "travel_mm": -16.5956,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 55,
+      "travel_mm": -8.2978,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 55,
+      "travel_mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 55,
+      "travel_mm": 8.2978,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 55,
+      "travel_mm": 16.5956,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 55,
+      "travel_mm": 24.8934,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 55,
+      "travel_mm": 33.1912,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 55,
+      "travel_mm": 41.489,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 55,
+      "travel_mm": 49.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "opposing_cartridges_and_pins",
+      "a_mm": 55,
+      "b_mm": 55,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 60,
+      "travel_mm": -49.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 60,
+      "travel_mm": -41.90566,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 60,
+      "travel_mm": -34.02453,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 60,
+      "travel_mm": -26.1434,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 60,
+      "travel_mm": -18.26227,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 60,
+      "travel_mm": -10.38113,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 60,
+      "travel_mm": -2.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 60,
+      "travel_mm": 5.38113,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 60,
+      "travel_mm": 13.26227,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 60,
+      "travel_mm": 21.1434,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 60,
+      "travel_mm": 29.02453,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 60,
+      "travel_mm": 36.90566,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 60,
+      "travel_mm": 44.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "opposing_cartridges_and_pins",
+      "a_mm": 55,
+      "b_mm": 60,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 65,
+      "travel_mm": -49.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 65,
+      "travel_mm": -42.32233,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 65,
+      "travel_mm": -34.85786,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 65,
+      "travel_mm": -27.3934,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 65,
+      "travel_mm": -19.92893,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 65,
+      "travel_mm": -12.46447,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 65,
+      "travel_mm": -5.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 65,
+      "travel_mm": 2.46447,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 65,
+      "travel_mm": 9.92893,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 65,
+      "travel_mm": 17.3934,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 65,
+      "travel_mm": 24.85786,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 65,
+      "travel_mm": 32.32233,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 55,
+      "b_mm": 65,
+      "travel_mm": 39.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "opposing_cartridges_and_pins",
+      "a_mm": 55,
+      "b_mm": 65,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 50,
+      "travel_mm": -44.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 50,
+      "travel_mm": -36.489,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 50,
+      "travel_mm": -28.1912,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 50,
+      "travel_mm": -19.8934,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 50,
+      "travel_mm": -11.5956,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 50,
+      "travel_mm": -3.2978,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 50,
+      "travel_mm": 5.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 50,
+      "travel_mm": 13.2978,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 50,
+      "travel_mm": 21.5956,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 50,
+      "travel_mm": 29.8934,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 50,
+      "travel_mm": 38.1912,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 50,
+      "travel_mm": 46.489,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 50,
+      "travel_mm": 54.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "opposing_cartridges_and_pins",
+      "a_mm": 60,
+      "b_mm": 50,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 55,
+      "travel_mm": -44.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 55,
+      "travel_mm": -36.90566,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 55,
+      "travel_mm": -29.02453,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 55,
+      "travel_mm": -21.1434,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 55,
+      "travel_mm": -13.26227,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 55,
+      "travel_mm": -5.38113,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 55,
+      "travel_mm": 2.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 55,
+      "travel_mm": 10.38113,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 55,
+      "travel_mm": 18.26227,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 55,
+      "travel_mm": 26.1434,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 55,
+      "travel_mm": 34.02453,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 55,
+      "travel_mm": 41.90566,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 55,
+      "travel_mm": 49.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "opposing_cartridges_and_pins",
+      "a_mm": 60,
+      "b_mm": 55,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 60,
+      "travel_mm": -44.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 60,
+      "travel_mm": -37.32233,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 60,
+      "travel_mm": -29.85786,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 60,
+      "travel_mm": -22.3934,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 60,
+      "travel_mm": -14.92893,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 60,
+      "travel_mm": -7.46447,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 60,
+      "travel_mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 60,
+      "travel_mm": 7.46447,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 60,
+      "travel_mm": 14.92893,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 60,
+      "travel_mm": 22.3934,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 60,
+      "travel_mm": 29.85786,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 60,
+      "travel_mm": 37.32233,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 60,
+      "travel_mm": 44.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "opposing_cartridges_and_pins",
+      "a_mm": 60,
+      "b_mm": 60,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 65,
+      "travel_mm": -44.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 65,
+      "travel_mm": -37.739,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 65,
+      "travel_mm": -30.6912,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 65,
+      "travel_mm": -23.6434,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 65,
+      "travel_mm": -16.5956,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 65,
+      "travel_mm": -9.5478,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 65,
+      "travel_mm": -2.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 65,
+      "travel_mm": 4.5478,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 65,
+      "travel_mm": 11.5956,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 65,
+      "travel_mm": 18.6434,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 65,
+      "travel_mm": 25.6912,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 65,
+      "travel_mm": 32.739,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 60,
+      "b_mm": 65,
+      "travel_mm": 39.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "opposing_cartridges_and_pins",
+      "a_mm": 60,
+      "b_mm": 65,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 50,
+      "travel_mm": -39.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 50,
+      "travel_mm": -31.90566,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 50,
+      "travel_mm": -24.02453,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 50,
+      "travel_mm": -16.1434,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 50,
+      "travel_mm": -8.26227,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 50,
+      "travel_mm": -0.38113,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 50,
+      "travel_mm": 7.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 50,
+      "travel_mm": 15.38113,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 50,
+      "travel_mm": 23.26227,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 50,
+      "travel_mm": 31.1434,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 50,
+      "travel_mm": 39.02453,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 50,
+      "travel_mm": 46.90566,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 50,
+      "travel_mm": 54.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "opposing_cartridges_and_pins",
+      "a_mm": 65,
+      "b_mm": 50,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 55,
+      "travel_mm": -39.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 55,
+      "travel_mm": -32.32233,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 55,
+      "travel_mm": -24.85786,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 55,
+      "travel_mm": -17.3934,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 55,
+      "travel_mm": -9.92893,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 55,
+      "travel_mm": -2.46447,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 55,
+      "travel_mm": 5.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 55,
+      "travel_mm": 12.46447,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 55,
+      "travel_mm": 19.92893,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 55,
+      "travel_mm": 27.3934,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 55,
+      "travel_mm": 34.85786,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 55,
+      "travel_mm": 42.32233,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 55,
+      "travel_mm": 49.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "opposing_cartridges_and_pins",
+      "a_mm": 65,
+      "b_mm": 55,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 60,
+      "travel_mm": -39.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 60,
+      "travel_mm": -32.739,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 60,
+      "travel_mm": -25.6912,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 60,
+      "travel_mm": -18.6434,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 60,
+      "travel_mm": -11.5956,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 60,
+      "travel_mm": -4.5478,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 60,
+      "travel_mm": 2.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 60,
+      "travel_mm": 9.5478,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 60,
+      "travel_mm": 16.5956,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 60,
+      "travel_mm": 23.6434,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 60,
+      "travel_mm": 30.6912,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 60,
+      "travel_mm": 37.739,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 60,
+      "travel_mm": 44.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "opposing_cartridges_and_pins",
+      "a_mm": 65,
+      "b_mm": 60,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 65,
+      "travel_mm": -39.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 65,
+      "travel_mm": -33.15566,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 65,
+      "travel_mm": -26.52453,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 65,
+      "travel_mm": -19.8934,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 65,
+      "travel_mm": -13.26227,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 65,
+      "travel_mm": -6.63113,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 65,
+      "travel_mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 65,
+      "travel_mm": 6.63113,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 65,
+      "travel_mm": 13.26227,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 65,
+      "travel_mm": 19.8934,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 65,
+      "travel_mm": 26.52453,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 65,
+      "travel_mm": 33.15566,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "configured_moving_assembly_vs_frame",
+      "a_mm": 65,
+      "b_mm": 65,
+      "travel_mm": 39.7868,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "opposing_cartridges_and_pins",
+      "a_mm": 65,
+      "b_mm": 65,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_vs_sled_seated",
+      "player": "a",
+      "setting_mm": 50,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_vs_sled_seated",
+      "player": "a",
+      "setting_mm": 55,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_vs_sled_seated",
+      "player": "a",
+      "setting_mm": 60,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_vs_sled_seated",
+      "player": "a",
+      "setting_mm": 65,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_vs_sled_seated",
+      "player": "b",
+      "setting_mm": 50,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_vs_sled_seated",
+      "player": "b",
+      "setting_mm": 55,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_vs_sled_seated",
+      "player": "b",
+      "setting_mm": 60,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_vs_sled_seated",
+      "player": "b",
+      "setting_mm": 65,
+      "overlap_mm3": 0.0
+    }
+  ],
+  "continuous_sweep_tests": [
+    {
+      "kind": "continuous_carriage_motion",
+      "a_mm": 50,
+      "b_mm": 50,
+      "from_mm": -54.78679656440357,
+      "to_mm": 54.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_a_motion",
+      "a_mm": 50,
+      "b_mm": 50,
+      "from_mm": -54.78679656440357,
+      "to_mm": 54.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_b_motion",
+      "a_mm": 50,
+      "b_mm": 50,
+      "from_mm": -54.78679656440357,
+      "to_mm": 54.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_carriage_motion",
+      "a_mm": 50,
+      "b_mm": 55,
+      "from_mm": -54.78679656440357,
+      "to_mm": 49.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_a_motion",
+      "a_mm": 50,
+      "b_mm": 55,
+      "from_mm": -54.78679656440357,
+      "to_mm": 49.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_b_motion",
+      "a_mm": 50,
+      "b_mm": 55,
+      "from_mm": -54.78679656440357,
+      "to_mm": 49.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_carriage_motion",
+      "a_mm": 50,
+      "b_mm": 60,
+      "from_mm": -54.78679656440357,
+      "to_mm": 44.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_a_motion",
+      "a_mm": 50,
+      "b_mm": 60,
+      "from_mm": -54.78679656440357,
+      "to_mm": 44.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_b_motion",
+      "a_mm": 50,
+      "b_mm": 60,
+      "from_mm": -54.78679656440357,
+      "to_mm": 44.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_carriage_motion",
+      "a_mm": 50,
+      "b_mm": 65,
+      "from_mm": -54.78679656440357,
+      "to_mm": 39.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_a_motion",
+      "a_mm": 50,
+      "b_mm": 65,
+      "from_mm": -54.78679656440357,
+      "to_mm": 39.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_b_motion",
+      "a_mm": 50,
+      "b_mm": 65,
+      "from_mm": -54.78679656440357,
+      "to_mm": 39.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_carriage_motion",
+      "a_mm": 55,
+      "b_mm": 50,
+      "from_mm": -49.78679656440357,
+      "to_mm": 54.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_a_motion",
+      "a_mm": 55,
+      "b_mm": 50,
+      "from_mm": -49.78679656440357,
+      "to_mm": 54.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_b_motion",
+      "a_mm": 55,
+      "b_mm": 50,
+      "from_mm": -49.78679656440357,
+      "to_mm": 54.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_carriage_motion",
+      "a_mm": 55,
+      "b_mm": 55,
+      "from_mm": -49.78679656440357,
+      "to_mm": 49.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_a_motion",
+      "a_mm": 55,
+      "b_mm": 55,
+      "from_mm": -49.78679656440357,
+      "to_mm": 49.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_b_motion",
+      "a_mm": 55,
+      "b_mm": 55,
+      "from_mm": -49.78679656440357,
+      "to_mm": 49.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_carriage_motion",
+      "a_mm": 55,
+      "b_mm": 60,
+      "from_mm": -49.78679656440357,
+      "to_mm": 44.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_a_motion",
+      "a_mm": 55,
+      "b_mm": 60,
+      "from_mm": -49.78679656440357,
+      "to_mm": 44.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_b_motion",
+      "a_mm": 55,
+      "b_mm": 60,
+      "from_mm": -49.78679656440357,
+      "to_mm": 44.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_carriage_motion",
+      "a_mm": 55,
+      "b_mm": 65,
+      "from_mm": -49.78679656440357,
+      "to_mm": 39.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_a_motion",
+      "a_mm": 55,
+      "b_mm": 65,
+      "from_mm": -49.78679656440357,
+      "to_mm": 39.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_b_motion",
+      "a_mm": 55,
+      "b_mm": 65,
+      "from_mm": -49.78679656440357,
+      "to_mm": 39.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_carriage_motion",
+      "a_mm": 60,
+      "b_mm": 50,
+      "from_mm": -44.78679656440357,
+      "to_mm": 54.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_a_motion",
+      "a_mm": 60,
+      "b_mm": 50,
+      "from_mm": -44.78679656440357,
+      "to_mm": 54.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_b_motion",
+      "a_mm": 60,
+      "b_mm": 50,
+      "from_mm": -44.78679656440357,
+      "to_mm": 54.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_carriage_motion",
+      "a_mm": 60,
+      "b_mm": 55,
+      "from_mm": -44.78679656440357,
+      "to_mm": 49.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_a_motion",
+      "a_mm": 60,
+      "b_mm": 55,
+      "from_mm": -44.78679656440357,
+      "to_mm": 49.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_b_motion",
+      "a_mm": 60,
+      "b_mm": 55,
+      "from_mm": -44.78679656440357,
+      "to_mm": 49.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_carriage_motion",
+      "a_mm": 60,
+      "b_mm": 60,
+      "from_mm": -44.78679656440357,
+      "to_mm": 44.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_a_motion",
+      "a_mm": 60,
+      "b_mm": 60,
+      "from_mm": -44.78679656440357,
+      "to_mm": 44.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_b_motion",
+      "a_mm": 60,
+      "b_mm": 60,
+      "from_mm": -44.78679656440357,
+      "to_mm": 44.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_carriage_motion",
+      "a_mm": 60,
+      "b_mm": 65,
+      "from_mm": -44.78679656440357,
+      "to_mm": 39.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_a_motion",
+      "a_mm": 60,
+      "b_mm": 65,
+      "from_mm": -44.78679656440357,
+      "to_mm": 39.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_b_motion",
+      "a_mm": 60,
+      "b_mm": 65,
+      "from_mm": -44.78679656440357,
+      "to_mm": 39.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_carriage_motion",
+      "a_mm": 65,
+      "b_mm": 50,
+      "from_mm": -39.78679656440357,
+      "to_mm": 54.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_a_motion",
+      "a_mm": 65,
+      "b_mm": 50,
+      "from_mm": -39.78679656440357,
+      "to_mm": 54.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_b_motion",
+      "a_mm": 65,
+      "b_mm": 50,
+      "from_mm": -39.78679656440357,
+      "to_mm": 54.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_carriage_motion",
+      "a_mm": 65,
+      "b_mm": 55,
+      "from_mm": -39.78679656440357,
+      "to_mm": 49.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_a_motion",
+      "a_mm": 65,
+      "b_mm": 55,
+      "from_mm": -39.78679656440357,
+      "to_mm": 49.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_b_motion",
+      "a_mm": 65,
+      "b_mm": 55,
+      "from_mm": -39.78679656440357,
+      "to_mm": 49.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_carriage_motion",
+      "a_mm": 65,
+      "b_mm": 60,
+      "from_mm": -39.78679656440357,
+      "to_mm": 44.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_a_motion",
+      "a_mm": 65,
+      "b_mm": 60,
+      "from_mm": -39.78679656440357,
+      "to_mm": 44.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_b_motion",
+      "a_mm": 65,
+      "b_mm": 60,
+      "from_mm": -39.78679656440357,
+      "to_mm": 44.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_carriage_motion",
+      "a_mm": 65,
+      "b_mm": 65,
+      "from_mm": -39.78679656440357,
+      "to_mm": 39.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_a_motion",
+      "a_mm": 65,
+      "b_mm": 65,
+      "from_mm": -39.78679656440357,
+      "to_mm": 39.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_player_b_motion",
+      "a_mm": 65,
+      "b_mm": 65,
+      "from_mm": -39.78679656440357,
+      "to_mm": 39.78679656440357,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_reindex_slide_lifted",
+      "player": "a",
+      "from_mm": 50,
+      "to_mm": 65,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_cartridge_swap_tilted",
+      "player": "a",
+      "from_mm": 65,
+      "to_mm": 86.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_cartridge_swap_flat",
+      "player": "a",
+      "from_mm": 86.0,
+      "to_mm": 101.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_reindex_slide_lifted",
+      "player": "b",
+      "from_mm": 50,
+      "to_mm": 65,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_cartridge_swap_tilted",
+      "player": "b",
+      "from_mm": 65,
+      "to_mm": 86.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "continuous_cartridge_swap_flat",
+      "player": "b",
+      "from_mm": 86.0,
+      "to_mm": 101.0,
+      "overlap_mm3": 0.0
+    }
+  ],
+  "fixed_part_intersections": [
+    {
+      "a": "compact_frame_a",
+      "b": "compact_frame_b",
+      "overlap_mm3": 0.0
+    }
+  ],
+  "positive_stop_checks": [
+    {
+      "a_mm": 50,
+      "b_mm": 50,
+      "player": "a",
+      "setting_mm": 50,
+      "win_travel_mm": 54.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616211,
+      "pass_check": true
+    },
+    {
+      "a_mm": 50,
+      "b_mm": 50,
+      "player": "b",
+      "setting_mm": 50,
+      "win_travel_mm": 54.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616194,
+      "pass_check": true
+    },
+    {
+      "a_mm": 50,
+      "b_mm": 55,
+      "player": "a",
+      "setting_mm": 50,
+      "win_travel_mm": 54.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616211,
+      "pass_check": true
+    },
+    {
+      "a_mm": 50,
+      "b_mm": 55,
+      "player": "b",
+      "setting_mm": 55,
+      "win_travel_mm": 49.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616194,
+      "pass_check": true
+    },
+    {
+      "a_mm": 50,
+      "b_mm": 60,
+      "player": "a",
+      "setting_mm": 50,
+      "win_travel_mm": 54.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616211,
+      "pass_check": true
+    },
+    {
+      "a_mm": 50,
+      "b_mm": 60,
+      "player": "b",
+      "setting_mm": 60,
+      "win_travel_mm": 44.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616194,
+      "pass_check": true
+    },
+    {
+      "a_mm": 50,
+      "b_mm": 65,
+      "player": "a",
+      "setting_mm": 50,
+      "win_travel_mm": 54.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616211,
+      "pass_check": true
+    },
+    {
+      "a_mm": 50,
+      "b_mm": 65,
+      "player": "b",
+      "setting_mm": 65,
+      "win_travel_mm": 39.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616194,
+      "pass_check": true
+    },
+    {
+      "a_mm": 55,
+      "b_mm": 50,
+      "player": "a",
+      "setting_mm": 55,
+      "win_travel_mm": 49.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616211,
+      "pass_check": true
+    },
+    {
+      "a_mm": 55,
+      "b_mm": 50,
+      "player": "b",
+      "setting_mm": 50,
+      "win_travel_mm": 54.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616194,
+      "pass_check": true
+    },
+    {
+      "a_mm": 55,
+      "b_mm": 55,
+      "player": "a",
+      "setting_mm": 55,
+      "win_travel_mm": 49.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616211,
+      "pass_check": true
+    },
+    {
+      "a_mm": 55,
+      "b_mm": 55,
+      "player": "b",
+      "setting_mm": 55,
+      "win_travel_mm": 49.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616194,
+      "pass_check": true
+    },
+    {
+      "a_mm": 55,
+      "b_mm": 60,
+      "player": "a",
+      "setting_mm": 55,
+      "win_travel_mm": 49.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616211,
+      "pass_check": true
+    },
+    {
+      "a_mm": 55,
+      "b_mm": 60,
+      "player": "b",
+      "setting_mm": 60,
+      "win_travel_mm": 44.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616194,
+      "pass_check": true
+    },
+    {
+      "a_mm": 55,
+      "b_mm": 65,
+      "player": "a",
+      "setting_mm": 55,
+      "win_travel_mm": 49.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616211,
+      "pass_check": true
+    },
+    {
+      "a_mm": 55,
+      "b_mm": 65,
+      "player": "b",
+      "setting_mm": 65,
+      "win_travel_mm": 39.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616194,
+      "pass_check": true
+    },
+    {
+      "a_mm": 60,
+      "b_mm": 50,
+      "player": "a",
+      "setting_mm": 60,
+      "win_travel_mm": 44.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616211,
+      "pass_check": true
+    },
+    {
+      "a_mm": 60,
+      "b_mm": 50,
+      "player": "b",
+      "setting_mm": 50,
+      "win_travel_mm": 54.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616194,
+      "pass_check": true
+    },
+    {
+      "a_mm": 60,
+      "b_mm": 55,
+      "player": "a",
+      "setting_mm": 60,
+      "win_travel_mm": 44.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616211,
+      "pass_check": true
+    },
+    {
+      "a_mm": 60,
+      "b_mm": 55,
+      "player": "b",
+      "setting_mm": 55,
+      "win_travel_mm": 49.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616194,
+      "pass_check": true
+    },
+    {
+      "a_mm": 60,
+      "b_mm": 60,
+      "player": "a",
+      "setting_mm": 60,
+      "win_travel_mm": 44.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616211,
+      "pass_check": true
+    },
+    {
+      "a_mm": 60,
+      "b_mm": 60,
+      "player": "b",
+      "setting_mm": 60,
+      "win_travel_mm": 44.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616194,
+      "pass_check": true
+    },
+    {
+      "a_mm": 60,
+      "b_mm": 65,
+      "player": "a",
+      "setting_mm": 60,
+      "win_travel_mm": 44.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616211,
+      "pass_check": true
+    },
+    {
+      "a_mm": 60,
+      "b_mm": 65,
+      "player": "b",
+      "setting_mm": 65,
+      "win_travel_mm": 39.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616194,
+      "pass_check": true
+    },
+    {
+      "a_mm": 65,
+      "b_mm": 50,
+      "player": "a",
+      "setting_mm": 65,
+      "win_travel_mm": 39.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616211,
+      "pass_check": true
+    },
+    {
+      "a_mm": 65,
+      "b_mm": 50,
+      "player": "b",
+      "setting_mm": 50,
+      "win_travel_mm": 54.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616194,
+      "pass_check": true
+    },
+    {
+      "a_mm": 65,
+      "b_mm": 55,
+      "player": "a",
+      "setting_mm": 65,
+      "win_travel_mm": 39.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616211,
+      "pass_check": true
+    },
+    {
+      "a_mm": 65,
+      "b_mm": 55,
+      "player": "b",
+      "setting_mm": 55,
+      "win_travel_mm": 49.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616194,
+      "pass_check": true
+    },
+    {
+      "a_mm": 65,
+      "b_mm": 60,
+      "player": "a",
+      "setting_mm": 65,
+      "win_travel_mm": 39.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616211,
+      "pass_check": true
+    },
+    {
+      "a_mm": 65,
+      "b_mm": 60,
+      "player": "b",
+      "setting_mm": 60,
+      "win_travel_mm": 44.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616194,
+      "pass_check": true
+    },
+    {
+      "a_mm": 65,
+      "b_mm": 65,
+      "player": "a",
+      "setting_mm": 65,
+      "win_travel_mm": 39.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616211,
+      "pass_check": true
+    },
+    {
+      "a_mm": 65,
+      "b_mm": 65,
+      "player": "b",
+      "setting_mm": 65,
+      "win_travel_mm": 39.78679656440357,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 93.03816594616194,
+      "pass_check": true
+    }
+  ],
+  "configured_travel_limits": [
+    {
+      "a_hold_centre_mm": 50,
+      "b_hold_centre_mm": 50,
+      "a_win_travel_mm": 54.78679656440357,
+      "b_win_travel_mm": 54.78679656440357,
+      "minimum_sled_y_mm": -54.78679656440357,
+      "maximum_sled_y_mm": 54.78679656440357,
+      "total_stroke_mm": 109.5736
+    },
+    {
+      "a_hold_centre_mm": 50,
+      "b_hold_centre_mm": 55,
+      "a_win_travel_mm": 54.78679656440357,
+      "b_win_travel_mm": 49.78679656440357,
+      "minimum_sled_y_mm": -54.78679656440357,
+      "maximum_sled_y_mm": 49.78679656440357,
+      "total_stroke_mm": 104.5736
+    },
+    {
+      "a_hold_centre_mm": 50,
+      "b_hold_centre_mm": 60,
+      "a_win_travel_mm": 54.78679656440357,
+      "b_win_travel_mm": 44.78679656440357,
+      "minimum_sled_y_mm": -54.78679656440357,
+      "maximum_sled_y_mm": 44.78679656440357,
+      "total_stroke_mm": 99.5736
+    },
+    {
+      "a_hold_centre_mm": 50,
+      "b_hold_centre_mm": 65,
+      "a_win_travel_mm": 54.78679656440357,
+      "b_win_travel_mm": 39.78679656440357,
+      "minimum_sled_y_mm": -54.78679656440357,
+      "maximum_sled_y_mm": 39.78679656440357,
+      "total_stroke_mm": 94.5736
+    },
+    {
+      "a_hold_centre_mm": 55,
+      "b_hold_centre_mm": 50,
+      "a_win_travel_mm": 49.78679656440357,
+      "b_win_travel_mm": 54.78679656440357,
+      "minimum_sled_y_mm": -49.78679656440357,
+      "maximum_sled_y_mm": 54.78679656440357,
+      "total_stroke_mm": 104.5736
+    },
+    {
+      "a_hold_centre_mm": 55,
+      "b_hold_centre_mm": 55,
+      "a_win_travel_mm": 49.78679656440357,
+      "b_win_travel_mm": 49.78679656440357,
+      "minimum_sled_y_mm": -49.78679656440357,
+      "maximum_sled_y_mm": 49.78679656440357,
+      "total_stroke_mm": 99.5736
+    },
+    {
+      "a_hold_centre_mm": 55,
+      "b_hold_centre_mm": 60,
+      "a_win_travel_mm": 49.78679656440357,
+      "b_win_travel_mm": 44.78679656440357,
+      "minimum_sled_y_mm": -49.78679656440357,
+      "maximum_sled_y_mm": 44.78679656440357,
+      "total_stroke_mm": 94.5736
+    },
+    {
+      "a_hold_centre_mm": 55,
+      "b_hold_centre_mm": 65,
+      "a_win_travel_mm": 49.78679656440357,
+      "b_win_travel_mm": 39.78679656440357,
+      "minimum_sled_y_mm": -49.78679656440357,
+      "maximum_sled_y_mm": 39.78679656440357,
+      "total_stroke_mm": 89.5736
+    },
+    {
+      "a_hold_centre_mm": 60,
+      "b_hold_centre_mm": 50,
+      "a_win_travel_mm": 44.78679656440357,
+      "b_win_travel_mm": 54.78679656440357,
+      "minimum_sled_y_mm": -44.78679656440357,
+      "maximum_sled_y_mm": 54.78679656440357,
+      "total_stroke_mm": 99.5736
+    },
+    {
+      "a_hold_centre_mm": 60,
+      "b_hold_centre_mm": 55,
+      "a_win_travel_mm": 44.78679656440357,
+      "b_win_travel_mm": 49.78679656440357,
+      "minimum_sled_y_mm": -44.78679656440357,
+      "maximum_sled_y_mm": 49.78679656440357,
+      "total_stroke_mm": 94.5736
+    },
+    {
+      "a_hold_centre_mm": 60,
+      "b_hold_centre_mm": 60,
+      "a_win_travel_mm": 44.78679656440357,
+      "b_win_travel_mm": 44.78679656440357,
+      "minimum_sled_y_mm": -44.78679656440357,
+      "maximum_sled_y_mm": 44.78679656440357,
+      "total_stroke_mm": 89.5736
+    },
+    {
+      "a_hold_centre_mm": 60,
+      "b_hold_centre_mm": 65,
+      "a_win_travel_mm": 44.78679656440357,
+      "b_win_travel_mm": 39.78679656440357,
+      "minimum_sled_y_mm": -44.78679656440357,
+      "maximum_sled_y_mm": 39.78679656440357,
+      "total_stroke_mm": 84.5736
+    },
+    {
+      "a_hold_centre_mm": 65,
+      "b_hold_centre_mm": 50,
+      "a_win_travel_mm": 39.78679656440357,
+      "b_win_travel_mm": 54.78679656440357,
+      "minimum_sled_y_mm": -39.78679656440357,
+      "maximum_sled_y_mm": 54.78679656440357,
+      "total_stroke_mm": 94.5736
+    },
+    {
+      "a_hold_centre_mm": 65,
+      "b_hold_centre_mm": 55,
+      "a_win_travel_mm": 39.78679656440357,
+      "b_win_travel_mm": 49.78679656440357,
+      "minimum_sled_y_mm": -39.78679656440357,
+      "maximum_sled_y_mm": 49.78679656440357,
+      "total_stroke_mm": 89.5736
+    },
+    {
+      "a_hold_centre_mm": 65,
+      "b_hold_centre_mm": 60,
+      "a_win_travel_mm": 39.78679656440357,
+      "b_win_travel_mm": 44.78679656440357,
+      "minimum_sled_y_mm": -39.78679656440357,
+      "maximum_sled_y_mm": 44.78679656440357,
+      "total_stroke_mm": 84.5736
+    },
+    {
+      "a_hold_centre_mm": 65,
+      "b_hold_centre_mm": 65,
+      "a_win_travel_mm": 39.78679656440357,
+      "b_win_travel_mm": 39.78679656440357,
+      "minimum_sled_y_mm": -39.78679656440357,
+      "maximum_sled_y_mm": 39.78679656440357,
+      "total_stroke_mm": 79.5736
+    }
+  ],
+  "fastener_and_adjustment_paths": [
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 50.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 50.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 50.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 50.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 51.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 51.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 51.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 51.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 52.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 52.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 52.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 52.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 53.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 53.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 53.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 53.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 54.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 54.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 54.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 54.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 55.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 55.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 55.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 55.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 56.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 56.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 56.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 56.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 57.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 57.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 57.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 57.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 58.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 58.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 58.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 58.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 59.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 59.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 59.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 59.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 60.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 60.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 60.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 60.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 61.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 61.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 61.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 61.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 62.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 62.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 62.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 62.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 63.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 63.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 63.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 63.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 64.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 64.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 64.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 64.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "a",
+      "position_mm": 65.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 65.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 67.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 69.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 71.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 73.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 75.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 77.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 79.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 81.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 83.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 85.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 87.0,
+      "tilted": false,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 89.0,
+      "tilted": false,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 91.0,
+      "tilted": false,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 93.0,
+      "tilted": false,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 95.0,
+      "tilted": false,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 97.0,
+      "tilted": false,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 99.0,
+      "tilted": false,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "a",
+      "position_mm": 101.0,
+      "tilted": false,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 50.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 50.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 50.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 50.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 51.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 51.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 51.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 51.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 52.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 52.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 52.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 52.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 53.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 53.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 53.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 53.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 54.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 54.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 54.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 54.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 55.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 55.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 55.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 55.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 56.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 56.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 56.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 56.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 57.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 57.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 57.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 57.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 58.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 58.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 58.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 58.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 59.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 59.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 59.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 59.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 60.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 60.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 60.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 60.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 61.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 61.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 61.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 61.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 62.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 62.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 62.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 62.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 63.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 63.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 63.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 63.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 64.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 64.25,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 64.5,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 64.75,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "independent_reindex_slide_lifted",
+      "player": "b",
+      "position_mm": 65.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 65.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 67.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 69.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 71.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 73.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 75.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 77.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 79.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 81.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 83.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 85.0,
+      "tilted": true,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 87.0,
+      "tilted": false,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 89.0,
+      "tilted": false,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 91.0,
+      "tilted": false,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 93.0,
+      "tilted": false,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 95.0,
+      "tilted": false,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 97.0,
+      "tilted": false,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 99.0,
+      "tilted": false,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "cartridge_swap_with_frame_open",
+      "player": "b",
+      "position_mm": 101.0,
+      "tilted": false,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 2.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 2.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 2.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 2.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 4.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 4.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 4.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 4.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 6.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 6.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 6.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 6.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 8.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 8.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 8.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 8.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 10.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 10.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 10.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 10.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 12.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 12.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 12.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 12.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 14.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 14.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 14.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 14.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 16.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 16.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 16.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 16.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 18.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 18.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 18.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 18.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 20.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 20.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 20.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 20.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 22.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 22.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 22.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 22.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 24.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 24.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 24.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 24.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 26.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 26.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 26.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 26.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 28.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 28.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 28.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 28.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 30.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 30.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 30.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 30.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 32.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 32.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 32.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 32.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 34.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 34.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 34.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 34.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 36.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 36.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 36.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 36.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 38.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 38.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 38.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 38.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_a_lowers_onto_parked_sled",
+      "lift_mm": 40.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "frame_b_lowers_onto_parked_sled",
+      "lift_mm": 40.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "a",
+      "lift_mm": 40.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "kind": "grip_lowers_into_the_closed_frame",
+      "player": "b",
+      "lift_mm": 40.0,
+      "overlap_mm3": 0.0
+    }
+  ],
+  "nominal_retention_checks": [
+    {
+      "kind": "seam_hooks_mesh_without_interference",
+      "free_overlap_mm3": 0.0,
+      "fit_sideways_mm": 0.45,
+      "fit_shoulder_mm": 0.7,
+      "pass_check": true
+    },
+    {
+      "kind": "seam_hooks_block_horizontal_separation",
+      "displacement_mm": 0.6,
+      "overlap_mm3": 0.0,
+      "shoulder_fit_mm": 0.7,
+      "pass_check": true
+    },
+    {
+      "kind": "seam_hooks_block_horizontal_separation",
+      "displacement_mm": 1.0,
+      "overlap_mm3": 36.274254688437836,
+      "shoulder_fit_mm": 0.7,
+      "pass_check": true
+    },
+    {
+      "kind": "seam_hooks_block_horizontal_separation",
+      "displacement_mm": 2.0,
+      "overlap_mm3": 196.05801300642847,
+      "shoulder_fit_mm": 0.7,
+      "pass_check": true
+    },
+    {
+      "kind": "seam_interlock_projected_area",
+      "measured_area_mm2": 150.8,
+      "bearing_at_1000N_MPa": 6.63,
+      "pass_check": true
+    },
+    {
+      "kind": "seam_snap_blocks_vertical_separation_without_sled",
+      "lift_mm": 1.5,
+      "overlap_mm3": 4.45499672793098,
+      "snap_enabled": true,
+      "pass_check": true
+    },
+    {
+      "kind": "seam_snap_blocks_vertical_separation_without_sled",
+      "lift_mm": -1.5,
+      "overlap_mm3": 5.174989622464823,
+      "snap_enabled": true,
+      "pass_check": true
+    },
+    {
+      "kind": "seam_free_play_measured",
+      "sideways_each_way_mm": 0.449,
+      "pull_apart_mm": 0.699,
+      "push_together_mm": 0.0,
+      "vertical_up_mm": 0.45,
+      "vertical_down_mm": 0.45,
+      "pass_check": true
+    },
+    {
+      "kind": "frame_clear_of_the_lower_channel_at_the_seam",
+      "frame_inside_channel_mm3": 0.0010623498851161763,
+      "sled_sideways_free_travel_mm": 0.5,
+      "boss_clear_of_channel_wall_mm": 0.631,
+      "pass_check": true
+    },
+    {
+      "kind": "centred_sled_blocks_vertical_separation",
+      "lift_mm": 2.0,
+      "overlap_mm3": 8020.857575112979,
+      "pass_check": true
+    },
+    {
+      "kind": "tail_hook_catches_cartridge_uplift",
+      "player": "a",
+      "setting_mm": 50,
+      "measured_catch_lift_mm": 1.2,
+      "tilt_needs_hook_lift_mm": 0.706,
+      "pass_check": true
+    },
+    {
+      "kind": "teeth_index_cartridge_pull",
+      "player": "a",
+      "setting_mm": 50,
+      "direction": -1,
+      "free_displacement_mm": 0.2,
+      "blocked_displacement_mm": 0.5,
+      "free_overlap_mm3": 0.0,
+      "blocked_overlap_mm3": 22.5,
+      "pass_check": true
+    },
+    {
+      "kind": "teeth_index_cartridge_pull",
+      "player": "a",
+      "setting_mm": 50,
+      "direction": 1,
+      "free_displacement_mm": 0.2,
+      "blocked_displacement_mm": 0.5,
+      "free_overlap_mm3": 0.0,
+      "blocked_overlap_mm3": 22.5,
+      "pass_check": true
+    },
+    {
+      "kind": "tilt_lifts_every_tooth_clear_of_the_rib",
+      "player": "a",
+      "setting_mm": 50,
+      "release_tilt_deg": 6.711,
+      "tilted_tooth_overlap_mm3": 0.0,
+      "seated_tooth_overlap_mm3": 0.0,
+      "pass_check": true
+    },
+    {
+      "kind": "tail_hook_catches_cartridge_uplift",
+      "player": "a",
+      "setting_mm": 55,
+      "measured_catch_lift_mm": 1.2,
+      "tilt_needs_hook_lift_mm": 0.706,
+      "pass_check": true
+    },
+    {
+      "kind": "teeth_index_cartridge_pull",
+      "player": "a",
+      "setting_mm": 55,
+      "direction": -1,
+      "free_displacement_mm": 0.2,
+      "blocked_displacement_mm": 0.5,
+      "free_overlap_mm3": 0.0,
+      "blocked_overlap_mm3": 22.5,
+      "pass_check": true
+    },
+    {
+      "kind": "teeth_index_cartridge_pull",
+      "player": "a",
+      "setting_mm": 55,
+      "direction": 1,
+      "free_displacement_mm": 0.2,
+      "blocked_displacement_mm": 0.5,
+      "free_overlap_mm3": 0.0,
+      "blocked_overlap_mm3": 22.5,
+      "pass_check": true
+    },
+    {
+      "kind": "tilt_lifts_every_tooth_clear_of_the_rib",
+      "player": "a",
+      "setting_mm": 55,
+      "release_tilt_deg": 6.711,
+      "tilted_tooth_overlap_mm3": 0.0,
+      "seated_tooth_overlap_mm3": 0.0,
+      "pass_check": true
+    },
+    {
+      "kind": "tail_hook_catches_cartridge_uplift",
+      "player": "a",
+      "setting_mm": 60,
+      "measured_catch_lift_mm": 1.2,
+      "tilt_needs_hook_lift_mm": 0.706,
+      "pass_check": true
+    },
+    {
+      "kind": "teeth_index_cartridge_pull",
+      "player": "a",
+      "setting_mm": 60,
+      "direction": -1,
+      "free_displacement_mm": 0.2,
+      "blocked_displacement_mm": 0.5,
+      "free_overlap_mm3": 0.0,
+      "blocked_overlap_mm3": 22.5,
+      "pass_check": true
+    },
+    {
+      "kind": "teeth_index_cartridge_pull",
+      "player": "a",
+      "setting_mm": 60,
+      "direction": 1,
+      "free_displacement_mm": 0.2,
+      "blocked_displacement_mm": 0.5,
+      "free_overlap_mm3": 0.0,
+      "blocked_overlap_mm3": 22.5,
+      "pass_check": true
+    },
+    {
+      "kind": "tilt_lifts_every_tooth_clear_of_the_rib",
+      "player": "a",
+      "setting_mm": 60,
+      "release_tilt_deg": 6.711,
+      "tilted_tooth_overlap_mm3": 0.0,
+      "seated_tooth_overlap_mm3": 0.0,
+      "pass_check": true
+    },
+    {
+      "kind": "tail_hook_catches_cartridge_uplift",
+      "player": "a",
+      "setting_mm": 65,
+      "measured_catch_lift_mm": 1.2,
+      "tilt_needs_hook_lift_mm": 0.706,
+      "pass_check": true
+    },
+    {
+      "kind": "teeth_index_cartridge_pull",
+      "player": "a",
+      "setting_mm": 65,
+      "direction": -1,
+      "free_displacement_mm": 0.2,
+      "blocked_displacement_mm": 0.5,
+      "free_overlap_mm3": 0.0,
+      "blocked_overlap_mm3": 22.5,
+      "pass_check": true
+    },
+    {
+      "kind": "teeth_index_cartridge_pull",
+      "player": "a",
+      "setting_mm": 65,
+      "direction": 1,
+      "free_displacement_mm": 0.2,
+      "blocked_displacement_mm": 0.5,
+      "free_overlap_mm3": 0.0,
+      "blocked_overlap_mm3": 22.5,
+      "pass_check": true
+    },
+    {
+      "kind": "tilt_lifts_every_tooth_clear_of_the_rib",
+      "player": "a",
+      "setting_mm": 65,
+      "release_tilt_deg": 6.711,
+      "tilted_tooth_overlap_mm3": 0.0,
+      "seated_tooth_overlap_mm3": 0.0,
+      "pass_check": true
+    },
+    {
+      "kind": "tail_hook_catches_cartridge_uplift",
+      "player": "b",
+      "setting_mm": 50,
+      "measured_catch_lift_mm": 1.2,
+      "tilt_needs_hook_lift_mm": 0.706,
+      "pass_check": true
+    },
+    {
+      "kind": "teeth_index_cartridge_pull",
+      "player": "b",
+      "setting_mm": 50,
+      "direction": -1,
+      "free_displacement_mm": 0.2,
+      "blocked_displacement_mm": 0.5,
+      "free_overlap_mm3": 0.0,
+      "blocked_overlap_mm3": 22.5,
+      "pass_check": true
+    },
+    {
+      "kind": "teeth_index_cartridge_pull",
+      "player": "b",
+      "setting_mm": 50,
+      "direction": 1,
+      "free_displacement_mm": 0.2,
+      "blocked_displacement_mm": 0.5,
+      "free_overlap_mm3": 0.0,
+      "blocked_overlap_mm3": 22.5,
+      "pass_check": true
+    },
+    {
+      "kind": "tilt_lifts_every_tooth_clear_of_the_rib",
+      "player": "b",
+      "setting_mm": 50,
+      "release_tilt_deg": 6.711,
+      "tilted_tooth_overlap_mm3": 0.0,
+      "seated_tooth_overlap_mm3": 0.0,
+      "pass_check": true
+    },
+    {
+      "kind": "tail_hook_catches_cartridge_uplift",
+      "player": "b",
+      "setting_mm": 55,
+      "measured_catch_lift_mm": 1.2,
+      "tilt_needs_hook_lift_mm": 0.706,
+      "pass_check": true
+    },
+    {
+      "kind": "teeth_index_cartridge_pull",
+      "player": "b",
+      "setting_mm": 55,
+      "direction": -1,
+      "free_displacement_mm": 0.2,
+      "blocked_displacement_mm": 0.5,
+      "free_overlap_mm3": 0.0,
+      "blocked_overlap_mm3": 22.5,
+      "pass_check": true
+    },
+    {
+      "kind": "teeth_index_cartridge_pull",
+      "player": "b",
+      "setting_mm": 55,
+      "direction": 1,
+      "free_displacement_mm": 0.2,
+      "blocked_displacement_mm": 0.5,
+      "free_overlap_mm3": 0.0,
+      "blocked_overlap_mm3": 22.5,
+      "pass_check": true
+    },
+    {
+      "kind": "tilt_lifts_every_tooth_clear_of_the_rib",
+      "player": "b",
+      "setting_mm": 55,
+      "release_tilt_deg": 6.711,
+      "tilted_tooth_overlap_mm3": 0.0,
+      "seated_tooth_overlap_mm3": 0.0,
+      "pass_check": true
+    },
+    {
+      "kind": "tail_hook_catches_cartridge_uplift",
+      "player": "b",
+      "setting_mm": 60,
+      "measured_catch_lift_mm": 1.2,
+      "tilt_needs_hook_lift_mm": 0.706,
+      "pass_check": true
+    },
+    {
+      "kind": "teeth_index_cartridge_pull",
+      "player": "b",
+      "setting_mm": 60,
+      "direction": -1,
+      "free_displacement_mm": 0.2,
+      "blocked_displacement_mm": 0.5,
+      "free_overlap_mm3": 0.0,
+      "blocked_overlap_mm3": 22.5,
+      "pass_check": true
+    },
+    {
+      "kind": "teeth_index_cartridge_pull",
+      "player": "b",
+      "setting_mm": 60,
+      "direction": 1,
+      "free_displacement_mm": 0.2,
+      "blocked_displacement_mm": 0.5,
+      "free_overlap_mm3": 0.0,
+      "blocked_overlap_mm3": 22.5,
+      "pass_check": true
+    },
+    {
+      "kind": "tilt_lifts_every_tooth_clear_of_the_rib",
+      "player": "b",
+      "setting_mm": 60,
+      "release_tilt_deg": 6.711,
+      "tilted_tooth_overlap_mm3": 0.0,
+      "seated_tooth_overlap_mm3": 0.0,
+      "pass_check": true
+    },
+    {
+      "kind": "tail_hook_catches_cartridge_uplift",
+      "player": "b",
+      "setting_mm": 65,
+      "measured_catch_lift_mm": 1.2,
+      "tilt_needs_hook_lift_mm": 0.706,
+      "pass_check": true
+    },
+    {
+      "kind": "teeth_index_cartridge_pull",
+      "player": "b",
+      "setting_mm": 65,
+      "direction": -1,
+      "free_displacement_mm": 0.2,
+      "blocked_displacement_mm": 0.5,
+      "free_overlap_mm3": 0.0,
+      "blocked_overlap_mm3": 22.5,
+      "pass_check": true
+    },
+    {
+      "kind": "teeth_index_cartridge_pull",
+      "player": "b",
+      "setting_mm": 65,
+      "direction": 1,
+      "free_displacement_mm": 0.2,
+      "blocked_displacement_mm": 0.5,
+      "free_overlap_mm3": 0.0,
+      "blocked_overlap_mm3": 22.5,
+      "pass_check": true
+    },
+    {
+      "kind": "tilt_lifts_every_tooth_clear_of_the_rib",
+      "player": "b",
+      "setting_mm": 65,
+      "release_tilt_deg": 6.711,
+      "tilted_tooth_overlap_mm3": 0.0,
+      "seated_tooth_overlap_mm3": 0.0,
+      "pass_check": true
+    }
+  ],
+  "exported_contact_measurements": [
+    {
+      "player": "a",
+      "primary_surface": "Broad terminal crimp face against the palm wall",
+      "total_planar_contact_area_mm2": 879.519890861513,
+      "upper_continuous_contact_width_mm": 78.0,
+      "upper_continuous_contact_height_mm": 7.799999237060547,
+      "upper_contact_z_range_mm": [
+        19.0,
+        26.799999237060547
+      ],
+      "upper_continuous_contact_area_mm2": 608.3999404907227,
+      "lower_cartridge_face_area_mm2": 271.1199503707903,
+      "lower_face_minimum_total_material_width_mm": 15.800003051757812,
+      "gap_between_upper_and_lower_planar_patches_mm": 0.20000076293945312,
+      "entire_terminal_planar_face_contacts_wall": true,
+      "upper_patch_is_full_rectangle": true,
+      "pass_check": true
+    },
+    {
+      "player": "b",
+      "primary_surface": "Broad terminal crimp face against the palm wall",
+      "total_planar_contact_area_mm2": 879.519890861513,
+      "upper_continuous_contact_width_mm": 78.0,
+      "upper_continuous_contact_height_mm": 7.799999237060547,
+      "upper_contact_z_range_mm": [
+        19.0,
+        26.799999237060547
+      ],
+      "upper_continuous_contact_area_mm2": 608.3999404907227,
+      "lower_cartridge_face_area_mm2": 271.1199503707903,
+      "lower_face_minimum_total_material_width_mm": 15.800003051757812,
+      "gap_between_upper_and_lower_planar_patches_mm": 0.20000076293945312,
+      "entire_terminal_planar_face_contacts_wall": true,
+      "upper_patch_is_full_rectangle": true,
+      "pass_check": true
+    }
+  ],
+  "exported_palm_surface_measurements": [
+    {
+      "player": "a",
+      "nominal_slope_length_mm": 30.0,
+      "actual_straight_tangent_length_mm": 24.34314574284167,
+      "nominal_horizontal_run_mm": 21.213203435596427,
+      "exported_tangent_y_interval_mm": [
+        115.20101165771484,
+        132.41421508789062
+      ],
+      "exported_inner_crest_z_mm": 33.79999923706055,
+      "exported_planar_inner_tangent_z_mm": 33.21421432495117,
+      "virtual_sharp_apex_z_mm": 36.62842712474619,
+      "wrist_edge_radius_mm": 2.0,
+      "inner_crest_radius_mm": 2.0,
+      "pass_check": true
+    },
+    {
+      "player": "b",
+      "nominal_slope_length_mm": 30.0,
+      "actual_straight_tangent_length_mm": 24.34314574284167,
+      "nominal_horizontal_run_mm": 21.213203435596427,
+      "exported_tangent_y_interval_mm": [
+        115.20101165771484,
+        132.41421508789062
+      ],
+      "exported_inner_crest_z_mm": 33.79999923706055,
+      "exported_planar_inner_tangent_z_mm": 33.21421432495117,
+      "virtual_sharp_apex_z_mm": 36.62842712474619,
+      "wrist_edge_radius_mm": 2.0,
+      "inner_crest_radius_mm": 2.0,
+      "pass_check": true
+    }
+  ],
+  "horizontal_bolt_print_footing_checks": [],
+  "exported_thumb_surface_measurements": [
+    {
+      "player": "a",
+      "side": -1,
+      "contact_plane_y_mm": -133,
+      "contact_plane_angle_to_bed_deg": 90.0,
+      "verified_flat_contact_x_interval_abs_mm": [
+        58.0,
+        115.5
+      ],
+      "flat_contact_bottom_z_mm": 0.0,
+      "flat_contact_top_z_mm": 12.5,
+      "flat_contact_width_mm": 57.5,
+      "flat_contact_height_mm": 12.5,
+      "verified_flat_contact_area_mm2": 718.75,
+      "missing_flat_contact_area_mm2": 0.0,
+      "maximum_contact_plane_deviation_mm": 0.0,
+      "recess_depth_mm": 0.0,
+      "pass_check": true
+    },
+    {
+      "player": "a",
+      "side": 1,
+      "contact_plane_y_mm": -133,
+      "contact_plane_angle_to_bed_deg": 90.0,
+      "verified_flat_contact_x_interval_abs_mm": [
+        58.0,
+        115.5
+      ],
+      "flat_contact_bottom_z_mm": 0.0,
+      "flat_contact_top_z_mm": 12.5,
+      "flat_contact_width_mm": 57.5,
+      "flat_contact_height_mm": 12.5,
+      "verified_flat_contact_area_mm2": 718.75,
+      "missing_flat_contact_area_mm2": 0.0,
+      "maximum_contact_plane_deviation_mm": 0.0,
+      "recess_depth_mm": 0.0,
+      "pass_check": true
+    },
+    {
+      "player": "b",
+      "side": -1,
+      "contact_plane_y_mm": 133,
+      "contact_plane_angle_to_bed_deg": 90.0,
+      "verified_flat_contact_x_interval_abs_mm": [
+        58.0,
+        115.5
+      ],
+      "flat_contact_bottom_z_mm": 0.0,
+      "flat_contact_top_z_mm": 12.5,
+      "flat_contact_width_mm": 57.5,
+      "flat_contact_height_mm": 12.5,
+      "verified_flat_contact_area_mm2": 718.75,
+      "missing_flat_contact_area_mm2": 0.0,
+      "maximum_contact_plane_deviation_mm": 0.0,
+      "recess_depth_mm": 0.0,
+      "pass_check": true
+    },
+    {
+      "player": "b",
+      "side": 1,
+      "contact_plane_y_mm": 133,
+      "contact_plane_angle_to_bed_deg": 90.0,
+      "verified_flat_contact_x_interval_abs_mm": [
+        58.0,
+        115.5
+      ],
+      "flat_contact_bottom_z_mm": 0.0,
+      "flat_contact_top_z_mm": 12.5,
+      "flat_contact_width_mm": 57.5,
+      "flat_contact_height_mm": 12.5,
+      "verified_flat_contact_area_mm2": 718.75,
+      "missing_flat_contact_area_mm2": 0.0,
+      "maximum_contact_plane_deviation_mm": 0.0,
+      "recess_depth_mm": 0.0,
+      "pass_check": true
+    }
+  ],
+  "exported_thumb_brace_measurements": [
+    {
+      "player": "a",
+      "side": -1,
+      "straight_face_triangles": 6,
+      "measured_plan_angle_deg": 45.0,
+      "straight_face_span_y_mm": 131.24821376800537,
+      "pass_check": true
+    },
+    {
+      "player": "a",
+      "side": 1,
+      "straight_face_triangles": 6,
+      "measured_plan_angle_deg": 45.0,
+      "straight_face_span_y_mm": 131.24821376800537,
+      "pass_check": true
+    },
+    {
+      "player": "b",
+      "side": -1,
+      "straight_face_triangles": 16,
+      "measured_plan_angle_deg": 45.0,
+      "straight_face_span_y_mm": 106.47590065002441,
+      "pass_check": true
+    },
+    {
+      "player": "b",
+      "side": 1,
+      "straight_face_triangles": 16,
+      "measured_plan_angle_deg": 45.0,
+      "straight_face_span_y_mm": 106.47590065002441,
+      "pass_check": true
+    }
+  ],
+  "backup_stop_checks": [
+    {
+      "direction": -1,
+      "bare_sled_limit_mm": 56.78679656440357,
+      "clearance_after_maximum_primary_travel_mm": 2.0,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 46.93665323759403,
+      "sled_park_clearance_mm": 1.7867965644035735,
+      "pass_check": true
+    },
+    {
+      "direction": 1,
+      "bare_sled_limit_mm": 56.78679656440357,
+      "clearance_after_maximum_primary_travel_mm": 2.0,
+      "at_limit_overlap_mm3": 0.0,
+      "beyond_by_mm": 0.1,
+      "beyond_limit_overlap_mm3": 46.93665323759527,
+      "sled_park_clearance_mm": 1.7867965644035735,
+      "pass_check": true
+    }
+  ],
+  "no_lateral_cartridge_stop_projections": [
+    {
+      "part": "adjustable_crimp_a",
+      "exported_width_mm": 80.0,
+      "pass_check": true
+    },
+    {
+      "part": "adjustable_crimp_b",
+      "exported_width_mm": 80.0,
+      "pass_check": true
+    }
+  ],
+  "exported_mesh_terminal_grip_checks": [
+    {
+      "kind": "no_handward_cartridge_deck_beyond_grip",
+      "player": "a",
+      "setting_mm": 50,
+      "outermost_cartridge_y_from_centre_mm": 57.0,
+      "outermost_grip_face_y_from_centre_mm": 57.0,
+      "pass_check": true
+    },
+    {
+      "kind": "no_handward_cartridge_deck_beyond_grip",
+      "player": "a",
+      "setting_mm": 55,
+      "outermost_cartridge_y_from_centre_mm": 62.0,
+      "outermost_grip_face_y_from_centre_mm": 62.0,
+      "pass_check": true
+    },
+    {
+      "kind": "no_handward_cartridge_deck_beyond_grip",
+      "player": "a",
+      "setting_mm": 60,
+      "outermost_cartridge_y_from_centre_mm": 67.0,
+      "outermost_grip_face_y_from_centre_mm": 67.0,
+      "pass_check": true
+    },
+    {
+      "kind": "no_handward_cartridge_deck_beyond_grip",
+      "player": "a",
+      "setting_mm": 65,
+      "outermost_cartridge_y_from_centre_mm": 72.0,
+      "outermost_grip_face_y_from_centre_mm": 72.0,
+      "pass_check": true
+    },
+    {
+      "kind": "no_handward_cartridge_deck_beyond_grip",
+      "player": "b",
+      "setting_mm": 50,
+      "outermost_cartridge_y_from_centre_mm": 57.0,
+      "outermost_grip_face_y_from_centre_mm": 57.0,
+      "pass_check": true
+    },
+    {
+      "kind": "no_handward_cartridge_deck_beyond_grip",
+      "player": "b",
+      "setting_mm": 55,
+      "outermost_cartridge_y_from_centre_mm": 62.0,
+      "outermost_grip_face_y_from_centre_mm": 62.0,
+      "pass_check": true
+    },
+    {
+      "kind": "no_handward_cartridge_deck_beyond_grip",
+      "player": "b",
+      "setting_mm": 60,
+      "outermost_cartridge_y_from_centre_mm": 67.0,
+      "outermost_grip_face_y_from_centre_mm": 67.0,
+      "pass_check": true
+    },
+    {
+      "kind": "no_handward_cartridge_deck_beyond_grip",
+      "player": "b",
+      "setting_mm": 65,
+      "outermost_cartridge_y_from_centre_mm": 72.0,
+      "outermost_grip_face_y_from_centre_mm": 72.0,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 50,
+      "b_mm": 50,
+      "travel_mm": -54.78679656440357,
+      "moving_min_y_mm": -111.78679656440357,
+      "moving_max_y_mm": 2.2132034355964265,
+      "terminal_min_y_mm": -111.78679656440357,
+      "terminal_max_y_mm": 2.2132034355964265,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 50,
+      "b_mm": 50,
+      "travel_mm": 0,
+      "moving_min_y_mm": -57.0,
+      "moving_max_y_mm": 57.0,
+      "terminal_min_y_mm": -57.0,
+      "terminal_max_y_mm": 57.0,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 50,
+      "b_mm": 50,
+      "travel_mm": 54.78679656440357,
+      "moving_min_y_mm": -2.2132034355964265,
+      "moving_max_y_mm": 111.78679656440357,
+      "terminal_min_y_mm": -2.2132034355964265,
+      "terminal_max_y_mm": 111.78679656440357,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 50,
+      "b_mm": 55,
+      "travel_mm": -54.78679656440357,
+      "moving_min_y_mm": -111.78679656440357,
+      "moving_max_y_mm": 7.2132034355964265,
+      "terminal_min_y_mm": -111.78679656440357,
+      "terminal_max_y_mm": 7.2132034355964265,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 50,
+      "b_mm": 55,
+      "travel_mm": 0,
+      "moving_min_y_mm": -57.0,
+      "moving_max_y_mm": 62.0,
+      "terminal_min_y_mm": -57.0,
+      "terminal_max_y_mm": 62.0,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 50,
+      "b_mm": 55,
+      "travel_mm": 49.78679656440357,
+      "moving_min_y_mm": -7.2132034355964265,
+      "moving_max_y_mm": 111.78679656440357,
+      "terminal_min_y_mm": -7.2132034355964265,
+      "terminal_max_y_mm": 111.78679656440357,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 50,
+      "b_mm": 60,
+      "travel_mm": -54.78679656440357,
+      "moving_min_y_mm": -111.78679656440357,
+      "moving_max_y_mm": 12.213203435596427,
+      "terminal_min_y_mm": -111.78679656440357,
+      "terminal_max_y_mm": 12.213203435596427,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 50,
+      "b_mm": 60,
+      "travel_mm": 0,
+      "moving_min_y_mm": -57.0,
+      "moving_max_y_mm": 67.0,
+      "terminal_min_y_mm": -57.0,
+      "terminal_max_y_mm": 67.0,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 50,
+      "b_mm": 60,
+      "travel_mm": 44.78679656440357,
+      "moving_min_y_mm": -12.213203435596427,
+      "moving_max_y_mm": 111.78679656440357,
+      "terminal_min_y_mm": -12.213203435596427,
+      "terminal_max_y_mm": 111.78679656440357,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 50,
+      "b_mm": 65,
+      "travel_mm": -54.78679656440357,
+      "moving_min_y_mm": -111.78679656440357,
+      "moving_max_y_mm": 17.213203435596427,
+      "terminal_min_y_mm": -111.78679656440357,
+      "terminal_max_y_mm": 17.213203435596427,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 50,
+      "b_mm": 65,
+      "travel_mm": 0,
+      "moving_min_y_mm": -57.0,
+      "moving_max_y_mm": 72.0,
+      "terminal_min_y_mm": -57.0,
+      "terminal_max_y_mm": 72.0,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 50,
+      "b_mm": 65,
+      "travel_mm": 39.78679656440357,
+      "moving_min_y_mm": -17.213203435596427,
+      "moving_max_y_mm": 111.78679656440357,
+      "terminal_min_y_mm": -17.213203435596427,
+      "terminal_max_y_mm": 111.78679656440357,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 55,
+      "b_mm": 50,
+      "travel_mm": -49.78679656440357,
+      "moving_min_y_mm": -111.78679656440357,
+      "moving_max_y_mm": 7.2132034355964265,
+      "terminal_min_y_mm": -111.78679656440357,
+      "terminal_max_y_mm": 7.2132034355964265,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 55,
+      "b_mm": 50,
+      "travel_mm": 0,
+      "moving_min_y_mm": -62.0,
+      "moving_max_y_mm": 57.0,
+      "terminal_min_y_mm": -62.0,
+      "terminal_max_y_mm": 57.0,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 55,
+      "b_mm": 50,
+      "travel_mm": 54.78679656440357,
+      "moving_min_y_mm": -7.2132034355964265,
+      "moving_max_y_mm": 111.78679656440357,
+      "terminal_min_y_mm": -7.2132034355964265,
+      "terminal_max_y_mm": 111.78679656440357,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 55,
+      "b_mm": 55,
+      "travel_mm": -49.78679656440357,
+      "moving_min_y_mm": -111.78679656440357,
+      "moving_max_y_mm": 12.213203435596427,
+      "terminal_min_y_mm": -111.78679656440357,
+      "terminal_max_y_mm": 12.213203435596427,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 55,
+      "b_mm": 55,
+      "travel_mm": 0,
+      "moving_min_y_mm": -62.0,
+      "moving_max_y_mm": 62.0,
+      "terminal_min_y_mm": -62.0,
+      "terminal_max_y_mm": 62.0,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 55,
+      "b_mm": 55,
+      "travel_mm": 49.78679656440357,
+      "moving_min_y_mm": -12.213203435596427,
+      "moving_max_y_mm": 111.78679656440357,
+      "terminal_min_y_mm": -12.213203435596427,
+      "terminal_max_y_mm": 111.78679656440357,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 55,
+      "b_mm": 60,
+      "travel_mm": -49.78679656440357,
+      "moving_min_y_mm": -111.78679656440357,
+      "moving_max_y_mm": 17.213203435596427,
+      "terminal_min_y_mm": -111.78679656440357,
+      "terminal_max_y_mm": 17.213203435596427,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 55,
+      "b_mm": 60,
+      "travel_mm": 0,
+      "moving_min_y_mm": -62.0,
+      "moving_max_y_mm": 67.0,
+      "terminal_min_y_mm": -62.0,
+      "terminal_max_y_mm": 67.0,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 55,
+      "b_mm": 60,
+      "travel_mm": 44.78679656440357,
+      "moving_min_y_mm": -17.213203435596427,
+      "moving_max_y_mm": 111.78679656440357,
+      "terminal_min_y_mm": -17.213203435596427,
+      "terminal_max_y_mm": 111.78679656440357,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 55,
+      "b_mm": 65,
+      "travel_mm": -49.78679656440357,
+      "moving_min_y_mm": -111.78679656440357,
+      "moving_max_y_mm": 22.213203435596427,
+      "terminal_min_y_mm": -111.78679656440357,
+      "terminal_max_y_mm": 22.213203435596427,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 55,
+      "b_mm": 65,
+      "travel_mm": 0,
+      "moving_min_y_mm": -62.0,
+      "moving_max_y_mm": 72.0,
+      "terminal_min_y_mm": -62.0,
+      "terminal_max_y_mm": 72.0,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 55,
+      "b_mm": 65,
+      "travel_mm": 39.78679656440357,
+      "moving_min_y_mm": -22.213203435596427,
+      "moving_max_y_mm": 111.78679656440357,
+      "terminal_min_y_mm": -22.213203435596427,
+      "terminal_max_y_mm": 111.78679656440357,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 60,
+      "b_mm": 50,
+      "travel_mm": -44.78679656440357,
+      "moving_min_y_mm": -111.78679656440357,
+      "moving_max_y_mm": 12.213203435596427,
+      "terminal_min_y_mm": -111.78679656440357,
+      "terminal_max_y_mm": 12.213203435596427,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 60,
+      "b_mm": 50,
+      "travel_mm": 0,
+      "moving_min_y_mm": -67.0,
+      "moving_max_y_mm": 57.0,
+      "terminal_min_y_mm": -67.0,
+      "terminal_max_y_mm": 57.0,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 60,
+      "b_mm": 50,
+      "travel_mm": 54.78679656440357,
+      "moving_min_y_mm": -12.213203435596427,
+      "moving_max_y_mm": 111.78679656440357,
+      "terminal_min_y_mm": -12.213203435596427,
+      "terminal_max_y_mm": 111.78679656440357,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 60,
+      "b_mm": 55,
+      "travel_mm": -44.78679656440357,
+      "moving_min_y_mm": -111.78679656440357,
+      "moving_max_y_mm": 17.213203435596427,
+      "terminal_min_y_mm": -111.78679656440357,
+      "terminal_max_y_mm": 17.213203435596427,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 60,
+      "b_mm": 55,
+      "travel_mm": 0,
+      "moving_min_y_mm": -67.0,
+      "moving_max_y_mm": 62.0,
+      "terminal_min_y_mm": -67.0,
+      "terminal_max_y_mm": 62.0,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 60,
+      "b_mm": 55,
+      "travel_mm": 49.78679656440357,
+      "moving_min_y_mm": -17.213203435596427,
+      "moving_max_y_mm": 111.78679656440357,
+      "terminal_min_y_mm": -17.213203435596427,
+      "terminal_max_y_mm": 111.78679656440357,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 60,
+      "b_mm": 60,
+      "travel_mm": -44.78679656440357,
+      "moving_min_y_mm": -111.78679656440357,
+      "moving_max_y_mm": 22.213203435596427,
+      "terminal_min_y_mm": -111.78679656440357,
+      "terminal_max_y_mm": 22.213203435596427,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 60,
+      "b_mm": 60,
+      "travel_mm": 0,
+      "moving_min_y_mm": -67.0,
+      "moving_max_y_mm": 67.0,
+      "terminal_min_y_mm": -67.0,
+      "terminal_max_y_mm": 67.0,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 60,
+      "b_mm": 60,
+      "travel_mm": 44.78679656440357,
+      "moving_min_y_mm": -22.213203435596427,
+      "moving_max_y_mm": 111.78679656440357,
+      "terminal_min_y_mm": -22.213203435596427,
+      "terminal_max_y_mm": 111.78679656440357,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 60,
+      "b_mm": 65,
+      "travel_mm": -44.78679656440357,
+      "moving_min_y_mm": -111.78679656440357,
+      "moving_max_y_mm": 27.213203435596427,
+      "terminal_min_y_mm": -111.78679656440357,
+      "terminal_max_y_mm": 27.213203435596427,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 60,
+      "b_mm": 65,
+      "travel_mm": 0,
+      "moving_min_y_mm": -67.0,
+      "moving_max_y_mm": 72.0,
+      "terminal_min_y_mm": -67.0,
+      "terminal_max_y_mm": 72.0,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 60,
+      "b_mm": 65,
+      "travel_mm": 39.78679656440357,
+      "moving_min_y_mm": -27.213203435596427,
+      "moving_max_y_mm": 111.78679656440357,
+      "terminal_min_y_mm": -27.213203435596427,
+      "terminal_max_y_mm": 111.78679656440357,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 65,
+      "b_mm": 50,
+      "travel_mm": -39.78679656440357,
+      "moving_min_y_mm": -111.78679656440357,
+      "moving_max_y_mm": 17.213203435596427,
+      "terminal_min_y_mm": -111.78679656440357,
+      "terminal_max_y_mm": 17.213203435596427,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 65,
+      "b_mm": 50,
+      "travel_mm": 0,
+      "moving_min_y_mm": -72.0,
+      "moving_max_y_mm": 57.0,
+      "terminal_min_y_mm": -72.0,
+      "terminal_max_y_mm": 57.0,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 65,
+      "b_mm": 50,
+      "travel_mm": 54.78679656440357,
+      "moving_min_y_mm": -17.213203435596427,
+      "moving_max_y_mm": 111.78679656440357,
+      "terminal_min_y_mm": -17.213203435596427,
+      "terminal_max_y_mm": 111.78679656440357,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 65,
+      "b_mm": 55,
+      "travel_mm": -39.78679656440357,
+      "moving_min_y_mm": -111.78679656440357,
+      "moving_max_y_mm": 22.213203435596427,
+      "terminal_min_y_mm": -111.78679656440357,
+      "terminal_max_y_mm": 22.213203435596427,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 65,
+      "b_mm": 55,
+      "travel_mm": 0,
+      "moving_min_y_mm": -72.0,
+      "moving_max_y_mm": 62.0,
+      "terminal_min_y_mm": -72.0,
+      "terminal_max_y_mm": 62.0,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 65,
+      "b_mm": 55,
+      "travel_mm": 49.78679656440357,
+      "moving_min_y_mm": -22.213203435596427,
+      "moving_max_y_mm": 111.78679656440357,
+      "terminal_min_y_mm": -22.213203435596427,
+      "terminal_max_y_mm": 111.78679656440357,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 65,
+      "b_mm": 60,
+      "travel_mm": -39.78679656440357,
+      "moving_min_y_mm": -111.78679656440357,
+      "moving_max_y_mm": 27.213203435596427,
+      "terminal_min_y_mm": -111.78679656440357,
+      "terminal_max_y_mm": 27.213203435596427,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 65,
+      "b_mm": 60,
+      "travel_mm": 0,
+      "moving_min_y_mm": -72.0,
+      "moving_max_y_mm": 67.0,
+      "terminal_min_y_mm": -72.0,
+      "terminal_max_y_mm": 67.0,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 65,
+      "b_mm": 60,
+      "travel_mm": 44.78679656440357,
+      "moving_min_y_mm": -27.213203435596427,
+      "moving_max_y_mm": 111.78679656440357,
+      "terminal_min_y_mm": -27.213203435596427,
+      "terminal_max_y_mm": 111.78679656440357,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 65,
+      "b_mm": 65,
+      "travel_mm": -39.78679656440357,
+      "moving_min_y_mm": -111.78679656440357,
+      "moving_max_y_mm": 32.21320343559643,
+      "terminal_min_y_mm": -111.78679656440357,
+      "terminal_max_y_mm": 32.21320343559643,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 65,
+      "b_mm": 65,
+      "travel_mm": 0,
+      "moving_min_y_mm": -72.0,
+      "moving_max_y_mm": 72.0,
+      "terminal_min_y_mm": -72.0,
+      "terminal_max_y_mm": 72.0,
+      "pass_check": true
+    },
+    {
+      "kind": "all_exported_moving_parts_between_terminal_grip_faces",
+      "a_mm": 65,
+      "b_mm": 65,
+      "travel_mm": 39.78679656440357,
+      "moving_min_y_mm": -32.21320343559643,
+      "moving_max_y_mm": 111.78679656440357,
+      "terminal_min_y_mm": -32.21320343559643,
+      "terminal_max_y_mm": 111.78679656440357,
+      "pass_check": true
+    }
+  ],
+  "dovetail_engagement_checks": [
+    {
+      "player": "a",
+      "setting_mm": 50,
+      "kind": "tail_hook_on_rails",
+      "engagement_mm": 12.0,
+      "pass_check": true
+    },
+    {
+      "player": "a",
+      "setting_mm": 55,
+      "kind": "tail_hook_on_rails",
+      "engagement_mm": 12.0,
+      "pass_check": true
+    },
+    {
+      "player": "a",
+      "setting_mm": 60,
+      "kind": "tail_hook_on_rails",
+      "engagement_mm": 12.0,
+      "pass_check": true
+    },
+    {
+      "player": "a",
+      "setting_mm": 65,
+      "kind": "tail_hook_on_rails",
+      "engagement_mm": 12.0,
+      "pass_check": true
+    },
+    {
+      "player": "b",
+      "setting_mm": 50,
+      "kind": "tail_hook_on_rails",
+      "engagement_mm": 12.0,
+      "pass_check": true
+    },
+    {
+      "player": "b",
+      "setting_mm": 55,
+      "kind": "tail_hook_on_rails",
+      "engagement_mm": 12.0,
+      "pass_check": true
+    },
+    {
+      "player": "b",
+      "setting_mm": 60,
+      "kind": "tail_hook_on_rails",
+      "engagement_mm": 12.0,
+      "pass_check": true
+    },
+    {
+      "player": "b",
+      "setting_mm": 65,
+      "kind": "tail_hook_on_rails",
+      "engagement_mm": 12.0,
+      "pass_check": true
+    }
+  ],
+  "reach_checks": [
+    {
+      "hold_centre_mm": 50,
+      "reach_mm": 90.0,
+      "index_teeth_centres_mm": [
+        30.0,
+        20.0
+      ],
+      "win_travel_mm": 54.7868
+    },
+    {
+      "hold_centre_mm": 55,
+      "reach_mm": 85.0,
+      "index_teeth_centres_mm": [
+        35.0,
+        25.0
+      ],
+      "win_travel_mm": 49.7868
+    },
+    {
+      "hold_centre_mm": 60,
+      "reach_mm": 80.0,
+      "index_teeth_centres_mm": [
+        40.0,
+        30.0
+      ],
+      "win_travel_mm": 44.7868
+    },
+    {
+      "hold_centre_mm": 65,
+      "reach_mm": 75.0,
+      "index_teeth_centres_mm": [
+        45.0,
+        35.0
+      ],
+      "win_travel_mm": 39.7868
+    }
+  ],
+  "clearances_mm": {
+    "guide_each_side": 0.5,
+    "flange_under_lip": 0.5,
+    "seam_pull_apart_play": 0.699,
+    "seam_sideways_play_each_way": 0.449,
+    "seam_vertical_play_each_way": 0.45,
+    "sled_park_clearance": 1.7867965644035735,
+    "cartridge_uplift_upper_bound": 0.61,
+    "backup_stop_after_primary_contact": 2.0,
+    "terminal_grip_to_palm_at_win": 0.0,
+    "minimum_dovetail_engagement": 12.0,
+    "bare_sled_inside_nearest_terminal_grip": 2.0,
+    "closest_opposing_tail_gap": 10.0
+  },
+  "release_geometry": {
+    "pivot_local_y_mm": -40.0,
+    "release_tilt_deg": 6.711,
+    "hook_lift_needed_mm": 0.706,
+    "teeth_local_y_mm": [
+      -20.0,
+      -30.0
+    ],
+    "tooth_heights_mm": [
+      2.0,
+      1.0
+    ],
+    "tooth_bearing_area_mm2": 90.0,
+    "tooth_root_shear_area_mm2": 120.0,
+    "notch_wall_width_mm": 2.5
+  },
+  "seam_hooks": {
+    "outboard_face_x_mm": 80.95,
+    "neck_width_mm": 14.0,
+    "head_width_mm": 19.0,
+    "reach_mm": 16.0,
+    "fit_sideways_mm": 0.45,
+    "fit_shoulder_mm": 0.7,
+    "fit_tip_mm": 0.9,
+    "boss_inner_face_x_mm": 47.0,
+    "boss_clear_of_channel_wall_mm": 0.631,
+    "snap_enabled": true,
+    "assembly": "Both grips off. Park the bare sled fully inside one half, lower the other half on and press the bosses until both sides click, then centre the sled",
+    "locked_by": "Two snap ridges in half B that sit in grooves on half A's hooks, at every sled position; and the sled whenever it lies across the seam"
+  },
+  "unverified": [
+    "Printed terminal face, palm wall and frame strength",
+    "Grip tooth root shear, notch wall bearing and tail hook lip strength",
+    "Whether an unloaded grip can be knocked out of its notch",
+    "Seam hook fit on a real printer, snap arm force, whether both sides click, and wear after repeated opening",
+    "Physical cartridge retention strength",
+    "Layer adhesion, wear and fatigue",
+    "Hand and skin clearance throughout asymmetric travel",
+    "Printer fit and support removal"
+  ],
+  "source_files_sha256": {
+    "build.py": "5c01bae50bd442864e09fdb9d5f0e279b8e3ed9daeb0785675333881cbf2b7ef",
+    "cadlib.py": "8d72ff36fa71256ef8ac1f9058337b58c363e899c905861984ce35a9730a0d9f",
+    "threads.py": "7829f041bb8e30d6d5db33aa05321bcd7a50d31744d62d30fd69ba218876f6ec"
+  },
+  "summary": {
+    "printable_parts": 5,
+    "all_parts_printable": true,
+    "fasteners": 0,
+    "grip_fasteners": 0,
+    "seam_fasteners": 0,
+    "no_separate_fasteners_remain": true,
+    "seam_hooks_per_side": 1,
+    "seam_interlock_area_mm2": 150.8,
+    "release_tilt_deg": 6.711,
+    "hook_lift_needed_mm": 0.706,
+    "tooth_bearing_area_mm2": 90.0,
+    "tooth_root_shear_area_mm2": 120.0,
+    "all_print_meshes_watertight": true,
+    "all_parts_fit_provisional_256mm_cube": true,
+    "configurations_checked": 16,
+    "motion_tests": 232,
+    "max_motion_overlap_mm3": 0.0,
+    "continuous_sweeps": 54,
+    "max_continuous_sweep_overlap_mm3": 0.0,
+    "max_fixed_overlap_mm3": 0.0,
+    "positive_stops_verified": true,
+    "fastener_path_samples": 244,
+    "max_fastener_path_overlap_mm3": 0.0,
+    "assembly_access_verified": true,
+    "nominal_positive_retention_verified": true,
+    "travel_total_mm": 109.57359312880715,
+    "maximum_configured_stroke_mm": 109.57359312880715,
+    "minimum_configured_stroke_mm": 79.57359312880715,
+    "default_configured_stroke_mm": 99.57359312880715,
+    "maximum_height_mm": 33.8,
+    "exported_mesh_terminal_grips_verified": true,
+    "terminal_grip_checks": 56,
+    "centred_reach_options_mm": [
+      90.0,
+      85.0,
+      80.0,
+      75.0
+    ],
+    "win_travel_by_reach_mm": {
+      "90": 54.7868,
+      "85": 49.7868,
+      "80": 44.7868,
+      "75": 39.7868
+    },
+    "maximum_centred_reach_mm": 90.0,
+    "thumb_flange_extension_each_side_mm": 60.0,
+    "minimum_dovetail_engagement_mm": 12.0,
+    "closest_opposing_tail_gap_mm": 10.0,
+    "bare_sled_setback_mm": 2.0,
+    "broad_contact_faces_verified": true,
+    "backup_stops_verified": true,
+    "cartridge_stop_projections_removed": true,
+    "palm_slope_and_crest_verified": true,
+    "flat_low_upright_thumb_contacts_verified": true,
+    "open_45_degree_plan_braces_verified": true,
+    "crimp_ledge_height_mm": 10.0,
+    "actual_crimp_to_palm_height_difference_mm": 4.9999999999999964,
+    "minimum_upper_contact_width_mm": 78.0,
+    "minimum_upper_contact_height_mm": 7.799999237060547,
+    "nominal_palm_slope_length_mm": 30.0,
+    "actual_planar_palm_slope_length_mm": 24.34314574284167
+  }
+}
