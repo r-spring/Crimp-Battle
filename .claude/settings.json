@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(node \"C:\\\\Users\\\\rober\\\\.entomatical\\\\board.js\" listen)",
-      "mcp__entomatical_board__board_receive",
-      "PowerShell(node \"C:\\\\Users\\\\rober\\\\.entomatical\\\\board.js\" show self --last 20)"
-    ]
-  }
-}
