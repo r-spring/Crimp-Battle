@@ -1,2 +1,0 @@
-exit 0 after 3 s. 
-The Bambu Studio CLI writes nothing to stdout or stderr on this installation; see result.json.
