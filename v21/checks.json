@@ -4,62 +4,62 @@
     "assembly": {
       "frame_half_a": {
         "file": "assembly/frame_half_a.stl",
-        "sha256": "71468d6dfe04bad52927d245c521e9bca6e6c37fb34a1f7d9b64f0530ce5e4a8",
-        "bytes": 474984,
+        "sha256": "31e43756ed54cb6afef95e6840a96a991ede641dc79158492779559de4c8bfc3",
+        "bytes": 1503284,
         "binary_size_exact": true,
-        "triangles": 9498,
+        "triangles": 30064,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "Error.NoError",
-        "volume_cm3": 311.48,
-        "mass_petg_solid_g": 395.58,
+        "volume_cm3": 313.9,
+        "mass_petg_solid_g": 398.65,
         "bounds_mm": [
           [
-            -117.0,
+            -116.984,
             -138.0,
             0.0
           ],
           [
-            117.0,
+            116.984,
             16.0,
             39.994
           ]
         ],
         "size_mm": [
-          234.0,
+          233.969,
           154.0,
           39.994
         ]
       },
       "frame_half_b": {
         "file": "assembly/frame_half_b.stl",
-        "sha256": "0de239ab00c33f7b6481d331365ac78a6624371c1799bd799ab5f1761853d6cc",
-        "bytes": 548984,
+        "sha256": "ce4a5c9e47334341b7d69bbd67ec237b0ee0664406dbfe2fc9e141bc64b45961",
+        "bytes": 1572484,
         "binary_size_exact": true,
-        "triangles": 10978,
+        "triangles": 31448,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "Error.NoError",
-        "volume_cm3": 296.005,
-        "mass_petg_solid_g": 375.93,
+        "volume_cm3": 298.425,
+        "mass_petg_solid_g": 379.0,
         "bounds_mm": [
           [
-            -117.0,
+            -116.984,
             0.0,
             0.0
           ],
           [
-            117.0,
+            116.984,
             138.0,
             39.994
           ]
         ],
         "size_mm": [
-          234.0,
+          233.969,
           138.0,
           39.994
         ]
@@ -223,35 +223,35 @@
     "print": {
       "frame_half_a": {
         "file": "print/frame_half_a.stl",
-        "sha256": "253288ecd183b77661bf674a2b02bb84ece3295b09cec546d58525e7420eb7b8",
-        "bytes": 498284,
+        "sha256": "17c55261680bfd06c20862fe06a55a6e6302ef1a19005ad788dd02f8ada4a823",
+        "bytes": 1520784,
         "binary_size_exact": true,
-        "triangles": 9964,
+        "triangles": 30414,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "Error.NoError",
-        "volume_cm3": 311.537,
-        "mass_petg_solid_g": 395.65,
+        "volume_cm3": 313.934,
+        "mass_petg_solid_g": 398.7,
         "bounds_mm": [
           [
-            -117.0,
-            -81.0,
+            -116.984,
+            -77.0,
             0.0
           ],
           [
-            117.0,
-            80.0,
+            116.984,
+            77.0,
             39.994
           ]
         ],
         "size_mm": [
-          234.0,
-          161.0,
+          233.969,
+          154.0,
           39.994
         ],
-        "bed_contact_mm2": 21217.45,
+        "bed_contact_mm2": 21133.66,
         "z_min_mm": 0.0,
         "steep_overhang_gt46deg_mm2": 0.0,
         "fits_256_bed_with_5mm_margin": true,
@@ -259,35 +259,35 @@
       },
       "frame_half_b": {
         "file": "print/frame_half_b.stl",
-        "sha256": "a8e43ae91800fa90578e38f40184a1c2f8ff95fea5f76e572f137df0e54287d3",
-        "bytes": 572184,
+        "sha256": "d07d9e8b028215b3ca5e350b4aaf3da94af627718e50073d184b97f1bcfeb954",
+        "bytes": 1589584,
         "binary_size_exact": true,
-        "triangles": 11442,
+        "triangles": 31790,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "Error.NoError",
-        "volume_cm3": 296.062,
-        "mass_petg_solid_g": 376.0,
+        "volume_cm3": 298.459,
+        "mass_petg_solid_g": 379.04,
         "bounds_mm": [
           [
-            -117.0,
-            -72.0,
+            -116.984,
+            -69.0,
             0.0
           ],
           [
-            117.0,
-            73.0,
+            116.984,
+            69.0,
             39.994
           ]
         ],
         "size_mm": [
-          234.0,
-          145.0,
+          233.969,
+          138.0,
           39.994
         ],
-        "bed_contact_mm2": 20444.39,
+        "bed_contact_mm2": 20360.59,
         "z_min_mm": 0.0,
         "steep_overhang_gt46deg_mm2": 0.0,
         "fits_256_bed_with_5mm_margin": true,

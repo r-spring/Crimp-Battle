@@ -6,36 +6,36 @@
       "filament": "Generic PETG",
       "plates": {
         "plate_1": {
-          "estimated_time": "6h 33m 59s",
-          "filament_weight_g": "186.47",
+          "estimated_time": "6h 41m 27s",
+          "filament_weight_g": "188.07",
           "total_layers": 200,
           "bed_bounds_min_xy": [
-            11.21,
-            47.9
+            11.23,
+            51.21
           ],
           "bed_bounds_max_xy": [
-            244.79,
-            208.29
+            244.77,
+            204.79
           ],
           "margins_mm": {
-            "left": 11.21,
-            "right": 11.21,
-            "front": 47.9,
-            "back": 47.71
+            "left": 11.23,
+            "right": 11.23,
+            "front": 51.21,
+            "back": 51.21
           },
           "clears_p1s_x1c_cutter_zone": true,
           "support_volume_cm3": 0,
           "volume_by_feature_cm3": {
             "Custom": 0.076,
-            "Inner wall": 45.023,
-            "Outer wall": 10.544,
-            "Bottom surface": 3.48,
-            "Internal solid infill": 24.884,
-            "Bridge": 5.336,
-            "Sparse infill": 50.288,
-            "Floating vertical shell": 3.542,
-            "Top surface": 3.612,
-            "Gap infill": 0.046
+            "Inner wall": 44.894,
+            "Outer wall": 10.507,
+            "Bottom surface": 3.469,
+            "Internal solid infill": 25.1,
+            "Bridge": 5.262,
+            "Sparse infill": 51.678,
+            "Floating vertical shell": 3.511,
+            "Top surface": 3.545,
+            "Gap infill": 0.044
           },
           "bambu_warnings": [],
           "return_code": 0,
@@ -44,13 +44,13 @@
               "plate": 1,
               "name": "frame_half_a",
               "bed_min": [
-                11.0,
-                47.5,
+                11.016,
+                51.0,
                 0.0
               ],
               "bed_max": [
-                245.0,
-                208.5,
+                244.984,
+                205.0,
                 39.994
               ]
             }
@@ -58,36 +58,36 @@
           "plate_3mf": "bambu/CrimpBattle_v21_P1S_X1C_Plate1.3mf"
         },
         "plate_2": {
-          "estimated_time": "6h 18m 44s",
-          "filament_weight_g": "180.89",
+          "estimated_time": "6h 25m 55s",
+          "filament_weight_g": "181.61",
           "total_layers": 200,
           "bed_bounds_min_xy": [
-            11.21,
-            55.71
+            11.23,
+            59.21
           ],
           "bed_bounds_max_xy": [
-            244.79,
-            200.1
+            244.77,
+            196.79
           ],
           "margins_mm": {
-            "left": 11.21,
-            "right": 11.21,
-            "front": 55.71,
-            "back": 55.9
+            "left": 11.23,
+            "right": 11.23,
+            "front": 59.21,
+            "back": 59.21
           },
           "clears_p1s_x1c_cutter_zone": true,
           "support_volume_cm3": 0,
           "volume_by_feature_cm3": {
             "Custom": 0.076,
-            "Inner wall": 45.09,
-            "Outer wall": 10.553,
-            "Bottom surface": 3.332,
-            "Internal solid infill": 23.853,
-            "Bridge": 5.118,
-            "Sparse infill": 47.346,
-            "Floating vertical shell": 3.559,
-            "Top surface": 3.457,
-            "Gap infill": 0.045
+            "Inner wall": 44.96,
+            "Outer wall": 10.517,
+            "Bottom surface": 3.321,
+            "Internal solid infill": 24.031,
+            "Bridge": 5.053,
+            "Sparse infill": 48.062,
+            "Floating vertical shell": 3.545,
+            "Top surface": 3.389,
+            "Gap infill": 0.044
           },
           "bambu_warnings": [],
           "return_code": 0,
@@ -96,13 +96,13 @@
               "plate": 2,
               "name": "frame_half_b",
               "bed_min": [
-                11.0,
-                55.5,
+                11.016,
+                59.0,
                 0.0
               ],
               "bed_max": [
-                245.0,
-                200.5,
+                244.984,
+                197.0,
                 39.994
               ]
             }
@@ -227,36 +227,36 @@
       "filament": "Generic PETG @BBL A1",
       "plates": {
         "plate_1": {
-          "estimated_time": "8h 17m 17s",
-          "filament_weight_g": "186.44",
+          "estimated_time": "8h 25m 4s",
+          "filament_weight_g": "188.04",
           "total_layers": 200,
           "bed_bounds_min_xy": [
-            11.21,
-            47.9
+            11.23,
+            51.21
           ],
           "bed_bounds_max_xy": [
-            244.79,
-            208.29
+            244.77,
+            204.79
           ],
           "margins_mm": {
-            "left": 11.21,
-            "right": 11.21,
-            "front": 47.9,
-            "back": 47.71
+            "left": 11.23,
+            "right": 11.23,
+            "front": 51.21,
+            "back": 51.21
           },
           "clears_p1s_x1c_cutter_zone": true,
           "support_volume_cm3": 0,
           "volume_by_feature_cm3": {
             "Custom": 0.052,
-            "Inner wall": 45.023,
-            "Outer wall": 10.544,
-            "Bottom surface": 3.48,
-            "Internal solid infill": 24.884,
-            "Bridge": 5.336,
-            "Sparse infill": 50.288,
-            "Floating vertical shell": 3.542,
-            "Top surface": 3.612,
-            "Gap infill": 0.046
+            "Inner wall": 44.894,
+            "Outer wall": 10.507,
+            "Bottom surface": 3.469,
+            "Internal solid infill": 25.1,
+            "Bridge": 5.262,
+            "Sparse infill": 51.678,
+            "Floating vertical shell": 3.511,
+            "Top surface": 3.545,
+            "Gap infill": 0.044
           },
           "bambu_warnings": [],
           "return_code": 0,
@@ -265,13 +265,13 @@
               "plate": 1,
               "name": "frame_half_a",
               "bed_min": [
-                11.0,
-                47.5,
+                11.016,
+                51.0,
                 0.0
               ],
               "bed_max": [
-                245.0,
-                208.5,
+                244.984,
+                205.0,
                 39.994
               ]
             }
@@ -279,36 +279,36 @@
           "plate_3mf": "bambu/CrimpBattle_v21_A1_Plate1.3mf"
         },
         "plate_2": {
-          "estimated_time": "7h 59m 7s",
-          "filament_weight_g": "180.86",
+          "estimated_time": "8h 6m 5s",
+          "filament_weight_g": "181.58",
           "total_layers": 200,
           "bed_bounds_min_xy": [
-            11.21,
-            55.71
+            11.23,
+            59.21
           ],
           "bed_bounds_max_xy": [
-            244.79,
-            200.1
+            244.77,
+            196.79
           ],
           "margins_mm": {
-            "left": 11.21,
-            "right": 11.21,
-            "front": 55.71,
-            "back": 55.9
+            "left": 11.23,
+            "right": 11.23,
+            "front": 59.21,
+            "back": 59.21
           },
           "clears_p1s_x1c_cutter_zone": true,
           "support_volume_cm3": 0,
           "volume_by_feature_cm3": {
             "Custom": 0.052,
-            "Inner wall": 45.09,
-            "Outer wall": 10.553,
-            "Bottom surface": 3.332,
-            "Internal solid infill": 23.853,
-            "Bridge": 5.118,
-            "Sparse infill": 47.346,
-            "Floating vertical shell": 3.559,
-            "Top surface": 3.457,
-            "Gap infill": 0.045
+            "Inner wall": 44.96,
+            "Outer wall": 10.517,
+            "Bottom surface": 3.321,
+            "Internal solid infill": 24.031,
+            "Bridge": 5.053,
+            "Sparse infill": 48.062,
+            "Floating vertical shell": 3.545,
+            "Top surface": 3.389,
+            "Gap infill": 0.044
           },
           "bambu_warnings": [],
           "return_code": 0,
@@ -317,13 +317,13 @@
               "plate": 2,
               "name": "frame_half_b",
               "bed_min": [
-                11.0,
-                55.5,
+                11.016,
+                59.0,
                 0.0
               ],
               "bed_max": [
-                245.0,
-                200.5,
+                244.984,
+                197.0,
                 39.994
               ]
             }

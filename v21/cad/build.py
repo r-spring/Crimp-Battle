@@ -70,12 +70,13 @@ P: dict = dict(
     palm_nominal_slope_mm=30.0,
     palm_crest_radius_mm=4.0,
     palm_wrist_radius_mm=6.0,
-    # Beefed-up approved upright flat thumb braces (all 4 corners, square at bed Z = 0)
+    # Sculpted curved ergonomic thumb braces (all 4 corners, concave thumb arc, 4 mm rolled top, square bed Z = 0)
     thumb_outer_x_mm=117.0,
-    thumb_wall_thickness_mm=12.0,    # Y in [126.0, 138.0]
-    thumb_wall_height_mm=16.0,
-    thumb_wall_edge_radius_mm=3.0,
-    thumb_brace_width_mm=12.0,
+    thumb_wall_thickness_mm=13.0,    # Sweeps smoothly forward 16 mm along a concave thumb-cradling arc!
+    thumb_wall_height_mm=17.0,
+    thumb_wall_edge_radius_mm=4.0,   # Plush 4.0 mm top roll-over radius (zero overhangs, square bed bottom!)
+    thumb_curve_sweep_y_mm=16.0,     # Concave forward sweep from Y=138 at palm to Y=122 at outer tip
+    thumb_brace_width_mm=13.0,
     thumb_brace_root_height_mm=18.0,
     thumb_fillet_radius_mm=4.0,
     # Heavy-duty zero-snap-arm interlocking frame seam (Half A hooks drop vertically into Half B through-sockets)
@@ -319,31 +320,104 @@ def build_full_frame_body() -> Manifold:
     )
     palm_one = palm_one - cheek_cut
 
-    # FULL APPROVED UPRIGHT FLAT THUMB BRACES (234 mm span, beefed up 12 mm wall, 18 mm root, 4 mm fillets, square bed!)
+    # SCULPTED CURVED ERGONOMIC THUMB BRACES (234 mm span, concave forward arc, 4 mm rolled top, square bed Z = 0!)
     tx_out = P["thumb_outer_x_mm"]           # 117.0
-    tw_t = P["thumb_wall_thickness_mm"]      # 12.0 -> Y in [126.0, 138.0]
-    tw_h = P["thumb_wall_height_mm"]         # 16.0
-    tw_r = P["thumb_wall_edge_radius_mm"]    # 3.0
-    tb_w = P["thumb_brace_width_mm"]         # 12.0
+    tw_t = P["thumb_wall_thickness_mm"]      # 13.0
+    tw_h = P["thumb_wall_height_mm"]         # 17.0
+    tw_r = P["thumb_wall_edge_radius_mm"]    # 4.0
+    sweep_y = P["thumb_curve_sweep_y_mm"]    # 16.0 (sweeps forward from Y=138 to Y=122!)
+    tb_w = P["thumb_brace_width_mm"]         # 13.0
     tb_rh = P["thumb_brace_root_height_mm"]  # 18.0
     fr = P["thumb_fillet_radius_mm"]         # 4.0
 
-    y_tw0 = hy - tw_t  # 126.0
-    # Thumb wall: starts below bed (-tw_r) and clipped at Z=0 -> 100% square bed bottom, R3 rounded top/ends!
-    wall_raw = rounded_block(48.0, tx_out, y_tw0, hy, -tw_r, tw_h, tw_r, seg=28) ^ box(47.0, tx_out + 1.0, y_tw0 - 1.0, hy + 1.0, 0.0, tw_h + 2.0)
-    # 45-deg open diagonal brace from frame side (60, 82) to thumb wall tip (112, 134):
-    dx_b = 56.0
-    diag_len = math.sqrt(2.0) * dx_b
-    brace_raw = rounded_block(-tb_w / 2.0, tb_w / 2.0, -diag_len / 2.0 - 6.0, diag_len / 2.0 + 6.0, -2.5, tw_h, 2.5, seg=24)
-    brace_raw = brace_raw.rotate([0.0, 0.0, -45.0]).translate([85.0, hy - 31.0, 0.0]) ^ box(50.0, tx_out, 66.0, hy, 0.0, tw_h + 2.0)
-    # Raised 18 mm tall solid root block joining diagonal brace solidly into frame side (X 52..72, Y 72..94):
+    def top_rounded_extrude(cs: CrossSection, h: float, r_top: float, layer: float = 0.2) -> Manifold:
+        """Extrude 2D CrossSection flat & square on bed Z=0 with a true circular-arc top fillet of radius r_top."""
+        z_flat = h - r_top
+        bits = [cs.extrude(z_flat + 0.01)]
+        n_layers = int(round(r_top / layer))
+        for i in range(n_layers):
+            zm = (i + 0.5) * layer
+            # Circular arc inset: d = r_top - sqrt(r_top^2 - zm^2)
+            inset_d = r_top - math.sqrt(max(0.0, r_top * r_top - zm * zm))
+            off = cs.offset(-inset_d, JoinType.Round, 2.0, 20).simplify(1e-5)
+            if not off.is_empty():
+                bits.append(off.extrude(layer + 0.01).translate([0.0, 0.0, z_flat + i * layer]))
+        return union_all(bits)
+
+    # Build smooth C1-tangent concave curved thumb-wall centerline from palm (X=52, Y=hy-tw_t/2) to tip (X=tx_out-tw_t/2, Y=hy-tw_t/2-sweep_y)
+    # Using a smooth arc curve y(t) = y0 - sweep_y * (t^1.85) so it starts dead-tangent to the palm rear wall
+    # and curves forward ergonomically to cradle the thumb pad!
+    x_start = 52.0
+    x_tip_c = tx_out - tw_t / 2.0            # 110.5 -> outer tip reaches exact X = 117.0!
+    y_start_c = hy - tw_t / 2.0              # 131.5 -> rear tangent reaches exact Y = 138.0!
+    n_arc = 28
+    c_pts = []
+    for i in range(n_arc + 1):
+        t = i / n_arc
+        cx_i = x_start + (x_tip_c - x_start) * t
+        cy_i = y_start_c - sweep_y * (t ** 1.85)
+        c_pts.append((cx_i, cy_i))
+
+    # Offset centerline +/- tw_t/2 along smooth normals + rounded semicircle cap at the outer tip!
+    outer_edge, inner_edge = [], []
+    for i, (px, py) in enumerate(c_pts):
+        p_prev = c_pts[max(0, i - 1)]
+        p_next = c_pts[min(n_arc, i + 1)]
+        tx_v, ty_v = p_next[0] - p_prev[0], p_next[1] - p_prev[1]
+        tlen = math.hypot(tx_v, ty_v)
+        # Normal pointing toward +Y (rear wrist side): (-ty_v, tx_v) / tlen
+        nx_v, ny_v = -ty_v / tlen, tx_v / tlen
+        outer_edge.append((px + nx_v * (tw_t / 2.0), py + ny_v * (tw_t / 2.0)))
+        inner_edge.append((px - nx_v * (tw_t / 2.0), py - ny_v * (tw_t / 2.0)))
+
+    # Add smooth 180-deg rounded semicircle cap at the outer tip
+    tip_x, tip_y = c_pts[-1]
+    p_prev = c_pts[-2]
+    tip_ang = math.atan2(tip_y - p_prev[1], tip_x - p_prev[0])
+    tip_cap = []
+    for j in range(1, 16):
+        a = tip_ang + math.pi / 2.0 - math.pi * (j / 16.0)
+        tip_cap.append((tip_x + (tw_t / 2.0) * math.cos(a), tip_y + (tw_t / 2.0) * math.sin(a)))
+
+    curved_wall_cs = poly(outer_edge + tip_cap + list(reversed(inner_edge)))
+    # Clip cleanly so nothing ever protrudes past Y = hy or X = tx_out
+    clip_2d = poly([(46.0, 60.0), (tx_out, 60.0), (tx_out, hy), (46.0, hy)])
+    curved_wall_cs = curved_wall_cs ^ clip_2d
+
+    # Smooth curved diagonal brace sweeping from the curved wing tip (108, 114) into the frame side root (58, 78)
+    b_pts = []
+    b_p0 = (58.0, 82.0)
+    b_p1 = (84.0, 93.0)   # gentle outward arch for ergonomic stiffness & organic silhouette
+    b_p2 = (tip_x - 2.0, tip_y - 1.5)
+    n_br = 20
+    for i in range(n_br + 1):
+        u = i / n_br
+        bx_i = (1 - u) ** 2 * b_p0[0] + 2 * (1 - u) * u * b_p1[0] + u ** 2 * b_p2[0]
+        by_i = (1 - u) ** 2 * b_p0[1] + 2 * (1 - u) * u * b_p1[1] + u ** 2 * b_p2[1]
+        b_pts.append((bx_i, by_i))
+    bo_edge, bi_edge = [], []
+    for i, (px, py) in enumerate(b_pts):
+        p_prev = b_pts[max(0, i - 1)]
+        p_next = b_pts[min(n_br, i + 1)]
+        tx_v, ty_v = p_next[0] - p_prev[0], p_next[1] - p_prev[1]
+        tlen = math.hypot(tx_v, ty_v)
+        nx_v, ny_v = -ty_v / tlen, tx_v / tlen
+        bo_edge.append((px + nx_v * (tb_w / 2.0), py + ny_v * (tb_w / 2.0)))
+        bi_edge.append((px - nx_v * (tb_w / 2.0), py - ny_v * (tb_w / 2.0)))
+    brace_cs = poly(bo_edge + list(reversed(bi_edge))) ^ clip_2d
+
+    # Combine curved wall + curved brace in 2D first so they fuse seamlessly with zero seam line, then extrude with 4 mm plush rolled top!
+    wing_2d = CrossSection.batch_boolean([curved_wall_cs, brace_cs], OpType.Add)
+    wing_main = top_rounded_extrude(wing_2d, tw_h, tw_r)
+
+    # Raised 18 mm solid root gusset joining brace solidly into frame side (X 52..72, Y 72..94) + 4 mm inside fillets
     root_raw = rounded_block(52.0, 72.0, 72.0, 94.0, -2.5, tb_rh, 2.5, seg=24) ^ box(50.0, 74.0, 70.0, 96.0, 0.0, tb_rh + 2.0)
-    # 4.0 mm vertical inside-corner fillets where root block & thumb wall join frame side X = 61.0!
+    y_tw0_inner = hy - tw_t
     fils = []
-    for cy, dy, fz in ((72.0, -1, tb_rh - 2.5), (94.0, +1, tb_rh - 2.5), (y_tw0, -1, tw_h - tw_r)):
+    for cy, dy, fz in ((72.0, -1, tb_rh - 2.5), (94.0, +1, tb_rh - 2.5), (y_tw0_inner, -1, tw_h - tw_r)):
         y0_f, y1_f = (cy - fr, cy) if dy < 0 else (cy, cy + fr)
         fils.append(box(hx - 0.5, hx + fr, y0_f, y1_f, 0.0, fz) - cyl(2.0 * fr, fz + 2.0, -1.0, hx + fr, cy + dy * fr, seg=24))
-    wing = sym_x(union_all([wall_raw, brace_raw, root_raw, *fils]))
+    wing = sym_x(union_all([wing_main, root_raw, *fils]))
 
     end_b = palm_one + wing
     ends = end_b + end_mirror(end_b, -1)
@@ -455,14 +529,16 @@ def seam_mouth(half: str) -> Manifold:
 
 
 def brim_ears_half(half: str) -> Manifold:
-    """1-layer (0.2 mm) hold-down ears kept strictly INSIDE X in [-117, +117] (11.0 mm L/R bed margin preserved!)."""
+    """1-layer (0.2 mm) hold-down ears anchored cleanly to the curved thumb-wing tips & seam bosses (inside X in [-117, +117])."""
     d = P["brim_ear_diameter_mm"]
     h = P["brim_ear_height_mm"]
     hy = P["palm_rear_y_mm"]
+    # Curved thumb tip center is at (X = 110.5, Y = hy - 6.5 - 16.0 = 115.5) -> anchor ear right at tip tangent (109.5, 118.5)!
+    y_tip_ear = hy - P["thumb_wall_thickness_mm"] / 2.0 - P["thumb_curve_sweep_y_mm"] + 3.0  # 118.5
     if half == "a":
-        spots = [(111.0, -hy - 1.0), (84.0, -P["seam_boss_y_a_mm"] - 1.5)]
+        spots = [(109.5, -y_tip_ear), (84.0, -P["seam_boss_y_a_mm"] - 1.5)]
     else:
-        spots = [(111.0, hy + 1.0), (84.0, P["seam_boss_y_b_mm"] + 1.5)]
+        spots = [(109.5, +y_tip_ear), (84.0, P["seam_boss_y_b_mm"] + 1.5)]
     return union_all([cyl(d, h, 0.0, sx * ex, ey, seg=32) for ex, ey in spots for sx in (-1, 1)])
 
 
@@ -778,8 +854,8 @@ def main():
     parts_spec = [
         dict(
             name="frame_half_a",
-            label="Frame Half A (Hooks + Thumb Braces)",
-            description="Player A frame half (234 x 154 x 40 mm) with full approved 12 mm upright thumb braces (18 mm roots, 4 mm fillets), 45° palm ramp, continuous 45° guide lips, and massive 14×20 mm square-shouldered interlocking hooks.",
+            label="Frame Half A (Hooks + Curved Thumb Braces)",
+            description="Player A frame half (234 x 154 x 40 mm) with sculpted concave curved 13 mm ergonomic thumb braces (16 mm forward sweep, 4 mm rolled top crest, 18 mm roots, 4 mm fillets), 45° palm ramp, continuous 45° guide lips, and massive 14×20 mm square-shouldered interlocking hooks.",
             color="#1f5e5d",
             motion="frame_a",
             asm=frame_a,
@@ -789,8 +865,8 @@ def main():
         ),
         dict(
             name="frame_half_b",
-            label="Frame Half B (Sockets + Thumb Braces)",
-            description="Player B frame half (234 x 138 x 40 mm) with full approved upright thumb braces, solid 9.0 mm outboard socket walls (zero fragile snap arms!), and 2.79 mm bare-sled park clearance.",
+            label="Frame Half B (Sockets + Curved Thumb Braces)",
+            description="Player B frame half (234 x 138 x 40 mm) with sculpted concave curved 13 mm ergonomic thumb braces, solid 9.0 mm outboard socket walls (zero fragile snap arms!), and 2.79 mm bare-sled park clearance.",
             color="#2b7370",
             motion="frame_b",
             asm=frame_b,

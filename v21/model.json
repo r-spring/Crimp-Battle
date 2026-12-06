@@ -29,10 +29,11 @@
     "palm_crest_radius_mm": 4.0,
     "palm_wrist_radius_mm": 6.0,
     "thumb_outer_x_mm": 117.0,
-    "thumb_wall_thickness_mm": 12.0,
-    "thumb_wall_height_mm": 16.0,
-    "thumb_wall_edge_radius_mm": 3.0,
-    "thumb_brace_width_mm": 12.0,
+    "thumb_wall_thickness_mm": 13.0,
+    "thumb_wall_height_mm": 17.0,
+    "thumb_wall_edge_radius_mm": 4.0,
+    "thumb_curve_sweep_y_mm": 16.0,
+    "thumb_brace_width_mm": 13.0,
     "thumb_brace_root_height_mm": 18.0,
     "thumb_fillet_radius_mm": 4.0,
     "seam_boss_channel_clear_mm": 0.7,
@@ -240,11 +241,11 @@
       "plate": 1,
       "assembly_stl": "assembly/frame_half_a.stl",
       "print_stl": "print/frame_half_a.stl",
-      "volume_cm3": 311.48,
-      "mass_petg_solid_g": 395.58,
+      "volume_cm3": 313.9,
+      "mass_petg_solid_g": 398.65,
       "print_size_mm": [
-        234.0,
-        161.0,
+        233.969,
+        154.0,
         39.994
       ]
     },
@@ -257,11 +258,11 @@
       "plate": 2,
       "assembly_stl": "assembly/frame_half_b.stl",
       "print_stl": "print/frame_half_b.stl",
-      "volume_cm3": 296.005,
-      "mass_petg_solid_g": 375.93,
+      "volume_cm3": 298.425,
+      "mass_petg_solid_g": 379.0,
       "print_size_mm": [
-        234.0,
-        145.0,
+        233.969,
+        138.0,
         39.994
       ]
     },
