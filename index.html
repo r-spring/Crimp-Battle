@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRIMP CLASH! — Tabletop Finger Tug-of-War &amp; Open-Source Crimp Battle v21</title>
+  <meta name="description" content="CRIMP CLASH! is head-to-head tabletop finger tug-of-war for ages 6 to 99. Zero batteries, 4-way reach equalizer keys, and free Bambu Lab PETG 3D-print files in Crimp Battle v21.">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+
+  <!-- HERO: Waterline headline (Alpine Chalk over Turbo Teal) -->
+  <header class="hero">
+    <nav class="site-header" aria-label="Primary">
+      <a class="wordmark" href="#top">CRIMP CLASH!</a>
+      <div class="header-actions">
+        <div class="nav-links">
+          <a href="#duel">Duel</a>
+          <a href="#equalizer">Equalizer</a>
+          <a href="#engineering">Specs</a>
+          <a href="#editions">Editions</a>
+          <a href="#questions">FAQ</a>
+        </div>
+        <a class="button" href="https://github.com/r-spring/Crimp-Battle" target="_blank" rel="noopener">Get v21 free</a>
+      </div>
+    </nav>
+
+    <div class="hero__half hero__half--top">
+      <h1 class="hero__headline lines">
+        <span class="line"><span data-line style="--i:0">CRIMP</span></span>
+        <span class="line"><span data-line style="--i:1">CLASH!</span></span>
+      </h1>
+    </div>
+
+    <div class="hero__half hero__half--bottom">
+      <p class="hero__tagline" data-rise style="--i:0">Pull to the stop.</p>
+      <div class="hero__footer-row">
+        <p class="hero__support" data-rise style="--i:1">Head-to-head tabletop finger tug-of-war for ages 6 to 99. Zero batteries, four reach keys, and free Bambu PETG files.</p>
+        <div class="hero__sub-links" data-rise style="--i:2">
+          <a class="link-plain" href="#reel">Watch gameplay clip</a>
+          <a class="link-plain" href="https://bottobot.github.io/crimp-battle-v21/" target="_blank" rel="noopener">Launch 3D viewer</a>
+          <a class="link-plain" href="https://github.com/sponsors/r-spring" target="_blank" rel="noopener">Sponsor the maker</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SECTION 1: Showcase — One image across tiles + Live Video Duel -->
+    <section id="duel" class="chapter-showcase" aria-labelledby="showcase-heading">
+      <div class="mosaic" aria-label="Head-to-head tabletop duel mosaic">
+        <!-- Row 1 -->
+        <div class="mosaic__tile mosaic__tile--teal mosaic__tile--span-sm" data-reveal style="--d:0">
+          <div class="mosaic__content">
+            <h2 id="showcase-heading" class="mosaic__heading">Two hands.<br>One sled.</h2>
+            <span class="mosaic__fact">Crimp Battle v21</span>
+          </div>
+        </div>
+        <div class="mosaic__tile mosaic__tile--img"><div class="mosaic__photo" style="background-position: 20% 0%;"></div></div>
+        <div class="mosaic__tile mosaic__tile--img"><div class="mosaic__photo" style="background-position: 40% 0%;"></div></div>
+        <div class="mosaic__tile mosaic__tile--img"><div class="mosaic__photo" style="background-position: 60% 0%;"></div></div>
+        <div class="mosaic__tile mosaic__tile--orange" data-reveal style="--d:1">
+          <div class="mosaic__content">
+            <p class="mosaic__fact"><strong class="nums">6–99</strong>Ages</p>
+          </div>
+        </div>
+        <div class="mosaic__tile mosaic__tile--img mosaic__tile--hide-sm"><div class="mosaic__photo" style="background-position: 100% 0%;"></div></div>
+
+        <!-- Row 2 -->
+        <div class="mosaic__tile mosaic__tile--img"><div class="mosaic__photo" style="background-position: 0% 33.333%;"></div></div>
+        <div class="mosaic__tile mosaic__tile--img"><div class="mosaic__photo" style="background-position: 20% 33.333%;"></div></div>
+        <div class="mosaic__tile mosaic__tile--img"><div class="mosaic__photo" style="background-position: 40% 33.333%;"></div></div>
+        <div class="mosaic__tile mosaic__tile--img"><div class="mosaic__photo" style="background-position: 60% 33.333%;"></div></div>
+        <div class="mosaic__tile mosaic__tile--img"><div class="mosaic__photo" style="background-position: 80% 33.333%;"></div></div>
+        <div class="mosaic__tile mosaic__tile--img mosaic__tile--hide-sm"><div class="mosaic__photo" style="background-position: 100% 33.333%;"></div></div>
+
+        <!-- Row 3 -->
+        <div class="mosaic__tile mosaic__tile--img"><div class="mosaic__photo" style="background-position: 0% 66.666%;"></div></div>
+        <div class="mosaic__tile mosaic__tile--cobalt" data-reveal style="--d:2">
+          <div class="mosaic__content">
+            <p class="mosaic__fact"><strong class="nums">83.6 mm</strong>Travel</p>
+          </div>
+        </div>
+        <div class="mosaic__tile mosaic__tile--img"><div class="mosaic__photo" style="background-position: 40% 66.666%;"></div></div>
+        <div class="mosaic__tile mosaic__tile--img"><div class="mosaic__photo" style="background-position: 60% 66.666%;"></div></div>
+        <div class="mosaic__tile mosaic__tile--img"><div class="mosaic__photo" style="background-position: 80% 66.666%;"></div></div>
+        <div class="mosaic__tile mosaic__tile--orange mosaic__tile--hide-sm" data-reveal style="--d:3">
+          <div class="mosaic__content">
+            <a class="mosaic__cta-link" href="#equalizer"><span>Try key</span></a>
+          </div>
+        </div>
+
+        <!-- Row 4 -->
+        <div class="mosaic__tile mosaic__tile--img"><div class="mosaic__photo" style="background-position: 0% 100%;"></div></div>
+        <div class="mosaic__tile mosaic__tile--img"><div class="mosaic__photo" style="background-position: 20% 100%;"></div></div>
+        <div class="mosaic__tile mosaic__tile--img"><div class="mosaic__photo" style="background-position: 40% 100%;"></div></div>
+        <div class="mosaic__tile mosaic__tile--img"><div class="mosaic__photo" style="background-position: 60% 100%;"></div></div>
+        <div class="mosaic__tile mosaic__tile--img mosaic__tile--hide-sm"><div class="mosaic__photo" style="background-position: 80% 100%;"></div></div>
+        <div class="mosaic__tile mosaic__tile--img"><div class="mosaic__photo" style="background-position: 100% 100%;"></div></div>
+      </div>
+
+      <!-- Live Gameplay Video Showcase -->
+      <div id="reel" class="reel-band">
+        <div class="reel-grid">
+          <div class="reel-copy" data-reveal style="--d:0">
+            <h2>Four seconds to a rematch.</h2>
+            <p>Plant your palm on the contoured end brace, hook four fingertips onto your climbing crimp bar, and pull the shared sled straight past centre until it slams home.</p>
+            <p>Everyone watching understands the rules before the first round ends, and the loser always demands one more go.</p>
+            <div class="reel-controls">
+              <button type="button" class="button" id="video-toggle" aria-pressed="false">Pause clip</button>
+              <a class="link-plain" href="https://bottobot.github.io/crimp-battle-v21/" target="_blank" rel="noopener">Inspect live 3D CAD</a>
+            </div>
+          </div>
+          <div class="reel-stage" data-reveal style="--d:1">
+            <video id="gameplay-video" class="reel-video" autoplay muted loop playsinline poster="assets/hero_gameplay_accurate.jpg" width="1280" height="720">
+              <source src="assets/crimp_clash_action.mp4" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: How It Works — Tiles that grow + Interactive 4-Way Reach Equalizer -->
+    <section id="equalizer" class="chapter-how" aria-labelledby="how-heading">
+      <div class="wrap">
+        <div class="grid-12 grow-head-row">
+          <h2 id="how-heading" class="grow-head" data-reveal style="--d:0">Snap, lock, and pull.</h2>
+          <p class="grow-sub" data-reveal style="--d:1">Seven solid PETG parts interlock in thirty seconds with zero screws and zero snap arms. Four reach positions let a child, a grandparent, and a climber battle on equal footing.</p>
+        </div>
+
+        <div class="grow-grid">
+          <article class="grow-stage grow-stage--1" data-reveal style="--d:0">
+            <div class="grow-tile">
+              <img src="assets/ref_product_studio.jpg" alt="Crimp Clash two-piece teal frame with orange and blue grips" width="1280" height="720" loading="lazy">
+            </div>
+            <div class="grow-meta">
+              <h3>Snap the frame</h3>
+              <p>Park the 114 mm sled inside Half B, drop Half A vertically into the 9 mm sockets, and centre the sled to lock both halves.</p>
+            </div>
+          </article>
+
+          <article class="grow-stage grow-stage--2" data-reveal style="--d:1">
+            <div class="grow-tile">
+              <img src="assets/crimp_clash_box_hero.jpg" alt="Crimp Clash holiday retail box beside the unboxed teal, orange, and blue tabletop rig" width="1280" height="720" loading="lazy">
+            </div>
+            <div class="grow-meta">
+              <h3>Lock each reach</h3>
+              <p>Slide each captive grip onto the 45-degree dovetails and drop the reversible 4-way lock key into 90, 85, 80, or 75 mm.</p>
+            </div>
+          </article>
+
+          <article class="grow-stage grow-stage--3" data-reveal style="--d:2">
+            <div class="grow-tile">
+              <img src="assets/crimp_clash_grandma_duel.jpg" alt="Grandmother beating her nephew in a festive living-room tabletop duel on Crimp Clash" width="1280" height="720" loading="lazy">
+            </div>
+            <div class="grow-meta">
+              <h3>Pull to the stop</h3>
+              <p>Brace your thumb on the swept 234 mm wing, curl four fingers on the crimp ledge, and drag the sled home.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- THE ONE LIVE THING: Interactive 4-Way Reach Equalizer & Tug-of-War Sled -->
+        <div class="equalizer" data-reveal style="--d:0" aria-labelledby="eq-heading">
+          <div class="equalizer__top">
+            <h3 id="eq-heading" class="equalizer__title">Try the 4-way equalizer.</h3>
+            <p class="equalizer__desc">Pick each player’s hand reach below to read the exact v21 lock-key setup and battle stroke, then tug the live sled to either win stop.</p>
+          </div>
+
+          <div class="equalizer__controls">
+            <div class="player-panel player-panel--a" role="group" aria-label="Player A Orange reach">
+              <div class="player-panel__head">
+                <span class="player-panel__name">Player A · Orange</span>
+                <span class="player-panel__reach nums" id="reach-a-label">85 mm · 2 dots</span>
+              </div>
+              <div class="reach-buttons">
+                <button type="button" class="reach-btn nums" data-player="a" data-reach="75" aria-pressed="false">75 mm</button>
+                <button type="button" class="reach-btn nums" data-player="a" data-reach="80" aria-pressed="false">80 mm</button>
+                <button type="button" class="reach-btn nums" data-player="a" data-reach="85" aria-pressed="true">85 mm</button>
+                <button type="button" class="reach-btn nums" data-player="a" data-reach="90" aria-pressed="false">90 mm</button>
+              </div>
+              <p class="player-panel__keynote nums" id="key-a-note">Center lugs down · Flush toward centre · 36.8 mm win pull</p>
+            </div>
+
+            <div class="player-panel player-panel--b" role="group" aria-label="Player B Cobalt reach">
+              <div class="player-panel__head">
+                <span class="player-panel__name">Player B · Cobalt</span>
+                <span class="player-panel__reach nums" id="reach-b-label">85 mm · 2 dots</span>
+              </div>
+              <div class="reach-buttons">
+                <button type="button" class="reach-btn nums" data-player="b" data-reach="75" aria-pressed="false">75 mm</button>
+                <button type="button" class="reach-btn nums" data-player="b" data-reach="80" aria-pressed="false">80 mm</button>
+                <button type="button" class="reach-btn nums" data-player="b" data-reach="85" aria-pressed="true">85 mm</button>
+                <button type="button" class="reach-btn nums" data-player="b" data-reach="90" aria-pressed="false">90 mm</button>
+              </div>
+              <p class="player-panel__keynote nums" id="key-b-note">Center lugs down · Flush toward centre · 36.8 mm win pull</p>
+            </div>
+          </div>
+
+          <div class="arena">
+            <div class="arena__readout">
+              <p class="arena__status" id="arena-status">Ready to pull</p>
+              <p class="arena__travel nums" id="arena-travel">Battle travel: 73.6 mm</p>
+            </div>
+
+            <div class="arena__track" aria-hidden="true">
+              <div class="arena__center-mark"></div>
+              <div class="arena__sled" id="arena-sled">
+                <div class="arena__grip-a"></div>
+                <div class="arena__core"></div>
+                <div class="arena__grip-b"></div>
+              </div>
+            </div>
+
+            <div class="arena__slider-row">
+              <label for="sled-slider" class="sr-only">Sled position between Player A and Player B</label>
+              <input id="sled-slider" class="arena__range" type="range" min="-36.8" max="36.8" step="0.2" value="0">
+              <div class="arena__actions">
+                <button type="button" class="arena__btn arena__btn--a" id="pull-a">Pull Orange</button>
+                <button type="button" class="arena__btn arena__btn--b" id="pull-b">Pull Cobalt</button>
+                <button type="button" class="arena__btn arena__btn--reset" id="pull-reset">Centre</button>
+              </div>
+            </div>
+
+            <p class="arena__verdict" id="arena-verdict">Even match at 85 mm each. Both players pull 36.8 mm to hit the mechanical win stop.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Features — Pinned heading, passing rows -->
+    <section id="engineering" class="chapter-features" aria-labelledby="features-heading">
+      <div class="wrap">
+        <div class="pinned-layout">
+          <div class="pinned-heading-col">
+            <h2 id="features-heading" class="pinned-heading" data-reveal style="--d:0">Built for<br>living rooms.</h2>
+            <p class="pinned-lead" data-reveal style="--d:1">Crimp Battle v21 resolves every failure mode from twenty prior revisions into seven watertight PETG bodies verified across all 48 reach and win poses.</p>
+          </div>
+
+          <div class="passing-col">
+            <article class="feature-block" data-reveal style="--d:0">
+              <h3 class="feature-block__title">Swept 234 mm thumb wings</h3>
+              <div class="feature-block__row">
+                <div class="feature-block__media">
+                  <img src="assets/ref_product_studio.jpg" alt="Close studio view of the curved 234 mm teal thumb wings" width="1280" height="720" loading="lazy">
+                </div>
+                <ul class="feature-list">
+                  <li>Concave 13 mm thick arc sweeps 16 mm forward to cradle the thumb pad.</li>
+                  <li>Plush 4 mm rolled top crest keeps long rematch sessions comfortable.</li>
+                  <li>Arched 13 mm diagonal braces hold under 16 MPa at 300 N downward lean.</li>
+                  <li>Flat square bed bottom prints cleanly with 11.2 mm side margins on 256 mm plates.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="feature-block feature-block--flip" data-reveal style="--d:1">
+              <h3 class="feature-block__title">Zero fragile snap arms</h3>
+              <div class="feature-block__row">
+                <div class="feature-block__media">
+                  <img src="assets/v21_qa_explode.png" alt="Exploded CAD view of all seven interlocking Crimp Battle v21 parts" width="1249" height="1221" loading="lazy">
+                </div>
+                <ul class="feature-list">
+                  <li>Solid 9 mm outboard socket walls replace thin flexing clips permanently.</li>
+                  <li>Massive 14 by 20 mm square-shouldered hooks drop straight down into Half B.</li>
+                  <li>The 114 mm captured sled bridges both halves by at least 15.2 mm even at full win stop.</li>
+                  <li>Disassembles in five seconds without prying or stressing plastic.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="feature-block" data-reveal style="--d:2">
+              <h3 class="feature-block__title">Safe big travel for climbers and kids</h3>
+              <div class="feature-block__row">
+                <div class="feature-block__media">
+                  <img src="assets/crimp_clash_climber_gym.jpg" alt="Two chalk-dusted rock climbers battling head-to-head on Crimp Clash at a bouldering gym" width="1280" height="720" loading="lazy">
+                </div>
+                <ul class="feature-list">
+                  <li>Up to 83.6 mm total sled travel with a built-in 15 mm anti-pinch safety nose.</li>
+                  <li>Continuous 45-degree dovetails hold both grips even under a 90-degree upward yank.</li>
+                  <li>Flat-printed 4-way shear keys scan clean with zero ghost settings across every millimetre.</li>
+                  <li>Real 88 mm wide climbing crimp ledges handle serious gym rivalries.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="feature-block feature-block--flip" data-reveal style="--d:3">
+              <h3 class="feature-block__title">Three Bambu plates, zero supports</h3>
+              <div class="feature-block__row">
+                <div class="feature-block__media">
+                  <img src="assets/v21_cross_sections.png" alt="Orthographic engineering cross-sections of Crimp Battle v21 dovetails and seam lock" width="2480" height="1680" loading="lazy">
+                </div>
+                <ul class="feature-list">
+                  <li>Pre-configured 3-plate .3mf projects for Bambu Lab P1S, X1C, P1P, and A1.</li>
+                  <li>Every guide lip, dovetail, and vaulted ceiling meets 45 degrees with 0.00 cm³ supports.</li>
+                  <li>550 g total Generic PETG across 19 hours 38 minutes of print time.</li>
+                  <li>Integrated 0.20 mm anti-warp mouse ears peel off clean after bed cool-down.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Gallery — Wall of word tiles -->
+    <section id="editions" class="chapter-gallery" aria-label="Editions and print specifications">
+      <div class="wall-grid">
+        <div class="wall-cell wall-cell--teal" data-reveal style="--d:0">
+          <span class="wall-cell__word">v21</span>
+          <span class="wall-cell__caption">Open CAD release</span>
+        </div>
+        <div class="wall-cell wall-cell--photo" data-reveal style="--d:1">
+          <img class="wall-cell__img--box" src="assets/crimp_clash_box_hero.jpg" alt="CRIMP CLASH! holiday retail edition box" width="1280" height="720" loading="lazy">
+          <span class="wall-cell__caption">Holiday box concept</span>
+        </div>
+        <div class="wall-cell wall-cell--orange" data-reveal style="--d:2">
+          <span class="wall-cell__word nums">550 g</span>
+          <span class="wall-cell__caption">PETG filament</span>
+        </div>
+        <div class="wall-cell wall-cell--cobalt" data-reveal style="--d:3">
+          <span class="wall-cell__word nums">0 cm³</span>
+          <span class="wall-cell__caption">Supports needed</span>
+        </div>
+
+        <div class="wall-cell wall-cell--photo" data-reveal style="--d:0">
+          <img src="assets/plate_1_bambu_preview.png" alt="Bambu Studio Plate 1 layout showing Frame Half A" width="1024" height="1024" loading="lazy">
+          <span class="wall-cell__caption">Plate 1 · Half A</span>
+        </div>
+        <div class="wall-cell wall-cell--charcoal" data-reveal style="--d:1">
+          <span class="wall-cell__word nums">4 keys</span>
+          <span class="wall-cell__caption">75 to 90 mm reach</span>
+        </div>
+        <div class="wall-cell wall-cell--photo" data-reveal style="--d:2">
+          <img src="assets/plate_2_bambu_preview.png" alt="Bambu Studio Plate 2 layout showing Frame Half B" width="1024" height="1024" loading="lazy">
+          <span class="wall-cell__caption">Plate 2 · Half B</span>
+        </div>
+        <div class="wall-cell wall-cell--surface" data-reveal style="--d:3">
+          <span class="wall-cell__word nums">30 s</span>
+          <span class="wall-cell__caption">Tool-free assembly</span>
+        </div>
+
+        <div class="wall-cell wall-cell--orange" data-reveal style="--d:0">
+          <span class="wall-cell__word nums">7</span>
+          <span class="wall-cell__caption">Solid PETG parts</span>
+        </div>
+        <div class="wall-cell wall-cell--photo" data-reveal style="--d:1">
+          <img src="assets/plate_3_bambu_preview.png" alt="Bambu Studio Plate 3 layout showing Sled, Grips, and 4-Way Lock Keys" width="1024" height="1024" loading="lazy">
+          <span class="wall-cell__caption">Plate 3 · Hardware</span>
+        </div>
+        <div class="wall-cell wall-cell--teal" data-reveal style="--d:2">
+          <span class="wall-cell__word nums">83.6</span>
+          <span class="wall-cell__caption">Millimetres travel</span>
+        </div>
+        <div class="wall-cell wall-cell--photo" data-reveal style="--d:3">
+          <img src="assets/crimp_clash_climber_gym.jpg" alt="Pro climber edition tabletop duel in a bouldering gym" width="1280" height="720" loading="lazy">
+          <span class="wall-cell__caption">Chalk &amp; Carbon vibe</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FAQ — A band per question -->
+    <section id="questions" class="chapter-faq" aria-labelledby="faq-heading">
+      <div class="faq-header-band">
+        <h2 id="faq-heading" data-reveal style="--d:0">Common<br>questions</h2>
+      </div>
+
+      <article class="faq-band faq-band--a" data-reveal style="--d:0">
+        <div class="wrap grid-12">
+          <h3 class="faq-band__q">How is CRIMP CLASH! connected to Crimp Battle v21?</h3>
+          <p class="faq-band__a">Crimp Battle v21 is the open-source 3D-printable hardware release you can slice and print today on any 256 mm Bambu printer. CRIMP CLASH! is the holiday retail toy brand concept built on that exact same v21 mechanical geometry, designed to bring tabletop finger tug-of-war to every living room.</p>
+        </div>
+      </article>
+
+      <article class="faq-band faq-band--b" data-reveal style="--d:1">
+        <div class="wrap grid-12">
+          <h3 class="faq-band__q">Can a kid or grandparent really beat an adult?</h3>
+          <p class="faq-band__a">Yes. Each player’s side locks independently at 75, 80, 85, or 90 mm using the reversible 4-way shear key. Setting a smaller reach shortens the lever and brings the grip closer to the palm brace, letting younger players and seniors generate serious pull force against bigger opponents.</p>
+        </div>
+      </article>
+
+      <article class="faq-band faq-band--a" data-reveal style="--d:2">
+        <div class="wrap grid-12">
+          <h3 class="faq-band__q">What printer and filament do I need to make one?</h3>
+          <p class="faq-band__a">Any printer with a 256 by 256 mm build plate such as Bambu Lab P1S, X1C, P1P, or A1. Ready-to-slice 3-plate .3mf projects are included for Generic PETG with a 0.4 mm nozzle and 0.20 mm layer height. Total filament is 550 g across 19 hours 38 minutes with zero supports.</p>
+        </div>
+      </article>
+
+      <article class="faq-band faq-band--b" data-reveal style="--d:3">
+        <div class="wrap grid-12">
+          <h3 class="faq-band__q">Are there any screws, batteries, or pinch points?</h3>
+          <p class="faq-band__a">Zero batteries, zero metal hardware, and zero flexing snap clips. Both grips include a 15 mm anti-pinch nose ahead of the crimp bar so fingers stay clear of the palm walls at full win stop, and the continuous 45-degree dovetails prevent parts from popping loose mid-pull.</p>
+        </div>
+      </article>
+
+      <article class="faq-band faq-band--a" data-reveal style="--d:4">
+        <div class="wrap grid-12">
+          <h3 class="faq-band__q">How can I back future editions and CAD releases?</h3>
+          <p class="faq-band__a">Star the Crimp Battle repository on GitHub, print a rig for your family or climbing gym, or sponsor Robert Spring directly through GitHub Sponsors to fund physical prototype testing, injection-mold tooling studies, and new tabletop battle accessories.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 6: CTA — The action tile -->
+    <section class="chapter-cta" aria-labelledby="cta-heading">
+      <div class="action-row">
+        <div class="action-tile action-tile--left" data-reveal style="--d:0">
+          <img src="assets/ref_product_studio.jpg" alt="Crimp Battle v21 finished studio model" width="1280" height="720" loading="lazy">
+        </div>
+
+        <div class="action-tile action-tile--center" data-reveal style="--d:1">
+          <h2 id="cta-heading">Print yours tonight.<br>Back the next run.</h2>
+          <p>Download the verified 3-plate Bambu Studio .3mf projects, inspect every watertight STL in your browser, or sponsor open hardware development on GitHub.</p>
+          <div class="action-tile__buttons">
+            <a class="button button--on-dark" href="https://github.com/r-spring/Crimp-Battle" target="_blank" rel="noopener">Get v21 free</a>
+            <a class="link-plain" href="https://bottobot.github.io/crimp-battle-v21/" target="_blank" rel="noopener">Open 3D viewer</a>
+            <a class="link-plain" href="https://github.com/sponsors/r-spring" target="_blank" rel="noopener">Sponsor on GitHub</a>
+          </div>
+        </div>
+
+        <div class="action-tile action-tile--right" aria-hidden="true" data-reveal style="--d:2"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SECTION 7: Footer — Name first, places under it -->
+  <footer class="site-footer">
+    <div class="footer__monument" aria-hidden="true">CRIMP CLASH!</div>
+
+    <div class="grid-12 footer__middle">
+      <div class="footer__places">
+        <a href="https://github.com/r-spring/Crimp-Battle" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="https://bottobot.github.io/crimp-battle-v21/" target="_blank" rel="noopener">Interactive 3D Viewer</a>
+        <a href="https://github.com/sponsors/r-spring" target="_blank" rel="noopener">GitHub Sponsors</a>
+      </div>
+
+      <div class="footer__cols">
+        <div>
+          <p class="footer__col-title">Holiday concept</p>
+          <ul class="footer__col-list">
+            <li><a href="#duel">Gameplay reel</a></li>
+            <li><a href="#equalizer">4-Way Equalizer</a></li>
+            <li><a href="#editions">Turbo Teal edition</a></li>
+            <li><a href="#editions">Arctic Clash edition</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer__col-title">Crimp Battle v21</p>
+          <ul class="footer__col-list">
+            <li><a href="#engineering">234 mm thumb wings</a></li>
+            <li><a href="#engineering">Zero-support plates</a></li>
+            <li><a href="https://github.com/r-spring/Crimp-Battle/blob/main/v21/PRINT_AND_ASSEMBLY_GUIDE.md" target="_blank" rel="noopener">Print guide</a></li>
+            <li><a href="https://github.com/r-spring/Crimp-Battle/blob/main/v21/VERIFICATION.md" target="_blank" rel="noopener">Verification report</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer__col-title">Maker</p>
+          <ul class="footer__col-list">
+            <li><a href="https://github.com/r-spring" target="_blank" rel="noopener">Robert Spring</a></li>
+            <li><a href="https://github.com/sponsors/r-spring" target="_blank" rel="noopener">Sponsor work</a></li>
+            <li><a href="#questions">Common questions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>CRIMP CLASH! holiday concept &amp; Crimp Battle v21 open CAD by Robert Spring. Mockup site showcasing verified v21 geometry and concept packaging.</span>
+      <a class="link-plain" href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
