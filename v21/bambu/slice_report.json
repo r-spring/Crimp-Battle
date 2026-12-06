@@ -1,0 +1,446 @@
+{
+  "profiles": {
+    "p1s_x1c": {
+      "project_3mf": "bambu/CrimpBattle_v21_Bambu_P1S_X1C_PETG.3mf",
+      "machine": "Bambu Lab P1S 0.4 nozzle",
+      "filament": "Generic PETG",
+      "plates": {
+        "plate_1": {
+          "estimated_time": "6h 33m 59s",
+          "filament_weight_g": "186.47",
+          "total_layers": 200,
+          "bed_bounds_min_xy": [
+            11.21,
+            47.9
+          ],
+          "bed_bounds_max_xy": [
+            244.79,
+            208.29
+          ],
+          "margins_mm": {
+            "left": 11.21,
+            "right": 11.21,
+            "front": 47.9,
+            "back": 47.71
+          },
+          "clears_p1s_x1c_cutter_zone": true,
+          "support_volume_cm3": 0,
+          "volume_by_feature_cm3": {
+            "Custom": 0.076,
+            "Inner wall": 45.023,
+            "Outer wall": 10.544,
+            "Bottom surface": 3.48,
+            "Internal solid infill": 24.884,
+            "Bridge": 5.336,
+            "Sparse infill": 50.288,
+            "Floating vertical shell": 3.542,
+            "Top surface": 3.612,
+            "Gap infill": 0.046
+          },
+          "bambu_warnings": [],
+          "return_code": 0,
+          "placements": [
+            {
+              "plate": 1,
+              "name": "frame_half_a",
+              "bed_min": [
+                11.0,
+                47.5,
+                0.0
+              ],
+              "bed_max": [
+                245.0,
+                208.5,
+                39.994
+              ]
+            }
+          ],
+          "plate_3mf": "bambu/CrimpBattle_v21_P1S_X1C_Plate1.3mf"
+        },
+        "plate_2": {
+          "estimated_time": "6h 18m 44s",
+          "filament_weight_g": "180.89",
+          "total_layers": 200,
+          "bed_bounds_min_xy": [
+            11.21,
+            55.71
+          ],
+          "bed_bounds_max_xy": [
+            244.79,
+            200.1
+          ],
+          "margins_mm": {
+            "left": 11.21,
+            "right": 11.21,
+            "front": 55.71,
+            "back": 55.9
+          },
+          "clears_p1s_x1c_cutter_zone": true,
+          "support_volume_cm3": 0,
+          "volume_by_feature_cm3": {
+            "Custom": 0.076,
+            "Inner wall": 45.09,
+            "Outer wall": 10.553,
+            "Bottom surface": 3.332,
+            "Internal solid infill": 23.853,
+            "Bridge": 5.118,
+            "Sparse infill": 47.346,
+            "Floating vertical shell": 3.559,
+            "Top surface": 3.457,
+            "Gap infill": 0.045
+          },
+          "bambu_warnings": [],
+          "return_code": 0,
+          "placements": [
+            {
+              "plate": 2,
+              "name": "frame_half_b",
+              "bed_min": [
+                11.0,
+                55.5,
+                0.0
+              ],
+              "bed_max": [
+                245.0,
+                200.5,
+                39.994
+              ]
+            }
+          ],
+          "plate_3mf": "bambu/CrimpBattle_v21_P1S_X1C_Plate2.3mf"
+        },
+        "plate_3": {
+          "estimated_time": "6h 45m 32s",
+          "filament_weight_g": "182.68",
+          "total_layers": 112,
+          "bed_bounds_min_xy": [
+            25.21,
+            54.46
+          ],
+          "bed_bounds_max_xy": [
+            239.79,
+            237.59
+          ],
+          "margins_mm": {
+            "left": 25.21,
+            "right": 16.21,
+            "front": 54.46,
+            "back": 18.41
+          },
+          "clears_p1s_x1c_cutter_zone": true,
+          "support_volume_cm3": 0,
+          "volume_by_feature_cm3": {
+            "Custom": 0.076,
+            "Inner wall": 56.598,
+            "Outer wall": 12.093,
+            "Gap infill": 1.443,
+            "Bottom surface": 1.476,
+            "Internal solid infill": 21.64,
+            "Bridge": 6.748,
+            "Overhang wall": 0.1,
+            "Sparse infill": 35.469,
+            "Floating vertical shell": 4.335,
+            "Top surface": 3.867
+          },
+          "bambu_warnings": [],
+          "return_code": 0,
+          "placements": [
+            {
+              "plate": 3,
+              "name": "monolithic_sled",
+              "bed_min": [
+                25.0,
+                146.2,
+                0.0
+              ],
+              "bed_max": [
+                139.0,
+                237.8,
+                13.8
+              ]
+            },
+            {
+              "plate": 3,
+              "name": "captive_grip_a",
+              "bed_min": [
+                152.0,
+                162.25,
+                0.0
+              ],
+              "bed_max": [
+                240.0,
+                225.75,
+                22.4
+              ]
+            },
+            {
+              "plate": 3,
+              "name": "captive_grip_b",
+              "bed_min": [
+                32.0,
+                54.25,
+                0.0
+              ],
+              "bed_max": [
+                120.0,
+                117.75,
+                22.4
+              ]
+            },
+            {
+              "plate": 3,
+              "name": "reach_lock_key_a",
+              "bed_min": [
+                155.0,
+                96.9,
+                0.0
+              ],
+              "bed_max": [
+                217.0,
+                111.1,
+                12.4
+              ]
+            },
+            {
+              "plate": 3,
+              "name": "reach_lock_key_b",
+              "bed_min": [
+                155.0,
+                60.9,
+                0.0
+              ],
+              "bed_max": [
+                217.0,
+                75.1,
+                12.4
+              ]
+            }
+          ],
+          "plate_3mf": "bambu/CrimpBattle_v21_P1S_X1C_Plate3.3mf"
+        }
+      },
+      "combined_3plate_verified": true
+    },
+    "a1": {
+      "project_3mf": "bambu/CrimpBattle_v21_Bambu_A1_PETG.3mf",
+      "machine": "Bambu Lab A1 0.4 nozzle",
+      "filament": "Generic PETG @BBL A1",
+      "plates": {
+        "plate_1": {
+          "estimated_time": "8h 17m 17s",
+          "filament_weight_g": "186.44",
+          "total_layers": 200,
+          "bed_bounds_min_xy": [
+            11.21,
+            47.9
+          ],
+          "bed_bounds_max_xy": [
+            244.79,
+            208.29
+          ],
+          "margins_mm": {
+            "left": 11.21,
+            "right": 11.21,
+            "front": 47.9,
+            "back": 47.71
+          },
+          "clears_p1s_x1c_cutter_zone": true,
+          "support_volume_cm3": 0,
+          "volume_by_feature_cm3": {
+            "Custom": 0.052,
+            "Inner wall": 45.023,
+            "Outer wall": 10.544,
+            "Bottom surface": 3.48,
+            "Internal solid infill": 24.884,
+            "Bridge": 5.336,
+            "Sparse infill": 50.288,
+            "Floating vertical shell": 3.542,
+            "Top surface": 3.612,
+            "Gap infill": 0.046
+          },
+          "bambu_warnings": [],
+          "return_code": 0,
+          "placements": [
+            {
+              "plate": 1,
+              "name": "frame_half_a",
+              "bed_min": [
+                11.0,
+                47.5,
+                0.0
+              ],
+              "bed_max": [
+                245.0,
+                208.5,
+                39.994
+              ]
+            }
+          ],
+          "plate_3mf": "bambu/CrimpBattle_v21_A1_Plate1.3mf"
+        },
+        "plate_2": {
+          "estimated_time": "7h 59m 7s",
+          "filament_weight_g": "180.86",
+          "total_layers": 200,
+          "bed_bounds_min_xy": [
+            11.21,
+            55.71
+          ],
+          "bed_bounds_max_xy": [
+            244.79,
+            200.1
+          ],
+          "margins_mm": {
+            "left": 11.21,
+            "right": 11.21,
+            "front": 55.71,
+            "back": 55.9
+          },
+          "clears_p1s_x1c_cutter_zone": true,
+          "support_volume_cm3": 0,
+          "volume_by_feature_cm3": {
+            "Custom": 0.052,
+            "Inner wall": 45.09,
+            "Outer wall": 10.553,
+            "Bottom surface": 3.332,
+            "Internal solid infill": 23.853,
+            "Bridge": 5.118,
+            "Sparse infill": 47.346,
+            "Floating vertical shell": 3.559,
+            "Top surface": 3.457,
+            "Gap infill": 0.045
+          },
+          "bambu_warnings": [],
+          "return_code": 0,
+          "placements": [
+            {
+              "plate": 2,
+              "name": "frame_half_b",
+              "bed_min": [
+                11.0,
+                55.5,
+                0.0
+              ],
+              "bed_max": [
+                245.0,
+                200.5,
+                39.994
+              ]
+            }
+          ],
+          "plate_3mf": "bambu/CrimpBattle_v21_A1_Plate2.3mf"
+        },
+        "plate_3": {
+          "estimated_time": "8h 27m 38s",
+          "filament_weight_g": "182.65",
+          "total_layers": 112,
+          "bed_bounds_min_xy": [
+            25.21,
+            54.46
+          ],
+          "bed_bounds_max_xy": [
+            239.79,
+            237.59
+          ],
+          "margins_mm": {
+            "left": 25.21,
+            "right": 16.21,
+            "front": 54.46,
+            "back": 18.41
+          },
+          "clears_p1s_x1c_cutter_zone": true,
+          "support_volume_cm3": 0,
+          "volume_by_feature_cm3": {
+            "Custom": 0.052,
+            "Inner wall": 56.598,
+            "Outer wall": 12.093,
+            "Gap infill": 1.443,
+            "Bottom surface": 1.476,
+            "Internal solid infill": 21.64,
+            "Bridge": 6.748,
+            "Overhang wall": 0.1,
+            "Sparse infill": 35.469,
+            "Floating vertical shell": 4.335,
+            "Top surface": 3.867
+          },
+          "bambu_warnings": [],
+          "return_code": 0,
+          "placements": [
+            {
+              "plate": 3,
+              "name": "monolithic_sled",
+              "bed_min": [
+                25.0,
+                146.2,
+                0.0
+              ],
+              "bed_max": [
+                139.0,
+                237.8,
+                13.8
+              ]
+            },
+            {
+              "plate": 3,
+              "name": "captive_grip_a",
+              "bed_min": [
+                152.0,
+                162.25,
+                0.0
+              ],
+              "bed_max": [
+                240.0,
+                225.75,
+                22.4
+              ]
+            },
+            {
+              "plate": 3,
+              "name": "captive_grip_b",
+              "bed_min": [
+                32.0,
+                54.25,
+                0.0
+              ],
+              "bed_max": [
+                120.0,
+                117.75,
+                22.4
+              ]
+            },
+            {
+              "plate": 3,
+              "name": "reach_lock_key_a",
+              "bed_min": [
+                155.0,
+                96.9,
+                0.0
+              ],
+              "bed_max": [
+                217.0,
+                111.1,
+                12.4
+              ]
+            },
+            {
+              "plate": 3,
+              "name": "reach_lock_key_b",
+              "bed_min": [
+                155.0,
+                60.9,
+                0.0
+              ],
+              "bed_max": [
+                217.0,
+                75.1,
+                12.4
+              ]
+            }
+          ],
+          "plate_3mf": "bambu/CrimpBattle_v21_A1_Plate3.3mf"
+        }
+      },
+      "combined_3plate_verified": true
+    }
+  }
+}
