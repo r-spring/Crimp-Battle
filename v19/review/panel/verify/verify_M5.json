@@ -1,0 +1,70 @@
+[
+  {
+    "cluster": "K-22",
+    "role": "measure",
+    "verdict": "confirmed",
+    "numbers": [
+      {"quantity": "hook free lift before the lips catch, CAD", "claimed": "1.151 mm", "measured": "1.150 mm (measured)"},
+      {"quantity": "lift used at 6.711 degrees", "claimed": "0.706 mm (build.py:404, 6 tan t)", "measured": "0.731 mm measured, 0.7306 calculated as 6 sin t + 4.3 (1 - cos t); 0.419 mm left"},
+      {"quantity": "free tilt between settings, CAD, 0.25 degree grid", "claimed": "6.5 to 10.25 degrees", "measured": "6.50 to 10.25 degrees, one interval, same at holds 52.5, 57.5 and 62.5; exact limits 6.321 and 10.368"},
+      {"quantity": "upper tilt limit, CAD", "claimed": "10.25 (F-05), 10.4 (C-09), 10.69 (M-13) degrees", "measured": "10.368 degrees at first contact (front ends of the four hook lips under the rail heads); 10.497 with 0.001 mm3 of overlap allowed; 10.693 with v18's 0.01 mm3"},
+      {"quantity": "smallest tooth-to-sled distance at 6.711 degrees, between notches", "claimed": "0.062 mm", "measured": "0.0620 mm (tooth 2; tooth 1 0.2375)"},
+      {"quantity": "smallest tooth-to-sled distance at 6.711 degrees, at a notch", "claimed": "0.332 mm", "measured": "0.3317 mm (tooth 2; tooth 1 0.4755)"},
+      {"quantity": "tooth 2 rear edge from the pivot and the release it needs", "claimed": "9 mm, 6.34 degrees, 0.37 in hand", "measured": "9.000 mm measured, 6.321 degrees measured and calculated, 0.390 in hand"},
+      {"quantity": "largest smallest-gap anywhere in the CAD free window", "claimed": "not stated", "measured": "0.235 mm at 7.8 degrees (measured)"},
+      {"quantity": "hook lips: length, and split about the pivot", "claimed": "not stated (build.py:403 takes 6 mm each way)", "measured": "11.0 mm (Y 10.0 to 21.0 at hold 55): 6.0 ahead of the pivot, 5.0 behind"},
+      {"quantity": "groove roof to rail top", "claimed": "1.101 mm", "measured": "1.100 mm"},
+      {"quantity": "channel roof to rib top", "claimed": "1.001 mm", "measured": "1.000 mm"},
+      {"quantity": "groove walls to rail head sides", "claimed": "0.301 mm", "measured": "0.300 mm"},
+      {"quantity": "hook lift as printed: sliced / nominal / worst", "claimed": "1.001 / 0.801 / 0.601 mm", "measured": "1.000 / 0.800 / 0.600 mm calculated; 1.0001 / 0.8001 / 0.6001 on my layered model"},
+      {"quantity": "hook lift with the feet removed: nominal / worst", "claimed": "1.001 / 0.801 mm", "measured": "1.000 / 0.800 mm calculated and on the model; the nominal figure is 0.005 mm of sideways growth from stepping down to 0.800"},
+      {"quantity": "free tilt as printed, 0.25 degree grid: sliced / nominal / worst", "claimed": "6.5 to 9.25 / none / none", "measured": "6.50 to 9.25 / none / none (layered model, hold 57.5)"},
+      {"quantity": "free tilt with the feet removed: nominal / worst", "claimed": "7.75 to 8.75 degrees / none (19.3 mm3)", "measured": "7.75 to 8.75 degrees (7.651 to 8.902 calculated) / none (19.43 mm3 at 6.711)"},
+      {"quantity": "overlap at 6.711 degrees between settings: nominal / worst", "claimed": "4.6 / 32.9 mm3", "measured": "4.615 / 33.02 mm3 (tilting out of a setting: 1.780 / 14.15 against 1.78 / 13.9)"},
+      {"quantity": "tooth 2 into the rib top at 6.711 degrees: nominal / worst", "claimed": "0.15 / 0.35 mm", "measured": "0.148 / 0.353 mm calculated and on the model (tooth 1, worst: 0.177 against 0.18)"},
+      {"quantity": "first layer of the groove walls into the rail heads when tilted: nominal / worst", "claimed": "0.10 / 0.30 mm per side", "measured": "0.100 / 0.300 mm per side, at every tilt above 2.51 degrees (nominal, calculated; 2.75 on the model's grid)"},
+      {"quantity": "release angle to set for 0.2 / 0.4 mm of sag (F-05's fix)", "claimed": "8.6 / 9.8 degrees", "measured": "8.57 / 9.81 degrees calculated with sag only; 8.65 / 9.95 with XY growth as well (smallest release as printed 7.651 / 8.950, plus line 401's 1.0)"},
+      {"quantity": "lift the lip needs at 9.8 degrees (F-05's fix)", "claimed": "1.02 mm", "measured": "1.084 mm calculated; 1.110 with the lip's front end grown 0.15"}
+    ],
+    "reason": "Every CAD starting number is the claimed value to 0.001 mm; from the stated deviations the hook lifts and free windows reproduce exactly and the overlap volumes within 2 percent, in my closed forms and on my own layered model. Two corrections that do not change it: the lift used at 6.711 degrees is 0.731 mm, not 0.706; and in the nominal run the hook lift (0.800) falls short only because tooth sag moves the release to 7.651 degrees, while the first-layer foot blocks on the rail heads independently.",
+    "not_checked": "The reviewer's pivot-height grid (argued, not run), sliding on from the palm end (hold 85), grip A as printed, whether the deviations are right; no slicer run, nothing printed."
+  },
+  {
+    "cluster": "K-24",
+    "role": "measure",
+    "verdict": "confirmed",
+    "numbers": [
+      {"quantity": "groove wall to rail head side, CAD (both grips, both rails, inner and outer, hook zone Y 15 and plain slot Y 40)", "claimed": "0.30 to 0.301 mm", "measured": "0.3000 mm, smallest and largest of 48 calipers"},
+      {"quantity": "rail head sides / groove walls", "claimed": "X 22.0 and 36.0 / 21.7 and 36.3", "measured": "X 22.000 and 36.000 / 21.700 and 36.300"},
+      {"quantity": "channel wall to rib side, CAD", "claimed": "0.501 mm", "measured": "0.5000 mm, 8 calipers (rib X 15.0, walls 15.5)"},
+      {"quantity": "sideways travel of the seated grip, each way", "claimed": "0.30 mm", "measured": "0.300 mm, both grips"},
+      {"quantity": "groove wall to rail head side as printed: nominal / worst", "claimed": "0.101 / 0.001 mm", "measured": "0.100 / 0.000 mm calculated (gap - 2 x XY) and on my layered model"},
+      {"quantity": "channel wall to rib side above the first layer: nominal / worst", "claimed": "0.301 / 0.201 mm", "measured": "0.300 / 0.200 mm calculated and on the model"},
+      {"quantity": "channel wall to rib side on the first layer: nominal / worst", "claimed": "0.101 / -0.099 mm", "measured": "0.100 / -0.100 mm calculated (gap - 2 x XY - foot) and on the model"},
+      {"quantity": "groove roof over rail top (G-06)", "claimed": "16.6 over 15.5, 1.1 mm of air, 14.6 mm bridge", "measured": "16.600 over 15.500, 1.100 mm, groove 14.600 mm wide"}
+    ],
+    "reason": "The CAD gaps are 0.300 mm and 0.500 mm on every caliper, and the stated deviations give exactly the claimed 0.100 / 0.000 mm on the rails and 0.100 / -0.100 mm on the first layer of the channel wall. Seated, the grip's bed layers face only the rib, not the rail heads, which is what the claim also has.",
+    "not_checked": "The worst-run first touch at hold 99 sliding in flat, whether the 36 degree flanks print fat (K-26), whether 0.10 or 0.15 mm per face is right; nothing printed."
+  },
+  {
+    "cluster": "K-25",
+    "role": "measure",
+    "verdict": "confirmed",
+    "numbers": [
+      {"quantity": "relieved length on the frame seam faces at the bed", "claimed": "none", "measured": "0 of 120.0 mm (half A) and 0 of 119.3 mm (half B); all square, 90.00 degrees"},
+      {"quantity": "relieved length on the seam tooth (A) and socket (B) outlines at the bed", "claimed": "none", "measured": "0 of 58.8 mm and 0 of 60.4 mm; all square"},
+      {"quantity": "relieved length on the sled bottom edge", "claimed": "none", "measured": "0 of 398.3 mm (flange sides 208.0, ends 171.5, corners 18.8); all square"},
+      {"quantity": "relieved length on the grip underside: stop face, outer sides, tail face, channel mouth, plain-slot groove mouths", "claimed": "none", "measured": "0 of 15.8, 108.6, 20.5, 104.0 and 164.0 mm per grip; all square"},
+      {"quantity": "grip hook lip edge at the bed", "claimed": "no relief", "measured": "44.0 mm acute at 36.25 degrees (a knife edge that widens toward the bed), 4.7 mm square, 0 relieved"},
+      {"quantity": "relieved bed edges anywhere on the five parts", "claimed": "not stated", "measured": "508.4 mm per frame half, all on the thumb walls, braces and their roots (not mating)"},
+      {"quantity": "Bambu Studio first-layer compensation, 0.20 mm Standard, A1", "claimed": "0.075 mm", "measured": "0.075 mm (set in the A1 process profile)"},
+      {"quantity": "Bambu Studio first-layer compensation, 0.20 mm Standard, X1C and P1S", "claimed": "0.15 mm", "measured": "0.15 mm (inherited from fdm_process_single_0.20; the X1C profile lists the P1S 0.4 nozzle)"},
+      {"quantity": "seam butt faces, CAD", "claimed": "0.001 mm", "measured": "0.000 mm"},
+      {"quantity": "seam butt faces on the first layer: nominal / worst", "claimed": "-0.599 / -0.899 mm (above it -0.199 / -0.299)", "measured": "-0.600 / -0.900 mm (above it -0.200 / -0.300), calculated as gap - 2 x XY - 2 x foot"},
+      {"quantity": "sled flange to channel wall away from the boss, CAD", "claimed": "0.501 mm", "measured": "0.500 mm at Z 5.5, 7.5 and 9.3 (0.131 mm beside the seam boss)"},
+      {"quantity": "sled flange to channel wall on the sled's first layer: nominal / worst", "claimed": "0.101 / -0.099 mm (above it 0.301 / 0.201)", "measured": "0.100 / -0.100 mm (above it 0.300 / 0.200), calculated as gap - 2 x XY - foot"}
+    ],
+    "reason": "No listed mating edge is relieved on any of the five print meshes (the hook lip is a 36 degree knife edge, the opposite of relief), the installed profiles give 0.075 mm (A1) and 0.15 mm (X1C, P1S), and both re-derived first-layer figures come out at the claimed values. The size of the foot itself is an assumption I did not test.",
+    "not_checked": "The residual foot after the slicer's compensation (no print, no slicer run, G-code not read), the parked-sled and win-travel figures, frame fits other than the two re-derived."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "cluster": "K-35",
+    "role": "consequence",
+    "verdict": "confirmed",
+    "severity_supported": "critical",
+    "threshold": "Gap between the grip's terminal face and the palm wall above deck level (Z 18.8) at the win stop: the effect follows while it is under 25 mm (ISO 13854; 26 mm for a 95th percentile thumb); v18 claims 0.0002 mm. Gap at the centred start: a digit can be in the pocket while the gap exceeds the digit, 14 to 26 mm; v18 claims 39.787 to 54.787 mm (not enterable at 4 mm or less). The digit has to reach below Z 26.8; claimed pocket depth 23.8 mm.",
+    "conditions": "Any reach setting and any win that runs to the stop, with the player's own thumb (opposed behind the bar, as in a pinch) or a dropped little finger behind the bar and below Z 26.8. The full pull is behind the grip only while the winner's hand bears on the palm block or the frame cannot slide (pads, clamp, mat); a sled that coasts in carries about 0.7 J. Hooked fingers stay clear. A steadying second hand is not credible: the playing hand covers the pocket.",
+    "reason": "The closing is by construction (build.py:75 to 76 and build.py:562), the start gap is larger than every digit in the brief, the sled reaches the stop 50 to 150 ms after the loser lets go, and the force, though unmeasured, is bounded only by the winner's pull whenever his hand bears on the block. An attempt to refute the force through table friction failed. The 25 mm nose removes the crush above the deck but moves it to the nose end below Z 18.8 and cuts the stroke of two players at reach 75 to 29.6 mm, so it is the owner's decision.",
+    "not_checked": "No force on a real hand, no soft tissue, no printed part; proxy results read, not rerun; a planted hand closing to a fist not modelled; the nose checked by arithmetic only."
+  },
+  {
+    "cluster": "K-39",
+    "role": "consequence",
+    "verdict": "overstated",
+    "severity_supported": "major",
+    "threshold": "Unbalanced horizontal force on the frame equal to friction coefficient x (6.77 N + palm loads): 41 to 83 N on bare PETG with both palms at 100 N, 21 to 43 N with one, 1.4 to 2.7 N with none; on pads at 0.9 to 1.4: 186 to 290 N, 96 to 150 N and 6.1 to 9.5 N. A braced squeeze contributes about 0. An end rises at a net lifting couple of 0.90 N m with the other palm off (12.7 to 16.1 N at the fingers), or 361 to 458 N with the other palm pressing 100 N. For the severity: minor if a table check shows the frame moves less than about 5 mm before a player's fingers let go.",
+    "conditions": "Sliding follows when a hand is not braced. During play: a player whose palm is off the block (E-06, flat posture: the 50th percentile male hand at reach 85, 80 and 75, the 95th at every setting) pulls through his arm, and the braced opponent's squeeze pushes the frame toward him against 1.4 to 43 N of friction until the block meets his palm, about 6 to 29 mm (calculated, rough), which the braced player gains as travel. After the round: at the end of a win the winner's palm has left the block and his arm drags the frame. Lifting follows only from an arm or wrist lift with the opponent's palm off. None of it follows while both hands are braced, for example arched onto the slope.",
+    "reason": "Overstated in three ways: each hand is a closed loop (M-11), so a braced squeeze puts about 0 on the table and 41 to 83 N is not a margin against the pull; E-07's lift cases treat the finger lift and the same hand's palm load as independent when in a squeeze they cancel; and pads act only under a pressing palm, so they raise the sliding force without removing it, at a cost of 2,520 mm2 per half. Major stands because the frame does move during play when a player is not braced, and whether players brace needs hands on the device, the test E-05 and E-06 already ask for.",
+    "not_checked": "Friction on a real table, no rounds played, which posture players use; the slide toward an unbraced player is arithmetic from E-06's proxy numbers; pad pockets not sliced."
+  },
+  {
+    "cluster": "K-41",
+    "role": "consequence",
+    "verdict": "overstated",
+    "severity_supported": "major",
+    "threshold": "Clearance between the 7.75 mm land (last notch wall at Y 46.25 to the rib end at Y 54) and the 8.00 mm gap between the two teeth: 0.25 mm nominal; the unintended detent at hold centre 75.0 to 75.25 exists while this stays above 0 as printed. For the claimed effects: a mis-seated grip shows a 5.7 degree tilt and a front edge 4.7 mm up, and seats itself when the take-up is slower than about 0.15 to 0.3 m/s (calculated, rough).",
+    "conditions": "Nominal geometry: a grip set down, or caught on a slow pull, at hold centre 75.0 to 75.25 lies flat and is held on the 1 mm tooth alone (30.0 mm2 measured, against 90.0 mm2 at a setting); whether this survives printing needs a test print. Between notches, from 65 to 75 and from 75.3 to 85 the grip is visibly tilted; from 85 it lies flat and free and runs at most 19.8 mm to the wall at take-up force.",
+    "reason": "The claimed effects alone are minor: a mis-seated grip is visibly tilted, seats itself within 5 mm on a slow pull, and past the last notch slides at take-up force, not contest force. But 'never latches' is wrong: verify_C6.py finds a fifth, unintended detent at hold centre 75 that looks seated, has a third of the bearing area and exceeds the v19 targets above about 510 N; E-10 and M-12 do not report it, and a text search of the seven review files found no mention. M-12's raised rib end does not remove it.",
+    "not_checked": "No dynamics, tooth strength at 75 by arithmetic only, no printed part so the as-printed clearance is unknown."
+  }
+]
