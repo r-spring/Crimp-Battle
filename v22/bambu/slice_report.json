@@ -7,8 +7,8 @@
       "filament": "Generic PETG",
       "plates": {
         "plate_1": {
-          "estimated_time": "about 7h 05m",
-          "filament_weight_g": "198",
+          "estimated_time": "about 6h 45m",
+          "filament_weight_g": "190",
           "estimate_basis": "PrusaSlicer weight of the v22 half x 0.948 (PrusaSlicer-to-Bambu ratio measured on v21 parts); time scaled from Bambu Studio's v21 Half A slice",
           "margins_mm": {
             "left": 11.02,
@@ -36,15 +36,15 @@
           "plate_3mf": "bambu/CrimpBattle_v22_Bolt_P1S_X1C_Plate1.3mf",
           "prusaslicer_check": {
             "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
-            "filament_weight_g": 209.28,
+            "filament_weight_g": 200.43,
             "layers": 200,
             "auto_support_volume_cm3": 0.0,
             "auto_support_bed_chamfer_sliver_cm3": 0.0121
           }
         },
         "plate_2": {
-          "estimated_time": "about 7h 05m",
-          "filament_weight_g": "198",
+          "estimated_time": "about 6h 45m",
+          "filament_weight_g": "190",
           "estimate_basis": "PrusaSlicer weight of the v22 half x 0.948 (PrusaSlicer-to-Bambu ratio measured on v21 parts); time scaled from Bambu Studio's v21 Half A slice",
           "margins_mm": {
             "left": 11.02,
@@ -72,7 +72,7 @@
           "plate_3mf": "bambu/CrimpBattle_v22_Bolt_P1S_X1C_Plate2.3mf",
           "prusaslicer_check": {
             "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
-            "filament_weight_g": 209.28,
+            "filament_weight_g": 200.43,
             "layers": 200,
             "auto_support_volume_cm3": 0.0,
             "auto_support_bed_chamfer_sliver_cm3": 0.0121
@@ -173,7 +173,7 @@
       },
       "seam_test_coupon": {
         "plate_3mf": "bambu/CrimpBattle_v22_Bolt_P1S_X1C_SeamTestCoupon.3mf",
-        "filament_weight_g_prusaslicer": 40.94
+        "filament_weight_g_prusaslicer": 35.62
       }
     },
     "a1": {
@@ -182,8 +182,8 @@
       "filament": "Generic PETG @BBL A1",
       "plates": {
         "plate_1": {
-          "estimated_time": "about 8h 55m",
-          "filament_weight_g": "198",
+          "estimated_time": "about 8h 30m",
+          "filament_weight_g": "190",
           "estimate_basis": "PrusaSlicer weight of the v22 half x 0.948 (PrusaSlicer-to-Bambu ratio measured on v21 parts); time scaled from Bambu Studio's v21 Half A slice",
           "margins_mm": {
             "left": 11.02,
@@ -211,15 +211,15 @@
           "plate_3mf": "bambu/CrimpBattle_v22_Bolt_A1_Plate1.3mf",
           "prusaslicer_check": {
             "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
-            "filament_weight_g": 209.28,
+            "filament_weight_g": 200.43,
             "layers": 200,
             "auto_support_volume_cm3": 0.0,
             "auto_support_bed_chamfer_sliver_cm3": 0.0121
           }
         },
         "plate_2": {
-          "estimated_time": "about 8h 55m",
-          "filament_weight_g": "198",
+          "estimated_time": "about 8h 30m",
+          "filament_weight_g": "190",
           "estimate_basis": "PrusaSlicer weight of the v22 half x 0.948 (PrusaSlicer-to-Bambu ratio measured on v21 parts); time scaled from Bambu Studio's v21 Half A slice",
           "margins_mm": {
             "left": 11.02,
@@ -247,7 +247,7 @@
           "plate_3mf": "bambu/CrimpBattle_v22_Bolt_A1_Plate2.3mf",
           "prusaslicer_check": {
             "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
-            "filament_weight_g": 209.28,
+            "filament_weight_g": 200.43,
             "layers": 200,
             "auto_support_volume_cm3": 0.0,
             "auto_support_bed_chamfer_sliver_cm3": 0.0121
@@ -348,7 +348,7 @@
       },
       "seam_test_coupon": {
         "plate_3mf": "bambu/CrimpBattle_v22_Bolt_A1_SeamTestCoupon.3mf",
-        "filament_weight_g_prusaslicer": 40.94
+        "filament_weight_g_prusaslicer": 35.62
       }
     }
   }
