@@ -134,6 +134,23 @@ Every overhang, guide lip, dovetail, and vaulted ceiling is ≥ 45° self-suppor
 
 ---
 
+## Bolt-Together Edition (v22)
+
+Prefer screws to printed hooks? [`v22/`](v22/) is the same game with the frame seam bolted using hardware-store fasteners: **2 × M6×30 socket-head cap screws, 2 × M6 nyloc nuts, 4 × M6 washers** and a 5 mm hex key. The two frame halves become one identical part printed twice. Sled, grips, lock keys and reach settings are unchanged.
+
+<div align="center">
+  <img src="v22/renders/v22_exploded.png" alt="Exploded view of Crimp Battle v22 with two M6 screws, washers and nuts" width="100%" />
+</div>
+
+- **Guide, hardware list and assembly:** [`v22/PRINT_AND_ASSEMBLY_GUIDE.md`](v22/PRINT_AND_ASSEMBLY_GUIDE.md)
+- **Bambu Studio projects:** [`P1S / X1C`](v22/bambu/CrimpBattle_v22_Bolt_Bambu_P1S_X1C_PETG.3mf) · [`A1`](v22/bambu/CrimpBattle_v22_Bolt_Bambu_A1_PETG.3mf)
+- **Print first:** a 35 g [seam test coupon](v22/print/seam_test_coupon.stl) to check screw, nut and tongue fit on your printer
+- **STLs:** [`v22/print/`](v22/print/) · **Offline 3D viewer:** [`v22/index.html`](v22/index.html)
+
+v22 geometry is verified in CAD but has not yet been printed, load-tested, or sliced in Bambu Studio; see the guide for details.
+
+---
+
 ## Verified CAD Cross-Sections & QA
 
 All 7 assembly STLs and 7 print STLs are watertight, single-body, manifold (`NoError`), with **`0.000000 mm³` interference across all 16 reach combinations × 3 poses (48 full assemblies)** and **0 steep overhangs (>46°)**. See [`v21/VERIFICATION.md`](v21/VERIFICATION.md) and [`v21/checks.json`](v21/checks.json).
@@ -170,6 +187,7 @@ This repository also includes the **CRIMP CLASH!** holiday retail toy brand work
 | `site/` | **CRIMP CLASH!** holiday edition mockup website (`index.html`, `styles.css`, `app.js`, `assets/`) |
 | `ads/` | Holiday toy brand workshop, commercial storyboards, and studio/box concept renders |
 | `media/` | 720p live-action gameplay video (`crimp_clash_action.mp4`), inline GIF (`crimp_clash_demo.gif`), and editorial photography |
+| `v22/` | Bolt-together edition: identical frame halves joined by 2 × M6×30 screws (CAD, STLs, `.3mf` projects, viewer, guide) |
 | `v19/` | Earlier engineering revision archive and design review panel specifications |
 
 ---
