@@ -37,7 +37,7 @@ def plot_section(ax, parts, origin, normal, u_axis, v_axis, title, xlabel, ylabe
     ax.set_ylabel(ylabel, fontsize=8.5)
     ax.set_xlim(*xlim)
     ax.set_ylim(*ylim)
-    ax.legend(loc="upper right", fontsize=7.2, framealpha=0.92)
+    ax.legend(loc="upper left", bbox_to_anchor=(0.0, 0.0), ncol=4, fontsize=7.2, framealpha=0.92, borderaxespad=5.0)
 
 
 def main():
@@ -50,28 +50,28 @@ def main():
         ("Lock Key A", load_asm("reach_lock_key_a"), "#d9534f", 1.5),
         ("Lock Key B", load_asm("reach_lock_key_b"), "#2d8a4e", 1.5),
     ]
-    hw = trimesh.util.concatenate([load_asm(f"m5_{k}_{i}", "hardware") for k in ("screw", "washer", "nut") for i in (1, 2)])
-    parts.append(("M5 x 30 screw, washer, nut", hw, "#111111", 1.3))
+    hw = trimesh.util.concatenate([load_asm(f"m5_{k}_{i}", "hardware") for k in ("screw", "washer", "nutwasher", "nut") for i in (1, 2, 3, 4)])
+    parts.append(("M5 x 30 screws, washers, nuts", hw, "#111111", 1.3))
     fig, axes = plt.subplots(2, 3, figsize=(22.0, 11.0), dpi=150)
-    plot_section(axes[0, 0], parts, [69.0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1],
-                 "Section along the screw axis, X = +69 mm\n(head + washer in Half B counterbore, nut captive in Half A)",
+    plot_section(axes[0, 0], parts, [68.0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1],
+                 "Section along a screw axis, X = +68 mm\n(head + washer in Half B counterbore, washer + nyloc nut captive in Half A)",
                  "Y Pull Axis (mm)", "Z Height (mm)", (-36, 36), (-3, 24))
     plot_section(axes[0, 1], parts, [0, 0, 10.0], [0, 0, 1], [1, 0, 0], [0, 1, 0],
-                 "Plan section at Z = 10 mm, +X seam boss\n(screw, nut slot, alignment tongue in its socket)",
-                 "X Width (mm)", "Y Pull Axis (mm)", (40, 96), (-34, 34))
+                 "Plan section at Z = 10 mm, +X seam boss\n(two screws, washer + nut slots, alignment tongue between them)",
+                 "X Width (mm)", "Y Pull Axis (mm)", (40, 104), (-34, 34))
     plot_section(axes[0, 2], parts, [0, 0, 10.0], [0, 0, 1], [1, 0, 0], [0, 1, 0],
                  "Plan section at Z = 10 mm, whole device\n(two identical halves, one turned 180 deg)",
                  "X Width (mm)", "Y Pull Axis (mm)", (-122, 122), (-142, 142))
-    plot_section(axes[1, 0], parts, [0, 12.0, 0], [0, 1, 0], [1, 0, 0], [0, 0, 1],
-                 "Transverse section at Y = +12 mm (Half B)\nleft: drop-in nut slot, right: teardrop counterbore",
-                 "X Width (mm)", "Z Height (mm)", (-96, 96), (-3, 30))
+    plot_section(axes[1, 0], parts, [0, 13.5, 0], [0, 1, 0], [1, 0, 0], [0, 0, 1],
+                 "Transverse section at Y = +13.5 mm (Half B)\nleft: drop-in nut slots, right: teardrop counterbores",
+                 "X Width (mm)", "Z Height (mm)", (-104, 104), (-3, 30))
     plot_section(axes[1, 1], parts, [0, -4.0, 0], [0, 1, 0], [1, 0, 0], [0, 0, 1],
                  "Transverse section at Y = -4 mm (Half A)\nright: Half B tongue in Half A socket (0.25 mm fit, 45 deg roof)",
-                 "X Width (mm)", "Z Height (mm)", (-96, 96), (-3, 30))
+                 "X Width (mm)", "Z Height (mm)", (-104, 104), (-3, 30))
     plot_section(axes[1, 2], parts, [8.5, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1],
                  "Longitudinal section at X = +8.5 mm\n(sled, grips and lock keys unchanged from v21)",
                  "Y Pull Axis (mm)", "Z Height (mm)", (-142, 142), (-3, 45))
-    fig.suptitle("Crimp Battle v22 Bolt-Together Edition: CAD cross-sections of the 2 x M5 bolted seam", fontsize=14, fontweight="bold", color="#173b3e")
+    fig.suptitle("Crimp Battle v22 Bolt-Together Edition: CAD cross-sections of the 4 x M5 bolted seam", fontsize=14, fontweight="bold", color="#173b3e")
     fig.tight_layout(rect=[0, 0, 1, 0.96])
     fig.savefig(RENDERS / "v22_cross_sections.png", dpi=150)
     plt.close(fig)

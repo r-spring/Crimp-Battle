@@ -62,8 +62,8 @@ PROFILES_TO_BUILD = [
          title="Crimp Battle v22 Bolt-Together PETG (Bambu A1 256mm)", machine="Bambu Lab A1 0.4 nozzle", filament="Generic PETG @BBL A1"),
 ]
 
-# Bambu Studio's own v21 slice results. Plate 3 (sled, grips, keys) is geometrically unchanged in v22,
-# and the frame halves differ from v21 Half A / Half B by under 4 % in volume.
+# Bambu Studio's own v21 slice results. Plate 3 (sled, grips, keys) is geometrically unchanged in v22;
+# frame-half figures are estimated from them (see main).
 V21_REPORT = json.loads((V21_BAMBU / "slice_report.json").read_text(encoding="utf-8"))
 
 
@@ -288,17 +288,37 @@ def main():
             if pnum == 3:
                 est_time, est_g, basis = ref["estimated_time"], ref["filament_weight_g"], "Bambu Studio slice of the identical v21 plate 3"
             else:
-                # v21 Half A (313.9 cm3) and Half B (298.5 cm3) bracket the v22 half (309.5 cm3)
-                a, b = v21_plates["plate_1"], v21_plates["plate_2"]
-                est_g = f"{0.5 * (float(a['filament_weight_g']) + float(b['filament_weight_g'])):.0f}"
-                est_time = f"{b['estimated_time'].rsplit(' ', 1)[0]} to {a['estimated_time'].rsplit(' ', 1)[0]}"
-                basis = "bracketed by Bambu Studio slices of the v21 frame halves (same settings, volume within 4 %)"
+                # Calibrated estimate: PrusaSlicer and Bambu Studio were both run on v21 Half A (198.54 g vs 188.07 g)
+                # and on plate 3 (192.58 g vs 182.68 g), a steady ratio of 0.948. Apply it to the v22 half and
+                # scale v21 Half A's Bambu Studio time by the same weight ratio.
+                a = v21_plates["plate_1"]
+                g = (prusa[pnum]["filament_weight_g"] * 0.948) if prusa[pnum] else float(a["filament_weight_g"]) * 1.05
+                h, m = [int(x) for x in re.findall(r"(\d+)[hm]", a["estimated_time"])[:2]]
+                mins = (h * 60 + m) * g / float(a["filament_weight_g"])
+                est_g = f"{g:.0f}"
+                est_time = f"about {int(mins // 60)}h {int(round(mins % 60 / 5.0) * 5):02d}m"
+                basis = "PrusaSlicer weight of the v22 half x 0.948 (PrusaSlicer-to-Bambu ratio measured on v21 parts); time scaled from Bambu Studio's v21 Half A slice"
             prof_rep["plates"][f"plate_{pnum}"] = dict(
                 estimated_time=est_time, filament_weight_g=est_g, estimate_basis=basis,
                 margins_mm=margins, support_volume_cm3=0.0, placements=placements,
                 plate_3mf=f"bambu/{plate_3mf.name}", prusaslicer_check=prusa[pnum],
             )
         report["profiles"][pid] = prof_rep
+
+    # Seam test coupon: its own small single-plate project per printer (frame-half settings)
+    coupon_spec = dict(plater_id=1, plater_name="Seam Test Coupon (print this first)", items=[("seam_test_coupon", 128.0, 128.0, 0.0)])
+    coupon_check = prusa_slice(coupon_spec, WORK / "prusa_coupon", supports=False)
+    coupon_sup = prusa_slice(coupon_spec, WORK / "prusa_coupon", supports=True)
+    if coupon_check:
+        assert coupon_sup["support_volume_cm3"] == 0.0
+        print(f"  Coupon: {coupon_check['filament_weight_g']} g PETG (PrusaSlicer), no supports")
+    for prof in PROFILES_TO_BUILD:
+        with zipfile.ZipFile(V21_BAMBU / prof["settings_from"]) as z:
+            settings = json.loads(z.read("Metadata/project_settings.config"))
+        out = BAMBU_DIR / f"CrimpBattle_v22_Bolt_{prof['id'].upper()}_SeamTestCoupon.3mf"
+        write_native_bambu_3mf(out, f"{prof['title']} - Seam Test Coupon", settings, [coupon_spec])
+        report["profiles"][prof["id"]]["seam_test_coupon"] = dict(
+            plate_3mf=f"bambu/{out.name}", filament_weight_g_prusaslicer=(coupon_check or {}).get("filament_weight_g"))
 
     (BAMBU_DIR / "slice_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print("\nv22 Bambu Studio projects written; slice_report.json updated.")

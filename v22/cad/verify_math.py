@@ -18,14 +18,14 @@ P = dict(
     palm_nominal_slope_mm=30.0,    # run = rise = 21.213 -> palm_front_y = 116.787 mm!
     palm_crest_radius_mm=4.0,
     palm_wrist_radius_mm=6.0,
-    # Bolted butt seam: 2 x M5 x 30 screws + captive nuts, identical halves
+    # Bolted butt seam: 4 x M5 x 30 screws (2 per side), washer + captive nyloc nut, identical halves
     seam_boss_inner_x_mm=47.2,     # 0.70 mm outboard of 46.5 lower channel -> never pinches the sled
-    seam_boss_outer_x_mm=90.4,
+    seam_boss_outer_x_mm=99.0,
     seam_boss_y_mm=28.0,
     seam_boss_top_z_mm=20.0,
-    bolt_d_mm=5.0, bolt_len_mm=30.0, bolt_x_mm=69.0, bolt_z_mm=10.0, bolt_clear_d_mm=5.6,
-    bolt_head_seat_y_mm=12.0, washer_od_mm=10.0, washer_t_mm=1.0,
-    nut_af_mm=8.0, nut_t_mm=4.0, nut_wall_y_mm=10.0, nut_slot_x_mm=9.8, nut_slot_floor_z_mm=5.8,
+    bolt_d_mm=5.0, bolt_len_mm=30.0, bolt_x_mm=(68.0, 90.0), bolt_z_mm=10.0, bolt_clear_d_mm=5.6,
+    bolt_head_seat_y_mm=10.0, washer_od_mm=10.0, washer_t_mm=1.0,
+    nut_af_mm=8.0, nut_t_mm=5.0, nut_wall_y_mm=10.0,
     tongue_len_mm=8.0,
     # Beefed-up approved thumb braces (234 mm span, 12 mm wall, 18 mm tall root, 4 mm fillets, square bed bottom)
     thumb_outer_x_mm=117.0,
@@ -80,12 +80,12 @@ palm_front_y = P["frame_length_mm"] / 2.0 - palm_run
 boss_out_x = P["seam_boss_outer_x_mm"]
 print(f"palm_front_y = {palm_front_y:.3f} mm | park clearance = {palm_front_y - P['sled_length_mm']:.3f} mm (target >= 1.5)")
 half_y = P["frame_length_mm"] / 2 + P["tongue_len_mm"]
-print(f"Seam boss X = [{P['seam_boss_inner_x_mm']:.1f}, {boss_out_x:.2f}] | screws at X = +/-{P['bolt_x_mm']:.0f} ({2*P['bolt_x_mm']:.0f} mm apart), Z = {P['bolt_z_mm']:.0f}")
+print(f"Seam boss X = [{P['seam_boss_inner_x_mm']:.1f}, {boss_out_x:.2f}] | screws at X = +/-{P['bolt_x_mm'][0]:.0f} and +/-{P['bolt_x_mm'][1]:.0f}, Z = {P['bolt_z_mm']:.0f}")
 print(f"Frame half print size (both identical) = {P['frame_overall_width_mm']:.1f} x {half_y:.1f} x {P['frame_max_height_mm']:.1f} mm -> 256 bed margins: X={0.5*(256-234):.1f} mm, Y={0.5*(256-half_y):.1f} mm")
 tip = P["bolt_len_mm"] - P["washer_t_mm"] - P["bolt_head_seat_y_mm"]
-print(f"Screw stack: {P['washer_t_mm']:.0f} washer + {P['bolt_head_seat_y_mm']:.0f} head-side wall + {P['nut_wall_y_mm']:.0f} nut-side wall + {P['nut_t_mm']:.0f} nut -> {tip - P['nut_wall_y_mm'] - P['nut_t_mm']:.1f} mm of thread past the nut (M5 x 30)")
-assert tip - P["nut_wall_y_mm"] - P["nut_t_mm"] >= 1.5
-
+past = tip - P["nut_wall_y_mm"] - P["washer_t_mm"] - P["nut_t_mm"]
+print(f"Screw stack: {P['washer_t_mm']:.0f} washer + {P['bolt_head_seat_y_mm']:.0f} head-side wall + {P['nut_wall_y_mm']:.0f} nut-side wall + {P['washer_t_mm']:.0f} washer + {P['nut_t_mm']:.0f} nyloc nut -> {past:.1f} mm of thread past the nut (M5 x 30)")
+assert past >= 2.0
 print("\n=== 1. KINEMATICS, BIG TRAVEL, SLED VERTICAL SEAM LOCK & GRIP DROP-IN ===")
 configs = [
     (90, 54.0, "C", P["pocket_c_y_mm"], +2.5),
@@ -112,30 +112,33 @@ print(f"  Double-90 tail gap between Grip A & B = {2*(54.0 + P['grip_tail_y_mm']
 
 print("\n=== 2. STRUCTURAL STRESS AUDIT (1000 N SERVICE / 2000 N PROOF) ===")
 F = 1000.0
-# 2A. Bolted seam (2 x M5 x 30, washer under the head, captive hex nut)
+# 2A. Bolted seam (4 x M5 x 30, washer under each head, washer + captive nut on the other side)
 # In play both players push their own half toward the centre, so the seam is in COMPRESSION and the
 # screws carry only their preload. Screw tension appears only in handling / misuse cases:
-#   (i)  straight pull-apart of the two halves with force F  -> F/2 per screw
+#   (i)  straight pull-apart of the two halves with force F  -> F/4 per screw
 #   (ii) prying the palm crests (Z = 40) apart while hand-held: pads pivot at the top edge (Z = 20),
-#        screws at Z = 10 -> T_total * 10 = F * 20 -> T_total = 2 F -> F per screw
+#        screws at Z = 10 -> T_total * 10 = F * 20 -> T_total = 2 F -> F/2 per screw
+import json, pathlib
+N_SCREWS = 4
 A_s = 14.2                                   # M5 tensile stress area, mm2
-A_washer = math.pi / 4 * (P["washer_od_mm"]**2 - P["bolt_clear_d_mm"]**2)
-A_nut = (math.sqrt(3) / 2) * P["nut_af_mm"]**2 - math.pi / 4 * P["bolt_clear_d_mm"]**2
-A_pad = 1443.0                               # measured from the CAD (checks.json seam_pad_contact_area_mm2)
-A_shear_nut = 6 * (P["nut_af_mm"] / math.sqrt(3)) * P["nut_wall_y_mm"]   # hex perimeter x 10 mm wall
-proof_88, proof_a2 = 580.0 * A_s, 450.0 * A_s                             # class 8.8 proof / A2-70 0.2 % yield
+A_washer = math.pi / 4 * (P["washer_od_mm"]**2 - P["bolt_clear_d_mm"]**2)   # same washer under the head and in front of the nut
+A_nut_bare = (math.sqrt(3) / 2) * P["nut_af_mm"]**2 - math.pi / 4 * P["bolt_clear_d_mm"]**2
+_chk = pathlib.Path(__file__).resolve().parents[1] / "checks.json"
+A_pad = json.loads(_chk.read_text())["seam"]["seam_pad_contact_area_mm2"] if _chk.exists() else 1740.0   # measured from the CAD
+A_shear = math.pi * P["washer_od_mm"] * P["nut_wall_y_mm"]                 # washer perimeter x 10 mm wall
+proof_88, proof_a2 = 580.0 * A_s, 450.0 * A_s                               # class 8.8 proof / A2-70 0.2 % yield
 print(f"  Seam compression in play: {F / A_pad:.2f} MPa on {A_pad:.0f} mm2 of boss pads (2 kN: {2*F/A_pad:.2f} vs 34 XY)")
-for label, per_screw in (("straight pull-apart", F / 2), ("hand-held crest pry", F * 1.0)):
+for label, per_screw in (("straight pull-apart", F / N_SCREWS), ("hand-held crest pry", 2 * F / N_SCREWS)):
     print(f"  1 kN {label}: {per_screw:.0f} N/screw -> steel {per_screw/A_s:.0f} MPa (8.8 proof {proof_88/1000:.1f} kN, A2-70 {proof_a2/1000:.1f} kN/screw) | "
-          f"PETG under washer {per_screw/A_washer:.1f} MPa | under nut {per_screw/A_nut:.1f} MPa | nut-wall shear {per_screw/A_shear_nut:.1f} MPa")
-T_limit = 34.0 * A_nut                       # screw tension at which PETG under the nut reaches the 34 MPa XY limit
-print(f"  Plastic-limited capacity: {T_limit:.0f} N per screw (nut face at 34 MPa) -> {2*T_limit/1000:.1f} kN straight pull-apart, {T_limit/1000:.2f} kN crest pry")
-sig_nut_pull = (F / 2) / A_nut
-sig_washer_pull = (F / 2) / A_washer
-# Hand tightening: T = K d F with K ~ 0.2 -> 1.5 N.m gives ~1.5 kN preload, far too much for plastic. Snug only:
+          f"PETG under washers {per_screw/A_washer:.1f} MPa | wall shear-out {per_screw/A_shear:.1f} MPa")
+T_limit = 34.0 * A_washer                    # screw tension at which PETG under a washer reaches the 34 MPa XY limit
+print(f"  Plastic-limited capacity: {T_limit:.0f} N per screw (washer face at 34 MPa; a bare nut would give {34.0*A_nut_bare:.0f} N)")
+print(f"    -> {N_SCREWS*T_limit/1000:.1f} kN straight pull-apart, {N_SCREWS*T_limit/2000:.1f} kN crest pry")
+sig_washer_pry_2kN = (2 * 2 * F / N_SCREWS) / A_washer
+# Hand tightening: T = K d F with K ~ 0.2. Snug only:
 for tq in (0.4, 0.6):
     pre = tq * 1000.0 / (0.2 * P["bolt_d_mm"])
-    print(f"  Tightening {tq:.1f} N.m -> ~{pre:.0f} N preload/screw -> {pre/A_nut:.0f} MPa under the nut, {pre/A_washer:.0f} MPa under the washer")
+    print(f"  Tightening {tq:.1f} N.m -> ~{pre:.0f} N preload/screw -> {pre/A_washer:.0f} MPa under the washers")
 print("  (Calculated values. No physical load test has been run on the bolted seam.)")
 
 # 2B. Beefed-up Thumb Brace (12 mm wall x 16 mm tall, 12 mm brace x 18 mm root) under 200 N thumb push & 300 N downward misuse lean!
@@ -163,5 +166,5 @@ print(f"  Grip rear wall (8.0x12.4 mm): 1kN ultra-conserv = {sig_rear:.2f} MPa X
 sig_crimp_z = 6 * F * 5.0 / (82.0 * 12.0**2)
 print(f"  Crimp bar root (12x82 mm): 1kN = {sig_crimp_z:.2f} MPa Z (2kN={2*sig_crimp_z:.2f} vs 18 Z)")
 
-assert sig_nut_pull < 34.0 / 2 and sig_washer_pull < 34.0 / 3 and proof_a2 > 5 * F and sig_thumb_lean300 < 20.0 and sig_crimp_z < 4.0
+assert sig_washer_pry_2kN < 34.0 and proof_a2 > 5 * F and sig_thumb_lean300 < 20.0 and sig_crimp_z < 4.0
 print("\nAll v22 bolt-together analytical checks passed.")
