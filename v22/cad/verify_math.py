@@ -1,4 +1,4 @@
-"""Hand calculations for Crimp Battle v22: reach settings, win stop, print size, and stresses.
+"""Hand calculations for Crimp Battle v22: reach settings, pull to the wall, print size, and stresses.
 
 Dimensions come from build.py, the formulas are written out here independently of the CAD. Service load is
 1,000 N, about twice the 477 N that male climbers averaged with one hand in a half-crimp test
@@ -70,30 +70,26 @@ past = P["bolt_length_mm"] - P["washer_t_mm"] - P["bolt_head_seat_y_mm"] - P["nu
 print(f"  M6 x {P['bolt_length_mm']:.0f}: {past:.1f} mm of thread past the nut")
 assert past >= 2.0 and half_y <= 246.0
 
-print("\n=== 2. REACH SETTINGS AND WIN STOP ===")
-stop_y = P["sled_stop_y_mm"]
-travel = stop_y - P["sled_length_mm"] / 2.0
-assert abs(travel - P["win_travel_mm"]) < 1e-9
-share = {}
+print("\n=== 2. REACH SETTINGS AND PULL TO THE WALL ===")
+share, pull = {}, {}
 for r, sp in REACH_KEY_SPEC.items():
     hand = dict(zip(P["size_names"], P["longest_hand_mm"]))[sp["size"]]
     share[sp["size"]] = r / hand
     grip_y = sp["pocket_y"] - (P["grip_bay_center_y_mm"] + sp["offset"])            # key lug sits in the pocket
     reach = hy - (grip_y + P["crimp_front_local_y_mm"])                              # rear edge of palm block to pulling face
+    travel = pull[sp["size"]] = hy - P["palm_depth_mm"] - (grip_y + P["grip_nose_y_mm"])     # nose of the grip to the palm wall
     gap = reach - travel - P["crimp_depth_mm"] - P["palm_depth_mm"]                  # bar back to palm wall when it is pulled in
-    nose = P["palm_front_y_mm"] - (grip_y + P["grip_nose_y_mm"]) - travel            # grip body to palm wall
     engaged = P["sled_length_mm"] / 2.0 - travel                                     # sled left in the loser's half
-    least = {"S": 15.0, "M": 20.0}.get(sp["size"], 25.0)                             # ISO 13854 asks 25 mm for fingers; S and M stay below it
-    assert abs(reach - r) < 1e-9 and gap >= least and nose >= 14.0 and engaged >= 35.0
-    print(f"  {sp['size']:>2s} {r:3d}, hands up to {hand:.0f} mm: bar {reach:.0f} -> win {reach - travel:.0f}, loss {reach + travel:.0f} | "
-          f"finger gap at win {gap:.0f} mm | grip body to palm wall {nose:.0f} mm")
+    middle = grip_y + P["grip_tail_y_mm"]                                            # rear end of the grip to the centre line
+    assert abs(reach - r) < 1e-9 and abs(travel - P["win_travel_by_reach_mm"][str(r)]) < 1e-3 and abs(gap - 17.0) < 1e-9 and engaged >= 15.0 and middle >= 0.0
+    print(f"  {sp['size']:>2s} {r:3d}, hands up to {hand:.0f} mm: bar {reach:.0f} -> {reach - travel:.0f} mm at the wall, pull {travel:.1f} mm | "
+          f"bar to palm wall {gap:.0f} mm | grip to centre line {middle:.0f} mm | {engaged:.0f} mm of sled still in the other half")
 print("  Reach is " + ", ".join(f"{100 * v:.0f} % ({n})" for n, v in share.items()) + " of the longest hand of each size")
 assert max(share.values()) - min(share.values()) < 0.015, "the sizes do not grow in step with the hands"
-print(f"  Pull to win {travel:.0f} mm at every setting ({2 * travel:.0f} mm end to end); {engaged:.0f} mm of sled still in the loser's half at the stop")
-tails = 2.0 * (min(P["hold_positions_mm"]) + P["grip_tail_y_mm"])
+assert min(P["hold_positions_mm"]) + P["grip_tail_y_mm"] == 0.0, "two XL grips do not touch on the centre line"
 room = P["crimp_front_local_y_mm"] - (P["grip_bay_center_y_mm"] + P["key_lug_offset_mm"] + P["key_lug_y_mm"] / 2.0)
-print(f"  Grips clear each other by {tails:.0f} mm at XL / XL; fingertip room behind the bar at least {room:.1f} mm")
-assert tails >= 1.5 and room >= 18.0
+print(f"  Two XL grips touch in the middle; fingertip room behind the bar at least {room:.1f} mm; whole battle {2 * pull['S']:.0f} mm (S / S) to {2 * pull['XL']:.0f} mm (XL / XL)")
+assert room >= 18.0
 
 print("\n=== 3. STRESSES AT 1,000 N (2,000 N PROOF) ===")
 # Bolted seam. In play both players push their own half toward the centre, so the seam is compressed and the screws
@@ -103,7 +99,7 @@ A_s = 20.1                                                                      
 A_washer = math.pi / 4 * (P["washer_od_mm"] ** 2 - P["bolt_clear_d_mm"] ** 2)
 A_shear = math.pi * P["washer_od_mm"] * P["nut_wall_y_mm"]
 chk = Path(__file__).resolve().parents[1] / "checks.json"
-A_pad = json.loads(chk.read_text())["seam"]["seam_pad_contact_area_mm2"] if chk.exists() else 1584.0
+A_pad, A_nose = (1584.0, 747.0) if not chk.exists() else (lambda c: (c["seam"]["seam_pad_contact_area_mm2"], c["slide"]["lands_on_palm_wall"]["XL"]["contact_area_mm2"]))(json.loads(chk.read_text()))
 print(f"  Seam in play: {F / A_pad:.2f} MPa compression on {A_pad:.0f} mm2 of boss pads")
 for label, per_screw in (("straight pull-apart", F / 2), ("hand-held crest pry", F)):
     print(f"  Seam, {label}: {per_screw:.0f} N per screw -> steel {per_screw / A_s:.0f} MPa, PETG under washers {per_screw / A_washer:.1f} MPa, wall shear {per_screw / A_shear:.1f} MPa")
@@ -115,12 +111,7 @@ for tq in (0.7, 1.5):
 assert 2 * F / A_washer < XY and 1.5e3 / (0.2 * P["bolt_nominal_d_mm"]) < T_limit
 
 rows = []                                                                            # (what, MPa at 1 kN, limit)
-# Win stop: sled end bears on the bar, the bar bends off the channel floor
-h = P["sled_stop_top_z_mm"] - P["floor_thickness_mm"]
-bear = P["channel_lower_width_mm"] - 10.0
-contact_z = 0.5 * (P["sled_bottom_z_mm"] + P["sled_stop_top_z_mm"]) - P["floor_thickness_mm"]
-rows += [("Win stop, bearing", F / (77.6 * (P["sled_stop_top_z_mm"] - P["sled_bottom_z_mm"])), Z),
-         ("Win stop, root bending", 6 * F * contact_z / (P["channel_lower_width_mm"] * P["sled_stop_length_mm"] ** 2) / solid_share(P["sled_stop_length_mm"], "frame"), Z)]
+rows.append(("Nose of the grip on the rear wall", F / A_nose, XY_REPEAT))
 # Sled: wall between each lock pocket and the sled end, pushed outward by the key lug 2.6 mm above the pocket floor
 for name, y, b in (("C pocket", P["pocket_c_y_mm"], 26.0), ("O pocket", P["pocket_o_y_mm"], 23.6)):
     t = P["sled_length_mm"] / 2.0 - (y + P["pocket_width_y_mm"] / 2.0)
@@ -140,7 +131,8 @@ rows.append(("Sled body across the lock pockets", max(sled_body(y) for y in np.a
 # Lock key: shear through the smaller pair of lugs; grip wall behind the key
 rows.append(("Lock key lug, shear", F / (22.0 * P["key_lug_y_mm"]), XY_REPEAT))
 wall = P["grip_bay_center_y_mm"] - P["grip_bay_width_y_mm"] / 2.0 - P["grip_tail_y_mm"]
-rows.append((f"Grip wall behind the key ({wall:.0f} mm)", 6 * (F * 0.5 * 13.8 / 8.0) / (12.4 * wall ** 2) / solid_share(wall, "grip"), XY_REPEAT))
+height = P["grip_deck_top_z_mm"] - P["grip_bottom_z_mm"] - P["grip_tail_chamfer_mm"]
+rows.append((f"Grip wall behind the key ({wall:.0f} mm)", 6 * (F * 0.5 * 13.8 / 8.0) / (height * wall ** 2) / solid_share(wall, "grip"), XY_REPEAT))
 # Crimp bar: fingertips press at mid-height; worst case everything on the top edge
 S_bar = 82.0 * P["crimp_depth_mm"] ** 2 / 6.0 * solid_share(P["crimp_depth_mm"], "grip")
 rows += [("Crimp bar root, load at mid-height", F * P["crimp_height_mm"] / 2.0 / S_bar, Z),
@@ -152,7 +144,8 @@ grip = build_grip()
 A, zc, I, z0, z1 = printed(cut(grip, P["grip_bay_center_y_mm"]), "grip")
 M = F * (P["crimp_top_z_mm"] - P["crimp_height_mm"] / 2.0 - 20.5)
 for r, sp in REACH_KEY_SPEC.items():
-    pivot = min(P["sled_length_mm"] / 2.0 - sp["hp"], P["grip_nose_y_mm"])
+    pivot = P["sled_length_mm"] / 2.0 - sp["hp"]
+    assert pivot <= P["grip_groove_end_y_mm"] - 1.0
     Le = pivot - P["grip_tail_y_mm"]
     q0 = 3.0 * M / Le ** 2
     x = np.linspace(max(0.0, pivot - (P["grip_bay_center_y_mm"] + P["grip_bay_width_y_mm"] / 2.0)), Le, 400)
@@ -162,6 +155,29 @@ for r, sp in REACH_KEY_SPEC.items():
 for what, s, lim in rows:
     print(f"  {what:40s} {s:5.1f} MPa at 1 kN, {2 * s:5.1f} at 2 kN (limit {lim:.0f})")
     assert 2 * s < lim
+
+# The slide lands on the wall. When one player's fingers slip, the other hand pulls the slide home at finger speed. The
+# winner's grip stops on the wall, the winner's lock key stops the sled, and the loser's key stops the other grip on it.
+# Each key first crosses its play, so the two knocks come one after the other. Solved in small time steps.
+SPEED = 3.0                                                                          # m/s: finger joints peak near 1,100 to 1,400 deg/s, which adds up to 2.7 m/s at the bar
+M_SLED, M_GRIP = 0.086, 0.065                                                        # kg as printed: the sled; one grip with its key
+STIFF, PLAY = 5.0e6, 1.2e-3                                                          # N/m through lug, pocket and grip body (estimate); m of play at one key
+
+
+def knock(late):
+    """Highest force in the winner's key. late: how much of its play the loser's key still has to cross, in m."""
+    xs, xg, vs, vg, dt, top = 0.0, 0.0, SPEED, SPEED, 2e-7, 0.0
+    for _ in range(int(2.5e-3 / dt)):
+        f1, f2 = STIFF * max(0.0, xs - PLAY), STIFF * max(0.0, xg - xs - late)
+        vs, vg = vs + dt * (f2 - f1) / M_SLED, vg - dt * f2 / M_GRIP
+        xs, xg, top = xs + dt * vs, xg + dt * vg, max(top, f1)
+    return top
+
+
+slam = max(knock(q * PLAY) for q in (0.0, 0.25, 0.5, 0.75, 1.0))
+slam_mpa = slam / (22.0 * P["key_lug_y_mm"])
+print(f"  Slide landing on the wall at {SPEED:.0f} m/s: about {slam / 1000:.1f} kN through the winner's lock key, {slam_mpa:.1f} MPa in its lugs (limit {XY_REPEAT:.0f}). Estimate")
+assert slam_mpa < XY_REPEAT
 
 # Thumb wing: the curved wall and the brace meet at the tip and are both fixed in the rail, so they carry a load together.
 # Solved as a frame of short straight beams in three dimensions (every joint can shift and turn along all three axes).
@@ -222,7 +238,8 @@ table = [("Bolted seam pads, in play", F / A_pad, XY), ("Plastic under the washe
          ("Plastic under the washers, palm crests pried apart", F / A_washer, XY)]
 table += [r for r in rows if not r[0].split(" (")[0].endswith((", XL", ", L", ", M"))]           # S is the worst case for the grip
 out = dict(service_load_n=F, rows=[dict(what=w.split(" (")[0], mpa=round(v, 3), limit_mpa=l) for w, v, l in table],
-           thumb_wing=[dict(what="Thumb wing, 200 N thumb push", mpa=round(float(worst), 3), limit_mpa=XY_REPEAT),
-                       dict(what="Thumb wing tip, 300 N leaned on it off the table", mpa=round(float(lean), 3), limit_mpa=XY)])
+           single_cases=[dict(what="Lock key lug, grip slammed into the rear wall at 3 m/s", mpa=round(slam_mpa, 3), limit_mpa=XY_REPEAT),
+                         dict(what="Thumb wing, 200 N thumb push", mpa=round(float(worst), 3), limit_mpa=XY_REPEAT),
+                         dict(what="Thumb wing tip, 300 N leaned on it off the table", mpa=round(float(lean), 3), limit_mpa=XY)])
 (Path(__file__).resolve().parents[1] / "strength.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
 print("\nAll v22 calculations pass. These are calculations: no physical load test has been run.")

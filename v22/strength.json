@@ -17,23 +17,18 @@
       "limit_mpa": 34.0
     },
     {
-      "what": "Win stop, bearing",
-      "mpa": 2.577,
-      "limit_mpa": 18.0
-    },
-    {
-      "what": "Win stop, root bending",
-      "mpa": 1.781,
-      "limit_mpa": 18.0
+      "what": "Nose of the grip on the rear wall",
+      "mpa": 1.339,
+      "limit_mpa": 17.0
     },
     {
       "what": "Sled wall, C pocket",
-      "mpa": 1.614,
+      "mpa": 1.254,
       "limit_mpa": 18.0
     },
     {
       "what": "Sled wall, O pocket",
-      "mpa": 2.416,
+      "mpa": 1.778,
       "limit_mpa": 18.0
     },
     {
@@ -48,7 +43,7 @@
     },
     {
       "what": "Grip wall behind the key",
-      "mpa": 6.521,
+      "mpa": 7.093,
       "limit_mpa": 17.0
     },
     {
@@ -63,16 +58,21 @@
     },
     {
       "what": "Grip dovetails, S",
-      "mpa": 5.153,
+      "mpa": 3.999,
       "limit_mpa": 18.0
     },
     {
       "what": "Grip body beside the key, S",
-      "mpa": 16.551,
+      "mpa": 14.156,
       "limit_mpa": 34.0
     }
   ],
-  "thumb_wing": [
+  "single_cases": [
+    {
+      "what": "Lock key lug, grip slammed into the rear wall at 3 m/s",
+      "mpa": 13.14,
+      "limit_mpa": 17.0
+    },
     {
       "what": "Thumb wing, 200 N thumb push",
       "mpa": 6.299,

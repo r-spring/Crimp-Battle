@@ -28,7 +28,7 @@
       ]
     },
     "layer_height_mm": 0.2,
-    "frame_length_mm": 306.0,
+    "frame_length_mm": 274.0,
     "frame_main_width_mm": 122.0,
     "frame_overall_width_mm": 234.0,
     "frame_max_height_mm": 40.0,
@@ -54,9 +54,6 @@
     "thumb_brace_width_mm": 13.0,
     "thumb_brace_root_height_mm": 18.0,
     "thumb_fillet_radius_mm": 4.0,
-    "win_travel_mm": 27.0,
-    "sled_stop_length_mm": 12.0,
-    "sled_stop_top_z_mm": 11.4,
     "seam_boss_channel_clear_mm": 0.7,
     "seam_boss_outer_x_mm": 94.0,
     "seam_boss_y_mm": 28.0,
@@ -110,19 +107,19 @@
     ],
     "arrow_sled_tip_x_mm": 33.8,
     "arrow_sled_head_mm": [
-      11.8,
-      7.5
+      10.0,
+      4.5
     ],
     "arrow_sled_bar_x_mm": [
       5.0,
       12.4
     ],
-    "arrow_sled_bar_half_y_mm": 2.2,
+    "arrow_sled_bar_half_y_mm": 1.8,
     "pad_pocket_diameter_mm": 16.0,
     "pad_pocket_depth_mm": 0.8,
     "brim_ear_diameter_mm": 12.0,
     "brim_ear_height_mm": 0.2,
-    "sled_length_mm": 136.0,
+    "sled_length_mm": 114.0,
     "sled_bottom_z_mm": 6.4,
     "sled_bed_chamfer_mm": 0.4,
     "sled_deck_top_z_mm": 12.4,
@@ -144,8 +141,8 @@
       30.8,
       36.4
     ],
-    "pocket_c_y_mm": 38.0,
-    "pocket_o_y_mm": 43.0,
+    "pocket_c_y_mm": 22.0,
+    "pocket_o_y_mm": 27.0,
     "pocket_width_y_mm": 8.0,
     "grip_bottom_z_mm": 12.6,
     "grip_bed_chamfer_mm": 0.4,
@@ -159,9 +156,11 @@
     "crimp_plan_radius_mm": 3.0,
     "crimp_top_radius_mm": 3.0,
     "crimp_root_fillet_mm": 1.5,
-    "grip_nose_y_mm": 6.0,
-    "grip_nose_chamfer_mm": 0.8,
+    "grip_nose_y_mm": 21.0,
+    "grip_nose_chamfer_mm": 3.0,
+    "grip_groove_end_y_mm": 5.5,
     "grip_tail_y_mm": -53.0,
+    "grip_tail_chamfer_mm": 1.0,
     "grip_bay_center_y_mm": -36.0,
     "grip_bay_width_y_mm": 18.0,
     "grip_bay_half_x_mm": 31.2,
@@ -203,10 +202,10 @@
       75.0
     ],
     "hold_positions_mm": [
-      69.0,
-      74.0,
-      79.0,
-      84.0
+      53.0,
+      58.0,
+      63.0,
+      68.0
     ],
     "longest_hand_mm": [
       200.0,
@@ -216,13 +215,12 @@
     ],
     "shortest_hand_mm": 160.0,
     "hold_defaults": {
-      "a": 74.0,
-      "b": 74.0
+      "a": 58.0,
+      "b": 58.0
     },
-    "palm_rear_y_mm": 153.0,
+    "palm_rear_y_mm": 137.0,
     "palm_depth_mm": 21.213203435596427,
-    "palm_front_y_mm": 131.78679656440357,
-    "sled_stop_y_mm": 95.0,
+    "palm_front_y_mm": 115.78679656440357,
     "seam_boss_x_mm": [
       47.2,
       94.0
@@ -232,75 +230,69 @@
     "palm_virtual_apex_z_mm": 45.65685424949238,
     "palm_rear_top_z_mm": 24.44365081389596,
     "crimp_back_local_y_mm": 4.0,
-    "grip_length_mm": 59.0,
+    "grip_length_mm": 74.0,
     "win_travel_by_reach_mm": {
-      "90": 27.0,
-      "85": 27.0,
-      "80": 27.0,
-      "75": 27.0
+      "90": 41.787,
+      "85": 36.787,
+      "80": 31.787,
+      "75": 26.787
     },
-    "finger_gap_at_win_by_reach_mm": {
-      "90": 31.787,
-      "85": 26.787,
-      "80": 21.787,
-      "75": 16.787
-    },
+    "finger_gap_at_win_mm": 17.0,
+    "sled_park_clearance_mm": 1.7867965644035735,
     "size_by_reach": {
       "90": "XL",
       "85": "L",
       "80": "M",
       "75": "S"
-    },
-    "travel_each_mm": 27.0,
-    "travel_total_mm": 54.0
+    }
   },
   "reach_key_spec": {
     "90": {
       "track": "C",
-      "pocket_y": 38.0,
+      "pocket_y": 22.0,
       "flip_x": false,
       "rot_z180": false,
       "offset": 5.0,
-      "hp": 69.0,
+      "hp": 53.0,
       "size": "XL"
     },
     "85": {
       "track": "O",
-      "pocket_y": 43.0,
+      "pocket_y": 27.0,
       "flip_x": true,
       "rot_z180": false,
       "offset": 5.0,
-      "hp": 74.0,
+      "hp": 58.0,
       "size": "L"
     },
     "80": {
       "track": "C",
-      "pocket_y": 38.0,
+      "pocket_y": 22.0,
       "flip_x": false,
       "rot_z180": true,
       "offset": -5.0,
-      "hp": 79.0,
+      "hp": 63.0,
       "size": "M"
     },
     "75": {
       "track": "O",
-      "pocket_y": 43.0,
+      "pocket_y": 27.0,
       "flip_x": true,
       "rot_z180": true,
       "offset": -5.0,
-      "hp": 84.0,
+      "hp": 68.0,
       "size": "S"
     }
   },
   "hold_positions_mm": [
-    69.0,
-    74.0,
-    79.0,
-    84.0
+    53.0,
+    58.0,
+    63.0,
+    68.0
   ],
   "hold_defaults": {
-    "a": 74.0,
-    "b": 74.0
+    "a": 58.0,
+    "b": 58.0
   },
   "reach_mm": [
     90.0,
@@ -315,107 +307,100 @@
     "75": "S"
   },
   "win_travel_by_reach_mm": {
-    "90": 27.0,
-    "85": 27.0,
-    "80": 27.0,
-    "75": 27.0
+    "90": 41.787,
+    "85": 36.787,
+    "80": 31.787,
+    "75": 26.787
   },
-  "finger_gap_at_win_by_reach_mm": {
-    "90": 31.787,
-    "85": 26.787,
-    "80": 21.787,
-    "75": 16.787
-  },
-  "travel_each_mm": 27.0,
-  "travel_total_mm": 54.0,
+  "finger_gap_at_win_mm": 17.0,
   "dimensions_mm": [
     234.0,
-    306.0,
+    274.0,
     40.0
   ],
   "parts": [
     {
       "name": "frame_half_a",
       "label": "Frame Half A (print 1 of 2, identical)",
-      "description": "Player A frame half (234 x 161 x 40 mm). Identical part to Half B, turned 180\u00b0. One side has a counterbored M6 bolt hole and an alignment tongue, the other a drop-in washer + nut slot and the tongue socket. 45\u00b0 palm block, thumb wings, size letters on the rails, half of each center arrow (raised 2 mm) at the seam, and the win stop on the channel floor.",
+      "description": "Player A frame half (234 x 145 x 40 mm). Identical part to Half B, turned 180\u00b0. One side has a counterbored M6 bolt hole and an alignment tongue, the other a drop-in washer + nut slot and the tongue socket. 45\u00b0 palm block, thumb wings, size letters on the rails, and half of each center arrow (raised 2 mm) at the seam. The inside wall of the palm block is where the winner's grip lands.",
       "color": "#1f5e5d",
       "motion": "frame_a",
       "plate": 1,
       "assembly_stl": "assembly/frame_half_a.stl",
       "print_stl": "print/frame_half_a.stl",
-      "volume_cm3": 336.178,
-      "mass_petg_solid_g": 426.95,
+      "volume_cm3": 310.686,
+      "mass_petg_solid_g": 394.57,
       "print_size_mm": [
         233.969,
-        165.0,
+        149.0,
         39.994
       ]
     },
     {
       "name": "frame_half_b",
       "label": "Frame Half B (print 2 of 2, identical)",
-      "description": "Player B frame half (234 x 161 x 40 mm). The same STL as Half A. Two M6 x 30 Allen bolts each pass through one half into a captive nut in the other and clamp the seam faces together.",
+      "description": "Player B frame half (234 x 145 x 40 mm). The same STL as Half A. Two M6 x 30 Allen bolts each pass through one half into a captive nut in the other and clamp the seam faces together.",
       "color": "#2b7370",
       "motion": "frame_b",
       "plate": 2,
       "assembly_stl": "assembly/frame_half_b.stl",
       "print_stl": "print/frame_half_b.stl",
-      "volume_cm3": 336.178,
-      "mass_petg_solid_g": 426.95,
+      "volume_cm3": 310.686,
+      "mass_petg_solid_g": 394.57,
       "print_size_mm": [
         233.969,
-        165.0,
+        149.0,
         39.994
       ]
     },
     {
       "name": "monolithic_sled",
-      "label": "Monolithic Captured Sled (136 mm)",
-      "description": "136 mm monolithic sled with continuous 45\u00b0 side flanges, 6 mm unbroken floor, 45\u00b0 dovetail flanks on both sides of all four rails, and 2 staggered pockets per half (C & O). Two arrowheads, raised 2 mm, meet the arrows on the frame when it is centered. Slides 27 mm each way until it meets the win stop; insert it before the two halves are bolted together.",
+      "label": "Monolithic Captured Sled (114 mm)",
+      "description": "114 mm monolithic sled with continuous 45\u00b0 side flanges, 6 mm unbroken floor, 45\u00b0 dovetail flanks on both sides of all four rails, and 2 staggered pockets per half (C & O). Two arrowheads, raised 2 mm, meet the arrows on the frame when it is centered. Nothing stops it on its way to either wall. Insert it before the two halves are bolted together.",
       "color": "#4a5f66",
       "motion": "sled",
       "plate": 3,
       "assembly_stl": "assembly/monolithic_sled.stl",
       "print_stl": "print/monolithic_sled.stl",
-      "volume_cm3": 126.331,
-      "mass_petg_solid_g": 160.44,
+      "volume_cm3": 105.115,
+      "mass_petg_solid_g": 133.5,
       "print_size_mm": [
         91.6,
-        136.0,
+        114.0,
         15.4
       ]
     },
     {
       "name": "captive_grip_a",
       "label": "Captive Grip A",
-      "description": "Player A full-length 45\u00b0 dovetail grip (cannot lift off the sled) with an 88 mm wide, 14 mm tall crimp bar, 21 mm of clear deck for the fingertips behind it, 45\u00b0 vaulted zero-sag channels, and a single top key bay.",
+      "description": "Player A full-length 45\u00b0 dovetail grip (cannot lift off the sled) with an 88 mm wide, 14 mm tall crimp bar, 21 mm of clear deck for the fingertips behind it, and a single top key bay. The solid 15 mm nose lands on the palm block wall at the win and keeps the bar 17 mm away from it.",
       "color": "#c88830",
       "motion": "hold_a",
       "plate": 3,
       "assembly_stl": "assembly/captive_grip_a.stl",
       "print_stl": "print/captive_grip_a.stl",
-      "volume_cm3": 34.594,
-      "mass_petg_solid_g": 43.93,
+      "volume_cm3": 49.791,
+      "mass_petg_solid_g": 63.23,
       "print_size_mm": [
         88.0,
-        59.0,
+        74.0,
         26.4
       ]
     },
     {
       "name": "captive_grip_b",
       "label": "Captive Grip B",
-      "description": "Player B full-length 45\u00b0 dovetail grip (identical geometry to Grip A, mirrored 180\u00b0). Drops into the closed frame whatever Player A's reach setting is.",
+      "description": "Player B full-length 45\u00b0 dovetail grip (identical geometry to Grip A, turned 180\u00b0). Drops into the closed frame whatever Player A's size is. When both players use XL, the two grips touch each other on the center line.",
       "color": "#3a73b8",
       "motion": "hold_b",
       "plate": 3,
       "assembly_stl": "assembly/captive_grip_b.stl",
       "print_stl": "print/captive_grip_b.stl",
-      "volume_cm3": 34.594,
-      "mass_petg_solid_g": 43.93,
+      "volume_cm3": 49.791,
+      "mass_petg_solid_g": 63.23,
       "print_size_mm": [
         88.0,
-        59.0,
+        74.0,
         26.4
       ]
     },

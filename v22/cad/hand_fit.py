@@ -1,12 +1,15 @@
 """Which hands fit which setting, with the forearm on the table? Runs the jointed hand of hand_model on the real CAD.
 
-For hands of 160 to 200 mm it finds how the hand holds the bar at every distance the game can reach: from 48 mm (size S
-pulled in to the win stop) to 117 mm (size XL dragged out). Forearm on the table, palm on the 45-deg block, four
-fingertips on the pulling face of the bar, thumb pad on the wrist side of the wing. The wrist only leaves the table when
-the fingers cannot reach the bar otherwise, so the height of the wrist says how a setting suits a hand.
+For hands of 160 to 200 mm it finds how the hand holds the bar at every distance the game can reach: from 48 mm (own grip
+pulled in to the palm wall, the same for every size) to 132 mm (size XL dragged out by another size XL). Forearm on the
+table, palm on the 45-deg block, four fingertips on the pulling face of the bar, thumb pad on the wrist side of the wing.
+The wrist only leaves the table when the fingers cannot reach the bar otherwise, so the height of the wrist says how a
+setting suits a hand.
 
 Every hand length has its own size (longest_hand_mm in build.py): S up to 170 mm, then one size up for every 10 mm. This
-script checks that each hand keeps hold of the bar for the whole pull at its own size, and as low as the others.
+script checks that each hand holds the bar for its whole own pull, for at least the shortest pull of an opponent, and as
+low as the others. It also finds how far out each hand can follow the bar. Past that the fingers slip over the top of the
+bar; the pose with open fingers is there to draw that, it is not a calculation of the slip.
 
 Writes hand_fit.json (the numbers) and hand_poses.json (the posed hands, for the viewer and the figures).
 
@@ -31,13 +34,16 @@ from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
 import hand_model as hm
-from build import P, finger_gap_at_win
+from build import P
 
 ROOT = Path(__file__).resolve().parents[1]
-STROKE, REACHES = P["win_travel_mm"], sorted(P["reach_mm"])
+REACHES = sorted(P["reach_mm"])
 SIZE = {r: P["size_by_reach"][str(int(r))] for r in REACHES}
+PULL = {r: P["win_travel_by_reach_mm"][str(int(r))] for r in REACHES}                     # from the start to the palm wall
 HANDS = np.arange(P["shortest_hand_mm"], max(P["longest_hand_mm"]) + 0.1, 5.0)            # hand lengths in mm
-BARS = np.arange(REACHES[0] - STROKE, REACHES[-1] + STROKE + 0.1, 3.0)                    # smallest win position to largest loss position
+BARS = np.linspace(REACHES[0] - PULL[REACHES[0]], REACHES[-1] + max(PULL.values()), 29)   # own grip at the wall to dragged out all the way
+OPEN = dict(knuckle=-10.0, middle=8.0, end=4.0)                                         # finger joints of an open hand, degrees
+OPENING = 4.0                                                                           # mm of bar travel in which the fingers open, in the drawings
 TABLE = None
 
 
@@ -87,16 +93,47 @@ def solve():
     return np.array([d[0] for d in done]), [d[1] for d in done]
 
 
-def judge(length: float, reports: list) -> dict:
+def let_go(job):
+    """The farthest bar a hand can hold, to 1 mm, and its pose after the bar has slipped away: same arm and palm, fingers just above the bar."""
+    length, poses, reports = job
+    h, k = hm.Holder(length, TABLE), max(i for i, q in enumerate(reports) if q["holds"])
+    assert all(q["holds"] for q in reports[:k + 1]), f"a {length:.0f} mm hand loses the bar on the way"
+    far, pose = BARS[k], poses[k]
+    while far + 1.0 < BARS[min(k + 1, len(BARS) - 1)]:
+        pose = h.follow(pose, far, far + 1.0)
+        if not h.report(pose, far + 1.0)["holds"]:
+            break
+        far += 1.0
+    j = min(k, len(BARS) - 2)
+    held = poses[j] + (poses[j + 1] - poses[j]) * (far - BARS[j]) / (BARS[j + 1] - BARS[j])
+    skin, away = ~h.hand.is_palm & ~h.hand.is_thumb & (h.hand.V[:, 1] > 60.0 * h.hand.k), far + OPENING + np.arange(0.0, 30.1, 1.0)
+    for u in np.linspace(0.0, 1.0, 101):
+        free = held.copy()
+        for f in hm.FINGERS:
+            for joint, angle in OPEN.items():
+                a = hm.AT[f"{f}_{joint}"]
+                free[a] += u * (angle - free[a])
+        X = h.hand.skin(free[None])[0][0][skin]
+        if min(h.table(X, b).min() for b in away) > 1.5:
+            break
+    else:
+        raise AssertionError(f"the open fingers of a {length:.0f} mm hand still touch the bar")
+    from_, to = h.hand.moves(held)[0][0], h.hand.moves(free)[0][0]                       # the drawings blend between the two, point by point
+    worst = 0.0
+    for w in np.linspace(0.125, 1.0, 8):
+        X = np.einsum("nj,jik,nk->ni", h.hand.W, from_ + w * (to - from_), h.hand.VH)
+        worst = max(worst, float((-h.table(X, far + w * OPENING) - np.where(h.hand.is_palm, hm.PALM_SOFT, np.where(h.hand.is_pad, hm.PAD_SOFT, 0.4))).max()))
+    return far, free, worst
+
+
+def judge(length: float, reports: list, far: float) -> dict:
     """What one hand can do at each setting."""
     at = lambda key, bar: float(np.interp(bar, BARS, [r[key] for r in reports]))
-    row = dict(hand_length_mm=round(length), hand_length_in=round(length / 25.4, 2), own_size=own_size(length))
+    row = dict(hand_length_mm=round(length), hand_length_in=round(length / 25.4, 2), own_size=own_size(length), farthest_bar_mm=round(far, 1))
     for r in REACHES:
-        inside = [q for q, b in zip(reports, BARS) if r - STROKE - 0.1 <= b <= r + STROKE + 0.1]
-        lost = [b for q, b in zip(reports, BARS) if b >= r and not q["holds"]]
-        row[SIZE[r]] = dict(wrist_above_table_mm=dict(win=round(at("lift", r - STROKE), 1), start=round(at("lift", r), 1), loss=round(at("lift", r + STROKE), 1)),
-                            holds_whole_stroke=all(q["holds"] for q in inside), loses_bar_after_mm=round(min(lost) - 3.0 - r) if lost and min(lost) <= r + STROKE + 0.1 else None,
-                            thumb_on_wing_whole_stroke=all(q["thumb"] for q in inside), palm_flattens_mm=round(max(q["deepest"] for q in inside), 1))
+        inside = [q for q, b in zip(reports, BARS) if r - PULL[r] - 0.1 <= b <= far + 0.1]
+        row[SIZE[r]] = dict(wrist_above_table_mm=dict(win=round(at("lift", r - PULL[r]), 1), start=round(at("lift", r), 1)), holds_until_dragged_out_mm=round(far - r, 1),
+                            thumb_on_wing=all(q["thumb"] for q in inside), palm_flattens_mm=round(max(q["deepest"] for q in inside), 1))
     return row
 
 
@@ -113,16 +150,16 @@ def pack(a, kind) -> str:
     return base64.b64encode(np.asarray(a).astype(kind).tobytes()).decode("ascii")
 
 
-def viewer_payload(poses, reports, rows) -> dict:
+def viewer_payload(poses, reports, rows, free) -> dict:
     """The hand as points, triangles and moving parts. Matrices: rotation x 16384, shift x 64 per mm; points x 100 per mm."""
     V, F, part, share = hm.viewer_skin()
-    bones = np.stack([hm.Hand(length).viewer_bones(p) for length, p in zip(HANDS, poses)])
+    bones = np.stack([hm.Hand(length).viewer_bones(np.concatenate([p, [q]])) for length, p, q in zip(HANDS, poses, free)])      # the last one: fingers open
     bones[..., :3] *= 16384.0
     bones[..., 3] *= 64.0
     assert abs(bones).max() < 32767 and abs(V).max() < 327.0
     line = 100.0 * flat_outline()
     return dict(outline="M" + "L".join(f"{x:.1f} {-y:.1f}" for x, y in line) + "Z", hands_mm=HANDS.tolist(), bars_mm=BARS.tolist(), own_size=[r["own_size"] for r in rows],
-                wrist_mm=[[round(q["lift"], 1) for q in r] for r in reports], holds=["".join("01"[q["holds"]] for q in r) for r in reports],
+                wrist_mm=[[round(q["lift"], 1) for q in r] for r in reports], farthest_mm=[r["farthest_bar_mm"] for r in rows], opening_mm=OPENING,
                 points=pack(np.round(V * 100.0), "<i2"), triangles=pack(F, "<u2"), sleeve_triangles=hm.SLEEVE,
                 part=pack(part, "u1"), share=pack(share, "u1"), parts=len(hm.PARTS), bones=pack(np.round(bones), "<i2"),
                 licence="Hand model: generic-hand, WebXR Input Profiles, Copyright (c) 2019 Amazon, MIT License")
@@ -130,31 +167,34 @@ def viewer_payload(poses, reports, rows) -> dict:
 
 def main():
     poses, reports = solve()
-    rows = [judge(length, r) for length, r in zip(HANDS, reports)]
-    print("Height of the wrist above the table (mm) at the win / start / loss of each setting. Reach " + ", ".join(f"{SIZE[r]} {r:.0f}" for r in REACHES) + " mm.")
+    with ProcessPoolExecutor(4, mp_context=get_context("fork")) as ex:
+        far, free, worst = zip(*ex.map(let_go, zip(HANDS, poses, reports)))
+    rows = [judge(length, r, f) for length, r, f in zip(HANDS, reports, far)]
+    print("Height of the wrist above the table (mm) with the grip at the wall / at the start, then how far the bar can be dragged out before the fingers lose it.")
+    print("Reach " + ", ".join(f"{SIZE[r]} {r:.0f}" for r in REACHES) + " mm, pull to the wall " + ", ".join(f"{SIZE[r]} {PULL[r]:.1f}" for r in REACHES) + " mm.")
     print("hand length        " + "".join(f"{SIZE[r]:^19s}" for r in REACHES) + "own size in [ ]")
     for r in rows:
         cells = ""
         for q in REACHES:
             c = r[SIZE[q]]
             lift, own = c["wrist_above_table_mm"], SIZE[q] == r["own_size"]
-            cells += f"{'[' if own else ' '}{lift['win']:3.0f}{lift['start']:4.0f}{lift['loss']:4.0f}{']' if own else ' '}{'' if c['holds_whole_stroke'] else 'lost':6s}"
+            cells += f"{'[' if own else ' '}{lift['win']:3.0f}{lift['start']:4.0f}  +{c['holds_until_dragged_out_mm']:<3.0f}{']' if own else ' '}     "
         print(f"{r['hand_length_mm']:4d} mm {r['hand_length_in']:5.2f} in {cells}")
-    gaps = {SIZE[r]: round(finger_gap_at_win(hp), 1) for r, hp in zip(P["reach_mm"], P["hold_positions_mm"])}
-    print("Space between bar and palm block at the win:", gaps)
     every, own = [q for r in reports for q in r], [r[r["own_size"]] for r in rows]
-    print(f"Thumb pad on its wing in {sum(q['thumb'] for q in every)} of {len(every)} poses. Deepest the soft palm flattens: "
-          f"{max(q['deepest'] for r in reports for q in r if q['holds']):.1f} mm while it holds, {max(q['deepest'] for q in every):.1f} mm at worst.")
+    print(f"Thumb pad on its wing in {sum(q['thumb'] for q in every)} of {len(every)} poses. Deepest the soft palm flattens while it holds: "
+          f"{max(q['deepest'] for r in reports for q in r if q['holds']):.1f} mm. Opening fingers cut at most {max(worst):.1f} mm into the plastic.")
     start = {r["hand_length_mm"]: c["wrist_above_table_mm"]["start"] for r, c in zip(rows, own)}
     longest = [start[round(h)] for h in sorted(P["longest_hand_mm"])]
     print(f"Wrist at the start, every hand at its own size: {min(start.values()):.0f} to {max(start.values()):.0f} mm up; the longest hand of S, M, L, XL: " + ", ".join(f"{w:.1f}" for w in longest))
-    assert all(q["thumb"] for q in every), "a thumb leaves its wing"
-    assert all(c["holds_whole_stroke"] for c in own), "a hand loses the bar at its own size"
+    assert all(q["thumb"] for r in reports for q in r if q["holds"]), "a thumb leaves its wing"
+    assert all(c["holds_until_dragged_out_mm"] >= min(PULL.values()) for c in own), "a hand loses the bar too soon at its own size"
+    assert max(worst) <= 0.5, "opening fingers pass through the plastic"
     assert all(c["palm_flattens_mm"] <= 3.0 for c in own), "a hand sinks into the plastic"
     assert max(longest) - min(longest) <= 3.0 and max(start.values()) - min(start.values()) <= 8.0, "the sizes do not hold every hand the same way"
     note = "Forearm on the table, palm on the block. Wrist height is the gap under the wrist. Calculated, not tried with real hands."
-    (ROOT / "hand_fit.json").write_text(json.dumps(dict(note=note, reach_mm={SIZE[r]: r for r in REACHES}, stroke_each_way_mm=STROKE, bar_to_palm_block_at_win_mm=gaps, hands=rows), indent=1), encoding="utf-8")
-    data = viewer_payload(poses, reports, rows)
+    (ROOT / "hand_fit.json").write_text(json.dumps(dict(note=note, reach_mm={SIZE[r]: r for r in REACHES}, pull_to_the_wall_mm={SIZE[r]: PULL[r] for r in REACHES},
+                                                        bar_to_palm_block_at_win_mm=P["finger_gap_at_win_mm"], hands=rows), indent=1), encoding="utf-8")
+    data = viewer_payload(poses, reports, rows, free)
     data["angles"] = np.round(poses, 2).tolist()
     out = ROOT / "hand_poses.json"
     out.write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")

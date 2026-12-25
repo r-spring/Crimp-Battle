@@ -103,8 +103,8 @@ def hand(length, bar):
     """The posed hand as the viewer draws it: skin and sleeve."""
     i, h = HANDS.index(length), hm.Hand(length)
     h.VH[:, :3] = hm.with_belly(h.V, h.k)
-    k = min(int((bar - BARS[0]) / 3.0), len(BARS) - 2)
-    f = (bar - BARS[k]) / 3.0
+    k = min(int((bar - BARS[0]) / (BARS[1] - BARS[0])), len(BARS) - 2)
+    f = (bar - BARS[k]) / (BARS[1] - BARS[0])
     X = h.skin(ANGLES[i][k:k + 2])[0]
     X, cut = X[0] * (1 - f) + X[1] * f, len(h.F) - hm.SLEEVE
     X[:, 2] = np.maximum(X[:, 2], 0.0)                                                              # the arm rests on the table
@@ -192,16 +192,16 @@ def measure_figure():
 # ---------------------------------------------------------------- figure 2
 def fit_figure():
     fig = plt.figure(figsize=(14.6, 9.4), facecolor="white")
-    own = [r[r["own_size"]]["wrist_above_table_mm"]["start"] for r in FIT["hands"]]
+    own, shortest = [r[r["own_size"]]["wrist_above_table_mm"]["start"] for r in FIT["hands"]], min(FIT["pull_to_the_wall_mm"].values())
     fig.text(0.055, 0.962, "At its own size, every hand starts about 2 cm up", fontsize=18, fontweight="bold", color=INK, va="center")
     fig.text(0.055, 0.926, "Gap under the wrist when the game starts. Thick lines: the hands each size is made for. "
-             "Hollow points: the fingers lose the bar before the losing stop.", fontsize=12, color=INK2, va="center")
+             f"Hollow points: the fingers slip before the bar is dragged out {shortest:.0f} mm, the shortest pull.", fontsize=12, color=INK2, va="center")
     ax = fig.add_axes([0.055, 0.445, 0.872, 0.40])
     ax.axhspan(min(own), max(own), color=LOW, zorder=0)
     x = np.array([r["hand_length_mm"] for r in FIT["hands"]])
     first = x[0]
     for size, colour in STEPS.items():
-        y, ok = (np.array([f(r[size]) for r in FIT["hands"]]) for f in (lambda c: c["wrist_above_table_mm"]["start"], lambda c: c["holds_whole_stroke"]))
+        y, ok = (np.array([f(r[size]) for r in FIT["hands"]]) for f in (lambda c: c["wrist_above_table_mm"]["start"], lambda c: c["holds_until_dragged_out_mm"] >= shortest))
         ax.plot(x, y, color=colour, lw=1.6, zorder=3)
         for good, face in ((True, colour), (False, "white")):
             ax.plot(x[ok == good], y[ok == good], "o", ms=6, mfc=face, mec=colour, mew=1.6, zorder=4)

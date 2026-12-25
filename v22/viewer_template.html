@@ -108,7 +108,7 @@ input[type=range].b{accent-color:var(--blue)}
 
 .dl-list{list-style:none;padding:0;margin:8px 0 0}
 .dl-list li{margin:5px 0}
-.dl-btn{display:flex;justify-content:space-between;align-items:center;text-decoration:none;padding:8px 11px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--ink);font-size:11.3px;font-weight:600;transition:all .15s}
+.dl-btn{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;padding:8px 11px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--ink);font-size:11.3px;font-weight:600;transition:all .15s}
 .dl-btn:hover{background:var(--teal-soft);border-color:var(--teal)}
 .dl-btn.featured{background:#143638;color:#fff;border-color:#143638}
 .dl-btn.featured:hover{background:#1d4e51}
@@ -180,7 +180,7 @@ OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <div class="brand">CRIMP<span>/</span>BATTLE <b>v22</b><small>Bolt-Together Edition · 2 × M6 Allen Bolts · Arm on the Table, Four Fingers on the Bar</small></div>
   <div class="badges">
     <span class="badge"><i></i>S to XL for Hands of 160 to 200 mm</span>
-    <span class="badge"><i></i>27 mm Pull to Win at Every Size</span>
+    <span class="badge"><i></i>Pull All the Way to the Rear Wall</span>
     <span class="badge"><i></i>2 × M6×30 Allen Bolts + Nyloc Nuts</span>
     <span class="badge"><i></i>One Frame STL, Printed Twice · No Supports</span>
   </div>
@@ -190,7 +190,7 @@ OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 <main>
   <p class="eyebrow">Interactive 3D model and print files for a 256 mm Bambu printer</p>
   <h1>Arm on the table, palm on the block, pull.</h1>
-  <p class="sub">Two players rest a forearm on the table, hook four fingers over a bar and pull. Drag a hand slider and the size follows: S for the smallest hands, XL for a 200 mm hand. The frame is two identical 234×161 mm halves held together by two M6×30 Allen bolts (socket-head cap screws), two nyloc nuts and four washers.</p>
+  <p class="sub">Two players rest a forearm on the table, hook four fingers over a bar and pull. Drag a hand slider and the size follows: S for the smallest hands, XL for a 200 mm hand. The frame is two identical 234×145 mm halves held together by two M6×30 Allen bolts (socket-head cap screws), two nyloc nuts and four washers.</p>
 
   <div class="mode-tabs" role="tablist">
     <button type="button" id="mode-battle" class="active" aria-pressed="true">1. Battle With Hands</button>
@@ -213,7 +213,7 @@ OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <button type="button" id="btn-hands" aria-pressed="true">Hands</button>
     </div>
     <div class="hud-top-right">
-      <strong id="stage-dims">234 × 306 × 40 mm</strong>
+      <strong id="stage-dims">234 × 274 × 40 mm</strong>
       <span id="stage-sub">EXACT WATERTIGHT CAD MESHES</span>
     </div>
     <div class="demo-banner" id="demo-banner"></div>
@@ -234,12 +234,12 @@ OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     <div class="card">
       <span class="num">01 / Reach</span>
       <h3>One size up for every 10 mm of hand</h3>
-      <p>S fits hands up to 170 mm, M up to 180, L up to 190 and XL up to 200. The bar sits at 75, 80, 85 or 90 mm, measured from the wrist edge of the palm block to its pulling face: 44 to 45 % of the longest hand of each size. So every hand holds the game the same way.</p>
+      <p>S fits hands up to 170 mm, M up to 180, L up to 190 and XL up to 200. The bar sits at 75, 80, 85 or 90 mm, measured from the wrist edge of the palm block to its pulling face: 44 to 45 % of the longest hand of each size. So every hand holds the game the same way. Two XL grips touch each other in the middle.</p>
     </div>
     <div class="card">
       <span class="num">02 / Pull</span>
-      <h3>27 mm to win, whatever your size</h3>
-      <p>Start with the arrows on sled and frame tip to tip. The sled then runs 27 mm onto a stop on the channel floor, so changing your reach does not change how far you pull. At the win the bar still stands 17 mm (S) to 32 mm (XL) away from the palm block.</p>
+      <h3>All the way to the rear wall</h3>
+      <p>Start with the arrows on sled and frame tip to tip. Nothing stops the sled on the way: you win when your grip lands on the rear wall, the inside of your palm block. That is a pull of <span id="pulls"></span>. The nose of the grip lands first, so the bar stays 17 mm off the wall and your fingers keep their room.</p>
     </div>
     <div class="card">
       <span class="num">03 / Thumb and palm</span>
@@ -306,13 +306,13 @@ OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   <section class="group">
     <h2 class="panel-title">Battle</h2>
     <div class="row"><label for="travel"><strong>Sled position</strong></label><output id="travel-out">Centered</output></div>
-    <input id="travel" type="range" min="-27" max="27" value="0" step="0.1">
+    <input id="travel" type="range" min="-42" max="42" value="0" step="0.1">
     <div class="range-labels"><span id="t-min"></span><span id="t-max"></span></div>
     <div class="btn-row">
       <button type="button" id="btn-play" class="btn-primary">Play Battle</button>
       <button type="button" id="btn-center">Center</button>
     </div>
-    <p class="desc"><strong>Before each battle, line up the arrows.</strong> The sled is centered when its two arrowheads meet the arrows on the frame, tip to tip. All of them stand 2 mm proud of the surface, so you can see and feel them, and no grip covers them at the start.</p>
+    <p class="desc"><strong>Before each battle, line up the arrows.</strong> The sled is centered when its two arrowheads meet the arrows on the frame, tip to tip. All of them stand 2 mm proud of the surface, so you can see and feel them. An XL grip covers its half of the sled arrows; its edge is then the center line, and two XL grips meet exactly on it.</p>
   </section>
   </div>
 
@@ -352,12 +352,14 @@ const REACHES = Object.keys(SPEC).map(Number).sort((a, b) => a - b);       // 75
 const SIZE = r => SPEC[String(r)].size;
 const UP_TO = Object.fromEntries(PAR.size_names.map((n, i) => [n, PAR.longest_hand_mm[i]]));      // the longest hand of each size, mm
 const DEF_HP = PAR.hold_defaults.b, BAY = -PAR.grip_bay_center_y_mm;       // assembly pose of the grips; key bay behind the grip origin
-const HY = PAR.palm_rear_y_mm, T_WIN = PAR.win_travel_mm;
+const HY = PAR.palm_rear_y_mm, PARKED = PAR.palm_front_y_mm - PAR.sled_length_mm / 2;      // PARKED: the bare sled pushed to the rear wall
+const winFor = r => DATA.win_travel_by_reach_mm[String(r)], PULLS = REACHES.map(winFor);     // from the start to the rear wall
+$("pulls").textContent = REACHES.map((r, i) => `${Math.round(winFor(r))} mm at ${SIZE(r)}`).join(", ").replace(/, (?=[^,]*$)/, " and ");
 
 // Strength table
 {
   const rows = DATA.strength.rows.map(r => [r.what, r.mpa.toFixed(1), (2 * r.mpa).toFixed(1), r.limit_mpa, r.limit_mpa / (2 * r.mpa)]);
-  for (const w of DATA.strength.thumb_wing) rows.push([w.what, w.mpa.toFixed(1), "—", w.limit_mpa, w.limit_mpa / w.mpa]);
+  for (const w of DATA.strength.single_cases) rows.push([w.what, w.mpa.toFixed(1), "—", w.limit_mpa, w.limit_mpa / w.mpa]);
   for (const [what, a, b, lim, m] of rows) {
     const tr = document.createElement("tr");
     tr.innerHTML = `<td>${what}</td><td class="num">${a}</td><td class="num">${b}</td><td class="num">${lim.toFixed(0)}</td><td><span class="tag-pass">${m.toFixed(m >= 10 ? 0 : m >= 2 ? 1 : 2)}×</span></td>`;
@@ -504,12 +506,13 @@ const barAt = bar => { const t = Math.max(0, Math.min(BARS.length - 1.001, (bar 
 const inches = mm => { const e = Math.round(mm / 25.4 * 8); return `${Math.floor(e / 8)}${["", "⅛", "¼", "⅜", "½", "⅝", "¾", "⅞"][e % 8]} in`; };
 const ownSize = i => REACHES.find(r => SIZE(r) === HANDS.own_size[i]);
 const wristAt = (i, bar) => { const [k, f] = barAt(bar), w = HANDS.wrist_mm[i]; return w[k] + (w[k + 1] - w[k]) * f; };
-const holdsAt = (i, bar) => { const [k, f] = barAt(bar), h = HANDS.holds[i]; return (f > 0.98 || h[k] === "1") && (f < 0.02 || h[k + 1] === "1"); };
+const FAR = HANDS.farthest_mm;                                             // the farthest bar each hand can hold; past it the fingers open and the bar slips away under them
 
 const handMesh = new Float32Array(6 * N_PTS), partMat = new Float32Array(12 * HANDS.parts);
 function poseHand(i, bar) {
-  const [k, f] = barAt(bar), n = 12 * HANDS.parts, o = (i * BARS.length + k) * n, B = SKIN.bones, V = handMesh, P = SKIN.pts, T = SKIN.tri;
-  for (let q = 0; q < n; q++) partMat[q] = (B[o + q] + (B[o + n + q] - B[o + q]) * f) / (q % 4 === 3 ? 64 : 16384);
+  const [k, f] = barAt(Math.min(bar, FAR[i])), open = Math.max(0, Math.min(1, (bar - FAR[i]) / HANDS.opening_mm));
+  const n = 12 * HANDS.parts, o = (i * (BARS.length + 1) + k) * n, free = (i * (BARS.length + 1) + BARS.length) * n, B = SKIN.bones, V = handMesh, P = SKIN.pts, T = SKIN.tri;
+  for (let q = 0; q < n; q++) { const held = B[o + q] + (B[o + n + q] - B[o + q]) * f; partMat[q] = (held + (B[free + q] - held) * open) / (q % 4 === 3 ? 64 : 16384); }
   for (let v = 0; v < N_PTS; v++) {
     const x = P[3*v] / 100, y = P[3*v+1] / 100, z = P[3*v+2] / 100;
     let X = 0, Y = 0, Z = 0;
@@ -538,14 +541,14 @@ const handSlots = {
 };
 function drawHands(eye, shadow) {
   for (const [k, i, bar] of [["a", state.ha, state.ra + state.travel], ["b", state.hb, state.rb - state.travel]]) {
-    const slot = handSlots[k], tag = i + "/" + bar.toFixed(2);
+    const slot = handSlots[k], tag = i + "/" + Math.min(bar, FAR[i] + HANDS.opening_mm).toFixed(2);
     if (slot.tag !== tag) {
       poseHand(i, bar); gl.bindBuffer(gl.ARRAY_BUFFER, slot.buf); gl.bufferData(gl.ARRAY_BUFFER, handMesh, gl.DYNAMIC_DRAW); slot.tag = tag;
       const at = [0, 4, 8].map(r => partMat[r + 1] * -95 + partMat[r + 2] * 34 + partMat[r + 3]), turn = k === "a" ? 1 : -1;
       slot.label = [turn * at[0], turn * (at[1] - HY), at[2]];                                        // on top of the sleeve
       const end = [0, 4, 8].map(r => partMat[r + 1] * -245 + partMat[r + 2] * 18 + partMat[r + 3]);
       slot.elbow = [turn * end[0], turn * (end[1] - HY), end[2]]; slot.arm = [0, 4, 8].map((r, q) => -partMat[r + 1] * (q < 2 ? turn : 1));
-      slot.slips = !holdsAt(i, bar);
+      slot.slips = bar > FAR[i] + 0.05;
     }
     bindBuf(slot.buf); gl.uniformMatrix4fv(loc.model, false, shadow ? mat4.mul(shadow, slot.M) : slot.M);
     gl.uniform1f(loc.shine, 0.05);
@@ -563,14 +566,13 @@ function drawHands(eye, shadow) {
 }
 function fitText(i, reach) {
   const own = ownSize(i), hint = reach === own ? "" : ` The size for this hand is <b>${SIZE(own)}</b>.`, w = wristAt(i, reach);
-  const lost = BARS.find(b => b > reach && b <= reach + T_WIN + 0.1 && !holdsAt(i, b));
-  const wrist = w < 3 ? "Forearm and wrist on the table at the start." : `Forearm on the table, wrist ${Math.round(w)} mm up at the start.`;
-  return [wrist + (lost ? ` The fingers lose the bar ${Math.round(lost - 3 - reach)} mm after the start.` : "") + hint, !lost];
+  const out = FAR[i] - reach, wrist = w < 3 ? "Forearm and wrist on the table at the start." : `Forearm on the table, wrist ${Math.round(w)} mm up at the start.`;
+  const grip = out >= Math.max(...PULLS) ? " The fingers can follow the bar for the whole pull." : ` The fingers slip off once the bar is dragged more than ${Math.round(out)} mm away.`;
+  return [wrist + grip + hint, out >= Math.min(...PULLS)];
 }
 
-const START = { a: LEN.indexOf(200), b: LEN.indexOf(175) };                       // hands to begin with
+const START = { a: LEN.indexOf(200), b: LEN.indexOf(200) };                       // hands to begin with
 const state = { mode:"battle", travel:0, ha:START.a, hb:START.b, ra:ownSize(START.a), rb:ownSize(START.b), hands:true, playing:false, animT:0, explode:0, selectedPart:"", clipAxis:0, clipVal:120, az:-0.62, el:0.52, zoom:1.0, panX:0, panY:0 };
-const winFor = r => DATA.win_travel_by_reach_mm[String(r)];
 
 function setCamBtn(activeId) {
   for (const id of ["cam-3d","cam-top","cam-side","cam-cut","cam-cuty"]) $(id).setAttribute("aria-pressed", String(id === activeId));
@@ -579,7 +581,8 @@ function setCamBtn(activeId) {
 function updateUI() {
   const wa = winFor(state.ra), wb = winFor(state.rb);
   state.travel = Math.max(-wa, Math.min(wb, state.travel));
-  $("travel").min = -wa; $("travel").max = wb; $("travel").value = state.travel;
+  const tenth = mm => Math.ceil(mm * 10 - 0.001) / 10;                                     // the slider moves in steps of 0.1 mm and still reaches both walls
+  $("travel").min = -tenth(wa); $("travel").max = tenth(wb); $("travel").value = state.travel;
   $("t-min").textContent = `← A wins (${wa.toFixed(0)} mm)`;
   $("t-max").textContent = `B wins (${wb.toFixed(0)} mm) →`;
   $("travel-out").textContent = Math.abs(state.travel) < 0.08 ? "Centered" :
@@ -610,7 +613,7 @@ function setMode(m) {
   const banner = $("demo-banner");
   if (m === "battle") {
     state.explode = 0; state.playing = false; state.travel = 0; banner.style.display = "none";
-    $("stage-dims").textContent = "234 × 306 × 40 mm"; $("stage-sub").textContent = "2 × M6×30 ALLEN BOLTS · 27 mm PULL TO WIN";
+    $("stage-dims").textContent = "234 × 274 × 40 mm"; $("stage-sub").textContent = "2 × M6×30 ALLEN BOLTS · PULL TO THE REAR WALL";
     state.az = -0.62; state.el = 0.52; state.zoom = 1.0;
   } else if (m === "seam") {
     state.explode = 0; state.playing = true; state.travel = 0; banner.style.display = "block";
@@ -679,38 +682,42 @@ function getSceneDrawList(dt) {
   let reachA = state.ra, reachB = state.rb;
 
   if (state.mode === "battle" && state.playing) {
-    const ph = Math.sin(state.animT * 1.1);
+    const ph = Math.max(-1, Math.min(1, 1.15 * Math.sin(state.animT * 0.95)));             // rests a moment at each wall
     const wa = winFor(state.ra), wb = winFor(state.rb);
     state.travel = ph * (ph < 0 ? wa : wb);
     sledDy = state.travel;
     updateUI();
   } else if (state.mode === "seam") {
-    // 13-second looping bolt-together assembly demo
-    const t = state.animT % 13.0;
+    // looping bolt-together assembly demo
+    const t = state.animT % 16.5;
     const banner = $("demo-banner");
     reachA = reachB = REACHES.find(r => SPEC[String(r)].hp === DEF_HP);
     const smooth = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
-    gaDz = 50; gbDz = 50; kaDz = 65; kbDz = 65; sledDy = T_WIN;
+    gaDz = 50; gbDz = 50; kaDz = 65; kbDz = 65; sledDy = PARKED; gaDy = gbDy = -PARKED;                // grips and keys wait above the middle
     if (t < 2.0) {
       const s = smooth(t / 1.6);
-      gaDz = 50 * s; gbDz = 50 * s; kaDz = 65 * s; kbDz = 65 * s; sledDy = T_WIN * s;
+      gaDz = 50 * s; gbDz = 50 * s; kaDz = 65 * s; kbDz = 65 * s; sledDy = PARKED * s; gaDy = gbDy = -sledDy;
       faDy = -62 * s; screwOut = 60 * s; nutUp = 30 * s;
-      banner.innerHTML = "<strong>Step 1 — Slide the bare sled into one half</strong> until it meets the stop on the channel floor. About 41 mm of it stays sticking out.";
+      banner.innerHTML = "<strong>Step 1 — Slide the bare sled into one half</strong> all the way to the rear wall. It then sits just inside the joint.";
     } else if (t < 4.6) {
       faDy = -62 * (1 - smooth((t - 2.3) / 2.0)); screwOut = 60; nutUp = 30;
-      banner.innerHTML = "<strong>Step 2 — Slide the second half over the sled</strong> on a flat table until the two faces touch. It is the same part turned 180°; each tongue slides into the opposite socket.";
+      banner.innerHTML = "<strong>Step 2 — Slide the second half up to the first</strong> on a flat table until the two faces touch. It is the same part turned 180°; each tongue slides into the opposite socket.";
     } else if (t < 6.4) {
       screwOut = 60; nutUp = 30 * (1 - smooth((t - 4.7) / 1.3));
       banner.innerHTML = "<strong>Step 3 — Drop a washer, then an M6 nut, into each slot.</strong> The washer goes in the thin groove nearest the seam; the nut sits flat side down behind it and cannot turn.";
     } else if (t < 9.0) {
       screwOut = 60 * (1 - smooth((t - 6.5) / 2.0));
       banner.innerHTML = "<strong>Step 4 — Fit the two M6×30 Allen bolts,</strong> washer under each head. Put the short arm of the 5 mm key in the bolt and swing the long arm up and over. Snug only, about 0.7 N·m.";
-    } else if (t < 11.4) {
-      const s = smooth((t - 9.0) / 2.0);
-      sledDy = T_WIN * (1 - s); gaDz = 50 * (1 - s); gbDz = 50 * (1 - s); kaDz = 65 * (1 - s); kbDz = 65 * (1 - s);
-      banner.innerHTML = "<strong>Step 5 — Slide on the grips</strong> to your size letter and drop in the lock keys.";
+    } else if (t < 14.4) {
+      // each grip goes down into the open channel at its own end, then onto the sled up to its mark
+      const at = (a, b) => smooth((t - 9.0 - a) / (b - a)), win = winFor(reachA), out = PAR.palm_front_y_mm - PAR.grip_nose_y_mm - 8 - DEF_HP;
+      sledDy = PARKED - (PARKED + win) * at(2.1, 2.7) + win * at(4.7, 5.3);
+      gaDy = (-out * at(0, 0.5) - sledDy) * (1 - at(1.1, 1.7)); gaDz = 50 * (1 - at(0.5, 1.1)); kaDz = 65 - 39 * at(0.5, 1.1) - 26 * at(1.7, 2.1);
+      gbDy = (out * at(2.3, 2.8) - sledDy) * (1 - at(3.4, 4.0)); gbDz = 50 * (1 - at(2.8, 3.4)); kbDz = 65 - 39 * at(2.8, 3.4) - 26 * at(4.0, 4.4);
+      banner.innerHTML = t < 11.4 ? "<strong>Step 5 — Drop a grip into the open end of the channel</strong> and slide it onto the sled to your size letter. Then drop in the lock key." :
+        "<strong>Step 6 — Push the sled over</strong> and do the same at the other end.";
     } else {
-      sledDy = 0; gaDz = 0; gbDz = 0; kaDz = 0; kbDz = 0;
+      sledDy = 0; gaDy = 0; gbDy = 0; gaDz = 0; gbDz = 0; kaDz = 0; kbDz = 0;
       banner.innerHTML = "<strong>Ready to battle.</strong> Line up the raised arrows tip to tip, then pull. To take it apart, undo the two bolts.";
     }
   } else if (state.mode === "lockkey") {
@@ -774,7 +781,7 @@ function render(now = 0) {
   const isPlate = state.mode.startsWith("plate");
   const handsOn = state.hands && state.mode === "battle" && !state.clipAxis && state.explode < 0.02 && !state.selectedPart;
   const focus = isPlate ? [state.panX, state.panY, 8] : [state.panX, state.panY, (handsOn ? 34 : 22) + state.explode * 34];
-  const radius = isPlate ? 185 : (state.selectedPart ? 122 : (handsOn ? 236 : 212) + state.explode * 35);
+  const radius = isPlate ? 185 : (state.selectedPart ? 122 : (handsOn ? 224 : 196) + state.explode * 35);
   const fov = 34 * Math.PI / 180, asp = w / h;
   const dist = (radius / Math.sin(fov / 2) / Math.min(asp, 1.05)) * 0.94 * state.zoom;
   const eye = [focus[0] + dist * Math.cos(state.el) * Math.cos(state.az), focus[1] + dist * Math.cos(state.el) * Math.sin(state.az), focus[2] + dist * Math.sin(state.el)];
@@ -890,7 +897,7 @@ $("cam-3d").onclick = () => { state.clipAxis = 0; state.az = -0.62; state.el = 0
 $("cam-top").onclick = () => { state.clipAxis = 0; state.az = -1.57; state.el = 1.48; state.zoom = 1.0; state.panX = 0; state.panY = 0; setCamBtn("cam-top"); updateUI(); };
 $("cam-side").onclick = () => { state.clipAxis = 0; state.az = 0.0; state.el = 0.08; state.zoom = 1.0; state.panX = 0; state.panY = 0; setCamBtn("cam-side"); updateUI(); };
 $("cam-cut").onclick = () => { state.clipAxis = 1; state.clipVal = 8.5; $("clip-slider").min = -120; $("clip-slider").max = 120; $("clip-slider").value = 8.5; state.az = 0.05; state.el = 0.22; state.zoom = 0.92; setCamBtn("cam-cut"); updateUI(); };
-$("cam-cuty").onclick = () => { state.clipAxis = 2; state.clipVal = PAR.pocket_c_y_mm; $("clip-slider").min = -155; $("clip-slider").max = 155; $("clip-slider").value = state.clipVal; state.az = 1.52; state.el = 0.28; state.zoom = 0.85; setCamBtn("cam-cuty"); updateUI(); };
+$("cam-cuty").onclick = () => { state.clipAxis = 2; state.clipVal = PAR.pocket_c_y_mm; $("clip-slider").min = -HY - 2; $("clip-slider").max = HY + 2; $("clip-slider").value = state.clipVal; state.az = 1.52; state.el = 0.28; state.zoom = 0.85; setCamBtn("cam-cuty"); updateUI(); };
 $("clip-slider").oninput = () => { state.clipVal = Number($("clip-slider").value); updateUI(); };
 
 updateUI();

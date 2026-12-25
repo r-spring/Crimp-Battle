@@ -1,7 +1,7 @@
 """Crimp Battle v22 — Bolt-Together Edition (mm).
 
-The v21 game with two changes. The printed hook-and-socket frame seam is replaced by a bolted
-butt joint that uses ordinary hardware-store fasteners:
+The v21 game with a bolted frame. The printed hook-and-socket seam is replaced by a butt joint
+that uses ordinary hardware-store fasteners:
 
   2 x M6 x 30 mm socket-head cap screws (ISO 4762 / DIN 912)
   2 x M6 nyloc nuts (ISO 10511 / DIN 985); plain M6 hex nuts (ISO 4032 / DIN 934) also fit
@@ -14,11 +14,13 @@ tongue, and on the other side a drop-in captive washer + nut slot plus the match
 How it is held: forearm on the table, palm on the 45-deg block, four fingertips over the crimp bar, thumb pad on the
 wrist side of the wing. cad/hand_fit.py poses a jointed hand on this CAD to see which hands suit which reach setting.
   Reach = rear (wrist) edge of the palm block to the pulling face of the crimp bar.
+How it is won: nothing stops the slide on its way. It runs until the nose of the winner's grip meets the wall of that
+player's own palm block. The game is as short as it can be: two grips set to XL touch each other on the centre line.
 
 Fits any 256 x 256 x 256 mm printer in 3 plates, zero supports:
-  Plate 1: Frame Half (234 x 161 x 40 mm)
+  Plate 1: Frame Half (234 x 145 x 40 mm)
   Plate 2: Frame Half (identical)
-  Plate 3: Monolithic Sled (136 mm) + 2 Captive Full-Dovetail Grips + 2 Flat-Printed 4-Way Lock Keys
+  Plate 3: Monolithic Sled (114 mm) + 2 Captive Full-Dovetail Grips + 2 Flat-Printed 4-Way Lock Keys
 """
 from __future__ import annotations
 
@@ -61,8 +63,8 @@ P: dict = dict(
     # Printed walls and infill per part; the strength figures in verify_math.py count on these
     print_walls_infill=dict(frame=[5, 0.25], sled=[6, 0.40], grip=[12, 0.40], key=[12, 0.40]),
     layer_height_mm=0.2,
-    # Two-piece frame, 234 mm across the thumb wings, 306 mm assembled
-    frame_length_mm=306.0,           # Y in [-153.0, +153.0]
+    # Two-piece frame, 234 mm across the thumb wings, 274 mm assembled
+    frame_length_mm=274.0,           # Y in [-137.0, +137.0]: short enough that two XL grips touch on the centre line
     frame_main_width_mm=122.0,       # |X| <= 61.0 -> 14.5 mm solid lower walls
     frame_overall_width_mm=234.0,    # |X| <= 117.0 (11.0 mm L/R margin on 256 mm Bambu bed!)
     frame_max_height_mm=40.0,        # Exact 200 layers; 1.0 mm above the 39.0 crimp bar
@@ -90,10 +92,6 @@ P: dict = dict(
     thumb_brace_width_mm=13.0,
     thumb_brace_root_height_mm=18.0,
     thumb_fillet_radius_mm=4.0,
-    # Win stop: the sled runs onto a bar across the channel floor, under the grips. Same pull for every reach setting.
-    win_travel_mm=27.0,
-    sled_stop_length_mm=12.0,
-    sled_stop_top_z_mm=11.4,         # 1.2 mm under the grips (12.6), 5.0 mm of the sled end bears on it
     # Bolted butt seam: 2 x M6 x 30 horizontal screws (1 per side) clamp the two identical halves face to face
     seam_boss_channel_clear_mm=0.70, # Boss inner face = 46.5 + 0.70 = 47.20 mm (never pinches the sled)
     seam_boss_outer_x_mm=94.0,       # Boss X in [47.2, 94.0]
@@ -135,22 +133,23 @@ P: dict = dict(
     tongue_tip_clear_mm=0.6,
     # Centre arrows: the sled is centred when its arrowheads meet the arrows on the frame, tip to tip. They stand 2 mm
     # proud with bevelled edges, so they show and can be felt in the colour of the part. Each tip rises at 45 deg: the
-    # grips pass over the frame arrows during a pull.
+    # grips pass over the frame arrows during a pull. The sled arrows fit between two grips at L (10 mm apart). A grip at XL
+    # covers its half of them; its own edge is then the centre line.
     arrow_height_mm=2.0,
     arrow_bevel_mm=0.6,
     arrow_frame_tip_x_mm=42.3,       # The tip carries on the 45-deg chamfer of the rail, right at the edge of the channel
     arrow_frame_head_mm=[15.0, 9.0], # Length, half width
     arrow_frame_shaft_mm=[11.0, 3.6],
     arrow_sled_tip_x_mm=33.8,        # On the outer tracks, pointing out
-    arrow_sled_head_mm=[11.8, 7.5],
+    arrow_sled_head_mm=[10.0, 4.5],
     arrow_sled_bar_x_mm=[5.0, 12.4], # Bar across the centre tracks: the shaft of the double arrow
-    arrow_sled_bar_half_y_mm=2.2,
+    arrow_sled_bar_half_y_mm=1.8,
     pad_pocket_diameter_mm=16.0,
     pad_pocket_depth_mm=0.8,
     brim_ear_diameter_mm=12.0,
     brim_ear_height_mm=0.2,
     # Monolithic Sled (continuous 45-deg side flanges, no bayonet cutouts)
-    sled_length_mm=136.0,            # Y in [-68.0, +68.0]: at least 37 mm of dovetail under the grip, even at reach 75
+    sled_length_mm=114.0,            # Y in [-57.0, +57.0]: at least 42 mm of dovetail under the grip, even at reach 75
     sled_bottom_z_mm=6.4,
     sled_bed_chamfer_mm=0.4,
     sled_deck_top_z_mm=12.4,         # 6.0 mm solid unbroken floor
@@ -163,8 +162,8 @@ P: dict = dict(
     track_c_x_mm=[2.2, 15.2],        # Twin center spine ribs: 2 x 13.0 = 26.0 mm
     track_o_x_mm=[19.0, 30.8],       # Outer lock tracks: 2 x 11.8 = 23.6 mm
     side_rib_x_mm=[30.8, 36.4],      # Unbroken outer side ribs: 2 x 5.6 = 11.2 mm
-    pocket_c_y_mm=38.0,              # Center pocket (XL & M): 26 mm outboard wall
-    pocket_o_y_mm=43.0,              # Outer pocket (L & S): 21 mm outboard wall
+    pocket_c_y_mm=22.0,              # Center pocket (XL & M): 31 mm outboard wall
+    pocket_o_y_mm=27.0,              # Outer pocket (L & S): 26 mm outboard wall
     pocket_width_y_mm=8.0,           # 7.4 mm lug + 0.30 mm/face PETG clearance
     # Captive Full-Dovetail Grip (1 key bay)
     grip_bottom_z_mm=12.6,           # Print bed plane
@@ -179,9 +178,12 @@ P: dict = dict(
     crimp_plan_radius_mm=3.0,
     crimp_top_radius_mm=3.0,
     crimp_root_fillet_mm=1.5,
-    grip_nose_y_mm=6.0,              # Player-side end, 2 mm in front of the bar; grooves run right through
-    grip_nose_chamfer_mm=0.8,
-    grip_tail_y_mm=-53.0,            # local Y in [-53.0, +6.0] -> 59.0 mm long, 8.0 mm wall behind the key
+    # The 15 mm nose of the v21 grip: it meets the wall of the palm block at the win and keeps the bar 17 mm off it
+    grip_nose_y_mm=21.0,
+    grip_nose_chamfer_mm=3.0,
+    grip_groove_end_y_mm=5.5,        # Solid from here to the nose; at XL the sled reaches 4.0
+    grip_tail_y_mm=-53.0,            # local Y in [-53.0, +21.0] -> 74.0 mm long, 8.0 mm wall behind the key
+    grip_tail_chamfer_mm=1.0,        # Two XL grips leave a small V-groove where they meet: the centre line
     grip_bay_center_y_mm=-36.0,      # local Y in [-45.0, -27.0]
     grip_bay_width_y_mm=18.0,
     grip_bay_half_x_mm=31.2,
@@ -199,23 +201,22 @@ P: dict = dict(
     key_shank_half_x_mm=30.8,
     key_detent_bump_mm=0.20,
     key_edge_chamfer_mm=0.4,
-    # Sizes: reach is measured from the rear (wrist) edge of the palm block to the pulling face of the bar. S is as close as
-    # the bar can go and still leave room for the fingers at the win. From there the bar moves out 5 mm for every 10 mm of
-    # hand, which holds every hand the same way. hand_fit.py checks the sizes with a jointed 3D hand.
+    # Sizes: reach is measured from the rear (wrist) edge of the palm block to the pulling face of the bar. S leaves a pull of
+    # 27 mm to the wall. From there the bar moves out 5 mm for every 10 mm of hand, which holds every hand the same way.
+    # hand_fit.py checks the sizes with a jointed 3D hand.
     size_names=["XL", "L", "M", "S"],
     reach_mm=[90.0, 85.0, 80.0, 75.0],
-    hold_positions_mm=[69.0, 74.0, 79.0, 84.0],
+    hold_positions_mm=[53.0, 58.0, 63.0, 68.0],
     longest_hand_mm=[200.0, 190.0, 180.0, 170.0],  # Wrist crease to middle fingertip; one size covers the hands up to here
-    shortest_hand_mm=160.0,              # Shorter hands can lose the bar in the last millimetres before the losing stop, even at S
-    hold_defaults=dict(a=74.0, b=74.0),  # Default L / L (reach 85)
+    shortest_hand_mm=160.0,              # Shorter hands play at S too, but the bar slips from their fingers sooner
+    hold_defaults=dict(a=58.0, b=58.0),  # Default L / L (reach 85)
 )
 
 # Derived parameters (never duplicated!)
 _ang = math.radians(P["palm_pitch_deg"])
-P["palm_rear_y_mm"] = P["frame_length_mm"] / 2.0                 # 153.0
+P["palm_rear_y_mm"] = P["frame_length_mm"] / 2.0                 # 137.0
 P["palm_depth_mm"] = P["palm_nominal_slope_mm"] * math.cos(_ang)  # 21.2: rear (wrist) edge to front wall; reach is measured from the rear edge
-P["palm_front_y_mm"] = P["palm_rear_y_mm"] - P["palm_depth_mm"]  # 131.8
-P["sled_stop_y_mm"] = P["sled_length_mm"] / 2.0 + P["win_travel_mm"]  # 95.0
+P["palm_front_y_mm"] = P["palm_rear_y_mm"] - P["palm_depth_mm"]  # 115.8: the wall the winner's grip lands on
 P["seam_boss_x_mm"] = [
     P["channel_lower_width_mm"] / 2.0 + P["seam_boss_channel_clear_mm"],
     P["seam_boss_outer_x_mm"],
@@ -229,22 +230,23 @@ assert P["bolt_length_mm"] + 5.0 - P["bolt_head_seat_y_mm"] <= P["bolt_end_pocke
 P["palm_virtual_apex_z_mm"] = P["frame_max_height_mm"] + P["palm_crest_radius_mm"] * (1.0 / math.tan(_ang / 2.0) - 1.0)
 P["palm_rear_top_z_mm"] = P["palm_virtual_apex_z_mm"] - P["palm_nominal_slope_mm"] * math.sin(_ang)
 P["crimp_back_local_y_mm"] = P["crimp_front_local_y_mm"] + P["crimp_depth_mm"]  # +4.0
-P["grip_length_mm"] = P["grip_nose_y_mm"] - P["grip_tail_y_mm"]  # 59.0
+P["grip_length_mm"] = P["grip_nose_y_mm"] - P["grip_tail_y_mm"]  # 74.0
 
 for _r, _hp in zip(P["reach_mm"], P["hold_positions_mm"]):
     assert abs(P["palm_rear_y_mm"] - (_hp + P["crimp_front_local_y_mm"]) - _r) < 1e-9, "reach does not match its hold position"
 
 
-def finger_gap_at_win(hp: float) -> float:
-    """Smallest space between the back of the crimp bar and the palm wall (bar pulled onto the win stop)."""
-    return P["palm_front_y_mm"] - (hp + P["crimp_back_local_y_mm"]) - P["win_travel_mm"]
+def win_travel(hp: float) -> float:
+    """How far the slide runs from the centre until this player's grip meets the wall of the palm block."""
+    return P["palm_front_y_mm"] - (hp + P["grip_nose_y_mm"])
 
 
-P["win_travel_by_reach_mm"] = {str(int(r)): P["win_travel_mm"] for r in P["reach_mm"]}
-P["finger_gap_at_win_by_reach_mm"] = {str(int(r)): round(finger_gap_at_win(hp), 3) for r, hp in zip(P["reach_mm"], P["hold_positions_mm"])}
+P["win_travel_by_reach_mm"] = {str(int(r)): round(win_travel(hp), 3) for r, hp in zip(P["reach_mm"], P["hold_positions_mm"])}
+P["finger_gap_at_win_mm"] = P["grip_nose_y_mm"] - P["crimp_back_local_y_mm"]  # 17.0: back of the bar to the palm wall
+P["sled_park_clearance_mm"] = P["palm_front_y_mm"] - P["sled_length_mm"]      # 1.8: the bare sled pushed to the wall is clear of the seam
+assert min(P["hold_positions_mm"]) + P["grip_tail_y_mm"] == 0.0, "two XL grips must touch on the centre line"
+assert P["sled_park_clearance_mm"] >= 1.5
 P["size_by_reach"] = {str(int(r)): n for r, n in zip(P["reach_mm"], P["size_names"])}
-P["travel_each_mm"] = P["win_travel_mm"]
-P["travel_total_mm"] = 2.0 * P["travel_each_mm"]
 
 # Two pockets x two key rotations = four settings. hp = pocket - bay centre - lug offset
 _off = P["key_lug_offset_mm"]
@@ -326,7 +328,7 @@ def free_travel(part: Manifold, other: Manifold, direction, limit: float, tol: f
 
 
 # =====================================================================
-# 1. TWO-PIECE FRAME: PALM BLOCKS, THUMB WINGS, WIN STOP
+# 1. TWO-PIECE FRAME: PALM BLOCKS, THUMB WINGS
 # =====================================================================
 def palm_profile(n: int = 14) -> list:
     """Palm block outline as (s, z), s = distance forward of the rear (wrist) edge."""
@@ -395,17 +397,17 @@ def build_thumb_wing() -> Manifold:
 
 def build_full_frame_body() -> Manifold:
     W = P["frame_main_width_mm"]    # 122.0
-    L = P["frame_length_mm"]        # 306.0
+    L = P["frame_length_mm"]        # 274.0
     R = P["frame_corner_radius_mm"]
     hx = W / 2.0                    # 61.0
-    hy = L / 2.0                    # 153.0
+    hy = L / 2.0                    # 137.0
     xl = P["channel_lower_width_mm"] / 2.0  # 46.5
     xu = P["channel_upper_width_mm"] / 2.0  # 41.3
     zf = P["floor_thickness_mm"]            # 6.0
     zl0 = P["guide_lip_z0_mm"]              # 8.6
     zl1 = P["guide_lip_z1_mm"]              # 13.8
     zt = P["guide_top_z_mm"]                # 20.0
-    p_fy = P["palm_front_y_mm"]             # 131.8
+    p_fy = P["palm_front_y_mm"]             # 115.8
 
     outer_cs = rrect(W, L, R, n=16)
     base_floor = outer_cs.extrude(zf)
@@ -440,11 +442,7 @@ def build_full_frame_body() -> Manifold:
     )
     palm_one = palm_one - cheek_cut
 
-    # Win stop: a low bar across the channel floor. The sled end runs onto it after win_travel_mm at every reach setting.
-    ys, ye, zs = P["sled_stop_y_mm"], P["sled_stop_y_mm"] + P["sled_stop_length_mm"], P["sled_stop_top_z_mm"]
-    stop = prism_x([(ys, zf - 0.5), (ye, zf - 0.5), (ye, zs - 0.8), (ye - 0.8, zs), (ys + 0.4, zs), (ys, zs - 0.4)], -xl - 0.2, xl + 0.2)
-
-    end_b = palm_one + sym_x(build_thumb_wing()) + stop
+    end_b = palm_one + sym_x(build_thumb_wing())
     ends = end_b + end_mirror(end_b, -1)
 
     m = union_all([base_floor, walls, floor_fillet, ends])
@@ -452,7 +450,7 @@ def build_full_frame_body() -> Manifold:
     # Debossed reach marks on both rails: a tick at the pulling face of the bar and the size letter, upright for that player
     mark_cuts = []
     for name, hp in zip(P["size_names"], P["hold_positions_mm"]):
-        yt = hp + P["crimp_front_local_y_mm"]      # 63, 68, 73, 78
+        yt = hp + P["crimp_front_local_y_mm"]      # 47, 52, 57, 62
         letters = text_cs(name, 4.0).rotate(180.0)  # Player B reads from +Y
         for sx in (-1, 1):
             tick = box(sx * 45.2 - 2.0, sx * 45.2 + 2.0, yt - 0.4, yt + 0.4, zt - 0.6, zt + 0.5)
@@ -647,8 +645,8 @@ def build_hardware() -> list[dict]:
 # 2. MONOLITHIC CAPTURED SLED (CONTINUOUS 45-DEG FLANGES)
 # =====================================================================
 def build_sled() -> Manifold:
-    L = P["sled_length_mm"]              # 136.0
-    hy = L / 2.0                         # 68.0
+    L = P["sled_length_mm"]              # 114.0
+    hy = L / 2.0                         # 57.0
     bw = P["sled_body_width_mm"]         # 81.6
     hbx = bw / 2.0
     fx = P["sled_flange_outer_x_mm"]     # 45.8
@@ -732,7 +730,7 @@ def build_sled() -> Manifold:
 # =====================================================================
 def build_grip() -> Manifold:
     y_tail = P["grip_tail_y_mm"]            # -53.0
-    y_nose = P["grip_nose_y_mm"]            # +6.0
+    y_nose = P["grip_nose_y_mm"]            # +21.0
     y_c0 = P["crimp_front_local_y_mm"]      # -6.0
     y_c1 = P["crimp_back_local_y_mm"]       # +4.0
     y_bay0 = P["grip_bay_center_y_mm"] - P["grip_bay_width_y_mm"] / 2.0  # -45.0
@@ -764,16 +762,19 @@ def build_grip() -> Manifold:
     body = body ^ plan_clip
 
     nc = P["grip_nose_chamfer_mm"]
-    nose_ch = prism_x([(y_nose - nc, z_dk + 0.5), (y_nose + 0.5, z_dk + 0.5), (y_nose + 0.5, z_dk - nc)], -hx_top - 1.0, hx_top + 1.0)
+    nose_ch = prism_x([(y_nose - nc - 0.5, z_dk + 0.5), (y_nose + 0.5, z_dk + 0.5), (y_nose + 0.5, z_dk - nc - 0.5)], -hx_top - 1.0, hx_top + 1.0)
+    tc = P["grip_tail_chamfer_mm"]
+    tail_ch = prism_x([(y_tail - 0.5, z_dk + 0.5), (y_tail - 0.5, z_dk - tc - 0.5), (y_tail + tc + 0.5, z_dk + 0.5)], -hx_top - 1.0, hx_top + 1.0)
     end_bed_ch = (
         prism_x([(y_tail - 0.2, z0 - 0.1), (y_tail + 0.4, z0 - 0.1), (y_tail - 0.2, z0 + 0.5)], -hx_top, hx_top)
         + prism_x([(y_nose + 0.2, z0 - 0.1), (y_nose - 0.4, z0 - 0.1), (y_nose + 0.2, z0 + 0.5)], -hx_top, hx_top)
     )
-    body = body - nose_ch - end_bed_ch
+    body = body - nose_ch - tail_ch - end_bed_ch
 
-    # Continuous 45-deg dovetail grooves + 45-deg vaulted zero-sag ceilings, open at both ends. Every web between two
-    # tracks hooks under both of them, so an upward or tilting pull stretches it straight instead of bending it.
-    y_slot_end = y_nose + 1.0
+    # 45-deg dovetail grooves + 45-deg vaulted zero-sag ceilings, open at the tail, where the grip slides onto the sled. Every
+    # web between two tracks hooks under both of them, so an upward or tilting pull stretches it straight instead of bending it.
+    # The nose is solid: it takes the blow when the slide lands on the palm wall.
+    y_slot_end = P["grip_groove_end_y_mm"]
     cw = P["grip_central_web_half_x_mm"]
     il0, il1 = P["grip_inner_leg_x_mm"]
     on0, on1 = P["grip_outer_neck_x_mm"]
@@ -803,7 +804,7 @@ def build_grip() -> Manifold:
     root_fil = prism_x([(y_c0 - rf, z_dk - 0.1), (y_c0 + 0.5, z_dk - 0.1), (y_c0 + 0.5, z_dk + rf)], -hx_top + 3.0, hx_top - 3.0)
 
     # Arrow on the rear wall: points at the player's own palm
-    palm_arrow = prism_z([(0.0, -46.6), (-3.2, -51.4), (3.2, -51.4)], z_dk - 0.6, z_dk + 0.5)
+    palm_arrow = prism_z([(0.0, -46.4), (-3.0, -50.8), (3.0, -50.8)], z_dk - 0.6, z_dk + 0.5)
     return union_all([body, crimp, root_fil]) - palm_arrow
 
 
@@ -952,7 +953,7 @@ def main():
         dict(
             name="frame_half_a",
             label="Frame Half A (print 1 of 2, identical)",
-            description="Player A frame half (234 x 161 x 40 mm). Identical part to Half B, turned 180°. One side has a counterbored M6 bolt hole and an alignment tongue, the other a drop-in washer + nut slot and the tongue socket. 45° palm block, thumb wings, size letters on the rails, half of each center arrow (raised 2 mm) at the seam, and the win stop on the channel floor.",
+            description="Player A frame half (234 x 145 x 40 mm). Identical part to Half B, turned 180°. One side has a counterbored M6 bolt hole and an alignment tongue, the other a drop-in washer + nut slot and the tongue socket. 45° palm block, thumb wings, size letters on the rails, and half of each center arrow (raised 2 mm) at the seam. The inside wall of the palm block is where the winner's grip lands.",
             color="#1f5e5d",
             motion="frame_a",
             asm=frame_a,
@@ -963,7 +964,7 @@ def main():
         dict(
             name="frame_half_b",
             label="Frame Half B (print 2 of 2, identical)",
-            description="Player B frame half (234 x 161 x 40 mm). The same STL as Half A. Two M6 x 30 Allen bolts each pass through one half into a captive nut in the other and clamp the seam faces together.",
+            description="Player B frame half (234 x 145 x 40 mm). The same STL as Half A. Two M6 x 30 Allen bolts each pass through one half into a captive nut in the other and clamp the seam faces together.",
             color="#2b7370",
             motion="frame_b",
             asm=frame_b,
@@ -973,8 +974,8 @@ def main():
         ),
         dict(
             name="monolithic_sled",
-            label="Monolithic Captured Sled (136 mm)",
-            description="136 mm monolithic sled with continuous 45° side flanges, 6 mm unbroken floor, 45° dovetail flanks on both sides of all four rails, and 2 staggered pockets per half (C & O). Two arrowheads, raised 2 mm, meet the arrows on the frame when it is centered. Slides 27 mm each way until it meets the win stop; insert it before the two halves are bolted together.",
+            label="Monolithic Captured Sled (114 mm)",
+            description="114 mm monolithic sled with continuous 45° side flanges, 6 mm unbroken floor, 45° dovetail flanks on both sides of all four rails, and 2 staggered pockets per half (C & O). Two arrowheads, raised 2 mm, meet the arrows on the frame when it is centered. Nothing stops it on its way to either wall. Insert it before the two halves are bolted together.",
             color="#4a5f66",
             motion="sled",
             asm=sled_asm,
@@ -984,7 +985,7 @@ def main():
         dict(
             name="captive_grip_a",
             label="Captive Grip A",
-            description="Player A full-length 45° dovetail grip (cannot lift off the sled) with an 88 mm wide, 14 mm tall crimp bar, 21 mm of clear deck for the fingertips behind it, 45° vaulted zero-sag channels, and a single top key bay.",
+            description="Player A full-length 45° dovetail grip (cannot lift off the sled) with an 88 mm wide, 14 mm tall crimp bar, 21 mm of clear deck for the fingertips behind it, and a single top key bay. The solid 15 mm nose lands on the palm block wall at the win and keeps the bar 17 mm away from it.",
             color="#c88830",
             motion="hold_a",
             asm=grip_a_asm,
@@ -994,7 +995,7 @@ def main():
         dict(
             name="captive_grip_b",
             label="Captive Grip B",
-            description="Player B full-length 45° dovetail grip (identical geometry to Grip A, mirrored 180°). Drops into the closed frame whatever Player A's reach setting is.",
+            description="Player B full-length 45° dovetail grip (identical geometry to Grip A, turned 180°). Drops into the closed frame whatever Player A's size is. When both players use XL, the two grips touch each other on the center line.",
             color="#3a73b8",
             motion="hold_b",
             asm=grip_b_asm,
@@ -1131,26 +1132,35 @@ def main():
     assert c["grip_b_to_sled_x_pos"] >= 0.35 and 0.45 <= c["grip_b_to_sled_z_up_dovetail_capture"] <= 0.85
     assert c["key_b_to_grip_y_pos"] >= 0.25 and c["key_b_to_sled_y_pos"] >= 0.25
 
-    # Assembly: bare sled pushed into Half B up to its win stop (it still sticks out 41 mm past the seam), then Half A
-    # slides over the exposed end along Y on the table until the pads touch
-    T = P["win_travel_mm"]
-    sled_in_b = sled_asm.translate([0.0, T - 0.05, 0.0])
-    sled_past_seam = P["sled_length_mm"] / 2.0 - T
-    slide_ov = max(overlap(frame_a.translate([0.0, -float(dy), 0.0]), frame_b + sled_in_b) for dy in np.linspace(0.0, sled_past_seam + 10.0, 81))
-    assert slide_ov < 1e-4, f"Half A collided while sliding over the sled onto Half B: {slide_ov}"
+    # Assembly: the bare sled pushed against the wall of Half B leaves the seam free. Half A then slides on along Y on the
+    # table until the pads touch. It also passes over a sled that still sticks out.
+    travel = {r: win_travel(REACH_KEY_SPEC[r]["hp"]) for r in REACHES}
+    T = max(travel.values())
+    park = P["palm_front_y_mm"] - P["sled_length_mm"] / 2.0
+    parked = sled_asm.translate([0.0, park - 0.02, 0.0])
+    sled_to_wall = free_travel(sled_asm, frame_full, [0, 1, 0], 80.0)
+    slide_ov = max(overlap(frame_a.translate([0.0, -float(dy), 0.0]), frame_b + q) for q in (parked, sled_asm) for dy in np.linspace(0.0, 70.0, 57))
+    assert abs(sled_to_wall - park) < 0.02 and parked.bounding_box()[1] >= 1.5, (sled_to_wall, parked.bounding_box()[1])
+    assert slide_ov < 1e-4, f"Half A collided while sliding onto Half B: {slide_ov}"
 
-    # Win stop: the sled is free up to the stop, meets it square, and the grips pass above it
-    stop_area = overlap(sled_asm.translate([0.0, T + 0.1, 0.0]), frame_full) / 0.1
-    stop_free = max(overlap(sled_asm.translate([0.0, d, 0.0]), frame_full) for d in (-T + 0.02, T - 0.02))
-    assert stop_free < 1e-4 and stop_area > 300.0, f"Win stop wrong: free={stop_free}, contact={stop_area}"
-    gaps = {str(r): round(finger_gap_at_win(REACH_KEY_SPEC[r]["hp"]), 2) for r in REACHES}
-    assert gaps["90"] >= 25.0 and gaps["85"] >= 25.0 and gaps["80"] >= 20.0 and gaps["75"] >= 15.0, gaps
-    checks["win_stop"] = dict(win_travel_mm=T, same_for_every_setting=True, sled_contact_area_mm2=round(stop_area, 0),
-                              grip_clearance_above_stop_mm=round(P["grip_bottom_z_mm"] - P["sled_stop_top_z_mm"], 2),
-                              bar_to_palm_wall_gap_at_win_mm=gaps)
-    print("  Win stop:", json.dumps(checks["win_stop"]))
+    # End of the pull: at every size the slide runs free until the nose of the grip lands flat on the palm wall
+    landing = {}
+    for r in REACHES:
+        g = pose_grip_for_reach(grip_b_canon, r)
+        flat = overlap(g.translate([0.0, travel[r] + 0.1, 0.0]), frame_full) / 0.1
+        landing[REACH_KEY_SPEC[r]["size"]] = dict(pull_mm=free_travel(g, frame_full, [0, 1, 0], 80.0), contact_area_mm2=round(flat, 0),
+                                                  bar_to_palm_wall_mm=round(P["palm_front_y_mm"] - (REACH_KEY_SPEC[r]["hp"] + P["crimp_back_local_y_mm"] + travel[r]), 2))
+        assert abs(landing[REACH_KEY_SPEC[r]["size"]]["pull_mm"] - travel[r]) < 0.02 and flat > 500.0, landing
+        assert abs(landing[REACH_KEY_SPEC[r]["size"]]["bar_to_palm_wall_mm"] - P["finger_gap_at_win_mm"]) < 0.01, landing
+    # In the middle: two XL grips touch on the centre line, every size below XL leaves 5 mm more on its side
+    xl_a, xl_b = (pose_grip_for_reach(grip_b_canon, 90, sign=q) for q in (-1, +1))
+    middle = dict(gap_xl_xl_mm=free_travel(xl_a, xl_b, [0, 1, 0], 5.0), contact_area_mm2=round(overlap(xl_a.translate([0.0, 0.1, 0.0]), xl_b) / 0.1, 0),
+                  grip_edge_to_center_line_mm={REACH_KEY_SPEC[r]["size"]: round(float(pose_grip_for_reach(grip_b_canon, r).bounding_box()[1]), 3) for r in REACHES})
+    assert middle["gap_xl_xl_mm"] <= 0.01 and middle["contact_area_mm2"] > 250.0 and abs(middle["grip_edge_to_center_line_mm"]["XL"]) < 1e-3, middle
+    checks["slide"] = dict(lands_on_palm_wall=landing, sled_alone_to_palm_wall_mm=sled_to_wall, grips_in_the_middle=middle)
+    print("  Slide:", json.dumps(checks["slide"]))
 
-    # Centre arrows, measured on the finished parts: tips opposite each other, clear of the grips, never covered at the start
+    # Centre arrows, measured on the finished parts: tips opposite each other, clear of the grips, in full view unless a grip sits at XL
     def plan_of(solid: Manifold, z: float) -> np.ndarray:
         rings = [np.asarray(r) for r in solid.slice(z).to_polygons()]
         return np.concatenate([r for r in rings if abs(r[:, 1]).max() < 10.0])
@@ -1171,16 +1181,17 @@ def main():
     ys = np.arange(min(P["hold_positions_mm"]) - T, 10.0 - P["grip_tail_y_mm"], 3.0)
     pressed = max(overlap(grip_b_canon.translate([dx, float(y), -drop]), frame_full) for dx in (-side_play, 0.0, side_play) for y in ys)
     room = min(free_travel(grip_b_canon.translate([dx, float(y), -drop]), frame_full ^ box(-100.0, 100.0, -9.5, 9.5, P["guide_top_z_mm"] + 0.01, 60.0), [0, 0, -1], 3.0) for dx in (-side_play, side_play) for y in ys[::2])
-    # They could even slide right across the sled arrows without catching on them
-    across = max(overlap(grip_b_canon.translate([dx, float(y), 0.01 - c["grip_b_to_sled_z_down"]]), sled_asm) for dx in (-0.35, 0.0, 0.35) for y in np.arange(-6.0, 62.0, 7.0))
-    free_y = min(P["hold_positions_mm"]) + P["grip_tail_y_mm"]
+    # At XL a grip covers half of the sled arrows without touching them, and its solid nose stops it 1.5 mm further in
+    too_far = free_travel(xl_b, sled_asm, [0, -1, 0], 10.0)
+    across = max(overlap(xl_b.translate([dx, -float(y), 0.01 - c["grip_b_to_sled_z_down"]]), sled_asm) for dx in (-0.35, 0.0, 0.35) for y in np.linspace(0.0, too_far, 4))
+    free_y = sorted(P["hold_positions_mm"])[1] + P["grip_tail_y_mm"]
     checks["center_arrows"] = dict(tip_offset_when_centered_mm=round(off, 4), raised_mm=dict(frame=high[0], sled_heads=high[1], sled_bar=high[2]),
                                    gap_between_tips_at_half_height_mm=round(float(tips[1][0] - tips[1][1]), 2),
                                    grip_play_mm=dict(sideways=round(side_play, 2), down=round(drop, 2)), grip_overlap_when_pressed_down_mm3=round(pressed, 6),
-                                   room_left_over_frame_arrows_when_pressed_down_mm=round(room, 2), grip_overlap_sliding_across_sled_arrows_mm3=round(across, 6),
-                                   nearest_grip_edge_to_center_line_mm=free_y, sled_arrow_half_width_mm=P["arrow_sled_head_mm"][1])
+                                   room_left_over_frame_arrows_when_pressed_down_mm=round(room, 2), grip_overlap_with_sled_arrows_at_xl_mm3=round(across, 6), xl_grip_stops_past_its_mark_mm=too_far,
+                                   grip_edge_to_center_line_at_l_mm=free_y, sled_arrow_half_width_mm=P["arrow_sled_head_mm"][1])
     print("  Centre arrows:", json.dumps(checks["center_arrows"]))
-    assert off < 0.01 and high == [P["arrow_height_mm"]] * 3 and pressed < 1e-4 and room >= 0.3 and across < 1e-4 and free_y >= P["arrow_sled_head_mm"][1] + 5.0, checks["center_arrows"]
+    assert off < 0.01 and high == [P["arrow_height_mm"]] * 3 and pressed < 1e-4 and room >= 0.3 and across < 1e-4 and free_y >= P["arrow_sled_head_mm"][1] + 0.4 and 1.0 <= too_far <= 2.0, checks["center_arrows"]
 
     # Hardware: every screw / washer / nut sits in clearance, screws insert along their axis, nuts drop in from the top
     hw = {h["name"]: h["solid"] for h in hardware}
@@ -1192,7 +1203,9 @@ def main():
     key_swing = {}
     nut_spin, nut_pull = 1e9, 0.0
     for i, bx in enumerate(P["bolt_x_mm"], start=1):
-        screw_ins = max(screw_ins, max(overlap((hw[f"screw_{i}"] + hw[f"washer_{i}"]).translate([0.0, float(dy), 0.0]), frame_full) for dy in np.linspace(0.0, 44.0, 45)))
+        # in from above behind the boss, then straight along its axis
+        way = [(float(dy), 0.0) for dy in np.linspace(0.0, 47.5, 45)] + [(47.5, float(dz)) for dz in np.linspace(2.0, 30.0, 8)]
+        screw_ins = max(screw_ins, max(overlap((hw[f"screw_{i}"] + hw[f"washer_{i}"]).translate([0.0, dy, dz]), frame_full) for dy, dz in way))
         for part in (f"nut_{i}", f"nutwasher_{i}"):
             nut_drop = max(nut_drop, max(overlap(hw[part].translate([0.0, 0.0, float(dz)]), frame_full) for dz in np.linspace(0.0, 16.0, 33)))
         # Room behind the counterbore to put the screw in by hand: nothing of the frame on the screw axis for 55 mm
@@ -1219,7 +1232,7 @@ def main():
     assert lock_win > 500.0
     hw_vs_moving = max(
         overlap(hw_all, (sled_asm + grip_a_asm + grip_b_asm + key_a_asm + key_b_asm).translate([0.0, float(dy), 0.0]))
-        for dy in (-T, 0.0, +T)
+        for dy in (-travel[def_reach], 0.0, +travel[def_reach])
     )
     assert hw_vs_moving < 1e-6
     # Seam pad contact area (both bosses, measured 0.05 mm behind the seam plane)
@@ -1232,7 +1245,7 @@ def main():
         test_coupon=dict(file="print/seam_test_coupon.stl", size_mm=coupon_audit["size_mm"], volume_cm3=coupon_audit["volume_cm3"], blocks_mate_overlap_mm3=round(coupon_fit, 6)),
         thread_past_nut_mm=round(P["bolt_thread_past_nut_mm"], 2),
         seam_pad_contact_area_mm2=round(pad_area, 1),
-        sled_past_seam_when_sliding_half_a_on_mm=round(sled_past_seam, 1),
+        parked_sled_clear_of_seam_mm=round(float(parked.bounding_box()[1]), 2),
         slide_together_max_overlap_mm3=round(slide_ov, 6),
         hardware_seated_overlap_mm3=hw_seated,
         screw_insertion_max_overlap_mm3=round(screw_ins, 6),
@@ -1241,7 +1254,8 @@ def main():
         allen_key_short_arm_in_screw_free_swing_deg=key_swing,
         nut_anti_rotation_interference_mm3=round(nut_spin, 2),
         sled_bridge_at_center_mm3=round(lock_center, 1),
-        sled_bridge_at_win_stop_mm3=round(lock_win, 1),
+        sled_bridge_at_longest_pull_mm3=round(lock_win, 1),
+        sled_left_in_other_half_at_longest_pull_mm=round(P["sled_length_mm"] / 2.0 - T, 1),
     )
     print("  Bolted seam:", json.dumps(checks["seam"], indent=2))
 
@@ -1254,8 +1268,8 @@ def main():
             rb_i = int(rb)
             gb = pose_grip_for_reach(grip_b_canon, rb_i, sign=+1)
             kb = pose_key_for_reach(key_b_canon, rb_i, sign=+1)
-            row = dict(reach_a=ra_i, reach_b=rb_i, win_a_mm=T, win_b_mm=T, total_travel_mm=2.0 * T, max_overlap_mm3=0.0)
-            for dy in (0.0, -(T - 0.05), +(T - 0.05)):
+            row = dict(reach_a=ra_i, reach_b=rb_i, win_a_mm=round(travel[ra_i], 2), win_b_mm=round(travel[rb_i], 2), total_travel_mm=round(travel[ra_i] + travel[rb_i], 2), max_overlap_mm3=0.0)
+            for dy in (0.0, -(travel[ra_i] - 0.05), +(travel[rb_i] - 0.05)):
                 bodies = [frame_a, frame_b, sled_asm.translate([0, dy, 0]), ga.translate([0, dy, 0]), gb.translate([0, dy, 0]), ka.translate([0, dy, 0]), kb.translate([0, dy, 0])]
                 for i in range(len(bodies)):
                     for j in range(i + 1, len(bodies)):
@@ -1289,17 +1303,17 @@ def main():
                                 bar_beyond_smallest_mark_when_key_misses_mm=round(smallest_gap, 1))
     print("  Anti-ghost check:", checks["anti_ghost"])
 
-    # Grip B drops into the closed frame with Grip A already mounted at any setting: the sled only has to be pushed to
-    # A's win stop, so the room at B's end does not depend on A's reach
-    ga_all = {r: pose_grip_for_reach(grip_b_canon, r, sign=-1).translate([0.0, -T + 0.05, 0.0]) for r in REACHES}
-    sled_a = sled_asm.translate([0.0, -T + 0.05, 0.0])
-    drop_y = (P["sled_length_mm"] / 2.0 - T + 5.0) - P["grip_tail_y_mm"]
+    # Grip B drops into the closed frame with Grip A already mounted: the slide is pushed against A's wall first. The room left
+    # at B's end is smallest when A plays at S.
     for ra_i in REACHES:
-        rest = frame_full + sled_a + ga_all[ra_i]
+        back = 0.05 - travel[ra_i]
+        rest = frame_full + sled_asm.translate([0.0, back, 0.0]) + pose_grip_for_reach(grip_b_canon, ra_i, sign=-1).translate([0.0, back, 0.0])
+        spare = P["palm_front_y_mm"] - (P["sled_length_mm"] / 2.0 + back) - P["grip_length_mm"]
+        drop_y = P["palm_front_y_mm"] - 0.5 * spare - P["grip_nose_y_mm"]
         dov = max(overlap(grip_b_canon.translate([0.0, drop_y, float(dz)]), rest) for dz in np.linspace(0.0, 30.0, 31))
-        sov = max(overlap(grip_b_canon.translate([0.0, float(yt), 0.0]), rest) for yt in np.linspace(min(P["hold_positions_mm"]) - T + 0.05, drop_y, 18))
-        assert dov < 1e-4 and sov < 1e-4, f"Grip B drop/slide failed when A at {ra_i}: {dov}, {sov}"
-        checks["drop_in_all_4_reaches"].append(dict(grip_a_reach=ra_i, drop_overlap_mm3=round(dov, 6), slide_overlap_mm3=round(sov, 6)))
+        sov = max(overlap(grip_b_canon.translate([0.0, float(yt), 0.0]), rest) for yt in np.linspace(min(P["hold_positions_mm"]) + back, drop_y, 18))
+        assert dov < 1e-4 and sov < 1e-4 and spare >= 8.0, f"Grip B drop/slide failed when A at {ra_i}: {dov}, {sov}, {spare}"
+        checks["drop_in_all_4_reaches"].append(dict(grip_a_reach=ra_i, spare_length_mm=round(spare, 1), drop_overlap_mm3=round(dov, 6), slide_overlap_mm3=round(sov, 6)))
     print(f"  Grip B drop-in & slide-on verified for all 4 settings of Grip A {REACHES}")
 
     model_json = dict(
@@ -1312,9 +1326,7 @@ def main():
         reach_mm=P["reach_mm"],
         size_by_reach=P["size_by_reach"],
         win_travel_by_reach_mm=P["win_travel_by_reach_mm"],
-        finger_gap_at_win_by_reach_mm=P["finger_gap_at_win_by_reach_mm"],
-        travel_each_mm=round(P["travel_each_mm"], 3),
-        travel_total_mm=round(P["travel_total_mm"], 3),
+        finger_gap_at_win_mm=P["finger_gap_at_win_mm"],
         dimensions_mm=[P["frame_overall_width_mm"], P["frame_length_mm"], P["frame_max_height_mm"]],
         parts=model_parts,
         hardware=model_hardware,
