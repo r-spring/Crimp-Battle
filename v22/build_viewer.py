@@ -42,9 +42,9 @@ def main():
         ("CrimpBattle_v22_Bolt_Bambu_A1_PETG.3mf", "Bambu Studio 3-Plate Project (A1 PETG)", "3 Plates · 256mm · 0 Supports", True),
         ("CrimpBattle_v22_Bolt_P1S_X1C_SeamTestCoupon.3mf", "P1S / X1C — Seam Test Coupon (print first)", "101×37×20 mm · ~35 g", False),
         ("CrimpBattle_v22_Bolt_A1_SeamTestCoupon.3mf", "A1 — Seam Test Coupon (print first)", "101×37×20 mm · ~35 g", False),
-        ("CrimpBattle_v22_Bolt_P1S_X1C_Plate1.3mf", "P1S / X1C — Plate 1 (Frame Half, print twice)", "234×146×40 mm", False),
+        ("CrimpBattle_v22_Bolt_P1S_X1C_Plate1.3mf", "P1S / X1C — Plate 1 (Frame Half, print twice)", "234×161×40 mm", False),
         ("CrimpBattle_v22_Bolt_P1S_X1C_Plate3.3mf", "P1S / X1C — Plate 3 (Sled, Grips, Keys)", "5 Parts", False),
-        ("CrimpBattle_v22_Bolt_A1_Plate1.3mf", "A1 — Plate 1 (Frame Half, print twice)", "234×146×40 mm", False),
+        ("CrimpBattle_v22_Bolt_A1_Plate1.3mf", "A1 — Plate 1 (Frame Half, print twice)", "234×161×40 mm", False),
         ("CrimpBattle_v22_Bolt_A1_Plate3.3mf", "A1 — Plate 3 (Sled, Grips, Keys)", "5 Parts", False),
     ]:
         fp = ROOT / "bambu" / fn
@@ -55,7 +55,7 @@ def main():
         "1": [{"name": "frame_half_a", "cx": 128.0, "cy": 128.0, "rot_deg": 0.0}],
         "2": [{"name": "frame_half_b", "cx": 128.0, "cy": 128.0, "rot_deg": 0.0}],
         "3": [
-            {"name": "monolithic_sled", "cx": 82.0, "cy": 192.0, "rot_deg": 90.0},
+            {"name": "monolithic_sled", "cx": 80.0, "cy": 192.0, "rot_deg": 90.0},
             {"name": "captive_grip_a", "cx": 196.0, "cy": 194.0, "rot_deg": 0.0},
             {"name": "captive_grip_b", "cx": 76.0, "cy": 86.0, "rot_deg": 0.0},
             {"name": "reach_lock_key_a", "cx": 186.0, "cy": 104.0, "rot_deg": 0.0},
@@ -68,6 +68,8 @@ def main():
         reach_key_spec=model["reach_key_spec"], win_travel_by_reach_mm=model["win_travel_by_reach_mm"],
         slice_report=slice_report, plate_placements=plate_placements, bambu_downloads=bambu_downloads, parts=parts_out, hardware=hardware_out,
         bill_of_hardware=model["bill_of_hardware"],
+        hands=json.loads((ROOT / "hand_poses.json").read_text(encoding="utf-8")),
+        strength=json.loads((ROOT / "strength.json").read_text(encoding="utf-8")),
     )
     encoded = json.dumps(payload, separators=(",", ":"), ensure_ascii=True).replace("</", "<\\/")
     out = ROOT / "index.html"

@@ -1,170 +1,187 @@
-"""Analytical stress, kinematics, bolted-seam, thumb-brace, and 256 mm bed-fit verifier for Crimp Battle v22 (bolt-together)."""
+"""Hand calculations for Crimp Battle v22: reach settings, win stop, print size, and stresses.
+
+Dimensions come from build.py, the formulas are written out here independently of the CAD. Service load is
+1,000 N, about twice the 477 N that male climbers averaged with one hand in a half-crimp test
+(Gonzalez-Martin et al. 2025, Appl. Sci. 15:7161); proof load 2,000 N.
+PETG limits used: 34 MPa along the layers, 18 MPa across them, 17 MPa for loads repeated every game.
+Thick sections count as they are printed: solid walls and top and bottom layers, with the infill inside
+adding only its density squared (its stiffness next to solid plastic).
+"""
+import json
 import math
+from pathlib import Path
+
 import numpy as np
+from manifold3d import CrossSection
 
-P = dict(
-    # Two-piece frame with FULL approved thumb braces & BIG travel!
-    frame_length_mm=276.0,         # Y in [-138.0, +138.0] -> Half A 154 mm deep (with 16 mm hooks), Half B 138 mm deep!
-    frame_main_width_mm=122.0,     # |X| <= 61.0 -> 14.5 mm solid lower walls!
-    frame_overall_width_mm=234.0,  # |X| <= 117.0 with full approved flat upright thumb braces! (11.0 mm L/R margin on 256 bed!)
-    frame_max_height_mm=40.0,      # Exact 200 x 0.2 mm layers; palm crest exact 5.0 above 35.0 crimp
-    floor_thickness_mm=6.0,        # 30 layers solid unbroken floor
-    channel_lower_width_mm=93.0,   # |X| = 46.5
-    channel_upper_width_mm=82.6,   # |X| = 41.3
-    guide_lip_z0_mm=8.6,           # 45-deg self-supporting lip (46.5, 8.6) -> (41.3, 13.8)
-    guide_lip_z1_mm=13.8,
-    guide_top_z_mm=20.0,
-    palm_pitch_deg=45.0,
-    palm_nominal_slope_mm=30.0,    # run = rise = 21.213 -> palm_front_y = 116.787 mm!
-    palm_crest_radius_mm=4.0,
-    palm_wrist_radius_mm=6.0,
-    # Bolted butt seam: 2 x M6 x 30 screws (1 per side), washer + captive nyloc nut, identical halves
-    seam_boss_inner_x_mm=47.2,     # 0.70 mm outboard of 46.5 lower channel -> never pinches the sled
-    seam_boss_outer_x_mm=94.0,
-    seam_boss_y_mm=28.0,
-    seam_boss_top_z_mm=20.0,
-    bolt_d_mm=6.0, bolt_len_mm=30.0, bolt_x_mm=(70.0,), bolt_z_mm=10.0, bolt_clear_d_mm=6.6,
-    bolt_head_seat_y_mm=9.0, washer_od_mm=12.0, washer_t_mm=1.6,
-    nut_af_mm=10.0, nut_t_mm=6.0, nut_wall_y_mm=9.0,
-    tongue_len_mm=8.0,
-    # Beefed-up approved thumb braces (234 mm span, 12 mm wall, 18 mm tall root, 4 mm fillets, square bed bottom)
-    thumb_outer_x_mm=117.0,
-    thumb_wall_thickness_mm=12.0,  # Y in [126.0, 138.0] (was 10 mm in v18/v19)
-    thumb_wall_height_mm=16.0,     # Raised from 14 -> 16 mm to match raised palm/crimp stack!
-    thumb_brace_width_mm=12.0,
-    thumb_brace_root_height_mm=18.0,
-    # Sled (114.0 mm long, 100% CONTINUOUS 45-deg side flanges, ZERO bayonet cutouts!)
-    sled_length_mm=114.0,          # Y in [-57.0, +57.0] -> parks 2.787 mm clear of Y=0 seam!
-    sled_bottom_z_mm=6.4,
-    sled_deck_top_z_mm=12.4,       # 6.0 mm solid unbroken floor
-    sled_dovetail_top_z_mm=14.4,
-    sled_pocket_floor_z_mm=15.0,
-    sled_track_top_z_mm=19.8,
-    sled_body_width_mm=81.6,
-    sled_flange_outer_x_mm=45.8,
-    # Tracks & ONLY 2 staggered lock pockets per half (C & O)
-    track_c_x=(2.2, 15.2),         # 26.0 mm total
-    track_o_x=(19.0, 30.8),        # 23.6 mm total
-    side_rib_x=(30.8, 36.4),       # 11.2 mm unbroken outer side rib!
-    pocket_c_y_mm=28.5,            # Center bridge 49 mm! Outboard wall 24.5 mm!
-    pocket_o_y_mm=38.5,            # Center bridge 69 mm! Outboard wall 14.5 mm!
-    pocket_width_y_mm=8.0,         # 7.4 mm lug + 0.30/face
-    # Grip (full-length 45-deg dovetail captive, 1 key bay, 15 mm anti-pinch nose -> BIG TRAVEL!)
-    grip_bottom_z_mm=12.6,
-    grip_flare_z0_mm=20.2,
-    grip_deck_top_z_mm=25.0,
-    crimp_top_z_mm=35.0,           # Exact 10.0 mm vertical finger ledge
-    crimp_width_mm=88.0,           # |X| <= 44.0 (clears seam bosses X=47.2 by 3.2 mm X & 5.0 mm Z!)
-    crimp_depth_mm=12.0,           # local Y in [-6.0, +6.0] (12x88 = 1,056 mm2 solid PETG!)
-    stop_nose_length_mm=15.0,      # local Y in [+6.0, +21.0] -> 15 mm anti-pinch gap + BIG 83.6 mm max travel!
-    grip_bay_center_y_mm=-28.0,    # bay [-34.5, -21.5] -> 14.0 mm clear of finger face (-6.0)!
-    grip_bay_width_y_mm=13.0,
-    grip_tail_y_mm=-42.5,          # 8.0 mm solid rear wall (-42.5..-34.5)! Total grip length = 63.5 mm!
-    # 4-Way Flat-Printed Solid Lock Key (12.4 mm body, 7.4 mm flush offset lugs)
-    key_body_y_mm=12.4,
-    key_lug_y_mm=7.4,
-    key_lug_offset_mm=2.5,
-    key_lug_z_mm=4.6,              # Z 15.4..20.0
-    key_body_z_mm=5.0,             # Z 20.0..25.0
-    key_c_lug_x=(2.6, 14.8),       # 24.4 mm
-    key_o_lug_x=(19.4, 30.4),      # 22.0 mm
-    # Approved 90 / 85 / 80 / 75 mm reaches!
-    # Finger face = palm_rear_y - reach = 138 - {90,85,80,75} = {48, 53, 58, 63}
-    # Since crimp front is local Y = -6.0, hp = {54, 59, 64, 69}!
-    hold_positions_mm=[54.0, 59.0, 64.0, 69.0],
-    reaches_mm=[90.0, 85.0, 80.0, 75.0],
-)
+from build import P, REACH_KEY_SPEC, box, build_full_frame_body, build_grip, build_sled, thumb_face_s, thumb_wall_mid
 
-palm_run = P["palm_nominal_slope_mm"] * math.cos(math.radians(P["palm_pitch_deg"]))
-palm_front_y = P["frame_length_mm"] / 2.0 - palm_run
-boss_out_x = P["seam_boss_outer_x_mm"]
-print(f"palm_front_y = {palm_front_y:.3f} mm | park clearance = {palm_front_y - P['sled_length_mm']:.3f} mm (target >= 1.5)")
-half_y = P["frame_length_mm"] / 2 + P["tongue_len_mm"]
-print(f"Seam boss X = [{P['seam_boss_inner_x_mm']:.1f}, {boss_out_x:.2f}] | screws at X = +/-{P['bolt_x_mm'][0]:.0f} ({2*P['bolt_x_mm'][0]:.0f} mm apart), Z = {P['bolt_z_mm']:.0f}")
-print(f"Frame half print size (both identical) = {P['frame_overall_width_mm']:.1f} x {half_y:.1f} x {P['frame_max_height_mm']:.1f} mm -> 256 bed margins: X={0.5*(256-234):.1f} mm, Y={0.5*(256-half_y):.1f} mm")
-tip = P["bolt_len_mm"] - P["washer_t_mm"] - P["bolt_head_seat_y_mm"]
-past = tip - P["nut_wall_y_mm"] - P["washer_t_mm"] - P["nut_t_mm"]
-print(f"Screw stack: {P['washer_t_mm']:.1f} washer + {P['bolt_head_seat_y_mm']:.0f} head-side wall + {P['nut_wall_y_mm']:.0f} nut-side wall + {P['washer_t_mm']:.1f} washer + {P['nut_t_mm']:.0f} nyloc nut -> {past:.1f} mm of thread past the nut (M6 x 30)")
-assert past >= 2.0
-print("\n=== 1. KINEMATICS, BIG TRAVEL, SLED VERTICAL SEAM LOCK & GRIP DROP-IN ===")
-configs = [
-    (90, 54.0, "C", P["pocket_c_y_mm"], +2.5),
-    (85, 59.0, "C", P["pocket_c_y_mm"], -2.5),
-    (80, 64.0, "O", P["pocket_o_y_mm"], +2.5),
-    (75, 69.0, "O", P["pocket_o_y_mm"], -2.5),
-]
-grip_len = 21.0 - P["grip_tail_y_mm"]
-for reach, hp, track, yp, off in configs:
-    hp_calc = yp - (P["grip_bay_center_y_mm"] + off)
-    finger_y = hp - 6.0
-    reach_calc = P["frame_length_mm"] / 2.0 - finger_y
-    nose_y = hp + 21.0
-    wt = palm_front_y - nose_y
-    sled_in_loser = P["sled_length_mm"] / 2.0 - wt
-    drop_win = palm_front_y - (-wt + P["sled_length_mm"] / 2.0)
-    assert abs(hp_calc - hp) < 1e-9 and abs(reach_calc - reach) < 1e-9
-    print(f"  Reach {reach:2d}: hp={hp:.1f}, {track}@{yp}, off={off:+.1f} | "
-          f"win_travel={wt:.2f} mm ({2*wt:.1f} total!) | sled_in_loser={sled_in_loser:.2f} mm | "
-          f"GripB drop spare={drop_win - grip_len:+.2f} mm")
-    assert wt >= 25.0 and sled_in_loser >= 15.0 and (drop_win - grip_len) >= 20.0
-
-print(f"  Double-90 tail gap between Grip A & B = {2*(54.0 + P['grip_tail_y_mm']):.1f} mm")
-
-print("\n=== 2. STRUCTURAL STRESS AUDIT (1000 N SERVICE / 2000 N PROOF) ===")
+XY, Z, XY_REPEAT = 34.0, 18.0, 17.0
 F = 1000.0
-# 2A. Bolted seam (2 x M6 x 30, washer under each head, washer + captive nut on the other side)
-# In play both players push their own half toward the centre, so the seam is in COMPRESSION and the
-# screws carry only their preload. Screw tension appears only in handling / misuse cases:
-#   (i)  straight pull-apart of the two halves with force F  -> F/2 per screw
-#   (ii) prying the palm crests (Z = 40) apart while hand-held: pads pivot at the top edge (Z = 20),
-#        screws at Z = 10 -> T_total * 10 = F * 20 -> T_total = 2 F -> F per screw
-import json, pathlib
-N_SCREWS = 2
-A_s = 20.1                                   # M6 tensile stress area, mm2
-A_washer = math.pi / 4 * (P["washer_od_mm"]**2 - P["bolt_clear_d_mm"]**2)   # same washer under the head and in front of the nut
-A_nut_bare = (math.sqrt(3) / 2) * P["nut_af_mm"]**2 - math.pi / 4 * P["bolt_clear_d_mm"]**2
-_chk = pathlib.Path(__file__).resolve().parents[1] / "checks.json"
-A_pad = json.loads(_chk.read_text())["seam"]["seam_pad_contact_area_mm2"] if _chk.exists() else 1584.0   # measured from the CAD
-A_shear = math.pi * P["washer_od_mm"] * P["nut_wall_y_mm"]                 # washer perimeter x nut-side wall
-proof_88, proof_a2 = 580.0 * A_s, 450.0 * A_s                               # class 8.8 proof / A2-70 0.2 % yield
-print(f"  Seam compression in play: {F / A_pad:.2f} MPa on {A_pad:.0f} mm2 of boss pads (2 kN: {2*F/A_pad:.2f} vs 34 XY)")
-for label, per_screw in (("straight pull-apart", F / N_SCREWS), ("hand-held crest pry", 2 * F / N_SCREWS)):
-    print(f"  1 kN {label}: {per_screw:.0f} N/screw -> steel {per_screw/A_s:.0f} MPa (8.8 proof {proof_88/1000:.1f} kN, A2-70 {proof_a2/1000:.1f} kN/screw) | "
-          f"PETG under washers {per_screw/A_washer:.1f} MPa | wall shear-out {per_screw/A_shear:.1f} MPa")
-T_limit = 34.0 * A_washer                    # screw tension at which PETG under a washer reaches the 34 MPa XY limit
-print(f"  Plastic-limited capacity: {T_limit:.0f} N per screw (washer face at 34 MPa; a bare nut would give {34.0*A_nut_bare:.0f} N)")
-print(f"    -> {N_SCREWS*T_limit/1000:.1f} kN straight pull-apart, {N_SCREWS*T_limit/2000:.1f} kN crest pry")
-sig_washer_pry_2kN = (2 * 2 * F / N_SCREWS) / A_washer
-# Hand tightening: T = K d F with K ~ 0.2. Snug only:
-for tq in (0.4, 0.6):
-    pre = tq * 1000.0 / (0.2 * P["bolt_d_mm"])
-    print(f"  Tightening {tq:.1f} N.m -> ~{pre:.0f} N preload/screw -> {pre/A_washer:.0f} MPa under the washers")
-print("  (Calculated values. No physical load test has been run on the bolted seam.)")
+hy = P["frame_length_mm"] / 2.0
 
-# 2B. Beefed-up Thumb Brace (12 mm wall x 16 mm tall, 12 mm brace x 18 mm root) under 200 N thumb push & 300 N downward misuse lean!
-# 300 N downward lean at tip (X=117, lever arm L = 56 mm from X=61 side wall), shared between wall (h=16, t=12 -> I=12*16^3/12=4096)
-# and 45-deg diagonal brace (h=18, t=12 -> I=12*18^3/12=5832):
-S_wall_z = 12.0 * 16.0**2 / 6.0   # 512 mm3
-S_brace_z = 12.0 * 18.0**2 / 6.0  # 648 mm3
-# Combined vertical bending capacity (brace length 1.414*56, effective stiffness ratio ~0.48 wall + 0.52 brace):
-sig_thumb_lean300 = (300.0 * 56.0) / (S_wall_z + S_brace_z * 0.707)
-print(f"  Thumb Brace 300 N Downward Misuse Lean: {sig_thumb_lean300:.2f} MPa XY (vs 34 MPa UTS -> SAFE!)")
-sig_thumb_push200 = (200.0 * 40.0) / (16.0 * 12.0**2 / 6.0 + 18.0 * 12.0**2 / 6.0 * 0.707)
-print(f"  Thumb Brace 200 N Normal Thumb Push: {sig_thumb_push200:.2f} MPa XY (limit 17 XY)")
 
-# 2C. Sled pocket outboard walls (C: 24.5 mm, O: 14.5 mm!)
-for name, b, t in [("Sled C outboard wall", 26.0, 24.5), ("Sled O outboard wall", 23.6, 14.5)]:
-    sig_z = 6 * F * 2.6 / (b * t**2)
-    print(f"  {name:22s}: t={t} -> 1kN bend={sig_z:.2f} MPa Z (2kN={2*sig_z:.2f} vs 18 Z)")
+def cut(solid, y):
+    """CAD cross-section at a given Y, in (x, z)."""
+    return solid.translate([0.0, -float(y), 0.0]).rotate([-90.0, 0.0, 0.0]).slice(0.0)
 
-# 2D. Grip rear wall (8.0 mm thick x 12.4 mm tall, 5-web braced span 13.8 mm!)
-M_rear = (F * 0.5) * 13.8 / 8.0
-sig_rear = 6 * M_rear / (12.4 * 8.0**2)
-print(f"  Grip rear wall (8.0x12.4 mm): 1kN ultra-conserv = {sig_rear:.2f} MPa XY")
 
-# 2E. Crimp bar root (12 mm deep x 82 mm eff width, e = 5 mm)
-sig_crimp_z = 6 * F * 5.0 / (82.0 * 12.0**2)
-print(f"  Crimp bar root (12x82 mm): 1kN = {sig_crimp_z:.2f} MPa Z (2kN={2*sig_crimp_z:.2f} vs 18 Z)")
+def props(cs):
+    """Area, first and second moment about z = 0, lowest and highest z."""
+    area = first = second = 0.0
+    zs = []
+    for q in cs.to_polygons():
+        (x, z), (x1, z1) = q.T, np.roll(q, -1, axis=0).T
+        cr = x * z1 - x1 * z
+        area += cr.sum() / 2.0
+        first += ((z + z1) * cr).sum() / 6.0
+        second += ((z * z + z * z1 + z1 * z1) * cr).sum() / 12.0
+        zs += [z.min(), z.max()]
+    return area, first, second, min(zs, default=0.0), max(zs, default=0.0)
 
-assert sig_washer_pry_2kN < 34.0 and proof_a2 > 5 * F and sig_thumb_lean300 < 20.0 and sig_crimp_z < 4.0
-print("\nAll v22 bolt-together analytical checks passed.")
+
+WALL, SHELL = 0.407, 1.0        # mm per printed wall (0.45 mm lines, 0.2 mm layers); five solid top and bottom layers
+
+
+def printed(cs, part, turn=0.0):
+    """Area, centroid height, second moment and height range of a cross-section as printed. turn=90 bends it sideways."""
+    walls, infill = P["print_walls_infill"][part]
+    core = cs
+    for d in np.linspace(-WALL * walls, WALL * walls, 13):
+        core = core ^ cs.translate([float(d), 0.0])
+    for d in np.linspace(-SHELL, SHELL, 7):
+        core = core ^ cs.translate([0.0, float(d)])
+    full, inside = props(cs.rotate(turn)), props(core.rotate(turn))
+    area, first, second = (a - (1.0 - infill ** 2) * b for a, b in zip(full[:3], inside[:3]))
+    return area, first / area, second - first ** 2 / area, full[3], full[4]
+
+
+def solid_share(t, part):
+    """Bending strength of a printed plate t mm thick, as a share of the same plate printed solid."""
+    walls, infill = P["print_walls_infill"][part]
+    return 1.0 - max(0.0, 1.0 - 2.0 * WALL * walls / t) ** 3 * (1.0 - infill ** 2)
+
+
+print("=== 1. SIZE AND SCREW STACK ===")
+half_y = hy + P["tongue_len_mm"]
+print(f"  Frame half {P['frame_overall_width_mm']:.0f} x {half_y:.0f} x {P['frame_max_height_mm']:.0f} mm on a 256 mm bed: "
+      f"{0.5 * (256 - P['frame_overall_width_mm']):.0f} mm spare left/right, {0.5 * (256 - half_y):.0f} mm front/back. Assembled {P['frame_overall_width_mm']:.0f} x {2 * hy:.0f} mm")
+past = P["bolt_length_mm"] - P["washer_t_mm"] - P["bolt_head_seat_y_mm"] - P["nut_wall_y_mm"] - P["washer_t_mm"] - P["nut_t_mm"]
+print(f"  M6 x {P['bolt_length_mm']:.0f}: {past:.1f} mm of thread past the nut")
+assert past >= 2.0 and half_y <= 246.0
+
+print("\n=== 2. REACH SETTINGS AND WIN STOP ===")
+stop_y = P["sled_stop_y_mm"]
+travel = stop_y - P["sled_length_mm"] / 2.0
+assert abs(travel - P["win_travel_mm"]) < 1e-9
+for r, sp in REACH_KEY_SPEC.items():
+    grip_y = sp["pocket_y"] - (P["grip_bay_center_y_mm"] + sp["offset"])            # key lug sits in the pocket
+    reach = hy - (grip_y + P["crimp_front_local_y_mm"])                              # rear edge of palm block to pulling face
+    gap = reach - travel - P["crimp_depth_mm"] - P["palm_depth_mm"]                  # bar back to palm wall when it is pulled in
+    nose = P["palm_front_y_mm"] - (grip_y + P["grip_nose_y_mm"]) - travel            # grip body to palm wall
+    engaged = P["sled_length_mm"] / 2.0 - travel                                     # sled left in the loser's half
+    assert abs(reach - r) < 1e-9 and gap >= 18.0 - 1e-9 and nose >= 16.0 - 1e-9 and engaged >= 35.0
+    print(f"  {sp['size']:>2s} {r:3d}: hand {2 * r - 10:3.0f}-{2 * r + 10:.0f} mm | bar {reach:.0f} -> win {reach - travel:.0f}, loss {reach + travel:.0f} | "
+          f"finger gap at win {gap:.0f} mm | grip body to palm wall {nose:.0f} mm")
+print(f"  Pull to win {travel:.0f} mm at every setting ({2 * travel:.0f} mm end to end); {engaged:.0f} mm of sled still in the loser's half at the stop")
+tails = 2.0 * (min(P["hold_positions_mm"]) + P["grip_tail_y_mm"])
+room = P["crimp_front_local_y_mm"] - (P["grip_bay_center_y_mm"] + P["key_lug_offset_mm"] + P["key_lug_y_mm"] / 2.0)
+print(f"  Grips clear each other by {tails:.0f} mm at XL / XL; fingertip room behind the bar at least {room:.1f} mm")
+assert tails >= 1.5 and room >= 18.0
+
+print("\n=== 3. STRESSES AT 1,000 N (2,000 N PROOF) ===")
+# Bolted seam. In play both players push their own half toward the centre, so the seam is compressed and the screws
+# carry only their preload. They are loaded only by pulling the halves apart, or by prying the palm crests (Z 40)
+# apart in the hands: pads pivot at Z 20, screws at Z 10, so T_total * 10 = F * 20.
+A_s = 20.1                                                                          # M6 tensile stress area
+A_washer = math.pi / 4 * (P["washer_od_mm"] ** 2 - P["bolt_clear_d_mm"] ** 2)
+A_shear = math.pi * P["washer_od_mm"] * P["nut_wall_y_mm"]
+chk = Path(__file__).resolve().parents[1] / "checks.json"
+A_pad = json.loads(chk.read_text())["seam"]["seam_pad_contact_area_mm2"] if chk.exists() else 1584.0
+print(f"  Seam in play: {F / A_pad:.2f} MPa compression on {A_pad:.0f} mm2 of boss pads")
+for label, per_screw in (("straight pull-apart", F / 2), ("hand-held crest pry", F)):
+    print(f"  Seam, {label}: {per_screw:.0f} N per screw -> steel {per_screw / A_s:.0f} MPa, PETG under washers {per_screw / A_washer:.1f} MPa, wall shear {per_screw / A_shear:.1f} MPa")
+T_limit = XY * A_washer
+print(f"  Plastic-limited screw load {T_limit:.0f} N each ({2 * T_limit / 1000:.1f} kN straight pull-apart, {T_limit / 1000:.1f} kN crest pry)")
+for tq in (0.7, 1.5):
+    pre = tq * 1000.0 / (0.2 * P["bolt_nominal_d_mm"])
+    print(f"  Tightening to {tq:.1f} N.m: about {pre:.0f} N preload, {pre / A_washer:.0f} MPa under the washers, {tq * 1000 / 80:.0f} N at the end of the 80 mm arm")
+assert 2 * F / A_washer < XY and 1.5e3 / (0.2 * P["bolt_nominal_d_mm"]) < T_limit
+
+rows = []                                                                            # (what, MPa at 1 kN, limit)
+# Win stop: sled end bears on the bar, the bar bends off the channel floor
+h = P["sled_stop_top_z_mm"] - P["floor_thickness_mm"]
+bear = P["channel_lower_width_mm"] - 10.0
+contact_z = 0.5 * (P["sled_bottom_z_mm"] + P["sled_stop_top_z_mm"]) - P["floor_thickness_mm"]
+rows += [("Win stop, bearing", F / (77.6 * (P["sled_stop_top_z_mm"] - P["sled_bottom_z_mm"])), Z),
+         ("Win stop, root bending", 6 * F * contact_z / (P["channel_lower_width_mm"] * P["sled_stop_length_mm"] ** 2) / solid_share(P["sled_stop_length_mm"], "frame"), Z)]
+# Sled: wall between each lock pocket and the sled end, pushed outward by the key lug 2.6 mm above the pocket floor
+for name, y, b in (("C pocket", P["pocket_c_y_mm"], 26.0), ("O pocket", P["pocket_o_y_mm"], 23.6)):
+    t = P["sled_length_mm"] / 2.0 - (y + P["pocket_width_y_mm"] / 2.0)
+    rows.append((f"Sled wall, {name} ({t:.0f} mm thick)", 6 * F * 2.6 / (b * t ** 2) / solid_share(t, "sled"), Z))
+# Sled cross-section at a lock pocket: pull runs along the lug height, above the centroid
+sled = build_sled()
+for name, y in (("C", P["pocket_c_y_mm"]), ("O", P["pocket_o_y_mm"])):
+    A, zc, I, z0, z1 = printed(cut(sled, y), "sled")
+    e = 0.5 * (P["sled_pocket_floor_z_mm"] + P["sled_track_top_z_mm"]) - zc
+    rows.append((f"Sled body at the {name} pocket", F / A + F * abs(e) * max(z1 - zc, zc - z0) / I, XY))
+# Lock key: shear through the smaller pair of lugs; grip wall behind the key
+rows.append(("Lock key lug, shear", F / (22.0 * P["key_lug_y_mm"]), XY_REPEAT))
+wall = P["grip_bay_center_y_mm"] - P["grip_bay_width_y_mm"] / 2.0 - P["grip_tail_y_mm"]
+rows.append((f"Grip wall behind the key ({wall:.0f} mm)", 6 * (F * 0.5 * 13.8 / 8.0) / (12.4 * wall ** 2) / solid_share(wall, "grip"), XY_REPEAT))
+# Crimp bar: fingertips press at mid-height; worst case everything on the top edge
+S_bar = 82.0 * P["crimp_depth_mm"] ** 2 / 6.0 * solid_share(P["crimp_depth_mm"], "grip")
+rows += [("Crimp bar root, load at mid-height", F * P["crimp_height_mm"] / 2.0 / S_bar, Z),
+         ("Crimp bar root, load at the top edge", F * (P["crimp_height_mm"] - P["crimp_top_radius_mm"]) / S_bar, Z)]
+# Grip tilt: the fingers pull 32 mm up, the key holds it at 20.5 mm, so the front of the grip presses down on the sled
+# and the dovetails hold the tail down. Eight 45-deg hooks, load growing toward the tail; the outer webs are hooked on one
+# side only and also bend (friction 0.2). The body is weakest beside the key bay.
+grip = build_grip()
+A, zc, I, z0, z1 = printed(cut(grip, P["grip_bay_center_y_mm"]), "grip")
+M = F * (P["crimp_top_z_mm"] - P["crimp_height_mm"] / 2.0 - 20.5)
+for r, sp in REACH_KEY_SPEC.items():
+    pivot = min(P["sled_length_mm"] / 2.0 - sp["hp"], P["grip_nose_y_mm"])
+    Le = pivot - P["grip_tail_y_mm"]
+    q0 = 3.0 * M / Le ** 2
+    x = np.linspace(max(0.0, pivot - (P["grip_bay_center_y_mm"] + P["grip_bay_width_y_mm"] / 2.0)), Le, 400)
+    M_bay = float(np.trapezoid(q0 * x / Le * (x - x[0]), x))
+    rows += [(f"Grip dovetails, {sp['size']} ({Le:.0f} mm on the sled)", q0 / 8.0 * ((0.8 / 1.2) * 4.4 / (3.6 ** 2 / 6.0) + 1.0 / 3.6), Z),
+             (f"Grip body beside the key, {sp['size']}", F / A + M_bay * max(z1 - zc, zc - z0) / I, XY)]
+for what, s, lim in rows:
+    print(f"  {what:40s} {s:5.1f} MPa at 1 kN, {2 * s:5.1f} at 2 kN (limit {lim:.0f})")
+    assert 2 * s < lim
+
+# Thumb wing: 200 N at the largest hand's thumb pad, square to the face. Worst CAD section along the wall, trying cuts
+# square to it and cuts turned toward the rail.
+t = P["thumb_wall_thickness_mm"]
+x_pad = 98.0
+k = (thumb_face_s(x_pad + 0.1) - thumb_face_s(x_pad - 0.1)) / 0.2
+load = np.array([x_pad, hy - thumb_face_s(x_pad)])
+push = 200.0 * np.array([k, -1.0]) / math.hypot(k, 1.0) * np.array([-1.0, 1.0])
+corner = build_full_frame_body() ^ box(40.0, 130.0, 30.0, 160.0, -1.0, 45.0)
+worst = 0.0
+for xm in np.arange(63.0, 85.0, 1.0):
+    a, b = (np.array([x, thumb_wall_mid(x)[1]]) for x in (xm - 1.0, xm + 1.0))
+    mid, lever = 0.5 * (a + b), load - 0.5 * (a + b)
+    moment = abs(lever[0] * push[1] - lever[1] * push[0])
+    for turn in (0.0, 15.0, 30.0, 45.0):
+        ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) + turn
+        cs = cut(corner.translate([-float(mid[0]), -float(mid[1]), 0.0]).rotate([0.0, 0.0, 90.0 - ang]), 0.0)
+        wing = [q for q in cs.decompose() if not (q ^ CrossSection.square([0.4, 0.4], True).translate([0.0, 10.0])).is_empty()]
+        if wing and wing[0].bounds()[2] - wing[0].bounds()[0] <= 34.0:                # wider cuts have run into the rail itself
+            _, c, I, lo, hi = printed(wing[0], "frame", 90.0)
+            worst = max(worst, moment * max(hi - c, c - lo) / I)
+lean = 0.0                                                                           # wing held clear of the table, 300 N pushing its tip down
+for x, height in ((64.0, P["guide_top_z_mm"]), (73.0, P["thumb_wall_height_mm"])):
+    _, c, I, lo, hi = printed(CrossSection([[(0.0, 0.0), (t, 0.0), (t, height), (0.0, height)]]), "frame")
+    lean = max(lean, 300.0 * (P["thumb_outer_x_mm"] - 7.0 - x) * max(hi - c, c - lo) / I)
+print(f"  Thumb wing, 200 N thumb push {worst:.1f} MPa; 300 N leaning on the tip with no table under it {lean:.1f} MPa (limits {XY_REPEAT:.0f} / {XY:.0f})")
+assert worst < XY_REPEAT and lean < XY
+table = [("Bolted seam pads, in play", F / A_pad, XY), ("Plastic under the washers, halves pulled apart", F / 2 / A_washer, XY),
+         ("Plastic under the washers, palm crests pried apart", F / A_washer, XY)]
+table += [r for r in rows if not r[0].split(" (")[0].endswith((", XL", ", L", ", M"))]           # S is the worst case for the grip
+out = dict(service_load_n=F, rows=[dict(what=w.split(" (")[0], mpa=round(v, 3), limit_mpa=l) for w, v, l in table],
+           thumb_wing=[dict(what="Thumb wing, 200 N thumb push", mpa=round(float(worst), 3), limit_mpa=XY_REPEAT),
+                       dict(what="Thumb wing tip, 300 N leaned on it off the table", mpa=round(float(lean), 3), limit_mpa=XY)])
+(Path(__file__).resolve().parents[1] / "strength.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+print("\nAll v22 calculations pass. These are calculations: no physical load test has been run.")

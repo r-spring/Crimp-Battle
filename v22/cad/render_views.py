@@ -61,7 +61,7 @@ def main():
                  "X Width (mm)", "Y Pull Axis (mm)", (40, 100), (-34, 34))
     plot_section(axes[0, 2], parts, [0, 0, 10.0], [0, 0, 1], [1, 0, 0], [0, 1, 0],
                  "Plan section at Z = 10 mm, whole device\n(two identical halves, one turned 180 deg)",
-                 "X Width (mm)", "Y Pull Axis (mm)", (-122, 122), (-142, 142))
+                 "X Width (mm)", "Y Pull Axis (mm)", (-122, 122), (-157, 157))
     plot_section(axes[1, 0], parts, [0, 14.0, 0], [0, 1, 0], [1, 0, 0], [0, 0, 1],
                  "Transverse section at Y = +14 mm (Half B)\nleft: drop-in nut slot, right: teardrop counterbore",
                  "X Width (mm)", "Z Height (mm)", (-104, 104), (-3, 30))
@@ -69,9 +69,9 @@ def main():
                  "Transverse section at Y = -4 mm (Half A)\nright: Half B tongue in Half A socket (0.25 mm fit, 45 deg roof)",
                  "X Width (mm)", "Z Height (mm)", (-104, 104), (-3, 30))
     plot_section(axes[1, 2], parts, [8.5, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1],
-                 "Longitudinal section at X = +8.5 mm\n(sled, grips and lock keys unchanged from v21)",
-                 "Y Pull Axis (mm)", "Z Height (mm)", (-142, 142), (-3, 45))
-    fig.suptitle("Crimp Battle v22 Bolt-Together Edition: CAD cross-sections of the 2 x M6 bolted seam", fontsize=14, fontweight="bold", color="#173b3e")
+                 "Longitudinal section at X = +8.5 mm, both players at L (reach 95)\n(the sled ends meet the win stops on the channel floor after 27 mm)",
+                 "Y Pull Axis (mm)", "Z Height (mm)", (-157, 157), (-3, 45))
+    fig.suptitle("Crimp Battle v22 Bolt-Together Edition: CAD cross-sections", fontsize=14, fontweight="bold", color="#173b3e")
     fig.tight_layout(rect=[0, 0, 1, 0.96])
     fig.savefig(RENDERS / "v22_cross_sections.png", dpi=150)
     plt.close(fig)

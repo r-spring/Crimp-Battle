@@ -48,11 +48,11 @@ def rrect(w, l, r, n=16, cx=0.0, cy=0.0):
     return poly(rrect_pts(w, l, r, n, cx, cy))
 
 
-def fillet_pts(points, radii, n=10):
+def fillet_pts(points, radii, n=10, max_share=0.49):
     """Closed polygon with a fillet radius per vertex (0 = sharp corner).
 
     Radii that would overlap a neighbouring fillet are reduced so each fillet uses at most
-    49 percent of either adjacent edge.
+    max_share (49 percent) of either adjacent edge.
     """
     P = [np.asarray(p, dtype=float) for p in points]
     k = len(P)
@@ -73,7 +73,7 @@ def fillet_pts(points, radii, n=10):
             out.append((float(p1[0]), float(p1[1])))
             continue
         t = r / math.tan(half)
-        tmax = 0.49 * min(la, lb)
+        tmax = max_share * min(la, lb)
         if t > tmax:
             t = tmax
             r = t * math.tan(half)

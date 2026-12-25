@@ -4,162 +4,162 @@
     "assembly": {
       "frame_half_a": {
         "file": "assembly/frame_half_a.stl",
-        "sha256": "447fca668f2eabc0d820f0cf07a82e9e10e1ca043dfe871db5fa341f3bdf32e3",
-        "bytes": 1262284,
+        "sha256": "342afe0581226bdb4e4fa95ccc85bccd6f6b42040d87d8d695093d7910b0d987",
+        "bytes": 1692584,
         "binary_size_exact": true,
-        "triangles": 25244,
+        "triangles": 33850,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 311.524,
-        "mass_petg_solid_g": 395.64,
+        "volume_cm3": 334.81,
+        "mass_petg_solid_g": 425.21,
         "bounds_mm": [
           [
-            -116.984,
-            -138.0,
+            -116.942,
+            -153.0,
             0.0
           ],
           [
-            116.984,
+            116.942,
             8.0,
-            39.994
+            40.0
           ]
         ],
         "size_mm": [
-          233.969,
-          146.0,
-          39.994
+          233.883,
+          161.0,
+          40.0
         ]
       },
       "frame_half_b": {
         "file": "assembly/frame_half_b.stl",
-        "sha256": "8d8f5969c230de5bdcbad82f938d8d8431c4b199e8eee59526ebdf350e828954",
-        "bytes": 1262284,
+        "sha256": "3592d432149be38eea0f725d76b6ba462cb89586253f65e727ad2bf9fcd7a6b8",
+        "bytes": 1692584,
         "binary_size_exact": true,
-        "triangles": 25244,
+        "triangles": 33850,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 311.524,
-        "mass_petg_solid_g": 395.64,
+        "volume_cm3": 334.81,
+        "mass_petg_solid_g": 425.21,
         "bounds_mm": [
           [
-            -116.984,
+            -116.942,
             -8.0,
             0.0
           ],
           [
-            116.984,
-            138.0,
-            39.994
+            116.942,
+            153.0,
+            40.0
           ]
         ],
         "size_mm": [
-          233.969,
-          146.0,
-          39.994
+          233.883,
+          161.0,
+          40.0
         ]
       },
       "monolithic_sled": {
         "file": "assembly/monolithic_sled.stl",
-        "sha256": "80b506429e1b03264fe10bb3513a7e809e2f82625a51bcbd46ae31592c4b62c9",
-        "bytes": 44284,
+        "sha256": "818ab2afcec770564edd289e19a93c902599955f28b17e836fbc5843a3055ecf",
+        "bytes": 45084,
         "binary_size_exact": true,
-        "triangles": 884,
+        "triangles": 900,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 105.747,
-        "mass_petg_solid_g": 134.3,
+        "volume_cm3": 125.862,
+        "mass_petg_solid_g": 159.85,
         "bounds_mm": [
           [
             -45.8,
-            -57.0,
+            -68.0,
             6.4
           ],
           [
             45.8,
-            57.0,
+            68.0,
             20.2
           ]
         ],
         "size_mm": [
           91.6,
-          114.0,
+          136.0,
           13.8
         ]
       },
       "captive_grip_a": {
         "file": "assembly/captive_grip_a.stl",
-        "sha256": "5b243a1a654ae1cfa9311ec59c7314f5f83b8877e29665aa8085ec00b31210ad",
-        "bytes": 43184,
+        "sha256": "dc5fa970be9d6a5835f2981d1456ead15ba0b9fd9ae3861afab3c592b56294e3",
+        "bytes": 43384,
         "binary_size_exact": true,
-        "triangles": 862,
+        "triangles": 866,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 45.047,
-        "mass_petg_solid_g": 57.21,
+        "volume_cm3": 34.594,
+        "mass_petg_solid_g": 43.93,
         "bounds_mm": [
           [
             -44.0,
-            -80.0,
+            -70.0,
             12.6
           ],
           [
             44.0,
-            -16.5,
-            35.0
+            -11.0,
+            39.0
           ]
         ],
         "size_mm": [
           88.0,
-          63.5,
-          22.4
+          59.0,
+          26.4
         ]
       },
       "captive_grip_b": {
         "file": "assembly/captive_grip_b.stl",
-        "sha256": "973d8f28a8f730acfb43e97096fb4b8e4eceb945f79b85df6d7dcf8346b4834e",
-        "bytes": 43184,
+        "sha256": "ac176d0cdb87683b84dc2b0c7d270cd77094f7c15204e4157aac8be754bbfc58",
+        "bytes": 43384,
         "binary_size_exact": true,
-        "triangles": 862,
+        "triangles": 866,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 45.047,
-        "mass_petg_solid_g": 57.21,
+        "volume_cm3": 34.594,
+        "mass_petg_solid_g": 43.93,
         "bounds_mm": [
           [
             -44.0,
-            16.5,
+            11.0,
             12.6
           ],
           [
             44.0,
-            80.0,
-            35.0
+            70.0,
+            39.0
           ]
         ],
         "size_mm": [
           88.0,
-          63.5,
-          22.4
+          59.0,
+          26.4
         ]
       },
       "reach_lock_key_a": {
         "file": "assembly/reach_lock_key_a.stl",
-        "sha256": "640f4c91ea10e500c4b659dd1cb0ddd10b7e5a330a5f6e07988d705d03dd9983",
+        "sha256": "df0758255c16c1ee20ecad6e2bcb98c6e709c0f233f6a024655bced746d05134",
         "bytes": 10884,
         "binary_size_exact": true,
         "triangles": 216,
@@ -168,29 +168,29 @@
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 5.359,
-        "mass_petg_solid_g": 6.81,
+        "volume_cm3": 6.901,
+        "mass_petg_solid_g": 8.76,
         "bounds_mm": [
           [
             -31.0,
-            -37.2,
+            -36.7,
             15.4
           ],
           [
             31.0,
-            -24.8,
+            -19.3,
             29.6
           ]
         ],
         "size_mm": [
           62.0,
-          12.4,
+          17.4,
           14.2
         ]
       },
       "reach_lock_key_b": {
         "file": "assembly/reach_lock_key_b.stl",
-        "sha256": "1c4dd2db190ffb7d1e3b3c10dfc35fd61fbb9daafe67d8c5e9644d1f3d1eec14",
+        "sha256": "54375cf9649137911ffc91cc485786dc87b0b92001c96231aeb00bc79ee65613",
         "bytes": 10884,
         "binary_size_exact": true,
         "triangles": 216,
@@ -199,23 +199,23 @@
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 5.359,
-        "mass_petg_solid_g": 6.81,
+        "volume_cm3": 6.901,
+        "mass_petg_solid_g": 8.76,
         "bounds_mm": [
           [
             -31.0,
-            24.8,
+            19.3,
             15.4
           ],
           [
             31.0,
-            37.2,
+            36.7,
             29.6
           ]
         ],
         "size_mm": [
           62.0,
-          12.4,
+          17.4,
           14.2
         ]
       }
@@ -223,35 +223,35 @@
     "print": {
       "frame_half_a": {
         "file": "print/frame_half_a.stl",
-        "sha256": "3c0df93ae83dbbb068052d21be36dc4e14c6bf26b756bd93f5e62f4d3bfe90c2",
-        "bytes": 1282084,
+        "sha256": "481c7b740236c53101889033c4acde8d20e2c38288668c1e889fd92459991b30",
+        "bytes": 1719884,
         "binary_size_exact": true,
-        "triangles": 25640,
+        "triangles": 34396,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 311.558,
-        "mass_petg_solid_g": 395.68,
+        "volume_cm3": 334.859,
+        "mass_petg_solid_g": 425.27,
         "bounds_mm": [
           [
-            -116.984,
-            -73.0,
+            -116.942,
+            -82.0,
             0.0
           ],
           [
-            116.984,
-            73.0,
-            39.994
+            116.942,
+            83.0,
+            40.0
           ]
         ],
         "size_mm": [
-          233.969,
-          146.0,
-          39.994
+          233.883,
+          165.0,
+          40.0
         ],
-        "bed_contact_mm2": 21318.96,
+        "bed_contact_mm2": 22049.49,
         "z_min_mm": 0.0,
         "steep_overhang_gt46deg_mm2": 0.0,
         "fits_256_bed_with_5mm_margin": true,
@@ -259,35 +259,35 @@
       },
       "frame_half_b": {
         "file": "print/frame_half_b.stl",
-        "sha256": "3c0df93ae83dbbb068052d21be36dc4e14c6bf26b756bd93f5e62f4d3bfe90c2",
-        "bytes": 1282084,
+        "sha256": "481c7b740236c53101889033c4acde8d20e2c38288668c1e889fd92459991b30",
+        "bytes": 1719884,
         "binary_size_exact": true,
-        "triangles": 25640,
+        "triangles": 34396,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 311.558,
-        "mass_petg_solid_g": 395.68,
+        "volume_cm3": 334.859,
+        "mass_petg_solid_g": 425.27,
         "bounds_mm": [
           [
-            -116.984,
-            -73.0,
+            -116.942,
+            -82.0,
             0.0
           ],
           [
-            116.984,
-            73.0,
-            39.994
+            116.942,
+            83.0,
+            40.0
           ]
         ],
         "size_mm": [
-          233.969,
-          146.0,
-          39.994
+          233.883,
+          165.0,
+          40.0
         ],
-        "bed_contact_mm2": 21318.96,
+        "bed_contact_mm2": 22049.49,
         "z_min_mm": 0.0,
         "steep_overhang_gt46deg_mm2": 0.0,
         "fits_256_bed_with_5mm_margin": true,
@@ -295,35 +295,35 @@
       },
       "monolithic_sled": {
         "file": "print/monolithic_sled.stl",
-        "sha256": "17263958ad53e3a2dc20cd38f14862aaf8d9c9a1a16f283516299556f6f6590c",
-        "bytes": 44284,
+        "sha256": "b4beaf1c48774cc8174d410e3546863b1ec2d5bd7e1d42c4bcf2dc6e278262cf",
+        "bytes": 45084,
         "binary_size_exact": true,
-        "triangles": 884,
+        "triangles": 900,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 105.747,
-        "mass_petg_solid_g": 134.3,
+        "volume_cm3": 125.862,
+        "mass_petg_solid_g": 159.85,
         "bounds_mm": [
           [
             -45.8,
-            -57.0,
+            -68.0,
             0.0
           ],
           [
             45.8,
-            57.0,
+            68.0,
             13.8
           ]
         ],
         "size_mm": [
           91.6,
-          114.0,
+          136.0,
           13.8
         ],
-        "bed_contact_mm2": 9024.24,
+        "bed_contact_mm2": 10757.84,
         "z_min_mm": 0.0,
         "steep_overhang_gt46deg_mm2": 0.0,
         "fits_256_bed_with_5mm_margin": true,
@@ -331,35 +331,35 @@
       },
       "captive_grip_a": {
         "file": "print/captive_grip_a.stl",
-        "sha256": "5a2fdfc67ab6e8d6add5463bad0c0d98ee849801cc220ca592975792ac8fa8ef",
-        "bytes": 43184,
+        "sha256": "837e2d9a9a1a3ba5caabb74120fb15452c395d275a70cd8bb8ec386ad3114637",
+        "bytes": 43384,
         "binary_size_exact": true,
-        "triangles": 862,
+        "triangles": 866,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 45.047,
-        "mass_petg_solid_g": 57.21,
+        "volume_cm3": 34.594,
+        "mass_petg_solid_g": 43.93,
         "bounds_mm": [
           [
             -44.0,
-            -31.5,
+            -29.0,
             0.0
           ],
           [
             44.0,
-            32.0,
-            22.4
+            30.0,
+            26.4
           ]
         ],
         "size_mm": [
           88.0,
-          63.5,
-          22.4
+          59.0,
+          26.4
         ],
-        "bed_contact_mm2": 2211.32,
+        "bed_contact_mm2": 1518.4,
         "z_min_mm": 0.0,
         "steep_overhang_gt46deg_mm2": 0.0,
         "fits_256_bed_with_5mm_margin": true,
@@ -367,35 +367,35 @@
       },
       "captive_grip_b": {
         "file": "print/captive_grip_b.stl",
-        "sha256": "5a2fdfc67ab6e8d6add5463bad0c0d98ee849801cc220ca592975792ac8fa8ef",
-        "bytes": 43184,
+        "sha256": "837e2d9a9a1a3ba5caabb74120fb15452c395d275a70cd8bb8ec386ad3114637",
+        "bytes": 43384,
         "binary_size_exact": true,
-        "triangles": 862,
+        "triangles": 866,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 45.047,
-        "mass_petg_solid_g": 57.21,
+        "volume_cm3": 34.594,
+        "mass_petg_solid_g": 43.93,
         "bounds_mm": [
           [
             -44.0,
-            -31.5,
+            -29.0,
             0.0
           ],
           [
             44.0,
-            32.0,
-            22.4
+            30.0,
+            26.4
           ]
         ],
         "size_mm": [
           88.0,
-          63.5,
-          22.4
+          59.0,
+          26.4
         ],
-        "bed_contact_mm2": 2211.32,
+        "bed_contact_mm2": 1518.4,
         "z_min_mm": 0.0,
         "steep_overhang_gt46deg_mm2": 0.0,
         "fits_256_bed_with_5mm_margin": true,
@@ -403,7 +403,7 @@
       },
       "reach_lock_key_a": {
         "file": "print/reach_lock_key_a.stl",
-        "sha256": "8c10bebc34390212404aadc319da3475e3ec05f3446a5d2098eec683416f47b9",
+        "sha256": "753e5ea8db7db3fb6e012bce783104f5b1ef0c67f4b8d320583f2e0448383e30",
         "bytes": 10884,
         "binary_size_exact": true,
         "triangles": 216,
@@ -412,8 +412,8 @@
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 5.359,
-        "mass_petg_solid_g": 6.81,
+        "volume_cm3": 6.901,
+        "mass_petg_solid_g": 8.76,
         "bounds_mm": [
           [
             -31.0,
@@ -423,13 +423,13 @@
           [
             31.0,
             7.6,
-            12.4
+            17.4
           ]
         ],
         "size_mm": [
           62.0,
           14.2,
-          12.4
+          17.4
         ],
         "bed_contact_mm2": 486.36,
         "z_min_mm": 0.0,
@@ -439,7 +439,7 @@
       },
       "reach_lock_key_b": {
         "file": "print/reach_lock_key_b.stl",
-        "sha256": "8c10bebc34390212404aadc319da3475e3ec05f3446a5d2098eec683416f47b9",
+        "sha256": "753e5ea8db7db3fb6e012bce783104f5b1ef0c67f4b8d320583f2e0448383e30",
         "bytes": 10884,
         "binary_size_exact": true,
         "triangles": 216,
@@ -448,8 +448,8 @@
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 5.359,
-        "mass_petg_solid_g": 6.81,
+        "volume_cm3": 6.901,
+        "mass_petg_solid_g": 8.76,
         "bounds_mm": [
           [
             -31.0,
@@ -459,13 +459,13 @@
           [
             31.0,
             7.6,
-            12.4
+            17.4
           ]
         ],
         "size_mm": [
           62.0,
           14.2,
-          12.4
+          17.4
         ],
         "bed_contact_mm2": 486.36,
         "z_min_mm": 0.0,
@@ -515,7 +515,7 @@
     },
     "thread_past_nut_mm": 2.8,
     "seam_pad_contact_area_mm2": 1583.9,
-    "bare_sled_park_clearance_mm": 2.787,
+    "sled_past_seam_when_sliding_half_a_on_mm": 41.0,
     "slide_together_max_overlap_mm3": 0.0,
     "hardware_seated_overlap_mm3": {
       "screw_1": 0.0,
@@ -529,165 +529,181 @@
     },
     "screw_insertion_max_overlap_mm3": 0.0,
     "nut_drop_in_max_overlap_mm3": 0.0,
-    "hex_key_lane_55mm_overlap_mm3": 0.0,
+    "screw_lane_55mm_overlap_mm3": 0.0,
+    "allen_key_short_arm_in_screw_free_swing_deg": {
+      "DIN 911": 120.0,
+      "ISO 2936": 120.0
+    },
     "nut_anti_rotation_interference_mm3": 3.18,
-    "sled_bridge_at_center_mm3": 23299.0,
-    "sled_bridge_at_reach90_win_mm3": 6139.6
+    "sled_bridge_at_center_mm3": 27816.0,
+    "sled_bridge_at_win_stop_mm3": 16728.7
   },
   "matrix_16_configs": [
     {
-      "reach_a": 90,
-      "reach_b": 90,
-      "win_a_mm": 41.787,
-      "win_b_mm": 41.787,
-      "total_travel_mm": 83.574,
+      "reach_a": 105,
+      "reach_b": 105,
+      "win_a_mm": 27.0,
+      "win_b_mm": 27.0,
+      "total_travel_mm": 54.0,
       "max_overlap_mm3": 0.0
     },
     {
-      "reach_a": 90,
+      "reach_a": 105,
+      "reach_b": 95,
+      "win_a_mm": 27.0,
+      "win_b_mm": 27.0,
+      "total_travel_mm": 54.0,
+      "max_overlap_mm3": 0.0
+    },
+    {
+      "reach_a": 105,
       "reach_b": 85,
-      "win_a_mm": 41.787,
-      "win_b_mm": 36.787,
-      "total_travel_mm": 78.574,
+      "win_a_mm": 27.0,
+      "win_b_mm": 27.0,
+      "total_travel_mm": 54.0,
       "max_overlap_mm3": 0.0
     },
     {
-      "reach_a": 90,
-      "reach_b": 80,
-      "win_a_mm": 41.787,
-      "win_b_mm": 31.787,
-      "total_travel_mm": 73.574,
-      "max_overlap_mm3": 0.0
-    },
-    {
-      "reach_a": 90,
+      "reach_a": 105,
       "reach_b": 75,
-      "win_a_mm": 41.787,
-      "win_b_mm": 26.787,
-      "total_travel_mm": 68.574,
+      "win_a_mm": 27.0,
+      "win_b_mm": 27.0,
+      "total_travel_mm": 54.0,
+      "max_overlap_mm3": 0.0
+    },
+    {
+      "reach_a": 95,
+      "reach_b": 105,
+      "win_a_mm": 27.0,
+      "win_b_mm": 27.0,
+      "total_travel_mm": 54.0,
+      "max_overlap_mm3": 0.0
+    },
+    {
+      "reach_a": 95,
+      "reach_b": 95,
+      "win_a_mm": 27.0,
+      "win_b_mm": 27.0,
+      "total_travel_mm": 54.0,
+      "max_overlap_mm3": 0.0
+    },
+    {
+      "reach_a": 95,
+      "reach_b": 85,
+      "win_a_mm": 27.0,
+      "win_b_mm": 27.0,
+      "total_travel_mm": 54.0,
+      "max_overlap_mm3": 0.0
+    },
+    {
+      "reach_a": 95,
+      "reach_b": 75,
+      "win_a_mm": 27.0,
+      "win_b_mm": 27.0,
+      "total_travel_mm": 54.0,
       "max_overlap_mm3": 0.0
     },
     {
       "reach_a": 85,
-      "reach_b": 90,
-      "win_a_mm": 36.787,
-      "win_b_mm": 41.787,
-      "total_travel_mm": 78.574,
+      "reach_b": 105,
+      "win_a_mm": 27.0,
+      "win_b_mm": 27.0,
+      "total_travel_mm": 54.0,
+      "max_overlap_mm3": 0.0
+    },
+    {
+      "reach_a": 85,
+      "reach_b": 95,
+      "win_a_mm": 27.0,
+      "win_b_mm": 27.0,
+      "total_travel_mm": 54.0,
       "max_overlap_mm3": 0.0
     },
     {
       "reach_a": 85,
       "reach_b": 85,
-      "win_a_mm": 36.787,
-      "win_b_mm": 36.787,
-      "total_travel_mm": 73.574,
-      "max_overlap_mm3": 0.0
-    },
-    {
-      "reach_a": 85,
-      "reach_b": 80,
-      "win_a_mm": 36.787,
-      "win_b_mm": 31.787,
-      "total_travel_mm": 68.574,
+      "win_a_mm": 27.0,
+      "win_b_mm": 27.0,
+      "total_travel_mm": 54.0,
       "max_overlap_mm3": 0.0
     },
     {
       "reach_a": 85,
       "reach_b": 75,
-      "win_a_mm": 36.787,
-      "win_b_mm": 26.787,
-      "total_travel_mm": 63.574,
-      "max_overlap_mm3": 0.0
-    },
-    {
-      "reach_a": 80,
-      "reach_b": 90,
-      "win_a_mm": 31.787,
-      "win_b_mm": 41.787,
-      "total_travel_mm": 73.574,
-      "max_overlap_mm3": 0.0
-    },
-    {
-      "reach_a": 80,
-      "reach_b": 85,
-      "win_a_mm": 31.787,
-      "win_b_mm": 36.787,
-      "total_travel_mm": 68.574,
-      "max_overlap_mm3": 0.0
-    },
-    {
-      "reach_a": 80,
-      "reach_b": 80,
-      "win_a_mm": 31.787,
-      "win_b_mm": 31.787,
-      "total_travel_mm": 63.574,
-      "max_overlap_mm3": 0.0
-    },
-    {
-      "reach_a": 80,
-      "reach_b": 75,
-      "win_a_mm": 31.787,
-      "win_b_mm": 26.787,
-      "total_travel_mm": 58.574,
+      "win_a_mm": 27.0,
+      "win_b_mm": 27.0,
+      "total_travel_mm": 54.0,
       "max_overlap_mm3": 0.0
     },
     {
       "reach_a": 75,
-      "reach_b": 90,
-      "win_a_mm": 26.787,
-      "win_b_mm": 41.787,
-      "total_travel_mm": 68.574,
+      "reach_b": 105,
+      "win_a_mm": 27.0,
+      "win_b_mm": 27.0,
+      "total_travel_mm": 54.0,
+      "max_overlap_mm3": 0.0
+    },
+    {
+      "reach_a": 75,
+      "reach_b": 95,
+      "win_a_mm": 27.0,
+      "win_b_mm": 27.0,
+      "total_travel_mm": 54.0,
       "max_overlap_mm3": 0.0
     },
     {
       "reach_a": 75,
       "reach_b": 85,
-      "win_a_mm": 26.787,
-      "win_b_mm": 36.787,
-      "total_travel_mm": 63.574,
-      "max_overlap_mm3": 0.0
-    },
-    {
-      "reach_a": 75,
-      "reach_b": 80,
-      "win_a_mm": 26.787,
-      "win_b_mm": 31.787,
-      "total_travel_mm": 58.574,
+      "win_a_mm": 27.0,
+      "win_b_mm": 27.0,
+      "total_travel_mm": 54.0,
       "max_overlap_mm3": 0.0
     },
     {
       "reach_a": 75,
       "reach_b": 75,
-      "win_a_mm": 26.787,
-      "win_b_mm": 26.787,
-      "total_travel_mm": 53.574,
+      "win_a_mm": 27.0,
+      "win_b_mm": 27.0,
+      "total_travel_mm": 54.0,
       "max_overlap_mm3": 0.0
     }
   ],
   "anti_ghost": {
     "valid_drop_ins": [
       [
-        90,
+        105,
         54
       ],
       [
-        85,
-        59
-      ],
-      [
-        80,
+        95,
         64
       ],
       [
+        85,
+        74
+      ],
+      [
         75,
-        69
+        84
       ]
     ],
-    "ghost_drop_ins": []
+    "ghost_drop_ins": [],
+    "key_misses_sled_beyond_hold_position_mm": {
+      "105": 102.7,
+      "95": 112.7,
+      "85": 102.7,
+      "75": 112.7
+    },
+    "bar_beyond_smallest_mark_when_key_misses_mm": 18.7
   },
   "drop_in_all_4_reaches": [
     {
-      "grip_a_reach": 90,
+      "grip_a_reach": 105,
+      "drop_overlap_mm3": 0.0,
+      "slide_overlap_mm3": 0.0
+    },
+    {
+      "grip_a_reach": 95,
       "drop_overlap_mm3": 0.0,
       "slide_overlap_mm3": 0.0
     },
@@ -697,14 +713,21 @@
       "slide_overlap_mm3": 0.0
     },
     {
-      "grip_a_reach": 80,
-      "drop_overlap_mm3": 0.0,
-      "slide_overlap_mm3": 0.0
-    },
-    {
       "grip_a_reach": 75,
       "drop_overlap_mm3": 0.0,
       "slide_overlap_mm3": 0.0
     }
-  ]
+  ],
+  "win_stop": {
+    "win_travel_mm": 27.0,
+    "same_for_every_setting": true,
+    "sled_contact_area_mm2": 388.0,
+    "grip_clearance_above_stop_mm": 1.2,
+    "bar_to_palm_wall_gap_at_win_mm": {
+      "105": 48.0,
+      "95": 38.0,
+      "85": 28.0,
+      "75": 18.0
+    }
+  }
 }

@@ -1,0 +1,92 @@
+{
+  "service_load_n": 1000.0,
+  "rows": [
+    {
+      "what": "Bolted seam pads, in play",
+      "mpa": 0.631,
+      "limit_mpa": 34.0
+    },
+    {
+      "what": "Plastic under the washers, halves pulled apart",
+      "mpa": 6.338,
+      "limit_mpa": 34.0
+    },
+    {
+      "what": "Plastic under the washers, palm crests pried apart",
+      "mpa": 12.677,
+      "limit_mpa": 34.0
+    },
+    {
+      "what": "Win stop, bearing",
+      "mpa": 2.577,
+      "limit_mpa": 18.0
+    },
+    {
+      "what": "Win stop, root bending",
+      "mpa": 1.781,
+      "limit_mpa": 18.0
+    },
+    {
+      "what": "Sled wall, C pocket",
+      "mpa": 0.838,
+      "limit_mpa": 18.0
+    },
+    {
+      "what": "Sled wall, O pocket",
+      "mpa": 2.416,
+      "limit_mpa": 18.0
+    },
+    {
+      "what": "Sled body at the C pocket",
+      "mpa": 9.757,
+      "limit_mpa": 34.0
+    },
+    {
+      "what": "Sled body at the O pocket",
+      "mpa": 7.859,
+      "limit_mpa": 34.0
+    },
+    {
+      "what": "Lock key lug, shear",
+      "mpa": 6.143,
+      "limit_mpa": 17.0
+    },
+    {
+      "what": "Grip wall behind the key",
+      "mpa": 6.521,
+      "limit_mpa": 17.0
+    },
+    {
+      "what": "Crimp bar root, load at mid-height",
+      "mpa": 5.122,
+      "limit_mpa": 18.0
+    },
+    {
+      "what": "Crimp bar root, load at the top edge",
+      "mpa": 8.049,
+      "limit_mpa": 18.0
+    },
+    {
+      "what": "Grip dovetails, S",
+      "mpa": 5.153,
+      "limit_mpa": 18.0
+    },
+    {
+      "what": "Grip body beside the key, S",
+      "mpa": 16.551,
+      "limit_mpa": 34.0
+    }
+  ],
+  "thumb_wing": [
+    {
+      "what": "Thumb wing, 200 N thumb push",
+      "mpa": 13.616,
+      "limit_mpa": 17.0
+    },
+    {
+      "what": "Thumb wing tip, 300 N leaned on it off the table",
+      "mpa": 30.013,
+      "limit_mpa": 34.0
+    }
+  ]
+}

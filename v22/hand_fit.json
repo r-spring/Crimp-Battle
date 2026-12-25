@@ -1,0 +1,310 @@
+{
+  "stroke_each_way_mm": 27.0,
+  "fingertip_room_mm": 21.3,
+  "hands": [
+    {
+      "hand": "Child, 10 years",
+      "hand_length_mm": 146,
+      "half_hand_mm": 73.0,
+      "setting": "S",
+      "reach_mm": 75.0,
+      "holdable_from_mm": 43.5,
+      "holdable_to_mm": 105.0,
+      "stroke_mm": [
+        48.0,
+        102.0
+      ],
+      "spare_mm": 3.0,
+      "holdable_as_fraction": [
+        0.3,
+        0.72
+      ],
+      "wrist_extension_deg": {
+        "win": 46.0,
+        "start": 33.0,
+        "loss": 3.0
+      },
+      "finger_gap_at_win_mm": 18.0,
+      "finger_thickness_mm": 15.0,
+      "four_finger_width_mm": 60.0,
+      "fingertip_depth_mm": 11.8,
+      "thumb": {
+        "reaches_wing": true,
+        "reaches_wing_at": {
+          "win": true,
+          "start": true,
+          "loss": true
+        },
+        "sideways_deg": 41,
+        "downward_deg": 42,
+        "x_mm": 71
+      }
+    },
+    {
+      "hand": "Child, 12 years",
+      "hand_length_mm": 158,
+      "half_hand_mm": 79.0,
+      "setting": "S",
+      "reach_mm": 75.0,
+      "holdable_from_mm": 39.0,
+      "holdable_to_mm": 106.5,
+      "stroke_mm": [
+        48.0,
+        102.0
+      ],
+      "spare_mm": 4.5,
+      "holdable_as_fraction": [
+        0.25,
+        0.67
+      ],
+      "wrist_extension_deg": {
+        "win": 54.0,
+        "start": 37.0,
+        "loss": 9.0
+      },
+      "finger_gap_at_win_mm": 18.0,
+      "finger_thickness_mm": 16.3,
+      "four_finger_width_mm": 64.9,
+      "fingertip_depth_mm": 12.8,
+      "thumb": {
+        "reaches_wing": true,
+        "reaches_wing_at": {
+          "win": true,
+          "start": true,
+          "loss": true
+        },
+        "sideways_deg": 40,
+        "downward_deg": 43,
+        "x_mm": 73
+      }
+    },
+    {
+      "hand": "Woman, 5th percentile",
+      "hand_length_mm": 165,
+      "half_hand_mm": 82.5,
+      "setting": "M",
+      "reach_mm": 85.0,
+      "holdable_from_mm": 44.5,
+      "holdable_to_mm": 115.0,
+      "stroke_mm": [
+        58.0,
+        112.0
+      ],
+      "spare_mm": 3.0,
+      "holdable_as_fraction": [
+        0.27,
+        0.7
+      ],
+      "wrist_extension_deg": {
+        "win": 48.0,
+        "start": 31.0,
+        "loss": 6.0
+      },
+      "finger_gap_at_win_mm": 28.0,
+      "finger_thickness_mm": 17.0,
+      "four_finger_width_mm": 67.8,
+      "fingertip_depth_mm": 13.4,
+      "thumb": {
+        "reaches_wing": true,
+        "reaches_wing_at": {
+          "win": true,
+          "start": true,
+          "loss": true
+        },
+        "sideways_deg": 42,
+        "downward_deg": 40,
+        "x_mm": 75
+      }
+    },
+    {
+      "hand": "Man, 5th percentile",
+      "hand_length_mm": 177,
+      "half_hand_mm": 88.5,
+      "setting": "M",
+      "reach_mm": 85.0,
+      "holdable_from_mm": 47.5,
+      "holdable_to_mm": 124.0,
+      "stroke_mm": [
+        58.0,
+        112.0
+      ],
+      "spare_mm": 10.5,
+      "holdable_as_fraction": [
+        0.27,
+        0.7
+      ],
+      "wrist_extension_deg": {
+        "win": 51.0,
+        "start": 37.0,
+        "loss": 18.0
+      },
+      "finger_gap_at_win_mm": 28.0,
+      "finger_thickness_mm": 18.2,
+      "four_finger_width_mm": 72.7,
+      "fingertip_depth_mm": 14.3,
+      "thumb": {
+        "reaches_wing": true,
+        "reaches_wing_at": {
+          "win": false,
+          "start": true,
+          "loss": true
+        },
+        "sideways_deg": 46,
+        "downward_deg": 40,
+        "x_mm": 74
+      }
+    },
+    {
+      "hand": "Woman, average",
+      "hand_length_mm": 180,
+      "half_hand_mm": 90.0,
+      "setting": "M",
+      "reach_mm": 85.0,
+      "holdable_from_mm": 47.5,
+      "holdable_to_mm": 124.0,
+      "stroke_mm": [
+        58.0,
+        112.0
+      ],
+      "spare_mm": 10.5,
+      "holdable_as_fraction": [
+        0.26,
+        0.69
+      ],
+      "wrist_extension_deg": {
+        "win": 51.0,
+        "start": 37.0,
+        "loss": 18.0
+      },
+      "finger_gap_at_win_mm": 28.0,
+      "finger_thickness_mm": 18.5,
+      "four_finger_width_mm": 73.9,
+      "fingertip_depth_mm": 14.6,
+      "thumb": {
+        "reaches_wing": true,
+        "reaches_wing_at": {
+          "win": true,
+          "start": true,
+          "loss": true
+        },
+        "sideways_deg": 47,
+        "downward_deg": 40,
+        "x_mm": 75
+      }
+    },
+    {
+      "hand": "Man, average",
+      "hand_length_mm": 193,
+      "half_hand_mm": 96.5,
+      "setting": "L",
+      "reach_mm": 95.0,
+      "holdable_from_mm": 51.5,
+      "holdable_to_mm": 132.5,
+      "stroke_mm": [
+        68.0,
+        122.0
+      ],
+      "spare_mm": 10.5,
+      "holdable_as_fraction": [
+        0.27,
+        0.69
+      ],
+      "wrist_extension_deg": {
+        "win": 49.0,
+        "start": 35.0,
+        "loss": 16.0
+      },
+      "finger_gap_at_win_mm": 38.0,
+      "finger_thickness_mm": 19.9,
+      "four_finger_width_mm": 79.3,
+      "fingertip_depth_mm": 15.6,
+      "thumb": {
+        "reaches_wing": true,
+        "reaches_wing_at": {
+          "win": true,
+          "start": true,
+          "loss": true
+        },
+        "sideways_deg": 44,
+        "downward_deg": 38,
+        "x_mm": 80
+      }
+    },
+    {
+      "hand": "Woman, 95th percentile",
+      "hand_length_mm": 199,
+      "half_hand_mm": 99.5,
+      "setting": "L",
+      "reach_mm": 95.0,
+      "holdable_from_mm": 51.5,
+      "holdable_to_mm": 135.5,
+      "stroke_mm": [
+        68.0,
+        122.0
+      ],
+      "spare_mm": 13.5,
+      "holdable_as_fraction": [
+        0.26,
+        0.68
+      ],
+      "wrist_extension_deg": {
+        "win": 52.0,
+        "start": 38.0,
+        "loss": 19.0
+      },
+      "finger_gap_at_win_mm": 38.0,
+      "finger_thickness_mm": 20.5,
+      "four_finger_width_mm": 81.7,
+      "fingertip_depth_mm": 16.1,
+      "thumb": {
+        "reaches_wing": true,
+        "reaches_wing_at": {
+          "win": true,
+          "start": true,
+          "loss": true
+        },
+        "sideways_deg": 45,
+        "downward_deg": 40,
+        "x_mm": 81
+      }
+    },
+    {
+      "hand": "Man, 95th percentile",
+      "hand_length_mm": 210,
+      "half_hand_mm": 105.0,
+      "setting": "XL",
+      "reach_mm": 105.0,
+      "holdable_from_mm": 60.0,
+      "holdable_to_mm": 144.0,
+      "stroke_mm": [
+        78.0,
+        132.0
+      ],
+      "spare_mm": 12.0,
+      "holdable_as_fraction": [
+        0.29,
+        0.69
+      ],
+      "wrist_extension_deg": {
+        "win": 52.0,
+        "start": 36.0,
+        "loss": 17.0
+      },
+      "finger_gap_at_win_mm": 48.0,
+      "finger_thickness_mm": 21.6,
+      "four_finger_width_mm": 86.2,
+      "fingertip_depth_mm": 17.0,
+      "thumb": {
+        "reaches_wing": true,
+        "reaches_wing_at": {
+          "win": true,
+          "start": true,
+          "loss": true
+        },
+        "sideways_deg": 43,
+        "downward_deg": 38,
+        "x_mm": 87
+      }
+    }
+  ]
+}

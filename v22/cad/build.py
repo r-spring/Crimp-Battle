@@ -1,7 +1,7 @@
 """Crimp Battle v22 — Bolt-Together Edition (mm).
 
-Same game, same sled / grips / lock keys as v21. The printed hook-and-socket frame seam is
-replaced by a bolted butt joint that uses ordinary hardware-store fasteners:
+The v21 game with two changes. The printed hook-and-socket frame seam is replaced by a bolted
+butt joint that uses ordinary hardware-store fasteners:
 
   2 x M6 x 30 mm socket-head cap screws (ISO 4762 / DIN 912)
   2 x M6 nyloc nuts (ISO 10511 / DIN 985); plain M6 hex nuts (ISO 4032 / DIN 934) also fit
@@ -11,10 +11,15 @@ The two frame halves are now ONE identical part printed twice (each half is the 
 180 deg about Z). Every half carries, on one side, a counterbored screw hole plus an alignment
 tongue, and on the other side a drop-in captive washer + nut slot plus the matching tongue socket.
 
+Every hand-facing distance (reach settings, pull to win, finger gaps, palm crest, crimp bar, thumb
+wings) is sized from hand measurements; cad/hand_fit.py holds the hand model and checks it.
+  Reach = rear (wrist) edge of the palm block to the pulling face of the crimp bar.
+  Set it to half the hand length (wrist crease to middle fingertip, hand flat).
+
 Fits any 256 x 256 x 256 mm printer in 3 plates, zero supports:
-  Plate 1: Frame Half (234 x 146 x 40 mm)
+  Plate 1: Frame Half (234 x 161 x 40 mm)
   Plate 2: Frame Half (identical)
-  Plate 3: Monolithic Sled (114 mm) + 2 Captive Full-Dovetail Grips + 2 Flat-Printed 4-Way Lock Keys
+  Plate 3: Monolithic Sled (136 mm) + 2 Captive Full-Dovetail Grips + 2 Flat-Printed 4-Way Lock Keys
 """
 from __future__ import annotations
 
@@ -53,12 +58,14 @@ P: dict = dict(
     version="v22-bolt-together-petg",
     units="mm",
     printer_bed_mm=[256.0, 256.0, 256.0],
+    # Printed walls and infill per part; the strength figures in verify_math.py count on these
+    print_walls_infill=dict(frame=[5, 0.25], sled=[6, 0.40], grip=[12, 0.40], key=[12, 0.40]),
     layer_height_mm=0.2,
-    # Two-piece frame with full approved thumb braces (234 mm overall) & big travel (276 mm assembled)
-    frame_length_mm=276.0,           # Y in [-138.0, +138.0]
+    # Two-piece frame, 234 mm across the thumb wings, 306 mm assembled
+    frame_length_mm=306.0,           # Y in [-153.0, +153.0]
     frame_main_width_mm=122.0,       # |X| <= 61.0 -> 14.5 mm solid lower walls
     frame_overall_width_mm=234.0,    # |X| <= 117.0 (11.0 mm L/R margin on 256 mm Bambu bed!)
-    frame_max_height_mm=40.0,        # Exact 200 layers; 5.0 mm above 35.0 crimp
+    frame_max_height_mm=40.0,        # Exact 200 layers; 1.0 mm above the 39.0 crimp bar
     frame_corner_radius_mm=6.0,
     floor_thickness_mm=6.0,          # 30 solid layers
     channel_lower_width_mm=93.0,     # |X| = 46.5
@@ -70,18 +77,24 @@ P: dict = dict(
     frame_outer_top_chamfer_mm=2.0,
     palm_side_chamfer_mm=2.0,
     palm_pitch_deg=45.0,
-    palm_nominal_slope_mm=30.0,
-    palm_crest_radius_mm=4.0,
+    palm_depth_mm=20.0,              # Rear (wrist) edge to front wall; reach is measured from the rear edge
+    palm_blend_radius_mm=12.0,       # Broad roll from the 45-deg slope to the crest, where the heel of the hand bears
+    palm_front_radius_mm=4.0,        # Front edge of the crest
     palm_wrist_radius_mm=6.0,
-    # Sculpted curved ergonomic thumb braces (all 4 corners, concave thumb arc, 4 mm rolled top, square bed Z = 0)
+    # Thumb wings: a 13 mm wall beside each rail, placed where thumbs land (hand_fit.py), swept forward like the thumb
     thumb_outer_x_mm=117.0,
-    thumb_wall_thickness_mm=13.0,    # Sweeps smoothly forward 16 mm along a concave thumb-cradling arc!
-    thumb_wall_height_mm=17.0,
-    thumb_wall_edge_radius_mm=4.0,   # Plush 4.0 mm top roll-over radius (zero overhangs, square bed bottom!)
-    thumb_curve_sweep_y_mm=16.0,     # Concave forward sweep from Y=138 at palm to Y=122 at outer tip
-    thumb_brace_width_mm=13.0,
-    thumb_brace_root_height_mm=18.0,
-    thumb_fillet_radius_mm=4.0,
+    thumb_wall_thickness_mm=13.0,
+    thumb_wall_height_mm=28.0,       # 8 mm above the rail top, so a thumb lying over the rail pushes on it
+    thumb_wall_edge_radius_mm=4.0,   # 4 mm rolled top edge
+    thumb_face_root_s_mm=44.0,       # Player-side face at the rail side (X = 61), mm forward of the rear edge
+    thumb_face_slope_root=1.35,      # Forward sweep per mm of X at the rail: the wall runs along the thumb, so the pad lies flat ...
+    thumb_face_slope_tip=0.40,       # ... and curls in front of it toward the tip, so the thumb does not slide off
+    thumb_ridge_inner_x_mm=69.0,     # Above the rail top the wall starts here: 25 mm clear of the moving grip (X = 44)
+    thumb_fillet_radius_mm=5.0,
+    # Win stop: the sled runs onto a bar across the channel floor, under the grips. Same pull for every reach setting.
+    win_travel_mm=27.0,
+    sled_stop_length_mm=12.0,
+    sled_stop_top_z_mm=11.4,         # 1.2 mm under the grips (12.6), 5.0 mm of the sled end bears on it
     # Bolted butt seam: 2 x M6 x 30 horizontal screws (1 per side) clamp the two identical halves face to face
     seam_boss_channel_clear_mm=0.70, # Boss inner face = 46.5 + 0.70 = 47.20 mm (never pinches the sled)
     seam_boss_outer_x_mm=94.0,       # Boss X in [47.2, 94.0]
@@ -125,13 +138,13 @@ P: dict = dict(
     pad_pocket_depth_mm=0.8,
     brim_ear_diameter_mm=12.0,
     brim_ear_height_mm=0.2,
-    # Monolithic Sled (114.0 mm long, 100% CONTINUOUS 45-deg side flanges — ZERO bayonet cutouts!)
-    sled_length_mm=114.0,            # Y in [-57.0, +57.0] -> parks 2.787 mm clear of Y = 0 seam!
+    # Monolithic Sled (continuous 45-deg side flanges, no bayonet cutouts)
+    sled_length_mm=136.0,            # Y in [-68.0, +68.0]: at least 37 mm of dovetail under the grip, even at reach 75
     sled_bottom_z_mm=6.4,
     sled_bed_chamfer_mm=0.4,
     sled_deck_top_z_mm=12.4,         # 6.0 mm solid unbroken floor
     sled_dovetail_top_z_mm=14.4,     # 2.0 x 45-deg dovetail undercut (12.4..14.4)
-    sled_pocket_floor_z_mm=15.0,     # 2.6 mm unbroken base above deck -> all 4 dovetails 100% intact
+    sled_pocket_floor_z_mm=15.0,     # 2.6 mm unbroken base above deck -> all 8 dovetail flanks stay whole
     sled_track_top_z_mm=19.8,        # 7.4 mm tall tracks, 4.8 mm pocket depth
     sled_body_width_mm=81.6,         # |X| = 40.8
     sled_flange_outer_x_mm=45.8,     # 0.70 mm/side clearance to 46.5 lower channel
@@ -139,36 +152,37 @@ P: dict = dict(
     track_c_x_mm=[2.2, 15.2],        # Twin center spine ribs: 2 x 13.0 = 26.0 mm
     track_o_x_mm=[19.0, 30.8],       # Outer lock tracks: 2 x 11.8 = 23.6 mm
     side_rib_x_mm=[30.8, 36.4],      # Unbroken outer side ribs: 2 x 5.6 = 11.2 mm
-    pocket_c_y_mm=28.5,              # Center pocket (Reach 90 & 85): 24.5 mm outboard wall!
-    pocket_o_y_mm=38.5,              # Outer pocket (Reach 80 & 75): 14.5 mm outboard wall!
+    pocket_c_y_mm=23.0,              # Center pocket (reach 105 & 95): 41 mm outboard wall
+    pocket_o_y_mm=43.0,              # Outer pocket (reach 85 & 75): 21 mm outboard wall
     pocket_width_y_mm=8.0,           # 7.4 mm lug + 0.30 mm/face PETG clearance
     centre_mark_width_mm=1.2,
     centre_mark_height_mm=0.4,
-    # Captive Full-Dovetail Grip (1 key bay, 15 mm anti-pinch nose -> BIG 83.6 mm total travel!)
+    # Captive Full-Dovetail Grip (1 key bay)
     grip_bottom_z_mm=12.6,           # Print bed plane
     grip_bed_chamfer_mm=0.4,
     grip_flare_z0_mm=20.2,           # Clears Z=20.0 frame guide top
     grip_deck_top_z_mm=25.0,
-    crimp_top_z_mm=35.0,             # Exact 10.0 mm vertical finger ledge
-    crimp_width_mm=88.0,             # |X| <= 44.0 (clears seam bosses 47.2 by 3.2 mm X & 5.0 mm Z!)
-    crimp_depth_mm=12.0,             # local Y in [-6.0, +6.0]
-    crimp_height_mm=10.0,
+    crimp_top_z_mm=39.0,             # 14 mm finger ledge: the whole fingertip pad bears on it
+    crimp_width_mm=88.0,             # |X| <= 44.0; four fingers of a 95th-percentile man need about 86 mm
+    crimp_front_local_y_mm=-6.0,     # Pulling face; reach is measured to here
+    crimp_depth_mm=10.0,             # local Y in [-6.0, +4.0]
+    crimp_height_mm=14.0,
     crimp_plan_radius_mm=3.0,
-    crimp_top_radius_mm=2.0,
+    crimp_top_radius_mm=3.0,
     crimp_root_fillet_mm=1.5,
-    stop_nose_length_mm=15.0,        # local Y in [+6.0, +21.0] -> anti-pinch + BIG 41.8/36.8/31.8/26.8 mm travel!
-    stop_nose_chamfer_mm=3.0,
-    grip_tail_y_mm=-42.5,            # local Y in [-42.5, +21.0] -> 63.5 mm long, 8.0 mm solid rear wall!
-    grip_bay_center_y_mm=-28.0,      # local Y in [-34.5, -21.5] -> 14.0 mm clear of crimp finger face!
-    grip_bay_width_y_mm=13.0,
+    grip_nose_y_mm=6.0,              # Player-side end, 2 mm in front of the bar; grooves run right through
+    grip_nose_chamfer_mm=0.8,
+    grip_tail_y_mm=-53.0,            # local Y in [-53.0, +6.0] -> 59.0 mm long, 8.0 mm wall behind the key
+    grip_bay_center_y_mm=-36.0,      # local Y in [-45.0, -27.0]
+    grip_bay_width_y_mm=18.0,
     grip_bay_half_x_mm=31.2,
     grip_central_web_half_x_mm=1.8,
     grip_inner_leg_x_mm=[15.6, 18.6],
     grip_outer_neck_x_mm=[36.8, 40.4],
     # 4-Way Reversible Flat-Printed Solid Lock Key
-    key_body_y_mm=12.4,
+    key_body_y_mm=17.4,
     key_lug_y_mm=7.4,
-    key_lug_offset_mm=2.5,
+    key_lug_offset_mm=5.0,           # Turning the key moves the grip 10 mm; flipping it moves 20 mm
     key_lug_z_mm=4.6,                # Z 15.4..20.0 (0.4 mm floor clearance above 15.0)
     key_body_z_mm=5.0,               # Z 20.0..25.0 inside Grip bay
     key_c_lug_x_mm=[2.6, 14.8],      # 24.4 mm
@@ -176,21 +190,19 @@ P: dict = dict(
     key_shank_half_x_mm=30.8,
     key_detent_bump_mm=0.20,
     key_edge_chamfer_mm=0.4,
-    # Approved 90 / 85 / 80 / 75 mm reach settings!
-    hold_positions_mm=[54.0, 59.0, 64.0, 69.0],
-    reach_mm=[90.0, 85.0, 80.0, 75.0],
-    hold_defaults=dict(a=59.0, b=59.0),  # Default Reach 85/85
+    # Reach settings = half the hand length, in 10 mm steps (each covers 20 mm of hand length)
+    size_names=["XL", "L", "M", "S"],
+    reach_mm=[105.0, 95.0, 85.0, 75.0],
+    hand_length_nominal_mm=[210.0, 190.0, 170.0, 150.0],
+    hold_positions_mm=[54.0, 64.0, 74.0, 84.0],
+    hold_defaults=dict(a=64.0, b=64.0),  # Default L / L (reach 95)
 )
 
 # Derived parameters (never duplicated!)
 _ang = math.radians(P["palm_pitch_deg"])
-P["palm_rear_y_mm"] = P["frame_length_mm"] / 2.0  # 138.0
-P["palm_horizontal_run_mm"] = P["palm_nominal_slope_mm"] * math.cos(_ang)
-P["palm_vertical_rise_mm"] = P["palm_nominal_slope_mm"] * math.sin(_ang)
-P["palm_front_y_mm"] = P["palm_rear_y_mm"] - P["palm_horizontal_run_mm"]  # 116.787
-P["channel_length_mm"] = 2.0 * P["palm_front_y_mm"]
-P["sled_park_clearance_mm"] = P["palm_front_y_mm"] - P["sled_length_mm"]  # 2.787 mm!
-assert P["sled_park_clearance_mm"] >= 2.0
+P["palm_rear_y_mm"] = P["frame_length_mm"] / 2.0                 # 153.0
+P["palm_front_y_mm"] = P["palm_rear_y_mm"] - P["palm_depth_mm"]  # 133.0
+P["sled_stop_y_mm"] = P["sled_length_mm"] / 2.0 + P["win_travel_mm"]  # 95.0
 P["seam_boss_x_mm"] = [
     P["channel_lower_width_mm"] / 2.0 + P["seam_boss_channel_clear_mm"],
     P["seam_boss_outer_x_mm"],
@@ -200,30 +212,41 @@ P["bolt_tip_y_mm"] = P["bolt_length_mm"] - P["washer_t_mm"] - P["bolt_head_seat_
 P["bolt_thread_past_nut_mm"] = P["bolt_tip_y_mm"] - (P["nut_wall_y_mm"] + P["washer_t_mm"] + P["nut_t_mm"])  # 2.8 mm
 assert P["bolt_thread_past_nut_mm"] >= 2.0, "screw too short to fully engage a nyloc nut"
 assert P["bolt_length_mm"] + 5.0 - P["bolt_head_seat_y_mm"] <= P["bolt_end_pocket_y_mm"], "screw tip bottoms out"
-P["palm_virtual_apex_z_mm"] = P["frame_max_height_mm"] + P["palm_crest_radius_mm"] * (1.0 / math.tan(_ang / 2.0) - 1.0)
-P["palm_rear_top_z_mm"] = P["palm_virtual_apex_z_mm"] - P["palm_vertical_rise_mm"]
-P["crimp_front_local_y_mm"] = -P["crimp_depth_mm"] / 2.0  # -6.0
-P["crimp_back_local_y_mm"] = P["crimp_depth_mm"] / 2.0    # +6.0
-P["stop_nose_local_y_mm"] = P["crimp_back_local_y_mm"] + P["stop_nose_length_mm"]  # +21.0
-P["grip_length_mm"] = P["stop_nose_local_y_mm"] - P["grip_tail_y_mm"]  # 63.5
+# Where the 45-deg slope line meets the crest height, measured from the rear edge, and the slope height at that edge
+P["palm_slope_corner_s_mm"] = P["palm_depth_mm"] - P["palm_front_radius_mm"] - P["palm_blend_radius_mm"] * math.tan(_ang / 2.0)
+P["palm_rear_top_z_mm"] = P["frame_max_height_mm"] - P["palm_slope_corner_s_mm"] * math.tan(_ang)
+P["crimp_back_local_y_mm"] = P["crimp_front_local_y_mm"] + P["crimp_depth_mm"]  # +4.0
+P["grip_length_mm"] = P["grip_nose_y_mm"] - P["grip_tail_y_mm"]  # 59.0
+
+for _r, _hp in zip(P["reach_mm"], P["hold_positions_mm"]):
+    assert abs(P["palm_rear_y_mm"] - (_hp + P["crimp_front_local_y_mm"]) - _r) < 1e-9, "reach does not match its hold position"
 
 
-def win_travel(hp: float) -> float:
-    return P["palm_front_y_mm"] - (hp + P["stop_nose_local_y_mm"])
+def finger_gap_at_win(hp: float) -> float:
+    """Smallest space between the back of the crimp bar and the palm wall (bar pulled onto the win stop)."""
+    return P["palm_front_y_mm"] - (hp + P["crimp_back_local_y_mm"]) - P["win_travel_mm"]
 
 
-P["win_travel_by_reach_mm"] = {
-    str(int(r)): round(win_travel(hp), 3) for r, hp in zip(P["reach_mm"], P["hold_positions_mm"])
-}
-P["travel_each_mm"] = max(win_travel(hp) for hp in P["hold_positions_mm"])
+P["win_travel_by_reach_mm"] = {str(int(r)): P["win_travel_mm"] for r in P["reach_mm"]}
+P["finger_gap_at_win_by_reach_mm"] = {str(int(r)): round(finger_gap_at_win(hp), 3) for r, hp in zip(P["reach_mm"], P["hold_positions_mm"])}
+P["size_by_reach"] = {str(int(r)): n for r, n in zip(P["reach_mm"], P["size_names"])}
+P["travel_each_mm"] = P["win_travel_mm"]
 P["travel_total_mm"] = 2.0 * P["travel_each_mm"]
 
+# Two pockets x two key rotations = four settings. hp = pocket - bay centre - lug offset
+_off = P["key_lug_offset_mm"]
 REACH_KEY_SPEC = {
-    90: dict(hp=54.0, track="C", pocket_y=P["pocket_c_y_mm"], flip_x=False, rot_z180=False, offset=+2.5),
-    85: dict(hp=59.0, track="C", pocket_y=P["pocket_c_y_mm"], flip_x=False, rot_z180=True, offset=-2.5),
-    80: dict(hp=64.0, track="O", pocket_y=P["pocket_o_y_mm"], flip_x=True, rot_z180=False, offset=+2.5),
-    75: dict(hp=69.0, track="O", pocket_y=P["pocket_o_y_mm"], flip_x=True, rot_z180=True, offset=-2.5),
+    105: dict(track="C", pocket_y=P["pocket_c_y_mm"], flip_x=False, rot_z180=False, offset=+_off),
+    95: dict(track="C", pocket_y=P["pocket_c_y_mm"], flip_x=False, rot_z180=True, offset=-_off),
+    85: dict(track="O", pocket_y=P["pocket_o_y_mm"], flip_x=True, rot_z180=False, offset=+_off),
+    75: dict(track="O", pocket_y=P["pocket_o_y_mm"], flip_x=True, rot_z180=True, offset=-_off),
 }
+REACHES = tuple(REACH_KEY_SPEC)
+for _r, _sp in REACH_KEY_SPEC.items():
+    _sp["hp"] = _sp["pocket_y"] - P["grip_bay_center_y_mm"] - _sp["offset"]
+    _sp["size"] = P["size_by_reach"][str(_r)]
+assert [_sp["hp"] for _sp in REACH_KEY_SPEC.values()] == P["hold_positions_mm"], "pockets / key do not give the listed reaches"
+assert P["sled_length_mm"] / 2.0 - (max(P["hold_positions_mm"]) + P["grip_tail_y_mm"]) >= 35.0, "too little dovetail under the grip at the shortest reach"
 
 
 # =====================================================================
@@ -290,21 +313,99 @@ def free_travel(part: Manifold, other: Manifold, direction, limit: float, tol: f
 
 
 # =====================================================================
-# 1. TWO-PIECE FRAME WITH FULL THUMB BRACES & ZERO-SNAP-ARM HOOK SEAM
+# 1. TWO-PIECE FRAME: PALM BLOCKS, THUMB WINGS, WIN STOP
 # =====================================================================
+def palm_profile(n: int = 14) -> list:
+    """Palm block outline as (s, z), s = distance forward of the rear (wrist) edge. Also read by hand_fit.py."""
+    depth, top = P["palm_depth_mm"], P["frame_max_height_mm"]
+    return fillet_pts(
+        [(0.0, 0.0), (depth, 0.0), (depth, top), (P["palm_slope_corner_s_mm"], top), (0.0, P["palm_rear_top_z_mm"])],
+        [0.0, 0.0, P["palm_front_radius_mm"] - 0.001, P["palm_blend_radius_mm"] - 0.001, P["palm_wrist_radius_mm"]],
+        n=n, max_share=0.56,   # the R12 roll runs straight into the R4 front edge; the two just fill the short top edge
+    )
+
+
+def thumb_face_s(x: float) -> float:
+    """Player-side face of the thumb wing: distance forward of the rear edge at a given |X|."""
+    x0 = P["frame_main_width_mm"] / 2.0
+    span = P["thumb_outer_x_mm"] - P["thumb_wall_thickness_mm"] / 2.0 - x0
+    u, k0, k1 = x - x0, P["thumb_face_slope_root"], P["thumb_face_slope_tip"]
+    return P["thumb_face_root_s_mm"] + k0 * u + ((k1 - k0) * u * u / (2.0 * span) if u > 0 else 0.0)
+
+
+def thumb_wall_mid(x_mid: float) -> tuple:
+    """(face X, centre Y) of the thumb wall where its centreline passes |X| = x_mid. The sweep offsets the centreline from the face."""
+    r, x, k = P["thumb_wall_thickness_mm"] / 2.0, x_mid, 0.0
+    for _ in range(20):
+        k = (thumb_face_s(x + 0.01) - thumb_face_s(x - 0.01)) / 0.02
+        x = x_mid + r * math.sin(math.atan(k))
+    return x, P["palm_rear_y_mm"] - thumb_face_s(x) - r * math.cos(math.atan(k))
+
+
+def text_cs(label: str, cap_mm: float) -> CrossSection:
+    """Bold capitals centred on the origin (letters without enclosed holes)."""
+    from matplotlib.font_manager import FontProperties
+    from matplotlib.textpath import TextPath
+
+    loops = [np.asarray(q)[:-1] for q in TextPath((0, 0), label, size=10, prop=FontProperties(family="DejaVu Sans", weight="bold")).to_polygons()]
+    pts = np.concatenate(loops)
+    lo, hi = pts.min(axis=0), pts.max(axis=0)
+    k = cap_mm / (hi[1] - lo[1])
+    return CrossSection.batch_boolean([poly((q - 0.5 * (lo + hi)) * k) for q in loops], OpType.Add)
+
+
+def build_thumb_wing() -> Manifold:
+    """+X, +Y thumb wing: a wall rooted in the rail, with a rolled-top ridge standing 8 mm above the rail outboard of the grip."""
+    t, r_tip = P["thumb_wall_thickness_mm"], P["thumb_wall_thickness_mm"] / 2.0
+    hy, hx = P["palm_rear_y_mm"], P["frame_main_width_mm"] / 2.0
+    x_tip = P["thumb_outer_x_mm"] - r_tip
+    rail_top = P["guide_top_z_mm"]
+
+    def wall(x0: float, round_start: bool) -> CrossSection:
+        xs = np.linspace(thumb_wall_mid(x0)[0], thumb_wall_mid(x_tip)[0], 30)
+        face = np.array([(x, hy - thumb_face_s(x)) for x in xs])
+        tang = np.gradient(face, axis=0)
+        tang /= np.linalg.norm(tang, axis=1)[:, None]
+        mid = face + r_tip * np.stack([tang[:, 1], -tang[:, 0]], axis=1)   # half a wall thickness toward the seam
+        strip = CrossSection.batch_boolean([poly([mid[i] + r_tip * np.array([-tang[i, 1], tang[i, 0]]), mid[i + 1] + r_tip * np.array([-tang[i + 1, 1], tang[i + 1, 0]]),
+                                                  mid[i + 1] - r_tip * np.array([-tang[i + 1, 1], tang[i + 1, 0]]), mid[i] - r_tip * np.array([-tang[i, 1], tang[i, 0]])])
+                                            for i in range(len(xs) - 1)], OpType.Add)
+        caps = [CrossSection.circle(r_tip, 48).translate([float(v) for v in mid[-1]])]
+        if round_start:
+            caps.append(CrossSection.circle(r_tip, 48).translate([float(v) for v in mid[0]]))
+        return CrossSection.batch_boolean([strip, *caps], OpType.Add)
+
+    # Lower part, flush with the rail top. Closing (offset out, then in) puts a fillet in both corners at the rail.
+    fr = P["thumb_fillet_radius_mm"]
+    rail = poly([(hx - 9.0, 30.0), (hx, 30.0), (hx, hy - 10.0), (hx - 9.0, hy - 10.0)])
+    low = CrossSection.batch_boolean([wall(hx - 7.0, False), rail], OpType.Add)
+    low = low.offset(fr, JoinType.Round, 2.0, 64).offset(-fr, JoinType.Round, 2.0, 64).simplify(1e-3)
+    low = low ^ poly([(hx - 7.0, 30.0), (P["thumb_outer_x_mm"], 30.0), (P["thumb_outer_x_mm"], hy - 10.0), (hx - 7.0, hy - 10.0)])
+    base = layered_cs(low, 0.0, rail_top, top=P["frame_outer_top_chamfer_mm"])
+    # Ridge: round in plan at both ends, true circular-arc roll-over along the top edge
+    ridge_cs = wall(P["thumb_ridge_inner_x_mm"] + r_tip, True)
+    h, r_top, layer = P["thumb_wall_height_mm"], P["thumb_wall_edge_radius_mm"], 0.2
+    bits = [base, ridge_cs.extrude(h - r_top + 0.01)]
+    for i in range(int(round(r_top / layer))):
+        zm = (i + 0.5) * layer
+        off = ridge_cs.offset(-(r_top - math.sqrt(r_top * r_top - zm * zm)), JoinType.Round, 2.0, 24).simplify(1e-5)
+        bits.append(off.extrude(layer + 0.01).translate([0.0, 0.0, h - r_top + i * layer]))
+    return union_all(bits)
+
+
 def build_full_frame_body() -> Manifold:
     W = P["frame_main_width_mm"]    # 122.0
-    L = P["frame_length_mm"]        # 276.0
+    L = P["frame_length_mm"]        # 306.0
     R = P["frame_corner_radius_mm"]
     hx = W / 2.0                    # 61.0
-    hy = L / 2.0                    # 138.0
+    hy = L / 2.0                    # 153.0
     xl = P["channel_lower_width_mm"] / 2.0  # 46.5
     xu = P["channel_upper_width_mm"] / 2.0  # 41.3
     zf = P["floor_thickness_mm"]            # 6.0
     zl0 = P["guide_lip_z0_mm"]              # 8.6
     zl1 = P["guide_lip_z1_mm"]              # 13.8
     zt = P["guide_top_z_mm"]                # 20.0
-    p_fy = P["palm_front_y_mm"]             # 116.787
+    p_fy = P["palm_front_y_mm"]             # 133.0
 
     outer_cs = rrect(W, L, R, n=16)
     base_floor = outer_cs.extrude(zf)
@@ -325,17 +426,8 @@ def build_full_frame_body() -> Manifold:
     walls = sym_x(prism_y(wall_prof, -hy + 0.5, hy - 0.5)) ^ outer_cs.extrude(zt + 1.0).translate([0.0, 0.0, zf - 1.0])
     floor_fillet = sym_x(prism_y([(xl - 0.8, zf - 0.1), (xl + 0.2, zf - 0.1), (xl + 0.2, zf + 0.9)], -p_fy - 1.0, p_fy + 1.0))
 
-    # Approved 45-deg palm blocks (30 mm nominal slope, R4 crest at Z=40, R6 wrist edge)
-    palm_prof = fillet_pts(
-        [
-            (p_fy, 0.0),
-            (hy, 0.0),
-            (hy, P["palm_rear_top_z_mm"]),
-            (p_fy, P["palm_virtual_apex_z_mm"]),
-        ],
-        [0.0, 0.0, P["palm_wrist_radius_mm"], P["palm_crest_radius_mm"]],
-        n=14,
-    )
+    # 45-deg palm blocks with a broad R12 roll at the crest
+    palm_prof = [(hy - ps, pz) for ps, pz in palm_profile()]
     palm_one = prism_x(palm_prof, -hx, hx) ^ outer_cs.extrude(P["frame_max_height_mm"] + 2.0)
     sc = P["palm_side_chamfer_mm"]
     cheek_cut = sym_x(
@@ -348,133 +440,33 @@ def build_full_frame_body() -> Manifold:
     )
     palm_one = palm_one - cheek_cut
 
-    # SCULPTED CURVED ERGONOMIC THUMB BRACES (234 mm span, concave forward arc, 4 mm rolled top, square bed Z = 0!)
-    tx_out = P["thumb_outer_x_mm"]           # 117.0
-    tw_t = P["thumb_wall_thickness_mm"]      # 13.0
-    tw_h = P["thumb_wall_height_mm"]         # 17.0
-    tw_r = P["thumb_wall_edge_radius_mm"]    # 4.0
-    sweep_y = P["thumb_curve_sweep_y_mm"]    # 16.0 (sweeps forward from Y=138 to Y=122!)
-    tb_w = P["thumb_brace_width_mm"]         # 13.0
-    tb_rh = P["thumb_brace_root_height_mm"]  # 18.0
-    fr = P["thumb_fillet_radius_mm"]         # 4.0
+    # Win stop: a low bar across the channel floor. The sled end runs onto it after win_travel_mm at every reach setting.
+    ys, ye, zs = P["sled_stop_y_mm"], P["sled_stop_y_mm"] + P["sled_stop_length_mm"], P["sled_stop_top_z_mm"]
+    stop = prism_x([(ys, zf - 0.5), (ye, zf - 0.5), (ye, zs - 0.8), (ye - 0.8, zs), (ys + 0.4, zs), (ys, zs - 0.4)], -xl - 0.2, xl + 0.2)
 
-    def top_rounded_extrude(cs: CrossSection, h: float, r_top: float, layer: float = 0.2) -> Manifold:
-        """Extrude 2D CrossSection flat & square on bed Z=0 with a true circular-arc top fillet of radius r_top."""
-        z_flat = h - r_top
-        bits = [cs.extrude(z_flat + 0.01)]
-        n_layers = int(round(r_top / layer))
-        for i in range(n_layers):
-            zm = (i + 0.5) * layer
-            # Circular arc inset: d = r_top - sqrt(r_top^2 - zm^2)
-            inset_d = r_top - math.sqrt(max(0.0, r_top * r_top - zm * zm))
-            off = cs.offset(-inset_d, JoinType.Round, 2.0, 20).simplify(1e-5)
-            if not off.is_empty():
-                bits.append(off.extrude(layer + 0.01).translate([0.0, 0.0, z_flat + i * layer]))
-        return union_all(bits)
-
-    # Build smooth C1-tangent concave curved thumb-wall centerline from palm (X=52, Y=hy-tw_t/2) to tip (X=tx_out-tw_t/2, Y=hy-tw_t/2-sweep_y)
-    # Using a smooth arc curve y(t) = y0 - sweep_y * (t^1.85) so it starts dead-tangent to the palm rear wall
-    # and curves forward ergonomically to cradle the thumb pad!
-    x_start = 52.0
-    x_tip_c = tx_out - tw_t / 2.0            # 110.5 -> outer tip reaches exact X = 117.0!
-    y_start_c = hy - tw_t / 2.0              # 131.5 -> rear tangent reaches exact Y = 138.0!
-    n_arc = 28
-    c_pts = []
-    for i in range(n_arc + 1):
-        t = i / n_arc
-        cx_i = x_start + (x_tip_c - x_start) * t
-        cy_i = y_start_c - sweep_y * (t ** 1.85)
-        c_pts.append((cx_i, cy_i))
-
-    # Offset centerline +/- tw_t/2 along smooth normals + rounded semicircle cap at the outer tip!
-    outer_edge, inner_edge = [], []
-    for i, (px, py) in enumerate(c_pts):
-        p_prev = c_pts[max(0, i - 1)]
-        p_next = c_pts[min(n_arc, i + 1)]
-        tx_v, ty_v = p_next[0] - p_prev[0], p_next[1] - p_prev[1]
-        tlen = math.hypot(tx_v, ty_v)
-        # Normal pointing toward +Y (rear wrist side): (-ty_v, tx_v) / tlen
-        nx_v, ny_v = -ty_v / tlen, tx_v / tlen
-        outer_edge.append((px + nx_v * (tw_t / 2.0), py + ny_v * (tw_t / 2.0)))
-        inner_edge.append((px - nx_v * (tw_t / 2.0), py - ny_v * (tw_t / 2.0)))
-
-    # Add smooth 180-deg rounded semicircle cap at the outer tip
-    tip_x, tip_y = c_pts[-1]
-    p_prev = c_pts[-2]
-    tip_ang = math.atan2(tip_y - p_prev[1], tip_x - p_prev[0])
-    tip_cap = []
-    for j in range(1, 16):
-        a = tip_ang + math.pi / 2.0 - math.pi * (j / 16.0)
-        tip_cap.append((tip_x + (tw_t / 2.0) * math.cos(a), tip_y + (tw_t / 2.0) * math.sin(a)))
-
-    curved_wall_cs = poly(outer_edge + tip_cap + list(reversed(inner_edge)))
-    # Clip cleanly so nothing ever protrudes past Y = hy or X = tx_out
-    clip_2d = poly([(46.0, 60.0), (tx_out, 60.0), (tx_out, hy), (46.0, hy)])
-    curved_wall_cs = curved_wall_cs ^ clip_2d
-
-    # Smooth curved diagonal brace sweeping from the curved wing tip (108, 114) into the frame side root (58, 78)
-    b_pts = []
-    b_p0 = (58.0, 82.0)
-    b_p1 = (84.0, 93.0)   # gentle outward arch for ergonomic stiffness & organic silhouette
-    b_p2 = (tip_x - 2.0, tip_y - 1.5)
-    n_br = 20
-    for i in range(n_br + 1):
-        u = i / n_br
-        bx_i = (1 - u) ** 2 * b_p0[0] + 2 * (1 - u) * u * b_p1[0] + u ** 2 * b_p2[0]
-        by_i = (1 - u) ** 2 * b_p0[1] + 2 * (1 - u) * u * b_p1[1] + u ** 2 * b_p2[1]
-        b_pts.append((bx_i, by_i))
-    bo_edge, bi_edge = [], []
-    for i, (px, py) in enumerate(b_pts):
-        p_prev = b_pts[max(0, i - 1)]
-        p_next = b_pts[min(n_br, i + 1)]
-        tx_v, ty_v = p_next[0] - p_prev[0], p_next[1] - p_prev[1]
-        tlen = math.hypot(tx_v, ty_v)
-        nx_v, ny_v = -ty_v / tlen, tx_v / tlen
-        bo_edge.append((px + nx_v * (tb_w / 2.0), py + ny_v * (tb_w / 2.0)))
-        bi_edge.append((px - nx_v * (tb_w / 2.0), py - ny_v * (tb_w / 2.0)))
-    brace_cs = poly(bo_edge + list(reversed(bi_edge))) ^ clip_2d
-
-    # Combine curved wall + curved brace in 2D first so they fuse seamlessly with zero seam line, then extrude with 4 mm plush rolled top!
-    wing_2d = CrossSection.batch_boolean([curved_wall_cs, brace_cs], OpType.Add)
-    wing_main = top_rounded_extrude(wing_2d, tw_h, tw_r)
-
-    # Raised 18 mm solid root gusset joining brace solidly into frame side (X 52..72, Y 72..94) + 4 mm inside fillets
-    root_raw = rounded_block(52.0, 72.0, 72.0, 94.0, -2.5, tb_rh, 2.5, seg=24) ^ box(50.0, 74.0, 70.0, 96.0, 0.0, tb_rh + 2.0)
-    y_tw0_inner = hy - tw_t
-    fils = []
-    for cy, dy, fz in ((72.0, -1, tb_rh - 2.5), (94.0, +1, tb_rh - 2.5), (y_tw0_inner, -1, tw_h - tw_r)):
-        y0_f, y1_f = (cy - fr, cy) if dy < 0 else (cy, cy + fr)
-        fils.append(box(hx - 0.5, hx + fr, y0_f, y1_f, 0.0, fz) - cyl(2.0 * fr, fz + 2.0, -1.0, hx + fr, cy + dy * fr, seg=24))
-    wing = sym_x(union_all([wing_main, root_raw, *fils]))
-
-    end_b = palm_one + wing
+    end_b = palm_one + sym_x(build_thumb_wing()) + stop
     ends = end_b + end_mirror(end_b, -1)
 
     m = union_all([base_floor, walls, floor_fillet, ends])
 
-    # Debossed reach setting ticks & tactile pits (1=90, 2=85, 3=80, 4=75) on guide wall top band X in [48, 58]
+    # Debossed reach marks on both rails: a tick at the pulling face of the bar and the size letter, upright for that player
     mark_cuts = []
-    for idx, hp in enumerate(P["hold_positions_mm"], start=1):
-        y_tick = hp + P["crimp_front_local_y_mm"]  # 48, 53, 58, 63
-        for s_y in (-1, 1):
-            yt = s_y * y_tick
-            mark_cuts.append(sym_x(box(48.0, 52.8, yt - 0.4, yt + 0.4, zt - 0.6, zt + 0.5)))
-            for p_i in range(idx):
-                px = 54.0 + (p_i % 2) * 2.4
-                py = yt + (-0.9 if p_i < 2 else +0.9) * (1 if idx > 2 else 0)
-                if idx == 2:
-                    px, py = 54.2 + p_i * 2.4, yt
-                elif idx == 1:
-                    px, py = 55.2, yt
-                mark_cuts.append(sym_x(cyl(1.6, 1.0, zt - 0.6, px, py, seg=20)))
+    for name, hp in zip(P["size_names"], P["hold_positions_mm"]):
+        yt = hp + P["crimp_front_local_y_mm"]      # 48, 58, 68, 78
+        letters = text_cs(name, 5.0).rotate(180.0)  # Player B reads from +Y
+        for sx in (-1, 1):
+            tick = box(sx * 45.2 - 2.0, sx * 45.2 + 2.0, yt - 0.4, yt + 0.4, zt - 0.6, zt + 0.5)
+            mark = tick + letters.translate([sx * 53.2, yt]).extrude(1.1).translate([0.0, 0.0, zt - 0.6])
+            mark_cuts += [mark, end_mirror(mark, -1)]
 
     # Center start pointers at Y = 0 (set back with central seam relief)
     chev = prism_z([(47.5, 0.0), (54.5, -2.2), (54.5, +2.2)], zt - 0.6, zt + 0.5)
     mark_cuts.append(sym_x(chev))
 
     # 4 silicone anti-slip pad pockets under solid palm blocks (D=16, 0.8 mm deep)
+    pad_y = hy - P["palm_depth_mm"] / 2.0
     pads = [
-        cyl(P["pad_pocket_diameter_mm"], P["pad_pocket_depth_mm"] + 0.1, -0.1, sx * 44.0, sy * 124.0, seg=32)
+        cyl(P["pad_pocket_diameter_mm"], P["pad_pocket_depth_mm"] + 0.1, -0.1, sx * 44.0, sy * pad_y, seg=32)
         for sx in (-1, 1)
         for sy in (-1, 1)
     ]
@@ -522,12 +514,12 @@ def seam_mouth() -> Manifold:
 
 
 def brim_ears_half() -> Manifold:
-    """1-layer (0.2 mm) hold-down ears at the curved thumb-wing tips and behind the seam bosses (inside X in [-117, +117])."""
+    """1-layer (0.2 mm) hold-down ears at the wing tips, behind the seam bosses and at the palm block corners."""
     d = P["brim_ear_diameter_mm"]
     h = P["brim_ear_height_mm"]
     hy = P["palm_rear_y_mm"]
-    y_tip_ear = hy - P["thumb_wall_thickness_mm"] / 2.0 - P["thumb_curve_sweep_y_mm"] + 3.0  # 118.5
-    spots = [(109.5, +y_tip_ear), (84.0, P["seam_boss_y_mm"] + 1.5)]
+    x_tip = P["thumb_outer_x_mm"] - P["thumb_wall_thickness_mm"] / 2.0
+    spots = [(x_tip - 0.5, thumb_wall_mid(x_tip)[1]), (84.0, P["seam_boss_y_mm"] + 1.5), (57.0, hy - 2.0)]
     return union_all([cyl(d, h, 0.0, sx * ex, ey, seg=32) for ex, ey in spots for sx in (-1, 1)])
 
 
@@ -624,11 +616,11 @@ def build_hardware() -> list[dict]:
 
 
 # =====================================================================
-# 2. MONOLITHIC CAPTURED SLED (114 mm, 100% CONTINUOUS 45-DEG FLANGES!)
+# 2. MONOLITHIC CAPTURED SLED (CONTINUOUS 45-DEG FLANGES)
 # =====================================================================
 def build_sled() -> Manifold:
-    L = P["sled_length_mm"]              # 114.0
-    hy = L / 2.0                         # 57.0
+    L = P["sled_length_mm"]              # 136.0
+    hy = L / 2.0                         # 68.0
     bw = P["sled_body_width_mm"]         # 81.6
     hbx = bw / 2.0
     fx = P["sled_flange_outer_x_mm"]     # 45.8
@@ -666,7 +658,12 @@ def build_sled() -> Manifold:
     dt_dx = zdt - zd
 
     track_c = sym_x(
-        prism_y([(cx0, zd - 0.2), (cx1, zd - 0.2), (cx1, zt - 1.0), (cx1 - 1.0, zt), (cx0 + 1.0, zt), (cx0, zt - 1.0)], -hy + 0.4, hy - 0.4)
+        prism_y(
+            [(cx0 + dt_dx, zd - 0.2), (cx1 - dt_dx, zd - 0.2), (cx1 - dt_dx, zd), (cx1, zdt),
+             (cx1, zt - 1.0), (cx1 - 1.0, zt), (cx0 + 1.0, zt), (cx0, zt - 1.0), (cx0, zdt), (cx0 + dt_dx, zd)],
+            -hy + 0.4,
+            hy - 0.4,
+        )
     )
     track_o_rib = sym_x(
         prism_y(
@@ -708,20 +705,20 @@ def build_sled() -> Manifold:
 
 
 # =====================================================================
-# 3. FULL-DOVETAIL CAPTIVE GRIP (15 mm ANTI-PINCH NOSE -> BIG TRAVEL!)
+# 3. FULL-DOVETAIL CAPTIVE GRIP
 # =====================================================================
 def build_grip() -> Manifold:
-    y_tail = P["grip_tail_y_mm"]            # -42.5
-    y_nose = P["stop_nose_local_y_mm"]      # +21.0
+    y_tail = P["grip_tail_y_mm"]            # -53.0
+    y_nose = P["grip_nose_y_mm"]            # +6.0
     y_c0 = P["crimp_front_local_y_mm"]      # -6.0
-    y_c1 = P["crimp_back_local_y_mm"]       # +6.0
-    y_bay0 = P["grip_bay_center_y_mm"] - P["grip_bay_width_y_mm"] / 2.0  # -34.5
-    y_bay1 = P["grip_bay_center_y_mm"] + P["grip_bay_width_y_mm"] / 2.0  # -21.5
+    y_c1 = P["crimp_back_local_y_mm"]       # +4.0
+    y_bay0 = P["grip_bay_center_y_mm"] - P["grip_bay_width_y_mm"] / 2.0  # -45.0
+    y_bay1 = P["grip_bay_center_y_mm"] + P["grip_bay_width_y_mm"] / 2.0  # -27.0
 
     z0 = P["grip_bottom_z_mm"]              # 12.6
     z_fl = P["grip_flare_z0_mm"]            # 20.2
     z_dk = P["grip_deck_top_z_mm"]          # 25.0
-    z_cr = P["crimp_top_z_mm"]              # 35.0
+    z_cr = P["crimp_top_z_mm"]              # 39.0
     hx_ch = P["grip_outer_neck_x_mm"][1]    # 40.4
     hx_top = P["crimp_width_mm"] / 2.0      # 44.0
 
@@ -743,7 +740,7 @@ def build_grip() -> Manifold:
     plan_clip = rrect(2 * hx_top, y_nose - y_tail, 2.0, n=12, cx=0.0, cy=0.5 * (y_tail + y_nose)).extrude(z_dk - z0 + 2.0).translate([0.0, 0.0, z0 - 1.0])
     body = body ^ plan_clip
 
-    nc = P["stop_nose_chamfer_mm"]
+    nc = P["grip_nose_chamfer_mm"]
     nose_ch = prism_x([(y_nose - nc, z_dk + 0.5), (y_nose + 0.5, z_dk + 0.5), (y_nose + 0.5, z_dk - nc)], -hx_top - 1.0, hx_top + 1.0)
     end_bed_ch = (
         prism_x([(y_tail - 0.2, z0 - 0.1), (y_tail + 0.4, z0 - 0.1), (y_tail - 0.2, z0 + 0.5)], -hx_top, hx_top)
@@ -751,17 +748,16 @@ def build_grip() -> Manifold:
     )
     body = body - nose_ch - end_bed_ch
 
-    # Continuous 45-deg dovetail grooves + 45-deg vaulted zero-sag ceilings (solid nose ahead of local Y = +5.0!)
-    # Check at Reach 90 (hp=54): sled end +57 -> local Y = +3.0! So grooves stop cleanly at y_slot_end = +4.5 ->
-    # Front 16.5 mm of stop nose (+4.5..+21.0) is 100% SOLID down to bed Z=12.6 (and doubles as Reach-90 inboard stop!)
-    y_slot_end = 4.5
+    # Continuous 45-deg dovetail grooves + 45-deg vaulted zero-sag ceilings, open at both ends. Every web between two
+    # tracks hooks under both of them, so an upward or tilting pull stretches it straight instead of bending it.
+    y_slot_end = y_nose + 1.0
     cw = P["grip_central_web_half_x_mm"]
     il0, il1 = P["grip_inner_leg_x_mm"]
     on0, on1 = P["grip_outer_neck_x_mm"]
 
     inner_groove = [
-        (cw - 0.35, z0 - 0.2), (il0 + 0.35, z0 - 0.2), (il0 + 0.35, z0 + 0.6), (il0, z0 + 0.6),
-        (il0, 19.2), (il0 - 3.2, 22.4), (cw + 3.2, 22.4), (cw, 19.2), (cw, z0 + 0.6), (cw - 0.35, z0 + 0.6),
+        (cw + 1.25, z0 - 0.2), (il0 - 1.25, z0 - 0.2), (il0 - 1.25, z0 + 0.35), (il0, 14.2),
+        (il0, 19.2), (il0 - 3.2, 22.4), (cw + 3.2, 22.4), (cw, 19.2), (cw, 14.2), (cw + 1.25, z0 + 0.35),
     ]
     outer_groove = [
         (il1 + 1.25, z0 - 0.2), (on0 - 1.25, z0 - 0.2), (on0 - 1.25, z0 + 0.35), (on0, 14.2),
@@ -776,14 +772,15 @@ def build_grip() -> Manifold:
     detent_cuts = sym_x(prism_y([(bx - 0.1, 21.1), (bx + 0.35, 22.5), (bx - 0.1, 23.9)], y_bay0 + 1.0, y_bay1 - 1.0))
     body = body - bay_upper - bay_mouth - detent_cuts
 
-    # Solid 88 x 12 x 10 mm Crimp Bar
+    # Solid 88 x 10 x 14 mm crimp bar
     crimp_yz = fillet_pts([(y_c0, z_dk - 0.5), (y_c1, z_dk - 0.5), (y_c1, z_cr), (y_c0, z_cr)], [0, 0, P["crimp_top_radius_mm"], P["crimp_top_radius_mm"]], n=12)
     crimp_plan = rrect(2 * hx_top, y_c1 - y_c0, P["crimp_plan_radius_mm"], n=12, cx=0.0, cy=0.5 * (y_c0 + y_c1)).extrude(z_cr - z_dk + 2.0).translate([0.0, 0.0, z_dk - 1.0])
     crimp = (prism_x(crimp_yz, -hx_top, hx_top) ^ crimp_plan) - sym_x(prism_y([(hx_top - 2.0, z_cr + 0.5), (hx_top + 0.5, z_cr + 0.5), (hx_top + 0.5, z_cr - 2.0)], y_c0 - 1.0, y_c1 + 1.0))
     rf = P["crimp_root_fillet_mm"]
     root_fil = prism_x([(y_c0 - rf, z_dk - 0.1), (y_c0 + 0.5, z_dk - 0.1), (y_c0 + 0.5, z_dk + rf)], -hx_top + 3.0, hx_top - 3.0)
 
-    palm_arrow = prism_z([(0.0, 15.5), (-3.5, 10.0), (3.5, 10.0)], z_dk - 0.6, z_dk + 0.5)
+    # Arrow on the rear wall: points at the player's own palm
+    palm_arrow = prism_z([(0.0, -46.6), (-3.2, -51.4), (3.2, -51.4)], z_dk - 0.6, z_dk + 0.5)
     return union_all([body, crimp, root_fil]) - palm_arrow
 
 
@@ -922,7 +919,7 @@ def main():
     grip_b_canon = build_grip()
     key_b_canon = build_lock_key()
 
-    def_reach = 85
+    def_reach = 95
     grip_a_asm = pose_grip_for_reach(grip_b_canon, def_reach, sign=-1)
     grip_b_asm = pose_grip_for_reach(grip_b_canon, def_reach, sign=+1)
     key_a_asm = pose_key_for_reach(key_b_canon, def_reach, sign=-1)
@@ -932,7 +929,7 @@ def main():
         dict(
             name="frame_half_a",
             label="Frame Half A (print 1 of 2, identical)",
-            description="Player A frame half (234 x 146 x 40 mm). Identical part to Half B, turned 180°. One side has a counterbored M6 screw hole and an alignment tongue, the other a drop-in washer + nut slot and the tongue socket. Sculpted 13 mm thumb braces, 45° palm ramp, continuous 45° guide lips.",
+            description="Player A frame half (234 x 161 x 40 mm). Identical part to Half B, turned 180°. One side has a counterbored M6 screw hole and an alignment tongue, the other a drop-in washer + nut slot and the tongue socket. 45° palm ramp with a broad R12 crest, thumb wings where thumbs land, size letters on the rails, and the win stop on the channel floor.",
             color="#1f5e5d",
             motion="frame_a",
             asm=frame_a,
@@ -943,7 +940,7 @@ def main():
         dict(
             name="frame_half_b",
             label="Frame Half B (print 2 of 2, identical)",
-            description="Player B frame half (234 x 146 x 40 mm). The same STL as Half A. Two M6 x 30 screws each pass through one half into a captive nut in the other and clamp the seam faces together.",
+            description="Player B frame half (234 x 161 x 40 mm). The same STL as Half A. Two M6 x 30 screws each pass through one half into a captive nut in the other and clamp the seam faces together.",
             color="#2b7370",
             motion="frame_b",
             asm=frame_b,
@@ -953,8 +950,8 @@ def main():
         ),
         dict(
             name="monolithic_sled",
-            label="Monolithic Captured Sled (114 mm)",
-            description="114 mm monolithic sled with 100% continuous 45° side flanges, 6 mm unbroken floor, continuous 45° dovetail rails, and only 2 staggered pockets per half (C & O). Slides across the bolted seam; insert it before the two halves are screwed together.",
+            label="Monolithic Captured Sled (136 mm)",
+            description="136 mm monolithic sled with continuous 45° side flanges, 6 mm unbroken floor, 45° dovetail flanks on both sides of all four rails, and 2 staggered pockets per half (C & O). Slides 27 mm each way until it meets the win stop; insert it before the two halves are screwed together.",
             color="#4a5f66",
             motion="sled",
             asm=sled_asm,
@@ -964,7 +961,7 @@ def main():
         dict(
             name="captive_grip_a",
             label="Captive Grip A",
-            description="Player A full-length 45° dovetail grip (immune to K-21 upward fly-off) with 88 mm rounded crimp bar, 15 mm anti-pinch stop nose (giving 53.6–83.6 mm total battle travel!), 45° vaulted zero-sag channels, and single top key bay.",
+            description="Player A full-length 45° dovetail grip (cannot lift off the sled) with an 88 mm wide, 14 mm tall crimp bar, 21 mm of clear deck for the fingertips behind it, 45° vaulted zero-sag channels, and a single top key bay.",
             color="#c88830",
             motion="hold_a",
             asm=grip_a_asm,
@@ -974,7 +971,7 @@ def main():
         dict(
             name="captive_grip_b",
             label="Captive Grip B",
-            description="Player B full-length 45° dovetail grip (identical geometry to Grip A, mirrored 180°). Drops into closed frame cleanly regardless of Player A's reach setting (90, 85, 80, or 75 mm!).",
+            description="Player B full-length 45° dovetail grip (identical geometry to Grip A, mirrored 180°). Drops into the closed frame whatever Player A's reach setting is.",
             color="#3a73b8",
             motion="hold_b",
             asm=grip_b_asm,
@@ -984,7 +981,7 @@ def main():
         dict(
             name="reach_lock_key_a",
             label="4-Way Lock Key A",
-            description="Solid flat-printed PETG shear block (12.4 mm body, 7.4 mm flush offset lugs) for Player A. Flip/rotate for 90 / 85 / 80 / 75 mm reach with zero ghost settings and 100% in-plane XY bending strength.",
+            description="Solid flat-printed PETG shear block (17.4 mm body, 7.4 mm flush offset lugs) for Player A. Turn or flip it for reach 105 / 95 / 85 / 75 mm (XL / L / M / S). It cannot seat anywhere else, and its layers run along the load.",
             color="#e2a84b",
             motion="key_a",
             asm=key_a_asm,
@@ -994,7 +991,7 @@ def main():
         dict(
             name="reach_lock_key_b",
             label="4-Way Lock Key B",
-            description="Solid flat-printed PETG shear block for Player B (identical geometry to Key A). Protruding inactive lug acts as an ergonomic finger-pull handle safely below and behind the crimp bar.",
+            description="Solid flat-printed PETG shear block for Player B (identical geometry to Key A). The unused lugs stick up as a handle, 21 mm or more behind the crimp bar.",
             color="#6ca0e0",
             motion="key_b",
             asm=key_b_asm,
@@ -1110,10 +1107,24 @@ def main():
     assert c["grip_b_to_sled_x_pos"] >= 0.35 and 0.45 <= c["grip_b_to_sled_z_up_dovetail_capture"] <= 0.85
     assert c["key_b_to_grip_y_pos"] >= 0.25 and c["key_b_to_sled_y_pos"] >= 0.25
 
-    # Assembly: bare sled parked inside Half B, Half A slides in along Y on the table until the pads touch
-    sled_parked = sled_asm.translate([0.0, P["palm_front_y_mm"] - P["sled_length_mm"] / 2.0 - 0.1, 0.0])
-    slide_ov = max(overlap(frame_a.translate([0.0, -float(dy), 0.0]), frame_b + sled_parked) for dy in np.linspace(0.0, 20.0, 41))
-    assert slide_ov < 1e-4, f"Half A collided while sliding onto Half B over the parked sled: {slide_ov}"
+    # Assembly: bare sled pushed into Half B up to its win stop (it still sticks out 41 mm past the seam), then Half A
+    # slides over the exposed end along Y on the table until the pads touch
+    T = P["win_travel_mm"]
+    sled_in_b = sled_asm.translate([0.0, T - 0.05, 0.0])
+    sled_past_seam = P["sled_length_mm"] / 2.0 - T
+    slide_ov = max(overlap(frame_a.translate([0.0, -float(dy), 0.0]), frame_b + sled_in_b) for dy in np.linspace(0.0, sled_past_seam + 10.0, 81))
+    assert slide_ov < 1e-4, f"Half A collided while sliding over the sled onto Half B: {slide_ov}"
+
+    # Win stop: the sled is free up to the stop, meets it square, and the grips pass above it
+    stop_area = overlap(sled_asm.translate([0.0, T + 0.1, 0.0]), frame_full) / 0.1
+    stop_free = max(overlap(sled_asm.translate([0.0, d, 0.0]), frame_full) for d in (-T + 0.02, T - 0.02))
+    assert stop_free < 1e-4 and stop_area > 300.0, f"Win stop wrong: free={stop_free}, contact={stop_area}"
+    gaps = {str(r): round(finger_gap_at_win(REACH_KEY_SPEC[r]["hp"]), 2) for r in REACHES}
+    assert min(gaps[str(r)] for r in (105, 95, 85)) >= 25.0 and gaps["75"] >= 15.0, gaps
+    checks["win_stop"] = dict(win_travel_mm=T, same_for_every_setting=True, sled_contact_area_mm2=round(stop_area, 0),
+                              grip_clearance_above_stop_mm=round(P["grip_bottom_z_mm"] - P["sled_stop_top_z_mm"], 2),
+                              bar_to_palm_wall_gap_at_win_mm=gaps)
+    print("  Win stop:", json.dumps(checks["win_stop"]))
 
     # Hardware: every screw / washer / nut sits in clearance, screws insert along their axis, nuts drop in from the top
     hw = {h["name"]: h["solid"] for h in hardware}
@@ -1122,27 +1133,37 @@ def main():
     assert max(hw_seated.values()) < 1e-4, f"Hardware interferes with the frame: {hw_seated}"
     seat = P["bolt_head_seat_y_mm"]
     screw_ins = nut_drop = tool_ov = 0.0
+    key_swing = {}
     nut_spin, nut_pull = 1e9, 0.0
     for i, bx in enumerate(P["bolt_x_mm"], start=1):
         screw_ins = max(screw_ins, max(overlap((hw[f"screw_{i}"] + hw[f"washer_{i}"]).translate([0.0, float(dy), 0.0]), frame_full) for dy in np.linspace(0.0, 44.0, 45)))
         for part in (f"nut_{i}", f"nutwasher_{i}"):
             nut_drop = max(nut_drop, max(overlap(hw[part].translate([0.0, 0.0, float(dz)]), frame_full) for dz in np.linspace(0.0, 16.0, 33)))
-        # Room behind the counterbore for the screw plus a hex key: nothing of the frame on the screw axis for 55 mm
+        # Room behind the counterbore to put the screw in by hand: nothing of the frame on the screw axis for 55 mm
         tool_ov = max(tool_ov, overlap(cyl_y(11.0, seat + 0.5, seat + 55.0, bx, P["bolt_z_mm"], seg=32), frame_full))
+        # Allen key: short arm in the screw, long arm swung from flat on the table (0 deg) up past vertical
+        for std, (short, long_arm) in {"DIN 911": (28.0, 80.0), "ISO 2936": (33.0, 85.0)}.items():
+            d_key, y_tip = P["bolt_hex_key_mm"] * 1.12, seat + P["washer_t_mm"] + P["bolt_head_h_mm"] - 3.0
+            shank = cyl_y(d_key, y_tip + 3.5, y_tip + short, bx, P["bolt_z_mm"], seg=24)
+            free = [a for a in range(0, 181, 10) if overlap(shank + box(0.0, long_arm, y_tip + short - d_key, y_tip + short, -d_key / 2.0, d_key / 2.0)
+                                                            .rotate([0.0, -float(a), 0.0]).translate([bx, 0.0, P["bolt_z_mm"]]), frame_full) < 1e-4]
+            swing = next(a for a in range(0, 191, 10) if a not in free) - 10.0
+            key_swing[std] = min(key_swing.get(std, 180.0), swing)
         # Nut cannot spin in its slot (one hex key is enough); washer + nut cannot pull through the wall
         spun = hw[f"nut_{i}"].translate([-bx, 0.0, -P["bolt_z_mm"]]).rotate([0.0, 30.0, 0.0]).translate([bx, 0.0, P["bolt_z_mm"]])
         nut_spin = min(nut_spin, overlap(spun, frame_full))
         nut_pull = max(nut_pull, free_travel(hw[f"nutwasher_{i}"], frame_full, [0, 1, 0], 2.0))
     assert screw_ins < 1e-4 and nut_drop < 1e-4, f"Hardware insertion blocked: screw={screw_ins}, nut/washer={nut_drop}"
-    assert tool_ov < 1e-4, f"Hex-key access lane blocked: {tool_ov}"
+    assert tool_ov < 1e-4, f"Screw insertion lane blocked: {tool_ov}"
+    assert min(key_swing.values()) >= 90.0, f"Allen key cannot swing far enough: {key_swing}"
     assert nut_spin > 1.0 and nut_pull <= 0.01, f"Nut not captive: spin={nut_spin}, pull={nut_pull}"
-    # The sled still bridges the seam at every playing position (as in v21)
-    wa90 = win_travel(54.0)
+    # The sled still bridges the seam at every playing position
     lock_center = overlap(frame_a.translate([0.0, 0.0, 5.0]), sled_asm)
-    lock_win90 = overlap(frame_a.translate([0.0, 0.0, 5.0]), sled_asm.translate([0.0, +wa90, 0.0]))
+    lock_win = overlap(frame_a.translate([0.0, 0.0, 5.0]), sled_asm.translate([0.0, +T, 0.0]))
+    assert lock_win > 500.0
     hw_vs_moving = max(
         overlap(hw_all, (sled_asm + grip_a_asm + grip_b_asm + key_a_asm + key_b_asm).translate([0.0, float(dy), 0.0]))
-        for dy in (-wa90, 0.0, +wa90)
+        for dy in (-T, 0.0, +T)
     )
     assert hw_vs_moving < 1e-6
     # Seam pad contact area (both bosses, measured 0.05 mm behind the seam plane)
@@ -1155,15 +1176,16 @@ def main():
         test_coupon=dict(file="print/seam_test_coupon.stl", size_mm=coupon_audit["size_mm"], volume_cm3=coupon_audit["volume_cm3"], blocks_mate_overlap_mm3=round(coupon_fit, 6)),
         thread_past_nut_mm=round(P["bolt_thread_past_nut_mm"], 2),
         seam_pad_contact_area_mm2=round(pad_area, 1),
-        bare_sled_park_clearance_mm=round(P["sled_park_clearance_mm"], 3),
+        sled_past_seam_when_sliding_half_a_on_mm=round(sled_past_seam, 1),
         slide_together_max_overlap_mm3=round(slide_ov, 6),
         hardware_seated_overlap_mm3=hw_seated,
         screw_insertion_max_overlap_mm3=round(screw_ins, 6),
         nut_drop_in_max_overlap_mm3=round(nut_drop, 6),
-        hex_key_lane_55mm_overlap_mm3=round(tool_ov, 6),
+        screw_lane_55mm_overlap_mm3=round(tool_ov, 6),
+        allen_key_short_arm_in_screw_free_swing_deg=key_swing,
         nut_anti_rotation_interference_mm3=round(nut_spin, 2),
         sled_bridge_at_center_mm3=round(lock_center, 1),
-        sled_bridge_at_reach90_win_mm3=round(lock_win90, 1),
+        sled_bridge_at_win_stop_mm3=round(lock_win, 1),
     )
     print("  Bolted seam:", json.dumps(checks["seam"], indent=2))
 
@@ -1172,14 +1194,12 @@ def main():
         ra_i = int(ra)
         ga = pose_grip_for_reach(grip_b_canon, ra_i, sign=-1)
         ka = pose_key_for_reach(key_b_canon, ra_i, sign=-1)
-        wa = win_travel(REACH_KEY_SPEC[ra_i]["hp"])
         for rb in P["reach_mm"]:
             rb_i = int(rb)
             gb = pose_grip_for_reach(grip_b_canon, rb_i, sign=+1)
             kb = pose_key_for_reach(key_b_canon, rb_i, sign=+1)
-            wb = win_travel(REACH_KEY_SPEC[rb_i]["hp"])
-            row = dict(reach_a=ra_i, reach_b=rb_i, win_a_mm=round(wa, 3), win_b_mm=round(wb, 3), total_travel_mm=round(wa + wb, 3), max_overlap_mm3=0.0)
-            for dy in (0.0, -(wa - 0.05), +(wb - 0.05)):
+            row = dict(reach_a=ra_i, reach_b=rb_i, win_a_mm=T, win_b_mm=T, total_travel_mm=2.0 * T, max_overlap_mm3=0.0)
+            for dy in (0.0, -(T - 0.05), +(T - 0.05)):
                 bodies = [frame_a, frame_b, sled_asm.translate([0, dy, 0]), ga.translate([0, dy, 0]), gb.translate([0, dy, 0]), ka.translate([0, dy, 0]), kb.translate([0, dy, 0])]
                 for i in range(len(bodies)):
                     for j in range(i + 1, len(bodies)):
@@ -1188,17 +1208,19 @@ def main():
             checks["matrix_16_configs"].append(row)
     print(f"  All 16 reach configs (48 poses) verified: max_overlap = {max(r['max_overlap_mm3'] for r in checks['matrix_16_configs']):.6f} mm3")
 
-    # Anti-ghost scan (every 1.0 mm across entire sled half)
-    valid_found, ghost_found = [], []
+    # Anti-ghost scan: every 1.0 mm for as long as the active lug is over the sled. Slid further out, the key drops in
+    # beyond the sled end and locks nothing, so that position is recorded for the "tug the bar before you play" step.
+    valid_found, ghost_found, off_end = [], [], {}
     z_mid = 0.5 * (P["sled_track_top_z_mm"] + 0.2 + P["grip_deck_top_z_mm"])
-    for r_cfg in (90, 85, 80, 75):
+    for r_cfg in REACHES:
         sp = REACH_KEY_SPEC[r_cfg]
         k0 = key_b_canon
         if sp["flip_x"]:
             k0 = k0.translate([0, 0, -z_mid]).rotate([0, 180, 0]).translate([0, 0, z_mid])
         if sp["rot_z180"]:
             k0 = k0.rotate([0, 0, 180])
-        for hp_t in range(48, 76):
+        off_end[str(r_cfg)] = round(P["sled_length_mm"] / 2.0 - P["grip_bay_center_y_mm"] - sp["offset"] + P["key_lug_y_mm"] / 2.0, 1)
+        for hp_t in range(48, math.floor(off_end[str(r_cfg)]) + 1):
             ov = overlap(k0.translate([0.0, hp_t + P["grip_bay_center_y_mm"], 0.0]), sled_asm)
             if ov < 1e-3:
                 if abs(hp_t - sp["hp"]) < 0.01:
@@ -1206,20 +1228,23 @@ def main():
                 else:
                     ghost_found.append((r_cfg, hp_t, ov))
     assert len(valid_found) == 4 and len(ghost_found) == 0, f"Ghost settings: {ghost_found}"
-    checks["anti_ghost"] = dict(valid_drop_ins=valid_found, ghost_drop_ins=ghost_found)
+    smallest_gap = min(off_end.values()) - max(P["hold_positions_mm"])
+    checks["anti_ghost"] = dict(valid_drop_ins=valid_found, ghost_drop_ins=ghost_found, key_misses_sled_beyond_hold_position_mm=off_end,
+                                bar_beyond_smallest_mark_when_key_misses_mm=round(smallest_gap, 1))
     print("  Anti-ghost check:", checks["anti_ghost"])
 
-    # Verify Grip B drops straight into closed frame at ALL 4 settings of Grip A (90, 85, 80, AND 75!)
-    for ra_i in (90, 85, 80, 75):
-        wa = win_travel(REACH_KEY_SPEC[ra_i]["hp"])
-        sled_a = sled_asm.translate([0.0, -wa, 0.0])
-        sled_b_tip = P["sled_length_mm"] / 2.0 - wa
-        drop_y = (sled_b_tip + 5.0) - P["grip_tail_y_mm"]
-        dov = max(overlap(grip_b_canon.translate([0.0, drop_y, float(dz)]), frame_full + sled_a) for dz in np.linspace(0.0, 25.0, 26))
-        sov = max(overlap(grip_b_canon.translate([0.0, float(yt), 0.0]), frame_full + sled_a) for yt in np.linspace(54.0 - wa, drop_y, 18))
+    # Grip B drops into the closed frame with Grip A already mounted at any setting: the sled only has to be pushed to
+    # A's win stop, so the room at B's end does not depend on A's reach
+    ga_all = {r: pose_grip_for_reach(grip_b_canon, r, sign=-1).translate([0.0, -T + 0.05, 0.0]) for r in REACHES}
+    sled_a = sled_asm.translate([0.0, -T + 0.05, 0.0])
+    drop_y = (P["sled_length_mm"] / 2.0 - T + 5.0) - P["grip_tail_y_mm"]
+    for ra_i in REACHES:
+        rest = frame_full + sled_a + ga_all[ra_i]
+        dov = max(overlap(grip_b_canon.translate([0.0, drop_y, float(dz)]), rest) for dz in np.linspace(0.0, 30.0, 31))
+        sov = max(overlap(grip_b_canon.translate([0.0, float(yt), 0.0]), rest) for yt in np.linspace(min(P["hold_positions_mm"]) - T + 0.05, drop_y, 18))
         assert dov < 1e-4 and sov < 1e-4, f"Grip B drop/slide failed when A at {ra_i}: {dov}, {sov}"
         checks["drop_in_all_4_reaches"].append(dict(grip_a_reach=ra_i, drop_overlap_mm3=round(dov, 6), slide_overlap_mm3=round(sov, 6)))
-    print("  Grip B drop-in & slide-on verified for ALL 4 settings of Grip A (90/85/80/75)!")
+    print(f"  Grip B drop-in & slide-on verified for all 4 settings of Grip A {REACHES}")
 
     model_json = dict(
         version=P["version"],
@@ -1229,7 +1254,10 @@ def main():
         hold_positions_mm=P["hold_positions_mm"],
         hold_defaults=P["hold_defaults"],
         reach_mm=P["reach_mm"],
+        size_by_reach=P["size_by_reach"],
+        hand_length_nominal_mm=P["hand_length_nominal_mm"],
         win_travel_by_reach_mm=P["win_travel_by_reach_mm"],
+        finger_gap_at_win_by_reach_mm=P["finger_gap_at_win_by_reach_mm"],
         travel_each_mm=round(P["travel_each_mm"], 3),
         travel_total_mm=round(P["travel_total_mm"], 3),
         dimensions_mm=[P["frame_overall_width_mm"], P["frame_length_mm"], P["frame_max_height_mm"]],

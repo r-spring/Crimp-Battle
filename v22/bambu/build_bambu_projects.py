@@ -14,15 +14,20 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import uuid
 import xml.etree.ElementTree as ET
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
 import trimesh
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "cad"))
+from build import P  # noqa: E402
+
 BAMBU_DIR = Path(__file__).resolve().parent
 WORK = BAMBU_DIR / "work"
 V21_BAMBU = ROOT.parent / "v21" / "bambu"
@@ -33,11 +38,14 @@ PROD_NS = "http://schemas.microsoft.com/3dmanufacturing/production/2015/06"
 REL = "http://schemas.openxmlformats.org/package/2006/relationships"
 BED = 256.0
 
-PLATE3_MECH_OVERRIDES = dict(
-    wall_loops="6",
-    sparse_infill_density="40%",
-    sparse_infill_pattern="gyroid",
-)
+
+
+def recipe(stem: str) -> tuple[int, float]:
+    """(walls, infill) of a part. The grips and lock keys get 12 walls: they carry the pull in small sections, so they print nearly solid."""
+    kind = next((k for k in ("sled", "grip", "key") if k in stem), "frame")
+    walls, infill = P["print_walls_infill"][kind]
+    return int(walls), float(infill)
+
 
 PLATES_SPEC = [
     dict(plater_id=1, plater_name="Plate 1 - Frame Half (1 of 2, identical)", items=[("frame_half_a", 128.0, 128.0, 0.0)]),
@@ -46,9 +54,9 @@ PLATES_SPEC = [
         plater_id=3,
         plater_name="Plate 3 - Sled, Grips & 4-Way Lock Keys",
         items=[
-            ("monolithic_sled", 82.0, 192.0, 90.0),   # 114 x 91.6 -> X [25,139], Y [146,238]
-            ("captive_grip_a", 196.0, 194.0, 0.0),    # 88 x 63.5  -> X [152,240], Y [162,226]
-            ("captive_grip_b", 76.0, 86.0, 0.0),      # 88 x 63.5  -> X [32,120], Y [54,118]
+            ("monolithic_sled", 80.0, 192.0, 90.0),   # 136 x 91.6 -> X [12,148], Y [146,238]
+            ("captive_grip_a", 196.0, 194.0, 0.0),    # 88 x 59    -> X [152,240], Y [165,224]
+            ("captive_grip_b", 76.0, 86.0, 0.0),      # 88 x 59    -> X [32,120], Y [57,116]
             ("reach_lock_key_a", 186.0, 104.0, 0.0),  # 62 x 14.2  -> X [155,217], Y [97,111]
             ("reach_lock_key_b", 186.0, 68.0, 0.0),   # 62 x 14.2  -> X [155,217], Y [61,75]
         ],
@@ -62,8 +70,7 @@ PROFILES_TO_BUILD = [
          title="Crimp Battle v22 Bolt-Together PETG (Bambu A1 256mm)", machine="Bambu Lab A1 0.4 nozzle", filament="Generic PETG @BBL A1"),
 ]
 
-# Bambu Studio's own v21 slice results. Plate 3 (sled, grips, keys) is geometrically unchanged in v22;
-# frame-half figures are estimated from them (see main).
+# Bambu Studio's own v21 slice results. The v22 times and weights are estimated from them (see main).
 V21_REPORT = json.loads((V21_BAMBU / "slice_report.json").read_text(encoding="utf-8"))
 
 
@@ -137,7 +144,8 @@ def write_native_bambu_3mf(out_path: Path, title: str, settings: dict, plates: l
             ET.SubElement(cfg_obj, "metadata", {"key": "extruder", "value": "1"})
             ET.SubElement(cfg_obj, "metadata", {"face_count": str(len(mesh.faces))})
             if plate_spec["plater_id"] == 3:
-                for ok, ov in PLATE3_MECH_OVERRIDES.items():
+                walls, infill = recipe(stem)
+                for ok, ov in (("wall_loops", str(walls)), ("sparse_infill_density", f"{infill:.0%}"), ("sparse_infill_pattern", "gyroid")):
                     ET.SubElement(cfg_obj, "metadata", {"key": ok, "value": ov})
             part_el = ET.SubElement(cfg_obj, "part", {"id": str(mesh_part_id), "subtype": "normal_part", "uuid": str(uuid.uuid4())})
             ET.SubElement(part_el, "metadata", {"key": "name", "value": f"{stem}.stl"})
@@ -176,14 +184,16 @@ def write_native_bambu_3mf(out_path: Path, title: str, settings: dict, plates: l
     return placements
 
 
-def prusa_slice(plate_spec: dict, out_dir: Path, supports: bool) -> dict | None:
-    """Independent slice of one plate with PrusaSlicer. Returns filament use and the amount of support generated."""
+def prusa_slice(items: list, out_dir: Path, supports: bool) -> dict | None:
+    """Independent PrusaSlicer slice of parts that share a wall and infill recipe. Returns filament use and the amount of support generated."""
     exe = shutil.which("prusa-slicer")
     if exe is None:
         return None
     out_dir.mkdir(parents=True, exist_ok=True)
     scene = []
-    for stem, cx, cy, rot_deg in plate_spec["items"]:
+    walls, infill = recipe(items[0][0])
+    assert all(recipe(it[0]) == (walls, infill) for it in items)
+    for stem, cx, cy, rot_deg in items:
         mesh = trimesh.load_mesh(ROOT / "print" / f"{stem}.stl", process=True)
         if abs(rot_deg) > 1e-6:
             mesh.apply_transform(trimesh.transformations.rotation_matrix(np.radians(rot_deg), [0, 0, 1]))
@@ -191,15 +201,14 @@ def prusa_slice(plate_spec: dict, out_dir: Path, supports: bool) -> dict | None:
         mesh.apply_translation([cx - 0.5 * (lo[0] + hi[0]), cy - 0.5 * (lo[1] + hi[1]), -lo[2]])
         scene.append(mesh)
     merged = trimesh.util.concatenate(scene)
-    stl = out_dir / "plate.stl"
+    stl = out_dir / ("with_auto_supports.stl" if supports else "plate.stl")
     merged.export(stl)
     gcode = out_dir / ("with_auto_supports.gcode" if supports else "plate.gcode")
-    mech = plate_spec["plater_id"] == 3
     argv = [
         exe, "--export-gcode", "--dont-arrange", "--nozzle-diameter", "0.4", "--filament-diameter", "1.75",
         "--bed-shape", "0x0,256x0,256x256,0x256", "--layer-height", "0.2", "--first-layer-height", "0.2",
-        "--perimeters", "6" if mech else "5", "--top-solid-layers", "5", "--bottom-solid-layers", "5",
-        "--fill-density", "40%" if mech else "25%", "--fill-pattern", "gyroid", "--filament-density", "1.27",
+        "--perimeters", str(walls), "--top-solid-layers", "5", "--bottom-solid-layers", "5",
+        "--fill-density", f"{infill:.0%}", "--fill-pattern", "gyroid", "--filament-density", "1.27",
         "--temperature", "255", "--bed-temperature", "80", "--skirts", "0", "--use-relative-e-distances",
     ]
     if supports:
@@ -245,21 +254,33 @@ def main():
                       "with an independent PrusaSlicer slice; open the .3mf in Bambu Studio and press Slice for exact time and filament.",
               "profiles": {}}
     prusa = {}
+    coupon_spec = dict(plater_id=1, plater_name="Seam Test Coupon (print this first)", items=[("seam_test_coupon", 128.0, 128.0, 0.0)])
+    print("  PrusaSlicer checks ...")
+    batches = {}                                             # parts of a plate that share a recipe are sliced together
+    for name, spec in [*((f"plate_{p['plater_id']}", p) for p in PLATES_SPEC), ("coupon", coupon_spec)]:
+        for it in spec["items"]:
+            batches.setdefault((name, recipe(it[0])), []).append(it)
+    with ThreadPoolExecutor(3) as pool:
+        jobs = {(name, r, s): pool.submit(prusa_slice, items, WORK / f"prusa_{name}_{r[0]}walls", s) for (name, r), items in batches.items() for s in (True, False)}
+        sliced = {}
+        for (name, r, s), j in jobs.items():
+            res, seen = j.result(), sliced.get((name, s))
+            if res and seen:                                 # add up the batches of one plate
+                res = {**res, "layers": max(res["layers"], seen["layers"]), **{k: round(res[k] + seen[k], 4) for k in ("filament_weight_g", "support_volume_cm3", "bed_chamfer_sliver_cm3")}}
+            sliced[name, s] = res
     for pspec in PLATES_SPEC:
         pnum = pspec["plater_id"]
-        print(f"  PrusaSlicer check, plate {pnum} ...")
-        normal = prusa_slice(pspec, WORK / f"prusa_plate_{pnum}", supports=False)
-        sup = prusa_slice(pspec, WORK / f"prusa_plate_{pnum}", supports=True)
+        normal, sup = sliced[f"plate_{pnum}", False], sliced[f"plate_{pnum}", True]
         if normal:
             normal["auto_support_volume_cm3"] = sup["support_volume_cm3"]
             normal["auto_support_bed_chamfer_sliver_cm3"] = sup["bed_chamfer_sliver_cm3"]
             del normal["support_volume_cm3"], normal["bed_chamfer_sliver_cm3"]
             if pnum != 3:
-                # Plates 1 and 2 carry everything that changed in v22. Plate 3 is the unchanged v21 sled / grips / keys,
-                # whose flat-roofed grip grooves are short bridges that this slicer's auto-support still props up.
+                # Plate 3 is not held to this: the flat roofs of the grip grooves are short bridges (as in v21, which
+                # prints without supports) that this slicer's auto-support still props up.
                 assert sup["support_volume_cm3"] == 0.0, f"Plate {pnum}: slicer wants supports ({sup['support_volume_cm3']} cm3)"
                 assert sup["bed_chamfer_sliver_cm3"] < 0.05, f"Plate {pnum}: {sup['bed_chamfer_sliver_cm3']} cm3 under bed chamfers"
-            print(f"    {normal['filament_weight_g']} g PETG, {normal['layers']} layers, auto-support above first layers {sup['support_volume_cm3']} cm3 (bed-chamfer sliver {sup['bed_chamfer_sliver_cm3']} cm3)")
+            print(f"    Plate {pnum}: {normal['filament_weight_g']} g PETG, {normal['layers']} layers, auto-support above first layers {sup['support_volume_cm3']} cm3 (bed-chamfer sliver {sup['bed_chamfer_sliver_cm3']} cm3)")
         prusa[pnum] = normal
 
     for prof in PROFILES_TO_BUILD:
@@ -284,20 +305,16 @@ def main():
             margins = dict(left=round(float(lo[0]), 2), right=round(float(BED - hi[0]), 2), front=round(float(lo[1]), 2), back=round(float(BED - hi[1]), 2))
             assert min(margins.values()) >= 5.0
             assert bool(lo[1] > 28.0 or lo[0] > 18.0), "plate would sit in the P1S/X1C cutter zone"
-            ref = v21_plates[f"plate_{pnum}"]
-            if pnum == 3:
-                est_time, est_g, basis = ref["estimated_time"], ref["filament_weight_g"], "Bambu Studio slice of the identical v21 plate 3"
-            else:
-                # Calibrated estimate: PrusaSlicer and Bambu Studio were both run on v21 Half A (198.54 g vs 188.07 g)
-                # and on plate 3 (192.58 g vs 182.68 g), a steady ratio of 0.948. Apply it to the v22 half and
-                # scale v21 Half A's Bambu Studio time by the same weight ratio.
-                a = v21_plates["plate_1"]
-                g = (prusa[pnum]["filament_weight_g"] * 0.948) if prusa[pnum] else float(a["filament_weight_g"]) * 1.05
-                h, m = [int(x) for x in re.findall(r"(\d+)[hm]", a["estimated_time"])[:2]]
-                mins = (h * 60 + m) * g / float(a["filament_weight_g"])
-                est_g = f"{g:.0f}"
-                est_time = f"about {int(mins // 60)}h {int(round(mins % 60 / 5.0) * 5):02d}m"
-                basis = "PrusaSlicer weight of the v22 half x 0.948 (PrusaSlicer-to-Bambu ratio measured on v21 parts); time scaled from Bambu Studio's v21 Half A slice"
+            # Calibrated estimate: PrusaSlicer and Bambu Studio were both run on v21 Half A (198.54 g vs 188.07 g)
+            # and on v21 plate 3 (192.58 g vs 182.68 g), a steady ratio of 0.948. Apply it to the v22 plate and
+            # scale Bambu Studio's time for the matching v21 plate by the same weight ratio.
+            a = v21_plates["plate_3" if pnum == 3 else "plate_1"]
+            g = (prusa[pnum]["filament_weight_g"] * 0.948) if prusa[pnum] else float(a["filament_weight_g"]) * 1.05
+            h, m = [int(x) for x in re.findall(r"(\d+)[hm]", a["estimated_time"])[:2]]
+            mins = 5 * round((h * 60 + m) * g / float(a["filament_weight_g"]) / 5.0)
+            est_g = f"{g:.0f}"
+            est_time = f"about {mins // 60}h {mins % 60:02d}m"
+            basis = "PrusaSlicer weight of the v22 plate x 0.948 (PrusaSlicer-to-Bambu ratio measured on v21 parts); time scaled from Bambu Studio's slice of the matching v21 plate"
             prof_rep["plates"][f"plate_{pnum}"] = dict(
                 estimated_time=est_time, filament_weight_g=est_g, estimate_basis=basis,
                 margins_mm=margins, support_volume_cm3=0.0, placements=placements,
@@ -306,9 +323,7 @@ def main():
         report["profiles"][pid] = prof_rep
 
     # Seam test coupon: its own small single-plate project per printer (frame-half settings)
-    coupon_spec = dict(plater_id=1, plater_name="Seam Test Coupon (print this first)", items=[("seam_test_coupon", 128.0, 128.0, 0.0)])
-    coupon_check = prusa_slice(coupon_spec, WORK / "prusa_coupon", supports=False)
-    coupon_sup = prusa_slice(coupon_spec, WORK / "prusa_coupon", supports=True)
+    coupon_check, coupon_sup = sliced["coupon", False], sliced["coupon", True]
     if coupon_check:
         assert coupon_sup["support_volume_cm3"] == 0.0
         print(f"  Coupon: {coupon_check['filament_weight_g']} g PETG (PrusaSlicer), no supports")
