@@ -97,6 +97,26 @@
     "tongue_len_mm": 8.0,
     "tongue_fit_mm": 0.25,
     "tongue_tip_clear_mm": 0.6,
+    "arrow_height_mm": 1.0,
+    "arrow_frame_tip_x_mm": 42.6,
+    "arrow_frame_head_mm": [
+      14.0,
+      8.0
+    ],
+    "arrow_frame_shaft_mm": [
+      10.0,
+      3.2
+    ],
+    "arrow_sled_tip_x_mm": 32.8,
+    "arrow_sled_head_mm": [
+      11.4,
+      7.0
+    ],
+    "arrow_sled_bar_x_mm": [
+      4.4,
+      13.0
+    ],
+    "arrow_sled_bar_half_y_mm": 1.6,
     "pad_pocket_diameter_mm": 16.0,
     "pad_pocket_depth_mm": 0.8,
     "brim_ear_diameter_mm": 12.0,
@@ -126,8 +146,6 @@
     "pocket_c_y_mm": 23.0,
     "pocket_o_y_mm": 43.0,
     "pocket_width_y_mm": 8.0,
-    "centre_mark_width_mm": 1.2,
-    "centre_mark_height_mm": 0.4,
     "grip_bottom_z_mm": 12.6,
     "grip_bed_chamfer_mm": 0.4,
     "grip_flare_z0_mm": 20.2,
@@ -311,14 +329,14 @@
     {
       "name": "frame_half_a",
       "label": "Frame Half A (print 1 of 2, identical)",
-      "description": "Player A frame half (234 x 161 x 40 mm). Identical part to Half B, turned 180\u00b0. One side has a counterbored M6 screw hole and an alignment tongue, the other a drop-in washer + nut slot and the tongue socket. 45\u00b0 palm block, thumb wings, size letters on the rails, and the win stop on the channel floor.",
+      "description": "Player A frame half (234 x 161 x 40 mm). Identical part to Half B, turned 180\u00b0. One side has a counterbored M6 screw hole and an alignment tongue, the other a drop-in washer + nut slot and the tongue socket. 45\u00b0 palm block, thumb wings, size letters on the rails, half of each raised center arrow at the seam, and the win stop on the channel floor.",
       "color": "#1f5e5d",
       "motion": "frame_a",
       "plate": 1,
       "assembly_stl": "assembly/frame_half_a.stl",
       "print_stl": "print/frame_half_a.stl",
-      "volume_cm3": 335.746,
-      "mass_petg_solid_g": 426.4,
+      "volume_cm3": 335.918,
+      "mass_petg_solid_g": 426.62,
       "print_size_mm": [
         233.969,
         165.0,
@@ -334,8 +352,8 @@
       "plate": 2,
       "assembly_stl": "assembly/frame_half_b.stl",
       "print_stl": "print/frame_half_b.stl",
-      "volume_cm3": 335.746,
-      "mass_petg_solid_g": 426.4,
+      "volume_cm3": 335.918,
+      "mass_petg_solid_g": 426.62,
       "print_size_mm": [
         233.969,
         165.0,
@@ -345,18 +363,18 @@
     {
       "name": "monolithic_sled",
       "label": "Monolithic Captured Sled (136 mm)",
-      "description": "136 mm monolithic sled with continuous 45\u00b0 side flanges, 6 mm unbroken floor, 45\u00b0 dovetail flanks on both sides of all four rails, and 2 staggered pockets per half (C & O). Slides 27 mm each way until it meets the win stop; insert it before the two halves are screwed together.",
+      "description": "136 mm monolithic sled with continuous 45\u00b0 side flanges, 6 mm unbroken floor, 45\u00b0 dovetail flanks on both sides of all four rails, and 2 staggered pockets per half (C & O). Two raised arrowheads meet the arrows on the frame when it is centered. Slides 27 mm each way until it meets the win stop; insert it before the two halves are screwed together.",
       "color": "#4a5f66",
       "motion": "sled",
       "plate": 3,
       "assembly_stl": "assembly/monolithic_sled.stl",
       "print_stl": "print/monolithic_sled.stl",
-      "volume_cm3": 125.862,
-      "mass_petg_solid_g": 159.85,
+      "volume_cm3": 126.068,
+      "mass_petg_solid_g": 160.11,
       "print_size_mm": [
         91.6,
         136.0,
-        13.8
+        14.4
       ]
     },
     {

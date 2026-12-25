@@ -93,6 +93,8 @@ If you slice the STLs yourself, keep the 12 walls on the grips and lock keys. Th
 
 ![Bolting step](renders/v22_bolt_step.png)
 
+**Color the center arrows first.** Each frame half has two raised half arrows at the seam, and the sled has two raised arrowheads with two short bars between them. They print in the color of the part, so run a paint marker over the tops (white shows best on dark filament) and let it dry.
+
 1. **Slide the bare sled into one frame half** until it meets the stop on the channel floor. About 41 mm of it stays sticking out; that is correct.
 2. **Slide the second half over the sled on a flat table** until the two faces touch. It is the same part turned 180°. Each half's tongue slides into the other's socket and lines up the bolt holes.
 3. **Drop a washer, then a nut, into each of the two slots** on top of the seam bosses. The washer goes in the thin groove nearest the seam; the nut sits behind it, flat side down. The slot stops the nut turning.
@@ -107,7 +109,7 @@ The nut slots stay open on top. That is what lets the washer and nut drop straig
 
 ## 5. Setting the size
 
-1. Centre the sled: the raised line across its middle sits at the arrows on the seam.
+1. **Line up the center arrows.** The frame has an arrow on each side of the sled, right on the seam. Push the sled until its two arrowheads meet them, tip to tip. With two XL grips the arrowheads are covered: line up the 2 mm gap between the grips instead.
 2. Slide the grip until the **pulling face of the bar** lines up with the tick beside your letter on the rail.
 3. Drop the lock key into the grip. It has a close pair of lugs on one face and a wide pair on the other, and all four sit along one long edge:
 
@@ -124,6 +126,12 @@ Each way of turning the key fits at one position only. If it does not drop in fl
 
 To change size, lift the key out by the lugs that stick up.
 
+### Before each battle
+
+![Center arrows lined up, and not lined up](renders/v22_center_arrows.png)
+
+**Line up the arrows again, tip to tip, on both sides.** The sled is then in the exact middle, 27 mm from either win. Each bar then also sits at its own size letter; if one does not, that grip is locked at another size.
+
 ## 6. How the joint works
 
 ![Cross-sections](renders/v22_cross_sections.png)
@@ -132,7 +140,7 @@ To change size, lift the key out by the lugs that stick up.
 - There is one bolt on each side of the channel, 140 mm apart, clamping 1,584 mm² of boss pad face to face. The channel faces between the bosses stand back 0.25 mm per half so only the pads touch.
 - The washer in front of each nut matters: it spreads the nut's load over 79 mm² of plastic instead of 52 mm².
 - An 8 mm tongue with a 45° gabled top sits just outboard of each bolt and fits a socket in the other half with 0.25 mm clearance. It sets sideways and vertical alignment so the sled channel lines up across the seam.
-- In play both players push their own half toward the centre, so the seam is in compression and the bolts carry only their preload.
+- In play both players push their own half toward the center, so the seam is in compression and the bolts carry only their preload.
 
 ## 7. What was checked, and what was not
 
@@ -142,6 +150,7 @@ Measured on the exported meshes by `cad/build.py` (results in `checks.json`):
 - All 16 pairings of sizes × 3 sled positions: 0 mm³ interference. Hardware never meets the sled, grips or keys.
 - The lock key drops in at the four marks and nowhere else on the sled. The second grip can be fitted with the first at any size.
 - The sled meets the stop on 388 mm² after exactly 27 mm, and the grips pass 1.2 mm above it.
+- With the sled in the middle, the arrow tips on sled and frame sit exactly opposite each other. The grips pass over the arrows with at least 1 mm to spare and touch none of them anywhere in the stroke.
 - Halves seated: 0 mm³ overlap, pads in contact, tongue play 0.25 mm sideways and 0.35 mm vertically. They slide together over the parked sled without touching it.
 - All 8 pieces of hardware sit in clearance, washers and nuts drop in from the top, the nut cannot rotate, and a 5 mm Allen key swings 120° at both bolts.
 
@@ -179,6 +188,6 @@ python bambu/build_bambu_projects.py # .3mf projects (+ PrusaSlicer check if ins
 python build_viewer.py               # offline interactive viewer, index.html
 ```
 
-All dimensions live in the `P` dictionary at the top of `cad/build.py`: `reach_mm`, `win_travel_mm`, `palm_*`, `crimp_*` and `thumb_*` for the hand, `bolt_*`, `nut_*` and `tongue_*` for the seam, `print_walls_infill` for the print recipe.
+All dimensions live in the `P` dictionary at the top of `cad/build.py`: `reach_mm`, `win_travel_mm`, `palm_*`, `crimp_*` and `thumb_*` for the hand, `bolt_*`, `nut_*` and `tongue_*` for the seam, `arrow_*` for the center arrows, `print_walls_infill` for the print recipe.
 
 The 3D hand is the "generic hand" of the [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles) project (MIT licence, `cad/hand_model/LICENSE.md`) with a forearm added. Sources: [finger proportions](https://doi.org/10.1080/00140139208967812) (Buchholz 1992; the model's fingers are 2 to 7 % shorter), joint ranges for the [fingers](https://pubmed.ncbi.nlm.nih.gov/2324451/), [wrist](https://pubmed.ncbi.nlm.nih.gov/1861019/) and [thumb](https://pmc.ncbi.nlm.nih.gov/articles/PMC3653006/), [skin friction](https://pmc.ncbi.nlm.nih.gov/articles/PMC6756432/), [half-crimp pull force](https://www.mdpi.com/2076-3417/15/13/7161) and [ISO 13854 finger gaps](https://cdn.standards.iteh.ai/samples/66459/46ce3b47790e4526802912dbbd921354/ISO-13854-2017.pdf).

@@ -140,6 +140,8 @@ Prefer screws to printed hooks? [`v22/`](v22/) is the same game with the frame s
 
 Lay your forearm on the table, lean the palm on the sloped block, hook four fingers over the bar and pull. The bar has four positions. Measure your hand from the wrist crease to the tip of the middle finger: up to 8 in (203 mm) start with **S** (75 mm), above that with **M** (85 mm). **L** (95 mm) and **XL** (105 mm) put the bar farther out and lift the wrist off the table.
 
+Raised arrows on both sides of the frame and on the sled show the exact center. Line them up tip to tip before each battle.
+
 The sled, grips and lock keys are new too, so v22 and v21 parts do not mix.
 
 <div align="center">

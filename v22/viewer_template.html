@@ -216,11 +216,12 @@ OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     <div class="pill b" id="pill-b">PLAYER B</div>
     <div class="legend">
       <span><i class="sw" style="background:#1f5e5d"></i>Frame Half A</span>
-      <span><i class="sw" style="background:#2b7370"></i>Frame Half B (same part)</span>
+      <span><i class="sw" style="background:#2b7370"></i>Frame Half B</span>
       <span><i class="sw" style="background:#4a5f66"></i>Sled</span>
       <span><i class="sw" style="background:#c88830"></i>Grip A + Key A</span>
       <span><i class="sw" style="background:#3a73b8"></i>Grip B + Key B</span>
-      <span><i class="sw" style="background:#c9ced6"></i>M6 Bolts, Washers, Nuts</span>
+      <span><i class="sw" style="background:#c9ced6"></i>M6 Bolts + Nuts</span>
+      <span><i class="sw" style="background:#fff;box-shadow:0 0 0 1px #5d6f6c"></i>Center Arrows</span>
     </div>
     <div class="orbit-hint">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
   </div>
@@ -234,7 +235,7 @@ OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     <div class="card">
       <span class="num">02 / Pull</span>
       <h3>27 mm to win, whatever your size</h3>
-      <p>The sled runs onto a stop on the channel floor, so changing your reach does not change how far you pull. At the win the bar still stands 17 mm (S) to 47 mm (XL) away from the palm block.</p>
+      <p>Start with the arrows on sled and frame tip to tip. The sled then runs 27 mm onto a stop on the channel floor, so changing your reach does not change how far you pull. At the win the bar still stands 17 mm (S) to 47 mm (XL) away from the palm block.</p>
     </div>
     <div class="card">
       <span class="num">03 / Thumb and palm</span>
@@ -307,6 +308,7 @@ OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <button type="button" id="btn-play" class="btn-primary">Play Battle</button>
       <button type="button" id="btn-center">Center</button>
     </div>
+    <p class="desc"><strong>Before each battle, line up the arrows.</strong> The sled is centered when its two arrowheads meet the arrows on the frame, tip to tip. Two XL grips cover the arrowheads: line up the narrow gap between the grips instead. The arrows print raised 1 mm in the color of the part; a paint marker makes them white like here.</p>
   </section>
   </div>
 
@@ -463,6 +465,7 @@ function decodeBuf(b64) {
   return { buf, verts: f32.length / 6 };
 }
 const parts = DATA.parts.map(p => ({ ...p, rgb: hexRgb(p.color), asmMesh: decodeBuf(p.asm_geom_b64), prtMesh: decodeBuf(p.prt_geom_b64) }));
+for (const p of parts) p.asmMesh.arrowVerts = 3 * p.asm_arrow_tris;  // center arrows: last in the buffer, drawn white
 const hardware = DATA.hardware.map(p => ({ ...p, rgb: hexRgb(p.color), asmMesh: decodeBuf(p.asm_geom_b64) }));
 
 function makeBuf(arr) { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW); return { buf: b, verts: arr.length / 6 }; }
@@ -703,7 +706,7 @@ function getSceneDrawList(dt) {
       banner.innerHTML = "<strong>Step 5 — Slide on the grips</strong> to your size letter and drop in the lock keys.";
     } else {
       sledDy = 0; gaDz = 0; gbDz = 0; kaDz = 0; kbDz = 0;
-      banner.innerHTML = "<strong>Ready to battle.</strong> To take it apart, undo the two bolts.";
+      banner.innerHTML = "<strong>Ready to battle.</strong> Line up the white arrows tip to tip, then pull. To take it apart, undo the two bolts.";
     }
   } else if (state.mode === "lockkey") {
     const cycle = state.animT % 12.0, idx = Math.floor(cycle / 3.0), f = (cycle % 3.0) / 3.0;
@@ -803,7 +806,9 @@ function render(now = 0) {
   gl.uniform1f(loc.line, 0);
   for (const item of items) {
     bindBuf(item.mesh.buf); gl.uniformMatrix4fv(loc.model, false, item.M);
-    gl.uniform3fv(loc.color, item.part.rgb); gl.drawArrays(gl.TRIANGLES, 0, item.mesh.verts);
+    const arrows = item.mesh.arrowVerts || 0, body = item.mesh.verts - arrows;
+    gl.uniform3fv(loc.color, item.part.rgb); gl.drawArrays(gl.TRIANGLES, 0, body);
+    if (arrows) { gl.uniform3f(loc.color, 1, 1, 1); gl.drawArrays(gl.TRIANGLES, body, arrows); }
   }
   if (handsOn) drawHands(eye);
 
