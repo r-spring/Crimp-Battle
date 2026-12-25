@@ -11,10 +11,9 @@ The two frame halves are now ONE identical part printed twice (each half is the 
 180 deg about Z). Every half carries, on one side, a counterbored screw hole plus an alignment
 tongue, and on the other side a drop-in captive washer + nut slot plus the matching tongue socket.
 
-Every hand-facing distance (reach settings, pull to win, finger gaps, palm crest, crimp bar, thumb
-wings) is sized from hand measurements; cad/hand_fit.py holds the hand model and checks it.
+How it is held: forearm on the table, palm on the 45-deg block, four fingertips over the crimp bar, thumb pad on the
+wrist side of the wing. cad/hand_fit.py poses a jointed hand on this CAD to see which hands suit which reach setting.
   Reach = rear (wrist) edge of the palm block to the pulling face of the crimp bar.
-  Set it to half the hand length (wrist crease to middle fingertip, hand flat).
 
 Fits any 256 x 256 x 256 mm printer in 3 plates, zero supports:
   Plate 1: Frame Half (234 x 161 x 40 mm)
@@ -77,20 +76,19 @@ P: dict = dict(
     frame_outer_top_chamfer_mm=2.0,
     palm_side_chamfer_mm=2.0,
     palm_pitch_deg=45.0,
-    palm_depth_mm=20.0,              # Rear (wrist) edge to front wall; reach is measured from the rear edge
-    palm_blend_radius_mm=12.0,       # Broad roll from the 45-deg slope to the crest, where the heel of the hand bears
-    palm_front_radius_mm=4.0,        # Front edge of the crest
+    palm_nominal_slope_mm=30.0,      # The palm lies against this slope with the wrist down at the table; run = rise = 21.2 mm
+    palm_crest_radius_mm=4.0,
     palm_wrist_radius_mm=6.0,
-    # Thumb wings: a 13 mm wall beside each rail, placed where thumbs land (hand_fit.py), swept forward like the thumb
+    # Thumb wings: curved wall off each rear corner, swept forward, with a diagonal brace behind it. The forearm lies on
+    # the table, so the thumb lies beside the palm block, low against the wrist-facing side of the wall.
     thumb_outer_x_mm=117.0,
     thumb_wall_thickness_mm=13.0,
-    thumb_wall_height_mm=28.0,       # 8 mm above the rail top, so a thumb lying over the rail pushes on it
-    thumb_wall_edge_radius_mm=4.0,   # 4 mm rolled top edge
-    thumb_face_root_s_mm=44.0,       # Player-side face at the rail side (X = 61), mm forward of the rear edge
-    thumb_face_slope_root=1.35,      # Forward sweep per mm of X at the rail: the wall runs along the thumb, so the pad lies flat ...
-    thumb_face_slope_tip=0.40,       # ... and curls in front of it toward the tip, so the thumb does not slide off
-    thumb_ridge_inner_x_mm=69.0,     # Above the rail top the wall starts here: 25 mm clear of the moving grip (X = 44)
-    thumb_fillet_radius_mm=5.0,
+    thumb_wall_height_mm=17.0,
+    thumb_wall_edge_radius_mm=4.0,   # 4 mm rolled top edge, square at the bed
+    thumb_curve_sweep_y_mm=16.0,     # The tip stands 16 mm further forward than the palm block's rear edge
+    thumb_brace_width_mm=13.0,
+    thumb_brace_root_height_mm=18.0,
+    thumb_fillet_radius_mm=4.0,
     # Win stop: the sled runs onto a bar across the channel floor, under the grips. Same pull for every reach setting.
     win_travel_mm=27.0,
     sled_stop_length_mm=12.0,
@@ -190,10 +188,9 @@ P: dict = dict(
     key_shank_half_x_mm=30.8,
     key_detent_bump_mm=0.20,
     key_edge_chamfer_mm=0.4,
-    # Reach settings = half the hand length, in 10 mm steps (each covers 20 mm of hand length)
+    # Reach settings: rear (wrist) edge of the palm block to the pulling face of the bar, in 10 mm steps
     size_names=["XL", "L", "M", "S"],
     reach_mm=[105.0, 95.0, 85.0, 75.0],
-    hand_length_nominal_mm=[210.0, 190.0, 170.0, 150.0],
     hold_positions_mm=[54.0, 64.0, 74.0, 84.0],
     hold_defaults=dict(a=64.0, b=64.0),  # Default L / L (reach 95)
 )
@@ -201,7 +198,8 @@ P: dict = dict(
 # Derived parameters (never duplicated!)
 _ang = math.radians(P["palm_pitch_deg"])
 P["palm_rear_y_mm"] = P["frame_length_mm"] / 2.0                 # 153.0
-P["palm_front_y_mm"] = P["palm_rear_y_mm"] - P["palm_depth_mm"]  # 133.0
+P["palm_depth_mm"] = P["palm_nominal_slope_mm"] * math.cos(_ang)  # 21.2: rear (wrist) edge to front wall; reach is measured from the rear edge
+P["palm_front_y_mm"] = P["palm_rear_y_mm"] - P["palm_depth_mm"]  # 131.8
 P["sled_stop_y_mm"] = P["sled_length_mm"] / 2.0 + P["win_travel_mm"]  # 95.0
 P["seam_boss_x_mm"] = [
     P["channel_lower_width_mm"] / 2.0 + P["seam_boss_channel_clear_mm"],
@@ -212,9 +210,9 @@ P["bolt_tip_y_mm"] = P["bolt_length_mm"] - P["washer_t_mm"] - P["bolt_head_seat_
 P["bolt_thread_past_nut_mm"] = P["bolt_tip_y_mm"] - (P["nut_wall_y_mm"] + P["washer_t_mm"] + P["nut_t_mm"])  # 2.8 mm
 assert P["bolt_thread_past_nut_mm"] >= 2.0, "screw too short to fully engage a nyloc nut"
 assert P["bolt_length_mm"] + 5.0 - P["bolt_head_seat_y_mm"] <= P["bolt_end_pocket_y_mm"], "screw tip bottoms out"
-# Where the 45-deg slope line meets the crest height, measured from the rear edge, and the slope height at that edge
-P["palm_slope_corner_s_mm"] = P["palm_depth_mm"] - P["palm_front_radius_mm"] - P["palm_blend_radius_mm"] * math.tan(_ang / 2.0)
-P["palm_rear_top_z_mm"] = P["frame_max_height_mm"] - P["palm_slope_corner_s_mm"] * math.tan(_ang)
+# Height of the 45-deg slope line at the front wall (before the crest is rounded) and at the rear edge
+P["palm_virtual_apex_z_mm"] = P["frame_max_height_mm"] + P["palm_crest_radius_mm"] * (1.0 / math.tan(_ang / 2.0) - 1.0)
+P["palm_rear_top_z_mm"] = P["palm_virtual_apex_z_mm"] - P["palm_nominal_slope_mm"] * math.sin(_ang)
 P["crimp_back_local_y_mm"] = P["crimp_front_local_y_mm"] + P["crimp_depth_mm"]  # +4.0
 P["grip_length_mm"] = P["grip_nose_y_mm"] - P["grip_tail_y_mm"]  # 59.0
 
@@ -316,30 +314,23 @@ def free_travel(part: Manifold, other: Manifold, direction, limit: float, tol: f
 # 1. TWO-PIECE FRAME: PALM BLOCKS, THUMB WINGS, WIN STOP
 # =====================================================================
 def palm_profile(n: int = 14) -> list:
-    """Palm block outline as (s, z), s = distance forward of the rear (wrist) edge. Also read by hand_fit.py."""
-    depth, top = P["palm_depth_mm"], P["frame_max_height_mm"]
-    return fillet_pts(
-        [(0.0, 0.0), (depth, 0.0), (depth, top), (P["palm_slope_corner_s_mm"], top), (0.0, P["palm_rear_top_z_mm"])],
-        [0.0, 0.0, P["palm_front_radius_mm"] - 0.001, P["palm_blend_radius_mm"] - 0.001, P["palm_wrist_radius_mm"]],
-        n=n, max_share=0.56,   # the R12 roll runs straight into the R4 front edge; the two just fill the short top edge
-    )
+    """Palm block outline as (s, z), s = distance forward of the rear (wrist) edge."""
+    depth = P["palm_depth_mm"]
+    return fillet_pts([(0.0, 0.0), (depth, 0.0), (depth, P["palm_virtual_apex_z_mm"]), (0.0, P["palm_rear_top_z_mm"])],
+                      [0.0, 0.0, P["palm_crest_radius_mm"], P["palm_wrist_radius_mm"]], n=n)
 
 
-def thumb_face_s(x: float) -> float:
-    """Player-side face of the thumb wing: distance forward of the rear edge at a given |X|."""
-    x0 = P["frame_main_width_mm"] / 2.0
-    span = P["thumb_outer_x_mm"] - P["thumb_wall_thickness_mm"] / 2.0 - x0
-    u, k0, k1 = x - x0, P["thumb_face_slope_root"], P["thumb_face_slope_tip"]
-    return P["thumb_face_root_s_mm"] + k0 * u + ((k1 - k0) * u * u / (2.0 * span) if u > 0 else 0.0)
+def thumb_wall_line(n: int = 28) -> np.ndarray:
+    """Centreline of the +X, +Y thumb wall in (x, y), from inside the palm block to the tip. Also read by verify_math.py."""
+    r = P["thumb_wall_thickness_mm"] / 2.0
+    t = np.linspace(0.0, 1.0, n + 1)
+    return np.stack([52.0 + (P["thumb_outer_x_mm"] - r - 52.0) * t, P["palm_rear_y_mm"] - r - P["thumb_curve_sweep_y_mm"] * t ** 1.85], axis=1)
 
 
-def thumb_wall_mid(x_mid: float) -> tuple:
-    """(face X, centre Y) of the thumb wall where its centreline passes |X| = x_mid. The sweep offsets the centreline from the face."""
-    r, x, k = P["thumb_wall_thickness_mm"] / 2.0, x_mid, 0.0
-    for _ in range(20):
-        k = (thumb_face_s(x + 0.01) - thumb_face_s(x - 0.01)) / 0.02
-        x = x_mid + r * math.sin(math.atan(k))
-    return x, P["palm_rear_y_mm"] - thumb_face_s(x) - r * math.cos(math.atan(k))
+def thumb_brace_line(n: int = 20) -> np.ndarray:
+    """Centreline of the brace, from the rail to the wall tip, arched outward."""
+    hy, (tx, ty), u = P["palm_rear_y_mm"], thumb_wall_line()[-1], np.linspace(0.0, 1.0, n + 1)[:, None]
+    return (1 - u) ** 2 * np.array([58.0, hy - 56.0]) + 2 * (1 - u) * u * np.array([84.0, hy - 45.0]) + u ** 2 * np.array([tx - 2.0, ty - 1.5])
 
 
 def text_cs(label: str, cap_mm: float) -> CrossSection:
@@ -355,41 +346,35 @@ def text_cs(label: str, cap_mm: float) -> CrossSection:
 
 
 def build_thumb_wing() -> Manifold:
-    """+X, +Y thumb wing: a wall rooted in the rail, with a rolled-top ridge standing 8 mm above the rail outboard of the grip."""
-    t, r_tip = P["thumb_wall_thickness_mm"], P["thumb_wall_thickness_mm"] / 2.0
-    hy, hx = P["palm_rear_y_mm"], P["frame_main_width_mm"] / 2.0
-    x_tip = P["thumb_outer_x_mm"] - r_tip
-    rail_top = P["guide_top_z_mm"]
+    """+X, +Y thumb wing: curved wall and brace with one rolled top edge, plus an 18 mm root block where the brace meets the rail."""
+    hy, hx, hgt = P["palm_rear_y_mm"], P["frame_main_width_mm"] / 2.0, P["thumb_wall_height_mm"]
 
-    def wall(x0: float, round_start: bool) -> CrossSection:
-        xs = np.linspace(thumb_wall_mid(x0)[0], thumb_wall_mid(x_tip)[0], 30)
-        face = np.array([(x, hy - thumb_face_s(x)) for x in xs])
-        tang = np.gradient(face, axis=0)
+    def band(line: np.ndarray, width: float) -> tuple:
+        """Both edges of a strip along a centreline."""
+        tang = np.array([line[min(len(line) - 1, i + 1)] - line[max(0, i - 1)] for i in range(len(line))])
         tang /= np.linalg.norm(tang, axis=1)[:, None]
-        mid = face + r_tip * np.stack([tang[:, 1], -tang[:, 0]], axis=1)   # half a wall thickness toward the seam
-        strip = CrossSection.batch_boolean([poly([mid[i] + r_tip * np.array([-tang[i, 1], tang[i, 0]]), mid[i + 1] + r_tip * np.array([-tang[i + 1, 1], tang[i + 1, 0]]),
-                                                  mid[i + 1] - r_tip * np.array([-tang[i + 1, 1], tang[i + 1, 0]]), mid[i] - r_tip * np.array([-tang[i, 1], tang[i, 0]])])
-                                            for i in range(len(xs) - 1)], OpType.Add)
-        caps = [CrossSection.circle(r_tip, 48).translate([float(v) for v in mid[-1]])]
-        if round_start:
-            caps.append(CrossSection.circle(r_tip, 48).translate([float(v) for v in mid[0]]))
-        return CrossSection.batch_boolean([strip, *caps], OpType.Add)
+        side = np.stack([-tang[:, 1], tang[:, 0]], axis=1) * width / 2.0
+        return line + side, line - side
 
-    # Lower part, flush with the rail top. Closing (offset out, then in) puts a fillet in both corners at the rail.
-    fr = P["thumb_fillet_radius_mm"]
-    rail = poly([(hx - 9.0, 30.0), (hx, 30.0), (hx, hy - 10.0), (hx - 9.0, hy - 10.0)])
-    low = CrossSection.batch_boolean([wall(hx - 7.0, False), rail], OpType.Add)
-    low = low.offset(fr, JoinType.Round, 2.0, 64).offset(-fr, JoinType.Round, 2.0, 64).simplify(1e-3)
-    low = low ^ poly([(hx - 7.0, 30.0), (P["thumb_outer_x_mm"], 30.0), (P["thumb_outer_x_mm"], hy - 10.0), (hx - 7.0, hy - 10.0)])
-    base = layered_cs(low, 0.0, rail_top, top=P["frame_outer_top_chamfer_mm"])
-    # Ridge: round in plan at both ends, true circular-arc roll-over along the top edge
-    ridge_cs = wall(P["thumb_ridge_inner_x_mm"] + r_tip, True)
-    h, r_top, layer = P["thumb_wall_height_mm"], P["thumb_wall_edge_radius_mm"], 0.2
-    bits = [base, ridge_cs.extrude(h - r_top + 0.01)]
+    mid, r = thumb_wall_line(), P["thumb_wall_thickness_mm"] / 2.0
+    ang = math.atan2(*(mid[-1] - mid[-2])[::-1])
+    cap = [mid[-1] + r * np.array([math.cos(a), math.sin(a)]) for a in ang + math.pi / 2.0 - math.pi * np.arange(1, 16) / 16.0]
+    rear, front = band(mid, 2.0 * r)
+    left, right = band(thumb_brace_line(), P["thumb_brace_width_mm"])
+    plan = CrossSection.batch_boolean([poly([*rear, *cap, *front[::-1]]), poly([*left, *right[::-1]])], OpType.Add)
+    plan = plan ^ poly([(46.0, hy - 78.0), (P["thumb_outer_x_mm"], hy - 78.0), (P["thumb_outer_x_mm"], hy), (46.0, hy)])
+    # True circular-arc roll-over along the top edge, 0.2 mm per layer
+    r_top, layer = P["thumb_wall_edge_radius_mm"], 0.2
+    bits = [plan.extrude(hgt - r_top + 0.01)]
     for i in range(int(round(r_top / layer))):
         zm = (i + 0.5) * layer
-        off = ridge_cs.offset(-(r_top - math.sqrt(r_top * r_top - zm * zm)), JoinType.Round, 2.0, 24).simplify(1e-5)
-        bits.append(off.extrude(layer + 0.01).translate([0.0, 0.0, h - r_top + i * layer]))
+        off = plan.offset(-(r_top - math.sqrt(r_top * r_top - zm * zm)), JoinType.Round, 2.0, 20).simplify(1e-5)
+        bits.append(off.extrude(layer + 0.01).translate([0.0, 0.0, hgt - r_top + i * layer]))
+    # Root block on the rail, and fillets in the corners where the block and the wall meet the rail
+    root_h, fr, y0, y1 = P["thumb_brace_root_height_mm"], P["thumb_fillet_radius_mm"], hy - 66.0, hy - 44.0
+    bits.append(rounded_block(52.0, 72.0, y0, y1, -2.5, root_h, 2.5, seg=24) ^ box(50.0, 74.0, y0 - 2.0, y1 + 2.0, 0.0, root_h + 2.0))
+    for cy, dy, top in ((y0, -1, root_h - 2.5), (y1, +1, root_h - 2.5), (hy - 2.0 * r, -1, hgt - r_top)):
+        bits.append(box(hx - 0.5, hx + fr, min(cy, cy + dy * fr), max(cy, cy + dy * fr), 0.0, top) - cyl(2.0 * fr, top + 2.0, -1.0, hx + fr, cy + dy * fr, seg=24))
     return union_all(bits)
 
 
@@ -405,7 +390,7 @@ def build_full_frame_body() -> Manifold:
     zl0 = P["guide_lip_z0_mm"]              # 8.6
     zl1 = P["guide_lip_z1_mm"]              # 13.8
     zt = P["guide_top_z_mm"]                # 20.0
-    p_fy = P["palm_front_y_mm"]             # 133.0
+    p_fy = P["palm_front_y_mm"]             # 131.8
 
     outer_cs = rrect(W, L, R, n=16)
     base_floor = outer_cs.extrude(zf)
@@ -426,7 +411,7 @@ def build_full_frame_body() -> Manifold:
     walls = sym_x(prism_y(wall_prof, -hy + 0.5, hy - 0.5)) ^ outer_cs.extrude(zt + 1.0).translate([0.0, 0.0, zf - 1.0])
     floor_fillet = sym_x(prism_y([(xl - 0.8, zf - 0.1), (xl + 0.2, zf - 0.1), (xl + 0.2, zf + 0.9)], -p_fy - 1.0, p_fy + 1.0))
 
-    # 45-deg palm blocks with a broad R12 roll at the crest
+    # 45-deg palm blocks (30 mm nominal slope, R4 crest at Z 40, R6 wrist edge)
     palm_prof = [(hy - ps, pz) for ps, pz in palm_profile()]
     palm_one = prism_x(palm_prof, -hx, hx) ^ outer_cs.extrude(P["frame_max_height_mm"] + 2.0)
     sc = P["palm_side_chamfer_mm"]
@@ -464,7 +449,7 @@ def build_full_frame_body() -> Manifold:
     mark_cuts.append(sym_x(chev))
 
     # 4 silicone anti-slip pad pockets under solid palm blocks (D=16, 0.8 mm deep)
-    pad_y = hy - P["palm_depth_mm"] / 2.0
+    pad_y = hy - 14.0
     pads = [
         cyl(P["pad_pocket_diameter_mm"], P["pad_pocket_depth_mm"] + 0.1, -0.1, sx * 44.0, sy * pad_y, seg=32)
         for sx in (-1, 1)
@@ -518,8 +503,8 @@ def brim_ears_half() -> Manifold:
     d = P["brim_ear_diameter_mm"]
     h = P["brim_ear_height_mm"]
     hy = P["palm_rear_y_mm"]
-    x_tip = P["thumb_outer_x_mm"] - P["thumb_wall_thickness_mm"] / 2.0
-    spots = [(x_tip - 0.5, thumb_wall_mid(x_tip)[1]), (84.0, P["seam_boss_y_mm"] + 1.5), (57.0, hy - 2.0)]
+    tip = thumb_wall_line()[-1]
+    spots = [(float(tip[0]) - 0.5, float(tip[1]) + 3.0), (84.0, P["seam_boss_y_mm"] + 1.5), (57.0, hy - 2.0)]
     return union_all([cyl(d, h, 0.0, sx * ex, ey, seg=32) for ex, ey in spots for sx in (-1, 1)])
 
 
@@ -929,7 +914,7 @@ def main():
         dict(
             name="frame_half_a",
             label="Frame Half A (print 1 of 2, identical)",
-            description="Player A frame half (234 x 161 x 40 mm). Identical part to Half B, turned 180°. One side has a counterbored M6 screw hole and an alignment tongue, the other a drop-in washer + nut slot and the tongue socket. 45° palm ramp with a broad R12 crest, thumb wings where thumbs land, size letters on the rails, and the win stop on the channel floor.",
+            description="Player A frame half (234 x 161 x 40 mm). Identical part to Half B, turned 180°. One side has a counterbored M6 screw hole and an alignment tongue, the other a drop-in washer + nut slot and the tongue socket. 45° palm block, thumb wings, size letters on the rails, and the win stop on the channel floor.",
             color="#1f5e5d",
             motion="frame_a",
             asm=frame_a,
@@ -1255,7 +1240,6 @@ def main():
         hold_defaults=P["hold_defaults"],
         reach_mm=P["reach_mm"],
         size_by_reach=P["size_by_reach"],
-        hand_length_nominal_mm=P["hand_length_nominal_mm"],
         win_travel_by_reach_mm=P["win_travel_by_reach_mm"],
         finger_gap_at_win_by_reach_mm=P["finger_gap_at_win_by_reach_mm"],
         travel_each_mm=round(P["travel_each_mm"], 3),

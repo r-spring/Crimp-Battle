@@ -1,310 +1,655 @@
 {
-  "stroke_each_way_mm": 27.0,
-  "fingertip_room_mm": 21.3,
-  "hands": [
-    {
-      "hand": "Child, 10 years",
-      "hand_length_mm": 146,
-      "half_hand_mm": 73.0,
-      "setting": "S",
-      "reach_mm": 75.0,
-      "holdable_from_mm": 43.5,
-      "holdable_to_mm": 105.0,
-      "stroke_mm": [
-        48.0,
-        102.0
-      ],
-      "spare_mm": 3.0,
-      "holdable_as_fraction": [
-        0.3,
-        0.72
-      ],
-      "wrist_extension_deg": {
-        "win": 46.0,
-        "start": 33.0,
-        "loss": 3.0
-      },
-      "finger_gap_at_win_mm": 18.0,
-      "finger_thickness_mm": 15.0,
-      "four_finger_width_mm": 60.0,
-      "fingertip_depth_mm": 11.8,
-      "thumb": {
-        "reaches_wing": true,
-        "reaches_wing_at": {
-          "win": true,
-          "start": true,
-          "loss": true
-        },
-        "sideways_deg": 41,
-        "downward_deg": 42,
-        "x_mm": 71
-      }
+ "note": "Forearm on the table, palm on the block. Wrist height is the gap under the wrist. Calculated, not tried with real hands.",
+ "reach_mm": {
+  "S": 75.0,
+  "M": 85.0,
+  "L": 95.0,
+  "XL": 105.0
+ },
+ "stroke_each_way_mm": 27.0,
+ "bar_to_palm_block_at_win_mm": {
+  "XL": 46.8,
+  "L": 36.8,
+  "M": 26.8,
+  "S": 16.8
+ },
+ "hands": [
+  {
+   "hand_length_in": 5.5,
+   "hand_length_mm": 140,
+   "S": {
+    "wrist_above_table_mm": {
+     "win": 3.7,
+     "start": 33.0,
+     "loss": 50.0
     },
-    {
-      "hand": "Child, 12 years",
-      "hand_length_mm": 158,
-      "half_hand_mm": 79.0,
-      "setting": "S",
-      "reach_mm": 75.0,
-      "holdable_from_mm": 39.0,
-      "holdable_to_mm": 106.5,
-      "stroke_mm": [
-        48.0,
-        102.0
-      ],
-      "spare_mm": 4.5,
-      "holdable_as_fraction": [
-        0.25,
-        0.67
-      ],
-      "wrist_extension_deg": {
-        "win": 54.0,
-        "start": 37.0,
-        "loss": 9.0
-      },
-      "finger_gap_at_win_mm": 18.0,
-      "finger_thickness_mm": 16.3,
-      "four_finger_width_mm": 64.9,
-      "fingertip_depth_mm": 12.8,
-      "thumb": {
-        "reaches_wing": true,
-        "reaches_wing_at": {
-          "win": true,
-          "start": true,
-          "loss": true
-        },
-        "sideways_deg": 40,
-        "downward_deg": 43,
-        "x_mm": 73
-      }
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 15,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.7
+   },
+   "M": {
+    "wrist_above_table_mm": {
+     "win": 14.3,
+     "start": 42.9,
+     "loss": 49.3
     },
-    {
-      "hand": "Woman, 5th percentile",
-      "hand_length_mm": 165,
-      "half_hand_mm": 82.5,
-      "setting": "M",
-      "reach_mm": 85.0,
-      "holdable_from_mm": 44.5,
-      "holdable_to_mm": 115.0,
-      "stroke_mm": [
-        58.0,
-        112.0
-      ],
-      "spare_mm": 3.0,
-      "holdable_as_fraction": [
-        0.27,
-        0.7
-      ],
-      "wrist_extension_deg": {
-        "win": 48.0,
-        "start": 31.0,
-        "loss": 6.0
-      },
-      "finger_gap_at_win_mm": 28.0,
-      "finger_thickness_mm": 17.0,
-      "four_finger_width_mm": 67.8,
-      "fingertip_depth_mm": 13.4,
-      "thumb": {
-        "reaches_wing": true,
-        "reaches_wing_at": {
-          "win": true,
-          "start": true,
-          "loss": true
-        },
-        "sideways_deg": 42,
-        "downward_deg": 40,
-        "x_mm": 75
-      }
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 5,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 3.1
+   },
+   "L": {
+    "wrist_above_table_mm": {
+     "win": 26.2,
+     "start": 50.5,
+     "loss": 47.0
     },
-    {
-      "hand": "Man, 5th percentile",
-      "hand_length_mm": 177,
-      "half_hand_mm": 88.5,
-      "setting": "M",
-      "reach_mm": 85.0,
-      "holdable_from_mm": 47.5,
-      "holdable_to_mm": 124.0,
-      "stroke_mm": [
-        58.0,
-        112.0
-      ],
-      "spare_mm": 10.5,
-      "holdable_as_fraction": [
-        0.27,
-        0.7
-      ],
-      "wrist_extension_deg": {
-        "win": 51.0,
-        "start": 37.0,
-        "loss": 18.0
-      },
-      "finger_gap_at_win_mm": 28.0,
-      "finger_thickness_mm": 18.2,
-      "four_finger_width_mm": 72.7,
-      "fingertip_depth_mm": 14.3,
-      "thumb": {
-        "reaches_wing": true,
-        "reaches_wing_at": {
-          "win": false,
-          "start": true,
-          "loss": true
-        },
-        "sideways_deg": 46,
-        "downward_deg": 40,
-        "x_mm": 74
-      }
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": -2,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 3.7
+   },
+   "XL": {
+    "wrist_above_table_mm": {
+     "win": 35.7,
+     "start": 49.4,
+     "loss": 46.9
     },
-    {
-      "hand": "Woman, average",
-      "hand_length_mm": 180,
-      "half_hand_mm": 90.0,
-      "setting": "M",
-      "reach_mm": 85.0,
-      "holdable_from_mm": 47.5,
-      "holdable_to_mm": 124.0,
-      "stroke_mm": [
-        58.0,
-        112.0
-      ],
-      "spare_mm": 10.5,
-      "holdable_as_fraction": [
-        0.26,
-        0.69
-      ],
-      "wrist_extension_deg": {
-        "win": 51.0,
-        "start": 37.0,
-        "loss": 18.0
-      },
-      "finger_gap_at_win_mm": 28.0,
-      "finger_thickness_mm": 18.5,
-      "four_finger_width_mm": 73.9,
-      "fingertip_depth_mm": 14.6,
-      "thumb": {
-        "reaches_wing": true,
-        "reaches_wing_at": {
-          "win": true,
-          "start": true,
-          "loss": true
-        },
-        "sideways_deg": 47,
-        "downward_deg": 40,
-        "x_mm": 75
-      }
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": -3,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 3.7
+   },
+   "best": "S"
+  },
+  {
+   "hand_length_in": 5.75,
+   "hand_length_mm": 146,
+   "S": {
+    "wrist_above_table_mm": {
+     "win": 1.4,
+     "start": 31.0,
+     "loss": 52.3
     },
-    {
-      "hand": "Man, average",
-      "hand_length_mm": 193,
-      "half_hand_mm": 96.5,
-      "setting": "L",
-      "reach_mm": 95.0,
-      "holdable_from_mm": 51.5,
-      "holdable_to_mm": 132.5,
-      "stroke_mm": [
-        68.0,
-        122.0
-      ],
-      "spare_mm": 10.5,
-      "holdable_as_fraction": [
-        0.27,
-        0.69
-      ],
-      "wrist_extension_deg": {
-        "win": 49.0,
-        "start": 35.0,
-        "loss": 16.0
-      },
-      "finger_gap_at_win_mm": 38.0,
-      "finger_thickness_mm": 19.9,
-      "four_finger_width_mm": 79.3,
-      "fingertip_depth_mm": 15.6,
-      "thumb": {
-        "reaches_wing": true,
-        "reaches_wing_at": {
-          "win": true,
-          "start": true,
-          "loss": true
-        },
-        "sideways_deg": 44,
-        "downward_deg": 38,
-        "x_mm": 80
-      }
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 24,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.6
+   },
+   "M": {
+    "wrist_above_table_mm": {
+     "win": 10.4,
+     "start": 40.7,
+     "loss": 50.1
     },
-    {
-      "hand": "Woman, 95th percentile",
-      "hand_length_mm": 199,
-      "half_hand_mm": 99.5,
-      "setting": "L",
-      "reach_mm": 95.0,
-      "holdable_from_mm": 51.5,
-      "holdable_to_mm": 135.5,
-      "stroke_mm": [
-        68.0,
-        122.0
-      ],
-      "spare_mm": 13.5,
-      "holdable_as_fraction": [
-        0.26,
-        0.68
-      ],
-      "wrist_extension_deg": {
-        "win": 52.0,
-        "start": 38.0,
-        "loss": 19.0
-      },
-      "finger_gap_at_win_mm": 38.0,
-      "finger_thickness_mm": 20.5,
-      "four_finger_width_mm": 81.7,
-      "fingertip_depth_mm": 16.1,
-      "thumb": {
-        "reaches_wing": true,
-        "reaches_wing_at": {
-          "win": true,
-          "start": true,
-          "loss": true
-        },
-        "sideways_deg": 45,
-        "downward_deg": 40,
-        "x_mm": 81
-      }
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 14,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.9
+   },
+   "L": {
+    "wrist_above_table_mm": {
+     "win": 23.1,
+     "start": 49.5,
+     "loss": 47.2
     },
-    {
-      "hand": "Man, 95th percentile",
-      "hand_length_mm": 210,
-      "half_hand_mm": 105.0,
-      "setting": "XL",
-      "reach_mm": 105.0,
-      "holdable_from_mm": 60.0,
-      "holdable_to_mm": 144.0,
-      "stroke_mm": [
-        78.0,
-        132.0
-      ],
-      "spare_mm": 12.0,
-      "holdable_as_fraction": [
-        0.29,
-        0.69
-      ],
-      "wrist_extension_deg": {
-        "win": 52.0,
-        "start": 36.0,
-        "loss": 17.0
-      },
-      "finger_gap_at_win_mm": 48.0,
-      "finger_thickness_mm": 21.6,
-      "four_finger_width_mm": 86.2,
-      "fingertip_depth_mm": 17.0,
-      "thumb": {
-        "reaches_wing": true,
-        "reaches_wing_at": {
-          "win": true,
-          "start": true,
-          "loss": true
-        },
-        "sideways_deg": 43,
-        "downward_deg": 38,
-        "x_mm": 87
-      }
-    }
-  ]
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 4,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 3.3
+   },
+   "XL": {
+    "wrist_above_table_mm": {
+     "win": 33.3,
+     "start": 50.9,
+     "loss": 44.6
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": -3,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 4.3
+   },
+   "best": "S"
+  },
+  {
+   "hand_length_in": 6.0,
+   "hand_length_mm": 152,
+   "S": {
+    "wrist_above_table_mm": {
+     "win": 0.8,
+     "start": 28.0,
+     "loss": 52.0
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.6
+   },
+   "M": {
+    "wrist_above_table_mm": {
+     "win": 7.3,
+     "start": 36.3,
+     "loss": 51.9
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 20,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.8
+   },
+   "L": {
+    "wrist_above_table_mm": {
+     "win": 20.5,
+     "start": 47.1,
+     "loss": 47.6
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 10,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 3.4
+   },
+   "XL": {
+    "wrist_above_table_mm": {
+     "win": 30.3,
+     "start": 52.9,
+     "loss": 47.0
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 0,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 3.7
+   },
+   "best": "S"
+  },
+  {
+   "hand_length_in": 6.25,
+   "hand_length_mm": 159,
+   "S": {
+    "wrist_above_table_mm": {
+     "win": 0.3,
+     "start": 24.6,
+     "loss": 49.6
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.7
+   },
+   "M": {
+    "wrist_above_table_mm": {
+     "win": 4.3,
+     "start": 34.6,
+     "loss": 54.3
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 17,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.7
+   },
+   "L": {
+    "wrist_above_table_mm": {
+     "win": 16.1,
+     "start": 45.4,
+     "loss": 51.9
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 7,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.8
+   },
+   "XL": {
+    "wrist_above_table_mm": {
+     "win": 27.8,
+     "start": 51.2,
+     "loss": 49.1
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": -3,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 3.5
+   },
+   "best": "S"
+  },
+  {
+   "hand_length_in": 6.5,
+   "hand_length_mm": 165,
+   "S": {
+    "wrist_above_table_mm": {
+     "win": 0.2,
+     "start": 20.9,
+     "loss": 48.1
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.1
+   },
+   "M": {
+    "wrist_above_table_mm": {
+     "win": 2.4,
+     "start": 31.6,
+     "loss": 54.5
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 23,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.7
+   },
+   "L": {
+    "wrist_above_table_mm": {
+     "win": 12.1,
+     "start": 41.5,
+     "loss": 54.1
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 13,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.7
+   },
+   "XL": {
+    "wrist_above_table_mm": {
+     "win": 24.5,
+     "start": 50.4,
+     "loss": 48.4
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 3,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 3.4
+   },
+   "best": "S"
+  },
+  {
+   "hand_length_in": 6.75,
+   "hand_length_mm": 171,
+   "S": {
+    "wrist_above_table_mm": {
+     "win": 0.0,
+     "start": 16.9,
+     "loss": 42.2
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.5
+   },
+   "M": {
+    "wrist_above_table_mm": {
+     "win": 1.6,
+     "start": 28.2,
+     "loss": 51.6
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.6
+   },
+   "L": {
+    "wrist_above_table_mm": {
+     "win": 8.6,
+     "start": 36.8,
+     "loss": 53.9
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 16,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.8
+   },
+   "XL": {
+    "wrist_above_table_mm": {
+     "win": 21.2,
+     "start": 45.9,
+     "loss": 49.8
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 6,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 3.3
+   },
+   "best": "S"
+  },
+  {
+   "hand_length_in": 7.0,
+   "hand_length_mm": 178,
+   "S": {
+    "wrist_above_table_mm": {
+     "win": 0.0,
+     "start": 13.3,
+     "loss": 41.2
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 1.8
+   },
+   "M": {
+    "wrist_above_table_mm": {
+     "win": 0.8,
+     "start": 25.0,
+     "loss": 49.5
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.5
+   },
+   "L": {
+    "wrist_above_table_mm": {
+     "win": 5.6,
+     "start": 34.3,
+     "loss": 56.0
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 19,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.7
+   },
+   "XL": {
+    "wrist_above_table_mm": {
+     "win": 16.9,
+     "start": 43.5,
+     "loss": 52.7
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 9,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.8
+   },
+   "best": "S"
+  },
+  {
+   "hand_length_in": 7.25,
+   "hand_length_mm": 184,
+   "S": {
+    "wrist_above_table_mm": {
+     "win": 0.0,
+     "start": 9.9,
+     "loss": 38.6
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 1.4
+   },
+   "M": {
+    "wrist_above_table_mm": {
+     "win": 0.2,
+     "start": 21.1,
+     "loss": 47.9
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.5
+   },
+   "L": {
+    "wrist_above_table_mm": {
+     "win": 3.4,
+     "start": 32.2,
+     "loss": 54.9
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 22,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.6
+   },
+   "XL": {
+    "wrist_above_table_mm": {
+     "win": 13.0,
+     "start": 40.7,
+     "loss": 53.4
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 12,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.7
+   },
+   "best": "S"
+  },
+  {
+   "hand_length_in": 7.5,
+   "hand_length_mm": 190,
+   "S": {
+    "wrist_above_table_mm": {
+     "win": 0.0,
+     "start": 6.5,
+     "loss": 35.6
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 1.5
+   },
+   "M": {
+    "wrist_above_table_mm": {
+     "win": 0.0,
+     "start": 17.7,
+     "loss": 46.0
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 1.9
+   },
+   "L": {
+    "wrist_above_table_mm": {
+     "win": 1.9,
+     "start": 27.9,
+     "loss": 52.9
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.6
+   },
+   "XL": {
+    "wrist_above_table_mm": {
+     "win": 9.5,
+     "start": 37.9,
+     "loss": 54.3
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 15,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.9
+   },
+   "best": "S"
+  },
+  {
+   "hand_length_in": 7.75,
+   "hand_length_mm": 197,
+   "S": {
+    "wrist_above_table_mm": {
+     "win": 0.0,
+     "start": 4.2,
+     "loss": 31.7
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 1.6
+   },
+   "M": {
+    "wrist_above_table_mm": {
+     "win": 0.0,
+     "start": 14.4,
+     "loss": 44.7
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 1.6
+   },
+   "L": {
+    "wrist_above_table_mm": {
+     "win": 0.5,
+     "start": 24.8,
+     "loss": 52.0
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.4
+   },
+   "XL": {
+    "wrist_above_table_mm": {
+     "win": 6.6,
+     "start": 34.8,
+     "loss": 56.6
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 21,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.8
+   },
+   "best": "S"
+  },
+  {
+   "hand_length_in": 8.0,
+   "hand_length_mm": 203,
+   "S": {
+    "wrist_above_table_mm": {
+     "win": 0.0,
+     "start": 2.1,
+     "loss": 28.5
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 1.6
+   },
+   "M": {
+    "wrist_above_table_mm": {
+     "win": 0.0,
+     "start": 11.1,
+     "loss": 39.6
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 1.6
+   },
+   "L": {
+    "wrist_above_table_mm": {
+     "win": 0.4,
+     "start": 21.1,
+     "loss": 50.1
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.5
+   },
+   "XL": {
+    "wrist_above_table_mm": {
+     "win": 4.5,
+     "start": 31.3,
+     "loss": 54.3
+    },
+    "holds_whole_stroke": false,
+    "loses_bar_after_mm": 24,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.7
+   },
+   "best": "S"
+  },
+  {
+   "hand_length_in": 8.25,
+   "hand_length_mm": 210,
+   "S": {
+    "wrist_above_table_mm": {
+     "win": 0.0,
+     "start": 1.4,
+     "loss": 25.2
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 1.5
+   },
+   "M": {
+    "wrist_above_table_mm": {
+     "win": 0.0,
+     "start": 7.9,
+     "loss": 36.1
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 1.5
+   },
+   "L": {
+    "wrist_above_table_mm": {
+     "win": 0.2,
+     "start": 17.6,
+     "loss": 47.1
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.7
+   },
+   "XL": {
+    "wrist_above_table_mm": {
+     "win": 2.4,
+     "start": 28.5,
+     "loss": 53.1
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.7
+   },
+   "best": "M"
+  },
+  {
+   "hand_length_in": 8.5,
+   "hand_length_mm": 216,
+   "S": {
+    "wrist_above_table_mm": {
+     "win": 0.0,
+     "start": 0.3,
+     "loss": 22.3
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 1.7
+   },
+   "M": {
+    "wrist_above_table_mm": {
+     "win": 0.0,
+     "start": 5.0,
+     "loss": 31.9
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 1.7
+   },
+   "L": {
+    "wrist_above_table_mm": {
+     "win": 0.0,
+     "start": 14.3,
+     "loss": 45.0
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.1
+   },
+   "XL": {
+    "wrist_above_table_mm": {
+     "win": 1.4,
+     "start": 24.5,
+     "loss": 51.8
+    },
+    "holds_whole_stroke": true,
+    "loses_bar_after_mm": null,
+    "thumb_on_wing_whole_stroke": true,
+    "palm_flattens_mm": 2.5
+   },
+   "best": "M"
+  }
+ ]
 }

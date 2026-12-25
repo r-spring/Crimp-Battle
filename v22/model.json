@@ -43,19 +43,17 @@
     "frame_outer_top_chamfer_mm": 2.0,
     "palm_side_chamfer_mm": 2.0,
     "palm_pitch_deg": 45.0,
-    "palm_depth_mm": 20.0,
-    "palm_blend_radius_mm": 12.0,
-    "palm_front_radius_mm": 4.0,
+    "palm_nominal_slope_mm": 30.0,
+    "palm_crest_radius_mm": 4.0,
     "palm_wrist_radius_mm": 6.0,
     "thumb_outer_x_mm": 117.0,
     "thumb_wall_thickness_mm": 13.0,
-    "thumb_wall_height_mm": 28.0,
+    "thumb_wall_height_mm": 17.0,
     "thumb_wall_edge_radius_mm": 4.0,
-    "thumb_face_root_s_mm": 44.0,
-    "thumb_face_slope_root": 1.35,
-    "thumb_face_slope_tip": 0.4,
-    "thumb_ridge_inner_x_mm": 69.0,
-    "thumb_fillet_radius_mm": 5.0,
+    "thumb_curve_sweep_y_mm": 16.0,
+    "thumb_brace_width_mm": 13.0,
+    "thumb_brace_root_height_mm": 18.0,
+    "thumb_fillet_radius_mm": 4.0,
     "win_travel_mm": 27.0,
     "sled_stop_length_mm": 12.0,
     "sled_stop_top_z_mm": 11.4,
@@ -185,12 +183,6 @@
       85.0,
       75.0
     ],
-    "hand_length_nominal_mm": [
-      210.0,
-      190.0,
-      170.0,
-      150.0
-    ],
     "hold_positions_mm": [
       54.0,
       64.0,
@@ -202,7 +194,8 @@
       "b": 64.0
     },
     "palm_rear_y_mm": 153.0,
-    "palm_front_y_mm": 133.0,
+    "palm_depth_mm": 21.213203435596427,
+    "palm_front_y_mm": 131.78679656440357,
     "sled_stop_y_mm": 95.0,
     "seam_boss_x_mm": [
       47.2,
@@ -210,8 +203,8 @@
     ],
     "bolt_tip_y_mm": 19.4,
     "bolt_thread_past_nut_mm": 2.799999999999997,
-    "palm_slope_corner_s_mm": 11.02943725152286,
-    "palm_rear_top_z_mm": 28.970562748477143,
+    "palm_virtual_apex_z_mm": 45.65685424949238,
+    "palm_rear_top_z_mm": 24.44365081389596,
     "crimp_back_local_y_mm": 4.0,
     "grip_length_mm": 59.0,
     "win_travel_by_reach_mm": {
@@ -221,10 +214,10 @@
       "75": 27.0
     },
     "finger_gap_at_win_by_reach_mm": {
-      "105": 48.0,
-      "95": 38.0,
-      "85": 28.0,
-      "75": 18.0
+      "105": 46.787,
+      "95": 36.787,
+      "85": 26.787,
+      "75": 16.787
     },
     "size_by_reach": {
       "105": "XL",
@@ -295,12 +288,6 @@
     "85": "M",
     "75": "S"
   },
-  "hand_length_nominal_mm": [
-    210.0,
-    190.0,
-    170.0,
-    150.0
-  ],
   "win_travel_by_reach_mm": {
     "105": 27.0,
     "95": 27.0,
@@ -308,10 +295,10 @@
     "75": 27.0
   },
   "finger_gap_at_win_by_reach_mm": {
-    "105": 48.0,
-    "95": 38.0,
-    "85": 28.0,
-    "75": 18.0
+    "105": 46.787,
+    "95": 36.787,
+    "85": 26.787,
+    "75": 16.787
   },
   "travel_each_mm": 27.0,
   "travel_total_mm": 54.0,
@@ -324,18 +311,18 @@
     {
       "name": "frame_half_a",
       "label": "Frame Half A (print 1 of 2, identical)",
-      "description": "Player A frame half (234 x 161 x 40 mm). Identical part to Half B, turned 180\u00b0. One side has a counterbored M6 screw hole and an alignment tongue, the other a drop-in washer + nut slot and the tongue socket. 45\u00b0 palm ramp with a broad R12 crest, thumb wings where thumbs land, size letters on the rails, and the win stop on the channel floor.",
+      "description": "Player A frame half (234 x 161 x 40 mm). Identical part to Half B, turned 180\u00b0. One side has a counterbored M6 screw hole and an alignment tongue, the other a drop-in washer + nut slot and the tongue socket. 45\u00b0 palm block, thumb wings, size letters on the rails, and the win stop on the channel floor.",
       "color": "#1f5e5d",
       "motion": "frame_a",
       "plate": 1,
       "assembly_stl": "assembly/frame_half_a.stl",
       "print_stl": "print/frame_half_a.stl",
-      "volume_cm3": 334.81,
-      "mass_petg_solid_g": 425.21,
+      "volume_cm3": 335.746,
+      "mass_petg_solid_g": 426.4,
       "print_size_mm": [
-        233.883,
+        233.969,
         165.0,
-        40.0
+        39.994
       ]
     },
     {
@@ -347,12 +334,12 @@
       "plate": 2,
       "assembly_stl": "assembly/frame_half_b.stl",
       "print_stl": "print/frame_half_b.stl",
-      "volume_cm3": 334.81,
-      "mass_petg_solid_g": 425.21,
+      "volume_cm3": 335.746,
+      "mass_petg_solid_g": 426.4,
       "print_size_mm": [
-        233.883,
+        233.969,
         165.0,
-        40.0
+        39.994
       ]
     },
     {

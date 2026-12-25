@@ -80,12 +80,12 @@
   "thumb_wing": [
     {
       "what": "Thumb wing, 200 N thumb push",
-      "mpa": 13.616,
+      "mpa": 6.299,
       "limit_mpa": 17.0
     },
     {
       "what": "Thumb wing tip, 300 N leaned on it off the table",
-      "mpa": 30.013,
+      "mpa": 29.224,
       "limit_mpa": 34.0
     }
   ]

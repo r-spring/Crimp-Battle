@@ -1,27 +1,40 @@
 # Crimp Battle v22 — Bolt-Together Edition
 
-The v21 game with a bolted frame and reach settings sized from real hand measurements. The two frame halves are **one identical part printed twice**, held together by two ordinary M6 Allen bolts.
+The v21 game with a bolted frame. The two frame halves are **one identical part printed twice**, held together by two ordinary M6 Allen bolts.
 
 **Every printed part except the seam test coupon changed in this revision.** Do not mix these parts with v22 parts printed earlier or with v21 parts. Bolts, nuts and washers are the same as before.
 
 ![Exploded view with hardware](renders/v22_exploded.png)
 
-## 1. Measure your hand and pick a size
+## 1. Lay your arm down, measure your hand and pick a size
 
-![How to measure your hand](renders/v22_measure_your_hand.png)
+![How to measure your hand and how to hold the game](renders/v22_measure_your_hand.png)
 
-Lay your hand flat and measure from the **wrist crease nearest the palm** to the **tip of the middle finger** (the flesh, not the nail). That is your hand length. Your size is the bar position nearest to **half of it**:
+**How to hold it.** Your forearm lies on the table with the wrist right behind the game. The palm leans on the sloped block, four fingers reach over the bar with their tips on its far side, and the thumb presses on the wrist side of its wing.
 
-| Hand length | Size | Reach | Who that is |
-|---|:---:|---:|---|
-| 145 to 160 mm | **S** | 75 mm | children from about 10, very small adult hands |
-| 160 to 180 mm | **M** | 85 mm | the smaller half of women, about one man in ten |
-| 180 to 200 mm | **L** | 95 mm | the larger half of women, about two men in three |
-| 200 to 220 mm | **XL** | 105 mm | about one man in four |
+**Measure** with your hand flat, from the **wrist crease nearest the palm** to the **tip of the middle finger** (the flesh, not the nail).
 
-If your hand is right on a boundary, take the smaller size. Reach is measured from the wrist edge of the palm block to the pulling face of the bar (the far side, where the fingertips press). Each player sets their own size.
+| Hand length | Start with |
+|---|---|
+| up to 8 in (203 mm) | **S** |
+| longer | **M** |
 
-**Why half, and not the full hand length.** The fingers have to hook over the bar, so the full length is never usable. With the heel of the hand planted, hooked fingers can hold the bar from about 27 % to about 69 % of the hand length; past that the little finger lets go first. Half sits in the middle, with room to pull in and room to be pulled out.
+The farther out the bar, the more the wrist has to leave the table. This is the gap under the wrist when the game starts:
+
+| Hand length | S, 75 mm | M, 85 mm | L, 95 mm | XL, 105 mm |
+|---|---:|---:|---:|---:|
+| 6 in (152 mm) | 28 mm | 36 mm \* | 47 mm \* | 53 mm \* |
+| 6½ in (165 mm) | 21 mm | 32 mm \* | 42 mm \* | 50 mm \* |
+| 7 in (178 mm) | 13 mm | 25 mm | 34 mm \* | 44 mm \* |
+| 7½ in (190 mm) | 7 mm | 18 mm | 28 mm | 38 mm \* |
+| 8 in (203 mm) | 2 mm | 11 mm | 21 mm | 31 mm \* |
+| 8½ in (216 mm) | 0 mm | 5 mm | 14 mm | 25 mm |
+
+\* The fingers lose the bar before the losing stop.
+
+The millimetres in the top row are the reach: from the wrist edge of the palm block to the pulling face of the bar (the far side, where the fingertips press). Go up a size only if you like to play with a raised wrist. Each player sets their own size.
+
+An earlier version of this guide told you to set the bar to half your hand length. That was wrong: it holds the wrist in the air.
 
 **Every size pulls the same distance.** The sled meets a stop on the channel floor after 27 mm each way, so a smaller setting is not a shorter game.
 
@@ -29,11 +42,11 @@ If your hand is right on a boundary, take the smaller size. Reach is measured fr
 
 What to know about the fit:
 
-- It is calculated from body-measurement surveys and published joint limits, and has not been tried with real hands yet.
-- All six adult hands in the chart keep the whole stroke if the skin is slippery (friction 0.3 instead of 0.5), if every joint is 10° stiffer, or if the fingers are 5 % shorter for the same hand length. With slippery skin *and* stiff joints, the smallest woman loses the last 1.5 mm.
-- S is marginal for children: with stiffer joints or shorter fingers they can lose up to 3 mm of the stroke. Hands shorter than about 145 mm (younger than about 10) are too small even for S.
-- At the win, the bar stops 48 mm (XL), 38 mm (L), 28 mm (M) or 18 mm (S) from the palm block. ISO 13854 asks for 25 mm to keep a finger from being crushed. **S is below that**, and its grip body comes within 16 mm, so at S keep the thumb and any spare finger out of the channel.
-- There is a thumb wing on both sides, so left and right hands both work. The thumb can press its wing from start to loss in all eight hands; the smallest man's thumb comes off it just before the win.
+- It is calculated, with a jointed 3D hand posed on the CAD, and has not been tried with real hands yet. Fingers 5 % longer or shorter for the same hand length, or finger joints 10° stiffer, change the wrist height by about 3 mm.
+- As you are dragged toward the losing stop your wrist comes up another 2 to 3 cm. The elbow stays down.
+- Hands under 6 in (152 mm) lose the bar before the losing stop even at S.
+- At the win, the bar stops 47 mm (XL), 37 mm (L), 27 mm (M) or 17 mm (S) from the palm block. ISO 13854 asks for 25 mm to keep a finger from being crushed. **S is below that**, and its grip body comes within 15 mm, so at S keep the thumb and any spare finger out of the channel.
+- There is a thumb wing on both sides, so left and right hands both work. The thumb can stay on its wing from win to loss at every size.
 
 ## 2. Hardware to buy
 
@@ -52,8 +65,8 @@ Tool: one ordinary L-shaped **5 mm Allen key**. Steel grade does not matter (zin
 | Plate | Parts | Size | Est. time (P1S/X1C) | Est. time (A1) | Est. PETG |
 |---|---|---|---|---|---|
 | — | Seam test coupon (optional, recommended) | 101 × 37 × 20 mm | about 1 h | about 1 h | about 35 g |
-| 1 | Frame half (`print/frame_half_a.stl`) | 234 × 161 × 40 mm | about 7h 15m | about 9h 05m | about 203 g |
-| 2 | Frame half again (same STL) | 234 × 161 × 40 mm | about 7h 15m | about 9h 05m | about 203 g |
+| 1 | Frame half (`print/frame_half_a.stl`) | 234 × 161 × 40 mm | about 7h 15m | about 9h 10m | about 205 g |
+| 2 | Frame half again (same STL) | 234 × 161 × 40 mm | about 7h 15m | about 9h 10m | about 205 g |
 | 3 | Sled, 2 grips, 2 lock keys | — | about 7h 25m | about 9h 15m | about 201 g |
 
 Ready-made Bambu Studio projects:
@@ -98,12 +111,12 @@ The nut slots stay open on top. That is what lets the washer and nut drop straig
 2. Slide the grip until the **pulling face of the bar** lines up with the tick beside your letter on the rail.
 3. Drop the lock key into the grip. It has a close pair of lugs on one face and a wide pair on the other, and all four sit along one long edge:
 
-| Size | Hand length | Lugs facing down | Lug edge of the key faces |
-|:---:|---|---|---|
-| **S** | 145 to 160 mm | wide pair | the middle of the game |
-| **M** | 160 to 180 mm | wide pair | your palm |
-| **L** | 180 to 200 mm | close pair | the middle of the game |
-| **XL** | 200 to 220 mm | close pair | your palm |
+| Size | Reach | Lugs facing down | Lug edge of the key faces |
+|:---:|---:|---|---|
+| **S** | 75 mm | wide pair | the middle of the game |
+| **M** | 85 mm | wide pair | your palm |
+| **L** | 95 mm | close pair | the middle of the game |
+| **XL** | 105 mm | close pair | your palm |
 
 Each way of turning the key fits at one position only. If it does not drop in flush, the bar is off its mark or the key is turned the wrong way.
 
@@ -132,7 +145,7 @@ Measured on the exported meshes by `cad/build.py` (results in `checks.json`):
 - Halves seated: 0 mm³ overlap, pads in contact, tongue play 0.25 mm sideways and 0.35 mm vertically. They slide together over the parked sled without touching it.
 - All 8 pieces of hardware sit in clearance, washers and nuts drop in from the top, the nut cannot rotate, and a 5 mm Allen key swings 120° at both bolts.
 
-Checked by `cad/hand_fit.py` (results in `hand_fit.json`): for eight hands from a 10-year-old to a 95th-percentile man, all four fingers hold the bar over the whole stroke at the recommended size, the finger gaps are wider than the finger, four fingers fit side by side on the bar, and the thumb pad reaches its wing at the start.
+Checked by `cad/hand_fit.py` (results in `hand_fit.json`): a jointed hand in 13 sizes from 5½ to 8½ in, at 29 bar positions from the S win to the XL loss. In all 377 poses the thumb pad is on its wing. From 6 in up, every hand keeps all four fingers on the bar over the whole stroke at its own size, and no skin goes deeper into the plastic than a soft palm or fingertip flattens (2 to 3 mm).
 
 Calculated by `cad/verify_math.py`, counting the real walls and infill. 1,000 N is about twice the 477 N that male climbers averaged with one hand in a half-crimp test.
 
@@ -146,8 +159,8 @@ Calculated by `cad/verify_math.py`, counting the real walls and infill. 1,000 N 
 | Grip body beside the key, size S (worst size) | 16.6 MPa | 34 MPa |
 | Grip dovetails, size S (worst size) | 5.2 MPa | 18 MPa |
 | Crimp bar root, all load on the top edge | 8.0 MPa | 18 MPa |
-| Thumb wing, 200 N thumb push | 13.6 MPa | 17 MPa |
-| Thumb wing tip, leaned on with 300 N while held clear of the table | 30.0 MPa | 34 MPa |
+| Thumb wing, 200 N thumb push | 6.3 MPa | 17 MPa |
+| Thumb wing tip, leaned on with 300 N while held clear of the table | 29.2 MPa | 34 MPa |
 
 All of the 1,000 N cases also stay inside the limit at 2,000 N; the closest is the size S grip at 33.1 of 34 MPa. The wing tips are the part to be gentle with: play on a table, and do not lean on a wing that hangs over the edge.
 
@@ -158,8 +171,8 @@ All of the 1,000 N cases also stay inside the limit at 2,000 N; the closest is t
 ```
 pip install manifold3d trimesh numpy shapely scipy matplotlib
 python cad/build.py                  # STLs, model.json, checks.json
-python cad/hand_fit.py               # hand model: does every size fit? hand_fit.json
-python cad/hand_figures.py           # the two hand figures, hand_poses.json for the viewer
+python cad/hand_fit.py               # poses the 3D hand: hand_fit.json, hand_poses.json (about 1¼ minutes)
+python cad/hand_figures.py           # the two hand pictures
 python cad/verify_math.py            # reach, travel and strength calculations, strength.json
 python cad/render_views.py           # cross-section drawing
 python bambu/build_bambu_projects.py # .3mf projects (+ PrusaSlicer check if installed)
@@ -168,4 +181,4 @@ python build_viewer.py               # offline interactive viewer, index.html
 
 All dimensions live in the `P` dictionary at the top of `cad/build.py`: `reach_mm`, `win_travel_mm`, `palm_*`, `crimp_*` and `thumb_*` for the hand, `bolt_*`, `nut_*` and `tongue_*` for the seam, `print_walls_infill` for the print recipe.
 
-Sources for the hand model: [ANSUR II hand sizes](https://ergoassessment.cam/ansur-2-data-explorer/) (US Army, 2012), [AnthroKids](https://math.nist.gov/~SRessler/anthrokids/data1975/99.htm) (children, 1975), [joint positions along the hand](https://doi.org/10.1080/00140139208967812) (Buchholz 1992), [finger thickness](https://stacks.cdc.gov/view/cdc/188402/cdc_188402_DS1.pdf), joint ranges for the [fingers](https://pubmed.ncbi.nlm.nih.gov/2324451/), [wrist](https://pubmed.ncbi.nlm.nih.gov/1861019/) and [thumb](https://pmc.ncbi.nlm.nih.gov/articles/PMC3653006/), [skin friction](https://pmc.ncbi.nlm.nih.gov/articles/PMC6756432/), [half-crimp pull force](https://www.mdpi.com/2076-3417/15/13/7161) and [ISO 13854 finger gaps](https://cdn.standards.iteh.ai/samples/66459/46ce3b47790e4526802912dbbd921354/ISO-13854-2017.pdf).
+The 3D hand is the "generic hand" of the [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles) project (MIT licence, `cad/hand_model/LICENSE.md`) with a forearm added. Sources: [finger proportions](https://doi.org/10.1080/00140139208967812) (Buchholz 1992; the model's fingers are 2 to 7 % shorter), joint ranges for the [fingers](https://pubmed.ncbi.nlm.nih.gov/2324451/), [wrist](https://pubmed.ncbi.nlm.nih.gov/1861019/) and [thumb](https://pmc.ncbi.nlm.nih.gov/articles/PMC3653006/), [skin friction](https://pmc.ncbi.nlm.nih.gov/articles/PMC6756432/), [half-crimp pull force](https://www.mdpi.com/2076-3417/15/13/7161) and [ISO 13854 finger gaps](https://cdn.standards.iteh.ai/samples/66459/46ce3b47790e4526802912dbbd921354/ISO-13854-2017.pdf).

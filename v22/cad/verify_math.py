@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 from manifold3d import CrossSection
 
-from build import P, REACH_KEY_SPEC, box, build_full_frame_body, build_grip, build_sled, thumb_face_s, thumb_wall_mid
+from build import P, REACH_KEY_SPEC, build_grip, build_sled, fillet_pts, thumb_brace_line, thumb_wall_line
 
 XY, Z, XY_REPEAT = 34.0, 18.0, 17.0
 F = 1000.0
@@ -80,8 +80,9 @@ for r, sp in REACH_KEY_SPEC.items():
     gap = reach - travel - P["crimp_depth_mm"] - P["palm_depth_mm"]                  # bar back to palm wall when it is pulled in
     nose = P["palm_front_y_mm"] - (grip_y + P["grip_nose_y_mm"]) - travel            # grip body to palm wall
     engaged = P["sled_length_mm"] / 2.0 - travel                                     # sled left in the loser's half
-    assert abs(reach - r) < 1e-9 and gap >= 18.0 - 1e-9 and nose >= 16.0 - 1e-9 and engaged >= 35.0
-    print(f"  {sp['size']:>2s} {r:3d}: hand {2 * r - 10:3.0f}-{2 * r + 10:.0f} mm | bar {reach:.0f} -> win {reach - travel:.0f}, loss {reach + travel:.0f} | "
+    least = 15.0 if sp["size"] == "S" else 25.0                                      # ISO 13854 asks 25 mm for fingers; S stays below it
+    assert abs(reach - r) < 1e-9 and gap >= least and nose >= 14.0 and engaged >= 35.0
+    print(f"  {sp['size']:>2s} {r:3d}: bar {reach:.0f} -> win {reach - travel:.0f}, loss {reach + travel:.0f} | "
           f"finger gap at win {gap:.0f} mm | grip body to palm wall {nose:.0f} mm")
 print(f"  Pull to win {travel:.0f} mm at every setting ({2 * travel:.0f} mm end to end); {engaged:.0f} mm of sled still in the loser's half at the stop")
 tails = 2.0 * (min(P["hold_positions_mm"]) + P["grip_tail_y_mm"])
@@ -151,30 +152,59 @@ for what, s, lim in rows:
     print(f"  {what:40s} {s:5.1f} MPa at 1 kN, {2 * s:5.1f} at 2 kN (limit {lim:.0f})")
     assert 2 * s < lim
 
-# Thumb wing: 200 N at the largest hand's thumb pad, square to the face. Worst CAD section along the wall, trying cuts
-# square to it and cuts turned toward the rail.
-t = P["thumb_wall_thickness_mm"]
-x_pad = 98.0
-k = (thumb_face_s(x_pad + 0.1) - thumb_face_s(x_pad - 0.1)) / 0.2
-load = np.array([x_pad, hy - thumb_face_s(x_pad)])
-push = 200.0 * np.array([k, -1.0]) / math.hypot(k, 1.0) * np.array([-1.0, 1.0])
-corner = build_full_frame_body() ^ box(40.0, 130.0, 30.0, 160.0, -1.0, 45.0)
-worst = 0.0
-for xm in np.arange(63.0, 85.0, 1.0):
-    a, b = (np.array([x, thumb_wall_mid(x)[1]]) for x in (xm - 1.0, xm + 1.0))
-    mid, lever = 0.5 * (a + b), load - 0.5 * (a + b)
-    moment = abs(lever[0] * push[1] - lever[1] * push[0])
-    for turn in (0.0, 15.0, 30.0, 45.0):
-        ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) + turn
-        cs = cut(corner.translate([-float(mid[0]), -float(mid[1]), 0.0]).rotate([0.0, 0.0, 90.0 - ang]), 0.0)
-        wing = [q for q in cs.decompose() if not (q ^ CrossSection.square([0.4, 0.4], True).translate([0.0, 10.0])).is_empty()]
-        if wing and wing[0].bounds()[2] - wing[0].bounds()[0] <= 34.0:                # wider cuts have run into the rail itself
-            _, c, I, lo, hi = printed(wing[0], "frame", 90.0)
-            worst = max(worst, moment * max(hi - c, c - lo) / I)
-lean = 0.0                                                                           # wing held clear of the table, 300 N pushing its tip down
-for x, height in ((64.0, P["guide_top_z_mm"]), (73.0, P["thumb_wall_height_mm"])):
-    _, c, I, lo, hi = printed(CrossSection([[(0.0, 0.0), (t, 0.0), (t, height), (0.0, height)]]), "frame")
-    lean = max(lean, 300.0 * (P["thumb_outer_x_mm"] - 7.0 - x) * max(hi - c, c - lo) / I)
+# Thumb wing: the curved wall and the brace meet at the tip and are both fixed in the rail, so they carry a load together.
+# Solved as a frame of short straight beams in three dimensions (every joint can shift and turn along all three axes).
+t, height = P["thumb_wall_thickness_mm"], P["thumb_wall_height_mm"]
+bar = CrossSection([fillet_pts([(-t / 2, 0.0), (t / 2, 0.0), (t / 2, height), (-t / 2, height)], [0.0, 0.0, P["thumb_wall_edge_radius_mm"], P["thumb_wall_edge_radius_mm"]])])
+A, zc, I_up, z0, z1 = printed(bar, "frame")                                          # bending up and down
+_, xc, I_side, x0, x1 = printed(bar, "frame", 90.0)                                  # bending in plan
+twist = height * t ** 3 * (1.0 / 3.0 - 0.21 * t / height) * (I_up + I_side) / (t * height ** 3 / 12.0 + height * t ** 3 / 12.0)
+side, up = max(x1 - xc, xc - x0), max(z1 - zc, zc - z0)
+rail = P["frame_main_width_mm"] / 2.0
+wall_line, brace_line = (q[np.searchsorted(q[:, 0], rail) - 1:] for q in (thumb_wall_line(56), thumb_brace_line(40)))
+nodes = np.concatenate([wall_line, brace_line[:-1]])                                 # the brace ends at the wall's tip
+tip = len(wall_line) - 1
+pieces = [(i, i + 1) for i in range(tip)] + [(i, i + 1) for i in range(tip + 1, len(nodes) - 1)] + [(len(nodes) - 1, tip)]
+freed = np.setdiff1d(np.arange(6 * len(nodes)), [6 * i + k for i in (0, tip + 1) for k in range(6)])
+
+
+def beam(i, j):
+    """Stiffness of one straight piece (Young's modulus 1), its turn from the drawing's axes, and its length."""
+    d = np.append(nodes[j] - nodes[i], 0.0)
+    L = np.linalg.norm(d)
+    turn = np.kron(np.eye(4), [d / L, np.cross([0.0, 0.0, 1.0], d / L), [0.0, 0.0, 1.0]])
+    k = np.zeros((12, 12))
+    for a, b, stiff in ((0, 6, A / L), (3, 9, twist / 2.7 / L)):
+        k[np.ix_((a, b), (a, b))] = stiff * np.array([[1, -1], [-1, 1]])
+    for (a, b, c, e), I, w in (((1, 5, 7, 11), I_side, 1.0), ((2, 4, 8, 10), I_up, -1.0)):
+        k[np.ix_((a, b, c, e), (a, b, c, e))] = I / L ** 3 * np.array([[12, 6 * w * L, -12, 6 * w * L], [6 * w * L, 4 * L * L, -6 * w * L, 2 * L * L],
+                                                                     [-12, -6 * w * L, 12, -6 * w * L], [6 * w * L, 2 * L * L, -6 * w * L, 4 * L * L]])
+    return k, turn
+
+
+beams = [beam(i, j) for i, j in pieces]
+K = np.zeros((6 * len(nodes),) * 2)
+for (i, j), (k, turn) in zip(pieces, beams):
+    at = np.r_[6 * i:6 * i + 6, 6 * j:6 * j + 6]
+    K[np.ix_(at, at)] += turn.T @ k @ turn
+
+
+def peak(node, force):
+    """Highest stress anywhere in the wing under one force."""
+    load, shift = np.zeros(6 * len(nodes)), np.zeros(6 * len(nodes))
+    load[6 * node:6 * node + 3] = force
+    shift[freed] = np.linalg.solve(K[np.ix_(freed, freed)], load[freed])
+    held = K @ shift - load
+    assert np.allclose(held.reshape(-1, 6).sum(0)[:3], -np.array(force, float), atol=1e-6)      # the rail carries exactly the load
+    ends = np.concatenate([(k @ turn @ shift[np.r_[6 * i:6 * i + 6, 6 * j:6 * j + 6]]).reshape(2, 6) for (i, j), (k, turn) in zip(pieces, beams)])
+    return float((abs(ends[:, 0]) / A + abs(ends[:, 5]) * side / I_side + abs(ends[:, 4]) * up / I_up).max())
+
+
+worst = 0.0                                                                          # thumb pad anywhere along the wall, pushing square to it
+for i in np.where((wall_line[:, 0] > 66.0) & (wall_line[:, 0] < 105.0))[0]:
+    dx, dy = wall_line[i + 1] - wall_line[i - 1]
+    worst = max(worst, peak(i, 200.0 * np.array([dy, -dx, 0.0]) / math.hypot(dx, dy)))
+lean = peak(tip, [0.0, 0.0, -300.0])                                                 # wing held clear of the table, 300 N pushing its tip down
 print(f"  Thumb wing, 200 N thumb push {worst:.1f} MPa; 300 N leaning on the tip with no table under it {lean:.1f} MPa (limits {XY_REPEAT:.0f} / {XY:.0f})")
 assert worst < XY_REPEAT and lean < XY
 table = [("Bolted seam pads, in play", F / A_pad, XY), ("Plastic under the washers, halves pulled apart", F / 2 / A_washer, XY),

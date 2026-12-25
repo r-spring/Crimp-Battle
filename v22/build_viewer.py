@@ -68,7 +68,7 @@ def main():
         reach_key_spec=model["reach_key_spec"], win_travel_by_reach_mm=model["win_travel_by_reach_mm"],
         slice_report=slice_report, plate_placements=plate_placements, bambu_downloads=bambu_downloads, parts=parts_out, hardware=hardware_out,
         bill_of_hardware=model["bill_of_hardware"],
-        hands=json.loads((ROOT / "hand_poses.json").read_text(encoding="utf-8")),
+        hands={k: v for k, v in json.loads((ROOT / "hand_poses.json").read_text(encoding="utf-8")).items() if k != "angles"},
         strength=json.loads((ROOT / "strength.json").read_text(encoding="utf-8")),
     )
     encoded = json.dumps(payload, separators=(",", ":"), ensure_ascii=True).replace("</", "<\\/")
