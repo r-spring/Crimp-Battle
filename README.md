@@ -8,7 +8,7 @@
 Zero batteries · Zero screws · Zero supports · 4-Way Reach Equalizer · Ready-to-print Bambu Lab 256 mm PETG
 
 [![Mockup Website](https://img.shields.io/badge/CRIMP_CLASH!_Site-Open_Mockup-F06A14?style=for-the-badge)](https://r-spring.github.io/Crimp-Battle/)
-[![Launch Interactive 3D Viewer](https://img.shields.io/badge/Interactive_3D_Viewer-Launch_Live-154D4D?style=for-the-badge&logo=three.js&logoColor=white)](https://r-spring.github.io/crimp-battle-v21/)
+[![Launch Interactive 3D Viewer](https://img.shields.io/badge/Interactive_3D_Viewer-Launch_Live-154D4D?style=for-the-badge&logo=three.js&logoColor=white)](https://r-spring.github.io/Crimp-Battle/viewer/)
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-Robert_Spring-1A54A8?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/r-spring)
 [![Bambu 256mm PETG](https://img.shields.io/badge/Bambu_256mm-3_Plates_%C2%B7_550g_PETG-0F1F20?style=for-the-badge)](v21/PRINT_AND_ASSEMBLY_GUIDE.md)
 
@@ -23,7 +23,7 @@ Plant your palm against the contoured end brace, brace your thumb on the swept 2
 <div align="center">
   <img src="media/crimp_clash_demo.gif" alt="Live head-to-head gameplay duel on Crimp Battle v21 — Orange vs Cobalt Blue finger tug-of-war" width="100%" />
   <br />
-  <sub><strong>Live Tabletop Duel</strong> · <a href="media/crimp_clash_action.mp4">Download full 720p MP4 gameplay clip</a> · <a href="https://r-spring.github.io/crimp-battle-v21/">Play with the interactive 3D CAD viewer</a></sub>
+  <sub><strong>Live Tabletop Duel</strong> · <a href="media/crimp_clash_action.mp4">Download full 720p MP4 gameplay clip</a> · <a href="https://r-spring.github.io/Crimp-Battle/viewer/">Play with the interactive 3D CAD viewer</a></sub>
 </div>
 
 <br />
