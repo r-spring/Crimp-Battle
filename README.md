@@ -1,3 +1,11 @@
+<p align="center">
+<a href="https://robertspring.ca"><img src="https://img.shields.io/badge/robertspring.ca-5B5BD6?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="My website: robertspring.ca"></a>
+<a href="https://buymeacoffee.com/r.spring"><img src="https://img.shields.io/badge/Buy_me_a_beer-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a beer"></a>
+<a href="https://ko-fi.com/rspring"><img src="https://img.shields.io/badge/Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" alt="Support me on Ko-fi"></a>
+<a href="https://github.com/sponsors/r-spring"><img src="https://img.shields.io/badge/Sponsor_on_GitHub-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub"></a>
+<a href="https://github.com/r-spring/Crimp-Battle"><img src="https://img.shields.io/badge/Star_this_repo-24292F?style=for-the-badge&logo=github&logoColor=white" alt="Star this repo"></a>
+</p>
+
 <div align="center">
 
 <img src="media/crimp_clash_box_hero.jpg" alt="CRIMP CLASH! holiday retail box alongside the unboxed Crimp Battle v21 teal, orange, and blue rig" width="100%" />
@@ -9,7 +17,6 @@ Zero batteries · Zero screws · Zero supports · 4-Way Reach Equalizer · Ready
 
 [![Mockup Website](https://img.shields.io/badge/CRIMP_CLASH!_Site-Open_Mockup-F06A14?style=for-the-badge)](https://r-spring.github.io/Crimp-Battle/)
 [![Launch Interactive 3D Viewer](https://img.shields.io/badge/Interactive_3D_Viewer-Launch_Live-154D4D?style=for-the-badge&logo=three.js&logoColor=white)](https://r-spring.github.io/Crimp-Battle/viewer/)
-[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-Robert_Spring-1A54A8?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/r-spring)
 [![Bambu 256mm PETG](https://img.shields.io/badge/Bambu_256mm-3_Plates_%C2%B7_550g_PETG-0F1F20?style=for-the-badge)](v21/PRINT_AND_ASSEMBLY_GUIDE.md)
 
 </div>
