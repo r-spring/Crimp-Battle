@@ -2,7 +2,7 @@
 
 The v21 game with a bolted frame. The two frame halves are **one identical part printed twice**, held together by two ordinary M6 Allen bolts.
 
-**Every printed part except the seam test coupon changed in this revision.** Do not mix these parts with v22 parts printed earlier or with v21 parts. Bolts, nuts and washers are the same as before.
+**Changed in this revision: both frame halves and the sled.** The four sizes now follow hand length, and the center arrows stand 2 mm proud. Do not mix these three parts with ones printed earlier. The grips, lock keys and seam test coupon are the same as before, and so are the bolts, nuts and washers. v21 parts do not fit.
 
 ![Exploded view with hardware](renders/v22_exploded.png)
 
@@ -14,27 +14,28 @@ The v21 game with a bolted frame. The two frame halves are **one identical part 
 
 **Measure** with your hand flat, from the **wrist crease nearest the palm** to the **tip of the middle finger** (the flesh, not the nail).
 
-| Hand length | Start with |
-|---|---|
-| up to 8 in (203 mm) | **S** |
-| longer | **M** |
+| Your hand length | Size | Reach |
+|---|:---:|---:|
+| 160 to 170 mm (6¼ to 6¾ in) | **S** | 75 mm |
+| over 170, up to 180 mm (7⅛ in) | **M** | 80 mm |
+| over 180, up to 190 mm (7½ in) | **L** | 85 mm |
+| over 190, up to 200 mm (7⅞ in) | **XL** | 90 mm |
 
-The farther out the bar, the more the wrist has to leave the table. This is the gap under the wrist when the game starts:
+Every 10 mm of hand is one size, and every size moves the bar 5 mm. The reach runs from the wrist edge of the palm block to the pulling face of the bar (the far side, where the fingertips press). Each player sets their own size.
 
-| Hand length | S, 75 mm | M, 85 mm | L, 95 mm | XL, 105 mm |
+At its own size, every hand starts with the forearm on the table and the wrist about 2 cm above it. This is the gap under the wrist when the game starts, with each hand's own size in bold:
+
+| Hand length | S, 75 mm | M, 80 mm | L, 85 mm | XL, 90 mm |
 |---|---:|---:|---:|---:|
-| 6 in (152 mm) | 28 mm | 36 mm \* | 47 mm \* | 53 mm \* |
-| 6½ in (165 mm) | 21 mm | 32 mm \* | 42 mm \* | 50 mm \* |
-| 7 in (178 mm) | 13 mm | 25 mm | 34 mm \* | 44 mm \* |
-| 7½ in (190 mm) | 7 mm | 18 mm | 28 mm | 38 mm \* |
-| 8 in (203 mm) | 2 mm | 11 mm | 21 mm | 31 mm \* |
-| 8½ in (216 mm) | 0 mm | 5 mm | 14 mm | 25 mm |
+| 160 mm | **24 mm** | 29 mm \* | 33 mm \* | 38 mm \* |
+| 170 mm | **18 mm** | 24 mm | 28 mm | 33 mm \* |
+| 180 mm | 12 mm | **18 mm** | 24 mm | 29 mm |
+| 190 mm | 7 mm | 12 mm | **18 mm** | 24 mm |
+| 200 mm | 3 mm | 7 mm | 12 mm | **17 mm** |
 
 \* The fingers lose the bar before the losing stop.
 
-The millimetres in the top row are the reach: from the wrist edge of the palm block to the pulling face of the bar (the far side, where the fingertips press). Go up a size only if you like to play with a raised wrist. Each player sets their own size.
-
-An earlier version of this guide told you to set the bar to half your hand length. That was wrong: it holds the wrist in the air.
+**Want the wrist lower? Go one size down.** Each step brings it about 5 mm closer to the table.
 
 **Every size pulls the same distance.** The sled meets a stop on the channel floor after 27 mm each way, so a smaller setting is not a shorter game.
 
@@ -42,10 +43,11 @@ An earlier version of this guide told you to set the bar to half your hand lengt
 
 What to know about the fit:
 
-- It is calculated, with a jointed 3D hand posed on the CAD, and has not been tried with real hands yet. Fingers 5 % longer or shorter for the same hand length, or finger joints 10° stiffer, change the wrist height by about 3 mm.
-- As you are dragged toward the losing stop your wrist comes up another 2 to 3 cm. The elbow stays down.
-- Hands under 6 in (152 mm) lose the bar before the losing stop even at S.
-- At the win, the bar stops 47 mm (XL), 37 mm (L), 27 mm (M) or 17 mm (S) from the palm block. ISO 13854 asks for 25 mm to keep a finger from being crushed. **S is below that**, and its grip body comes within 15 mm, so at S keep the thumb and any spare finger out of the channel.
+- It is calculated, with a jointed 3D hand posed on the CAD, and has not been tried with real hands yet. Fingers 5 % longer or shorter for the same hand length, or finger joints 10° stiffer, change the wrist height by up to 4 mm.
+- As you win, your wrist comes down to the table. As you are dragged toward the losing stop it rises about another 3 cm. The elbow stays down.
+- XL is the largest size. A hand slightly longer than 200 mm plays at XL too, with the wrist a little lower.
+- Hands shorter than 160 mm play at S, but may lose the bar in the last few millimetres before the losing stop.
+- At the win, the bar stops 32 mm (XL), 27 mm (L), 22 mm (M) or 17 mm (S) from the palm block. ISO 13854 asks for 25 mm to keep a finger from being crushed. **S and M are below that**, and the grip body comes closer still (20 mm at M, 15 mm at S), so at those sizes keep the thumb and any spare finger out of the channel.
 - There is a thumb wing on both sides, so left and right hands both work. The thumb can stay on its wing from win to loss at every size.
 
 ## 2. Hardware to buy
@@ -67,7 +69,7 @@ Tool: one ordinary L-shaped **5 mm Allen key**. Steel grade does not matter (zin
 | — | Seam test coupon (optional, recommended) | 101 × 37 × 20 mm | about 1 h | about 1 h | about 35 g |
 | 1 | Frame half (`print/frame_half_a.stl`) | 234 × 161 × 40 mm | about 7h 15m | about 9h 10m | about 205 g |
 | 2 | Frame half again (same STL) | 234 × 161 × 40 mm | about 7h 15m | about 9h 10m | about 205 g |
-| 3 | Sled, 2 grips, 2 lock keys | — | about 7h 25m | about 9h 15m | about 201 g |
+| 3 | Sled, 2 grips, 2 lock keys | — | about 7h 25m | about 9h 20m | about 201 g |
 
 Ready-made Bambu Studio projects:
 
@@ -93,8 +95,6 @@ If you slice the STLs yourself, keep the 12 walls on the grips and lock keys. Th
 
 ![Bolting step](renders/v22_bolt_step.png)
 
-**Color the center arrows first.** Each frame half has two raised half arrows at the seam, and the sled has two raised arrowheads with two short bars between them. They print in the color of the part, so run a paint marker over the tops (white shows best on dark filament) and let it dry.
-
 1. **Slide the bare sled into one frame half** until it meets the stop on the channel floor. About 41 mm of it stays sticking out; that is correct.
 2. **Slide the second half over the sled on a flat table** until the two faces touch. It is the same part turned 180°. Each half's tongue slides into the other's socket and lines up the bolt holes.
 3. **Drop a washer, then a nut, into each of the two slots** on top of the seam bosses. The washer goes in the thin groove nearest the seam; the nut sits behind it, flat side down. The slot stops the nut turning.
@@ -109,16 +109,18 @@ The nut slots stay open on top. That is what lets the washer and nut drop straig
 
 ## 5. Setting the size
 
-1. **Line up the center arrows.** The frame has an arrow on each side of the sled, right on the seam. Push the sled until its two arrowheads meet them, tip to tip. With two XL grips the arrowheads are covered: line up the 2 mm gap between the grips instead.
-2. Slide the grip until the **pulling face of the bar** lines up with the tick beside your letter on the rail.
+1. **Line up the center arrows.** They stand 2 mm proud, so you can see them and feel them: one on the frame on each side of the sled, right on the seam, and two arrowheads on the sled. Push the sled until the arrowheads meet the frame arrows, tip to tip.
+2. Slide the grip until the **pulling face of the bar** lines up with the tick beside your letter on the rail. XL is the tick nearest the middle of the game, S the one nearest your palm.
 3. Drop the lock key into the grip. It has a close pair of lugs on one face and a wide pair on the other, and all four sit along one long edge:
 
 | Size | Reach | Lugs facing down | Lug edge of the key faces |
 |:---:|---:|---|---|
-| **S** | 75 mm | wide pair | the middle of the game |
-| **M** | 85 mm | wide pair | your palm |
-| **L** | 95 mm | close pair | the middle of the game |
-| **XL** | 105 mm | close pair | your palm |
+| **S** | 75 mm | wide pair (outer lugs) | the middle of the game |
+| **M** | 80 mm | close pair (center lugs) | the middle of the game |
+| **L** | 85 mm | wide pair (outer lugs) | your palm |
+| **XL** | 90 mm | close pair (center lugs) | your palm |
+
+Flipping the key end over end changes one size (S to M, L to XL). Turning it around flat, so its lug edge faces the other way, changes two (S to L, M to XL).
 
 Each way of turning the key fits at one position only. If it does not drop in flush, the bar is off its mark or the key is turned the wrong way.
 
@@ -150,11 +152,11 @@ Measured on the exported meshes by `cad/build.py` (results in `checks.json`):
 - All 16 pairings of sizes × 3 sled positions: 0 mm³ interference. Hardware never meets the sled, grips or keys.
 - The lock key drops in at the four marks and nowhere else on the sled. The second grip can be fitted with the first at any size.
 - The sled meets the stop on 388 mm² after exactly 27 mm, and the grips pass 1.2 mm above it.
-- With the sled in the middle, the arrow tips on sled and frame sit exactly opposite each other. The grips pass over the arrows with at least 1 mm to spare and touch none of them anywhere in the stroke.
+- The center arrows stand 2.0 mm proud, and with the sled in the middle the tips on sled and frame sit exactly opposite each other. A grip pressed down and pushed sideways as far as its play allows still passes 0.6 mm above the frame arrows and touches no arrow anywhere in the stroke.
 - Halves seated: 0 mm³ overlap, pads in contact, tongue play 0.25 mm sideways and 0.35 mm vertically. They slide together over the parked sled without touching it.
 - All 8 pieces of hardware sit in clearance, washers and nuts drop in from the top, the nut cannot rotate, and a 5 mm Allen key swings 120° at both bolts.
 
-Checked by `cad/hand_fit.py` (results in `hand_fit.json`): a jointed hand in 13 sizes from 5½ to 8½ in, at 29 bar positions from the S win to the XL loss. In all 377 poses the thumb pad is on its wing. From 6 in up, every hand keeps all four fingers on the bar over the whole stroke at its own size, and no skin goes deeper into the plastic than a soft palm or fingertip flattens (2 to 3 mm).
+Checked by `cad/hand_fit.py` (results in `hand_fit.json`): a jointed hand in 9 lengths from 160 to 200 mm, at 24 bar positions from the S win to the XL loss. In all 216 poses the thumb pad is on its wing. Every hand keeps all four fingers on the bar over the whole stroke at its own size, and no skin goes deeper into the plastic than a soft palm or fingertip flattens (2 to 3 mm).
 
 Calculated by `cad/verify_math.py`, counting the real walls and infill. 1,000 N is about twice the 477 N that male climbers averaged with one hand in a half-crimp test.
 
@@ -163,7 +165,7 @@ Calculated by `cad/verify_math.py`, counting the real walls and infill. 1,000 N 
 | Bolted seam, in play | 0.6 MPa | 34 MPa |
 | Under the washers, halves pulled apart | 6.3 MPa | 34 MPa |
 | Under the washers, palm crests pried apart in mid-air | 12.7 MPa | 34 MPa |
-| Sled at its lock pockets | 9.8 MPa | 34 MPa |
+| Sled body across its lock pockets | 14.3 MPa | 34 MPa |
 | Lock key lug | 6.1 MPa | 17 MPa |
 | Grip body beside the key, size S (worst size) | 16.6 MPa | 34 MPa |
 | Grip dovetails, size S (worst size) | 5.2 MPa | 18 MPa |
@@ -180,7 +182,7 @@ All of the 1,000 N cases also stay inside the limit at 2,000 N; the closest is t
 ```
 pip install manifold3d trimesh numpy shapely scipy matplotlib
 python cad/build.py                  # STLs, model.json, checks.json
-python cad/hand_fit.py               # poses the 3D hand: hand_fit.json, hand_poses.json (about 1¼ minutes)
+python cad/hand_fit.py               # poses the 3D hand: hand_fit.json, hand_poses.json (about a minute)
 python cad/hand_figures.py           # the two hand pictures
 python cad/verify_math.py            # reach, travel and strength calculations, strength.json
 python cad/render_views.py           # cross-section drawing

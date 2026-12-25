@@ -36,7 +36,7 @@
           "plate_3mf": "bambu/CrimpBattle_v22_Bolt_P1S_X1C_Plate1.3mf",
           "prusaslicer_check": {
             "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
-            "filament_weight_g": 216.13,
+            "filament_weight_g": 216.23,
             "layers": 200,
             "auto_support_volume_cm3": 0.0,
             "auto_support_bed_chamfer_sliver_cm3": 0.0148
@@ -72,7 +72,7 @@
           "plate_3mf": "bambu/CrimpBattle_v22_Bolt_P1S_X1C_Plate2.3mf",
           "prusaslicer_check": {
             "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
-            "filament_weight_g": 216.13,
+            "filament_weight_g": 216.23,
             "layers": 200,
             "auto_support_volume_cm3": 0.0,
             "auto_support_bed_chamfer_sliver_cm3": 0.0148
@@ -101,7 +101,7 @@
               "bed_max": [
                 148.0,
                 237.8,
-                14.4
+                15.4
               ]
             },
             {
@@ -164,7 +164,7 @@
           "plate_3mf": "bambu/CrimpBattle_v22_Bolt_P1S_X1C_Plate3.3mf",
           "prusaslicer_check": {
             "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
-            "filament_weight_g": 211.77,
+            "filament_weight_g": 212.14,
             "layers": 132,
             "auto_support_volume_cm3": 5.6258,
             "auto_support_bed_chamfer_sliver_cm3": 0.7739
@@ -211,7 +211,7 @@
           "plate_3mf": "bambu/CrimpBattle_v22_Bolt_A1_Plate1.3mf",
           "prusaslicer_check": {
             "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
-            "filament_weight_g": 216.13,
+            "filament_weight_g": 216.23,
             "layers": 200,
             "auto_support_volume_cm3": 0.0,
             "auto_support_bed_chamfer_sliver_cm3": 0.0148
@@ -247,14 +247,14 @@
           "plate_3mf": "bambu/CrimpBattle_v22_Bolt_A1_Plate2.3mf",
           "prusaslicer_check": {
             "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
-            "filament_weight_g": 216.13,
+            "filament_weight_g": 216.23,
             "layers": 200,
             "auto_support_volume_cm3": 0.0,
             "auto_support_bed_chamfer_sliver_cm3": 0.0148
           }
         },
         "plate_3": {
-          "estimated_time": "about 9h 15m",
+          "estimated_time": "about 9h 20m",
           "filament_weight_g": "201",
           "estimate_basis": "PrusaSlicer weight of the v22 plate x 0.948 (PrusaSlicer-to-Bambu ratio measured on v21 parts); time scaled from Bambu Studio's slice of the matching v21 plate",
           "margins_mm": {
@@ -276,7 +276,7 @@
               "bed_max": [
                 148.0,
                 237.8,
-                14.4
+                15.4
               ]
             },
             {
@@ -339,7 +339,7 @@
           "plate_3mf": "bambu/CrimpBattle_v22_Bolt_A1_Plate3.3mf",
           "prusaslicer_check": {
             "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
-            "filament_weight_g": 211.77,
+            "filament_weight_g": 212.14,
             "layers": 132,
             "auto_support_volume_cm3": 5.6258,
             "auto_support_bed_chamfer_sliver_cm3": 0.7739

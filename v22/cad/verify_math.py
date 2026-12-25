@@ -74,16 +74,21 @@ print("\n=== 2. REACH SETTINGS AND WIN STOP ===")
 stop_y = P["sled_stop_y_mm"]
 travel = stop_y - P["sled_length_mm"] / 2.0
 assert abs(travel - P["win_travel_mm"]) < 1e-9
+share = {}
 for r, sp in REACH_KEY_SPEC.items():
+    hand = dict(zip(P["size_names"], P["longest_hand_mm"]))[sp["size"]]
+    share[sp["size"]] = r / hand
     grip_y = sp["pocket_y"] - (P["grip_bay_center_y_mm"] + sp["offset"])            # key lug sits in the pocket
     reach = hy - (grip_y + P["crimp_front_local_y_mm"])                              # rear edge of palm block to pulling face
     gap = reach - travel - P["crimp_depth_mm"] - P["palm_depth_mm"]                  # bar back to palm wall when it is pulled in
     nose = P["palm_front_y_mm"] - (grip_y + P["grip_nose_y_mm"]) - travel            # grip body to palm wall
     engaged = P["sled_length_mm"] / 2.0 - travel                                     # sled left in the loser's half
-    least = 15.0 if sp["size"] == "S" else 25.0                                      # ISO 13854 asks 25 mm for fingers; S stays below it
+    least = {"S": 15.0, "M": 20.0}.get(sp["size"], 25.0)                             # ISO 13854 asks 25 mm for fingers; S and M stay below it
     assert abs(reach - r) < 1e-9 and gap >= least and nose >= 14.0 and engaged >= 35.0
-    print(f"  {sp['size']:>2s} {r:3d}: bar {reach:.0f} -> win {reach - travel:.0f}, loss {reach + travel:.0f} | "
+    print(f"  {sp['size']:>2s} {r:3d}, hands up to {hand:.0f} mm: bar {reach:.0f} -> win {reach - travel:.0f}, loss {reach + travel:.0f} | "
           f"finger gap at win {gap:.0f} mm | grip body to palm wall {nose:.0f} mm")
+print("  Reach is " + ", ".join(f"{100 * v:.0f} % ({n})" for n, v in share.items()) + " of the longest hand of each size")
+assert max(share.values()) - min(share.values()) < 0.015, "the sizes do not grow in step with the hands"
 print(f"  Pull to win {travel:.0f} mm at every setting ({2 * travel:.0f} mm end to end); {engaged:.0f} mm of sled still in the loser's half at the stop")
 tails = 2.0 * (min(P["hold_positions_mm"]) + P["grip_tail_y_mm"])
 room = P["crimp_front_local_y_mm"] - (P["grip_bay_center_y_mm"] + P["key_lug_offset_mm"] + P["key_lug_y_mm"] / 2.0)
@@ -120,12 +125,18 @@ rows += [("Win stop, bearing", F / (77.6 * (P["sled_stop_top_z_mm"] - P["sled_bo
 for name, y, b in (("C pocket", P["pocket_c_y_mm"], 26.0), ("O pocket", P["pocket_o_y_mm"], 23.6)):
     t = P["sled_length_mm"] / 2.0 - (y + P["pocket_width_y_mm"] / 2.0)
     rows.append((f"Sled wall, {name} ({t:.0f} mm thick)", 6 * F * 2.6 / (b * t ** 2) / solid_share(t, "sled"), Z))
-# Sled cross-section at a lock pocket: pull runs along the lug height, above the centroid
+# Sled cross-section through the lock pockets, weakest where the C and O pockets lie side by side for 3 mm: the pull runs
+# along the lug height, above the centroid
 sled = build_sled()
-for name, y in (("C", P["pocket_c_y_mm"]), ("O", P["pocket_o_y_mm"])):
+
+
+def sled_body(y):
     A, zc, I, z0, z1 = printed(cut(sled, y), "sled")
     e = 0.5 * (P["sled_pocket_floor_z_mm"] + P["sled_track_top_z_mm"]) - zc
-    rows.append((f"Sled body at the {name} pocket", F / A + F * abs(e) * max(z1 - zc, zc - z0) / I, XY))
+    return F / A + F * abs(e) * max(z1 - zc, zc - z0) / I
+
+
+rows.append(("Sled body across the lock pockets", max(sled_body(y) for y in np.arange(P["pocket_c_y_mm"] - 5.0, P["pocket_o_y_mm"] + 5.1, 1.5)), XY))
 # Lock key: shear through the smaller pair of lugs; grip wall behind the key
 rows.append(("Lock key lug, shear", F / (22.0 * P["key_lug_y_mm"]), XY_REPEAT))
 wall = P["grip_bay_center_y_mm"] - P["grip_bay_width_y_mm"] / 2.0 - P["grip_tail_y_mm"]

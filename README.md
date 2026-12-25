@@ -138,9 +138,9 @@ Every overhang, guide lip, dovetail, and vaulted ceiling is ≥ 45° self-suppor
 
 Prefer screws to printed hooks? [`v22/`](v22/) is the same game with the frame seam bolted using hardware-store fasteners: **2 × M6×30 Allen bolts (socket-head cap screws), 2 × M6 nyloc nuts, 4 × M6 washers** and a 5 mm Allen key. The two frame halves become one identical part printed twice.
 
-Lay your forearm on the table, lean the palm on the sloped block, hook four fingers over the bar and pull. The bar has four positions. Measure your hand from the wrist crease to the tip of the middle finger: up to 8 in (203 mm) start with **S** (75 mm), above that with **M** (85 mm). **L** (95 mm) and **XL** (105 mm) put the bar farther out and lift the wrist off the table.
+Lay your forearm on the table, lean the palm on the sloped block, hook four fingers over the bar and pull. The bar has four positions that follow hand length, measured from the wrist crease to the tip of the middle finger: **S** for 160 to 170 mm, **M** up to 180 mm, **L** up to 190 mm and **XL** up to 200 mm. At its own size, every hand starts with the forearm on the table and the wrist about 2 cm above it.
 
-Raised arrows on both sides of the frame and on the sled show the exact center. Line them up tip to tip before each battle.
+Arrows raised 2 mm on both sides of the frame and on the sled show the exact center. Line them up tip to tip before each battle.
 
 The sled, grips and lock keys are new too, so v22 and v21 parts do not mix.
 
@@ -155,7 +155,7 @@ The sled, grips and lock keys are new too, so v22 and v21 parts do not mix.
 - **Print first:** a 35 g [seam test coupon](v22/print/seam_test_coupon.stl) to check bolt, nut and tongue fit on your printer
 - **STLs:** [`v22/print/`](v22/print/) · **Offline 3D viewer:** [`v22/index.html`](v22/index.html)
 
-v22 is checked in CAD and by calculation, including with a jointed 3D hand in 13 sizes. It has not yet been printed, load-tested, tried by real hands, or sliced in Bambu Studio; see the guide for details.
+v22 is checked in CAD and by calculation, including with a jointed 3D hand in 9 lengths from 160 to 200 mm. It has not yet been printed, load-tested, tried by real hands, or sliced in Bambu Studio; see the guide for details.
 
 ---
 

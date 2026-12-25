@@ -51,13 +51,13 @@ def main():
         ("Lock Key B", load_asm("reach_lock_key_b"), "#2d8a4e", 1.5),
     ]
     hw = trimesh.util.concatenate([load_asm(f"m6_{k}_{i}", "hardware") for k in ("screw", "washer", "nutwasher", "nut") for i in (1, 2)])
-    parts.append(("M6 x 30 screws, washers, nuts", hw, "#111111", 1.3))
+    parts.append(("M6 x 30 bolts, washers, nuts", hw, "#111111", 1.3))
     fig, axes = plt.subplots(2, 3, figsize=(22.0, 11.0), dpi=150)
     plot_section(axes[0, 0], parts, [70.0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1],
-                 "Section along the screw axis, X = +70 mm\n(head + washer in Half B counterbore, washer + nyloc nut captive in Half A)",
+                 "Section along the bolt axis, X = +70 mm\n(head + washer in Half B counterbore, washer + nyloc nut captive in Half A)",
                  "Y Pull Axis (mm)", "Z Height (mm)", (-36, 36), (-3, 24))
     plot_section(axes[0, 1], parts, [0, 0, 10.0], [0, 0, 1], [1, 0, 0], [0, 1, 0],
-                 "Plan section at Z = 10 mm, +X seam boss\n(M6 screw, washer + nut slot, alignment tongue in its socket)",
+                 "Plan section at Z = 10 mm, +X seam boss\n(M6 bolt, washer + nut slot, alignment tongue in its socket)",
                  "X Width (mm)", "Y Pull Axis (mm)", (40, 100), (-34, 34))
     plot_section(axes[0, 2], parts, [0, 0, 10.0], [0, 0, 1], [1, 0, 0], [0, 1, 0],
                  "Plan section at Z = 10 mm, whole device\n(two identical halves, one turned 180 deg)",
@@ -69,7 +69,7 @@ def main():
                  "Transverse section at Y = -4 mm (Half A)\nright: Half B tongue in Half A socket (0.25 mm fit, 45 deg roof)",
                  "X Width (mm)", "Z Height (mm)", (-104, 104), (-3, 30))
     plot_section(axes[1, 2], parts, [8.5, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1],
-                 "Longitudinal section at X = +8.5 mm, both players at L (reach 95)\n(the sled ends meet the win stops on the channel floor after 27 mm)",
+                 "Longitudinal section at X = +8.5 mm, both players at L (reach 85)\n(the sled ends meet the win stops on the channel floor after 27 mm)",
                  "Y Pull Axis (mm)", "Z Height (mm)", (-157, 157), (-3, 45))
     fig.suptitle("Crimp Battle v22 Bolt-Together Edition: CAD cross-sections", fontsize=14, fontweight="bold", color="#173b3e")
     fig.tight_layout(rect=[0, 0, 1, 0.96])

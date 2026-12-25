@@ -97,26 +97,27 @@
     "tongue_len_mm": 8.0,
     "tongue_fit_mm": 0.25,
     "tongue_tip_clear_mm": 0.6,
-    "arrow_height_mm": 1.0,
-    "arrow_frame_tip_x_mm": 42.6,
+    "arrow_height_mm": 2.0,
+    "arrow_bevel_mm": 0.6,
+    "arrow_frame_tip_x_mm": 42.3,
     "arrow_frame_head_mm": [
-      14.0,
-      8.0
+      15.0,
+      9.0
     ],
     "arrow_frame_shaft_mm": [
-      10.0,
-      3.2
+      11.0,
+      3.6
     ],
-    "arrow_sled_tip_x_mm": 32.8,
+    "arrow_sled_tip_x_mm": 33.8,
     "arrow_sled_head_mm": [
-      11.4,
-      7.0
+      11.8,
+      7.5
     ],
     "arrow_sled_bar_x_mm": [
-      4.4,
-      13.0
+      5.0,
+      12.4
     ],
-    "arrow_sled_bar_half_y_mm": 1.6,
+    "arrow_sled_bar_half_y_mm": 2.2,
     "pad_pocket_diameter_mm": 16.0,
     "pad_pocket_depth_mm": 0.8,
     "brim_ear_diameter_mm": 12.0,
@@ -143,7 +144,7 @@
       30.8,
       36.4
     ],
-    "pocket_c_y_mm": 23.0,
+    "pocket_c_y_mm": 38.0,
     "pocket_o_y_mm": 43.0,
     "pocket_width_y_mm": 8.0,
     "grip_bottom_z_mm": 12.6,
@@ -196,20 +197,27 @@
       "S"
     ],
     "reach_mm": [
-      105.0,
-      95.0,
+      90.0,
       85.0,
+      80.0,
       75.0
     ],
     "hold_positions_mm": [
-      54.0,
-      64.0,
+      69.0,
       74.0,
+      79.0,
       84.0
     ],
+    "longest_hand_mm": [
+      200.0,
+      190.0,
+      180.0,
+      170.0
+    ],
+    "shortest_hand_mm": 160.0,
     "hold_defaults": {
-      "a": 64.0,
-      "b": 64.0
+      "a": 74.0,
+      "b": 74.0
     },
     "palm_rear_y_mm": 153.0,
     "palm_depth_mm": 21.213203435596427,
@@ -226,44 +234,35 @@
     "crimp_back_local_y_mm": 4.0,
     "grip_length_mm": 59.0,
     "win_travel_by_reach_mm": {
-      "105": 27.0,
-      "95": 27.0,
+      "90": 27.0,
       "85": 27.0,
+      "80": 27.0,
       "75": 27.0
     },
     "finger_gap_at_win_by_reach_mm": {
-      "105": 46.787,
-      "95": 36.787,
+      "90": 31.787,
       "85": 26.787,
+      "80": 21.787,
       "75": 16.787
     },
     "size_by_reach": {
-      "105": "XL",
-      "95": "L",
-      "85": "M",
+      "90": "XL",
+      "85": "L",
+      "80": "M",
       "75": "S"
     },
     "travel_each_mm": 27.0,
     "travel_total_mm": 54.0
   },
   "reach_key_spec": {
-    "105": {
+    "90": {
       "track": "C",
-      "pocket_y": 23.0,
+      "pocket_y": 38.0,
       "flip_x": false,
       "rot_z180": false,
       "offset": 5.0,
-      "hp": 54.0,
+      "hp": 69.0,
       "size": "XL"
-    },
-    "95": {
-      "track": "C",
-      "pocket_y": 23.0,
-      "flip_x": false,
-      "rot_z180": true,
-      "offset": -5.0,
-      "hp": 64.0,
-      "size": "L"
     },
     "85": {
       "track": "O",
@@ -272,6 +271,15 @@
       "rot_z180": false,
       "offset": 5.0,
       "hp": 74.0,
+      "size": "L"
+    },
+    "80": {
+      "track": "C",
+      "pocket_y": 38.0,
+      "flip_x": false,
+      "rot_z180": true,
+      "offset": -5.0,
+      "hp": 79.0,
       "size": "M"
     },
     "75": {
@@ -285,37 +293,37 @@
     }
   },
   "hold_positions_mm": [
-    54.0,
-    64.0,
+    69.0,
     74.0,
+    79.0,
     84.0
   ],
   "hold_defaults": {
-    "a": 64.0,
-    "b": 64.0
+    "a": 74.0,
+    "b": 74.0
   },
   "reach_mm": [
-    105.0,
-    95.0,
+    90.0,
     85.0,
+    80.0,
     75.0
   ],
   "size_by_reach": {
-    "105": "XL",
-    "95": "L",
-    "85": "M",
+    "90": "XL",
+    "85": "L",
+    "80": "M",
     "75": "S"
   },
   "win_travel_by_reach_mm": {
-    "105": 27.0,
-    "95": 27.0,
+    "90": 27.0,
     "85": 27.0,
+    "80": 27.0,
     "75": 27.0
   },
   "finger_gap_at_win_by_reach_mm": {
-    "105": 46.787,
-    "95": 36.787,
+    "90": 31.787,
     "85": 26.787,
+    "80": 21.787,
     "75": 16.787
   },
   "travel_each_mm": 27.0,
@@ -329,14 +337,14 @@
     {
       "name": "frame_half_a",
       "label": "Frame Half A (print 1 of 2, identical)",
-      "description": "Player A frame half (234 x 161 x 40 mm). Identical part to Half B, turned 180\u00b0. One side has a counterbored M6 screw hole and an alignment tongue, the other a drop-in washer + nut slot and the tongue socket. 45\u00b0 palm block, thumb wings, size letters on the rails, half of each raised center arrow at the seam, and the win stop on the channel floor.",
+      "description": "Player A frame half (234 x 161 x 40 mm). Identical part to Half B, turned 180\u00b0. One side has a counterbored M6 bolt hole and an alignment tongue, the other a drop-in washer + nut slot and the tongue socket. 45\u00b0 palm block, thumb wings, size letters on the rails, half of each center arrow (raised 2 mm) at the seam, and the win stop on the channel floor.",
       "color": "#1f5e5d",
       "motion": "frame_a",
       "plate": 1,
       "assembly_stl": "assembly/frame_half_a.stl",
       "print_stl": "print/frame_half_a.stl",
-      "volume_cm3": 335.918,
-      "mass_petg_solid_g": 426.62,
+      "volume_cm3": 336.178,
+      "mass_petg_solid_g": 426.95,
       "print_size_mm": [
         233.969,
         165.0,
@@ -346,14 +354,14 @@
     {
       "name": "frame_half_b",
       "label": "Frame Half B (print 2 of 2, identical)",
-      "description": "Player B frame half (234 x 161 x 40 mm). The same STL as Half A. Two M6 x 30 screws each pass through one half into a captive nut in the other and clamp the seam faces together.",
+      "description": "Player B frame half (234 x 161 x 40 mm). The same STL as Half A. Two M6 x 30 Allen bolts each pass through one half into a captive nut in the other and clamp the seam faces together.",
       "color": "#2b7370",
       "motion": "frame_b",
       "plate": 2,
       "assembly_stl": "assembly/frame_half_b.stl",
       "print_stl": "print/frame_half_b.stl",
-      "volume_cm3": 335.918,
-      "mass_petg_solid_g": 426.62,
+      "volume_cm3": 336.178,
+      "mass_petg_solid_g": 426.95,
       "print_size_mm": [
         233.969,
         165.0,
@@ -363,18 +371,18 @@
     {
       "name": "monolithic_sled",
       "label": "Monolithic Captured Sled (136 mm)",
-      "description": "136 mm monolithic sled with continuous 45\u00b0 side flanges, 6 mm unbroken floor, 45\u00b0 dovetail flanks on both sides of all four rails, and 2 staggered pockets per half (C & O). Two raised arrowheads meet the arrows on the frame when it is centered. Slides 27 mm each way until it meets the win stop; insert it before the two halves are screwed together.",
+      "description": "136 mm monolithic sled with continuous 45\u00b0 side flanges, 6 mm unbroken floor, 45\u00b0 dovetail flanks on both sides of all four rails, and 2 staggered pockets per half (C & O). Two arrowheads, raised 2 mm, meet the arrows on the frame when it is centered. Slides 27 mm each way until it meets the win stop; insert it before the two halves are bolted together.",
       "color": "#4a5f66",
       "motion": "sled",
       "plate": 3,
       "assembly_stl": "assembly/monolithic_sled.stl",
       "print_stl": "print/monolithic_sled.stl",
-      "volume_cm3": 126.068,
-      "mass_petg_solid_g": 160.11,
+      "volume_cm3": 126.331,
+      "mass_petg_solid_g": 160.44,
       "print_size_mm": [
         91.6,
         136.0,
-        14.4
+        15.4
       ]
     },
     {
@@ -414,7 +422,7 @@
     {
       "name": "reach_lock_key_a",
       "label": "4-Way Lock Key A",
-      "description": "Solid flat-printed PETG shear block (17.4 mm body, 7.4 mm flush offset lugs) for Player A. Turn or flip it for reach 105 / 95 / 85 / 75 mm (XL / L / M / S). It cannot seat anywhere else, and its layers run along the load.",
+      "description": "Solid flat-printed PETG shear block (17.4 mm body, 7.4 mm flush offset lugs) for Player A. Flip or turn it for reach 90 / 85 / 80 / 75 mm (XL / L / M / S). It cannot seat anywhere else, and its layers run along the load.",
       "color": "#e2a84b",
       "motion": "key_a",
       "plate": 3,

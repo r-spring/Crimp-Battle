@@ -1,7 +1,7 @@
 """The two hand pictures in the guide, drawn from the solved hand poses (hand_poses.json) and the real CAD.
 
 renders/v22_measure_your_hand.png  how to measure, and how the hand lies on the game
-renders/v22_hand_fit.png           how high the wrist sits at every size, for hands of 5 1/2 to 8 1/2 inches
+renders/v22_hand_fit.png           how high the wrist sits at every size, for hands of 160 to 200 mm
 """
 from __future__ import annotations
 
@@ -24,8 +24,9 @@ from build import P
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "hand_poses.json").read_text(encoding="utf-8"))
 FIT = json.loads((ROOT / "hand_fit.json").read_text(encoding="utf-8"))
-INCHES, BARS, ANGLES = DATA["inches"], np.array(DATA["bars_mm"]), np.array(DATA["angles"])
+HANDS, BARS, ANGLES = DATA["hands_mm"], np.array(DATA["bars_mm"]), np.array(DATA["angles"])
 SIZES = {n: r for r, n in sorted((r, n) for n, r in FIT["reach_mm"].items())}                       # S, M, L, XL
+LONGEST = dict(zip(P["size_names"], P["longest_hand_mm"]))                                          # the longest hand each size is made for
 STEPS = dict(zip(SIZES, ("#84b9f3", "#519ced", "#2370cd", "#0f4a96")))                             # one hue, light to dark: near to far
 INK, INK2, GRID, TABLE, LOW = "#191919", "#5c5c5c", "#e6e6e2", "#efece4", "#e7f2ec"
 SKIN, SLEEVE, FRAME, SLED, GRIP, KEY = "#dba783", "#8a97a3", "#2f7a77", "#56707a", "#d39a45", "#ecc27e"
@@ -98,13 +99,15 @@ def show(ax, parts, view, box):
 
 
 # ---------------------------------------------------------------- the scene, seen by the player: right, forward from the wrist edge, up
-def hand(inch, bar):
+def hand(length, bar):
     """The posed hand as the viewer draws it: skin and sleeve."""
-    i, h = INCHES.index(inch), hm.Hand(inch * 25.4)
+    i, h = HANDS.index(length), hm.Hand(length)
+    h.VH[:, :3] = hm.with_belly(h.V, h.k)
     k = min(int((bar - BARS[0]) / 3.0), len(BARS) - 2)
     f = (bar - BARS[k]) / 3.0
     X = h.skin(ANGLES[i][k:k + 2])[0]
     X, cut = X[0] * (1 - f) + X[1] * f, len(h.F) - hm.SLEEVE
+    X[:, 2] = np.maximum(X[:, 2], 0.0)                                                              # the arm rests on the table
     return [(X, h.F[:cut], SKIN, True), (X, h.F[cut:], SLEEVE, True)]
 
 
@@ -128,9 +131,14 @@ def game(reach, open_side=True):
     return out
 
 
-def wrist(inch, size):
-    row = next(r for r in FIT["hands"] if r["hand_length_in"] == inch)
+def wrist(length, size):
+    row = next(r for r in FIT["hands"] if r["hand_length_mm"] == length)
     return row[size]["wrist_above_table_mm"]["start"]
+
+
+def inches(mm):
+    e = round(mm / 25.4 * 8)
+    return f"{e // 8}{['', '⅛', '¼', '⅜', '½', '⅝', '¾', '⅞'][e % 8]} in"
 
 
 def label(ax, text, at, to, ha="center"):
@@ -159,20 +167,21 @@ def measure_figure():
     ax.set(xlim=(-64, 66), ylim=(-22, 106), aspect="equal")
     ax.axis("off")
 
-    reach, inch = SIZES["S"], 8.0
-    ax, box = fig.add_axes([0.262, 0.03, 0.445, 0.86]), (-118.0, 156.0, -40.0, 126.0)
-    show(ax, hand(inch, reach) + game(reach), FROM_RIGHT, box)
+    reach, length = SIZES["XL"], LONGEST["XL"]
+    ax, box = fig.add_axes([0.268, 0.03, 0.440, 0.86]), (-190.0, 142.0, -44.0, 126.0)
+    show(ax, hand(length, reach) + game(reach), FROM_RIGHT, box)
     table(ax, box)
-    label(ax, "forearm on the table", (-78, 84), (-92, 24))
-    label(ax, "palm against the block", (-14, 113), (9, 32))
-    label(ax, "four fingertips press on\nthe far side of the bar", (121, 78), (reach + 1.0, 33))
+    label(ax, "forearm on the table", (-142, 98), (-138, 12))
+    label(ax, "wrist about\n2 cm up", (-77, 98), (-62, 21))
+    label(ax, "palm against the block", (0, 119), (9, 32))
+    label(ax, "four fingertips press on\nthe far side of the bar", (100, 106), (reach + 1.0, 33))
     ax.annotate("", xy=(0, -14), xytext=(reach, -14), arrowprops=dict(arrowstyle="<->", color=INK, lw=1.6, shrinkA=0, shrinkB=0), zorder=6)
     for x in (0.0, reach):
         ax.plot([x, x], [-18, 26 if x else 0], color=INK2, lw=0.9, ls=(0, (4, 3)), zorder=6)
     ax.text(reach / 2, -20, f"reach: S {SIZES['S']:.0f}, M {SIZES['M']:.0f}, L {SIZES['L']:.0f}, XL {SIZES['XL']:.0f} mm", ha="center", va="top", fontsize=11, color=INK, fontweight="bold", zorder=6)
 
     ax, box = fig.add_axes([0.722, 0.03, 0.27, 0.86]), (-124.0, 124.0, -108.0, 154.0)
-    show(ax, hand(inch, reach) + game(reach, open_side=False), FROM_ABOVE, box)
+    show(ax, hand(length, reach) + game(reach, open_side=False), FROM_ABOVE, box)
     label(ax, "thumb on the wrist\nside of its wing", (-74, -72), (-92, -5))
     for x, title in ((0.13, "1. Measure"), (0.485, "2. Lay the arm down (side view, game cut open)"), (0.857, "3. Thumb on the wing (from above)")):
         fig.text(x, 0.945, title, ha="center", va="center", fontsize=14.5, color=INK, fontweight="bold")
@@ -182,35 +191,45 @@ def measure_figure():
 
 # ---------------------------------------------------------------- figure 2
 def fit_figure():
-    fig = plt.figure(figsize=(14.6, 9.6), facecolor="white")
-    fig.text(0.055, 0.962, "How far each size lifts the wrist off the table", fontsize=18, fontweight="bold", color=INK, va="center")
-    fig.text(0.055, 0.928, "Gap under the wrist when the game starts. Hollow points: the fingers lose the bar before the losing stop.", fontsize=12, color=INK2, va="center")
-    ax = fig.add_axes([0.055, 0.475, 0.872, 0.42])
-    ax.axhspan(0, 8, color=LOW, zorder=0)
-    ax.text(5.46, 4.0, "arm on the table", va="center", ha="left", fontsize=11, color=INK)
-    x = np.array([r["hand_length_in"] for r in FIT["hands"]])
+    fig = plt.figure(figsize=(14.6, 9.4), facecolor="white")
+    own = [r[r["own_size"]]["wrist_above_table_mm"]["start"] for r in FIT["hands"]]
+    fig.text(0.055, 0.962, "At its own size, every hand starts about 2 cm up", fontsize=18, fontweight="bold", color=INK, va="center")
+    fig.text(0.055, 0.926, "Gap under the wrist when the game starts. Thick lines: the hands each size is made for. "
+             "Hollow points: the fingers lose the bar before the losing stop.", fontsize=12, color=INK2, va="center")
+    ax = fig.add_axes([0.055, 0.445, 0.872, 0.40])
+    ax.axhspan(min(own), max(own), color=LOW, zorder=0)
+    x = np.array([r["hand_length_mm"] for r in FIT["hands"]])
+    first = x[0]
     for size, colour in STEPS.items():
         y, ok = (np.array([f(r[size]) for r in FIT["hands"]]) for f in (lambda c: c["wrist_above_table_mm"]["start"], lambda c: c["holds_whole_stroke"]))
-        ax.plot(x, y, color=colour, lw=2.2, zorder=3)
+        ax.plot(x, y, color=colour, lw=1.6, zorder=3)
         for good, face in ((True, colour), (False, "white")):
-            ax.plot(x[ok == good], y[ok == good], "o", ms=8, mfc=face, mec=colour, mew=1.8, zorder=4)
-        ax.text(8.57, y[-1], f"{size}  {SIZES[size]:.0f} mm", va="center", fontsize=12.5, color=INK, fontweight="bold")
-    ax.set(xlim=(5.4, 8.6), ylim=(-1.5, 56), xticks=np.arange(5.5, 8.6, 0.5), yticks=range(0, 51, 10))
-    ax.set_xticklabels([f"{t:g} in\n{t * 25.4:.0f} mm" for t in np.arange(5.5, 8.6, 0.5)], fontsize=11, color=INK2)
-    ax.set_yticklabels([f"{t} mm" for t in range(0, 51, 10)], fontsize=11, color=INK2)
+            ax.plot(x[ok == good], y[ok == good], "o", ms=6, mfc=face, mec=colour, mew=1.6, zorder=4)
+        mine = (x >= first) & (x <= LONGEST[size])
+        ax.plot(x[mine], y[mine], color=colour, lw=6.5, solid_capstyle="round", zorder=5)
+        ax.text(0.5 * (first + LONGEST[size]), 39.6, size, ha="center", va="center", fontsize=15, fontweight="bold", color=INK)
+        ax.text(200.7, y[-1], f"{size}  {SIZES[size]:.0f} mm", va="center", fontsize=12.5, color=INK, fontweight="bold")
+        first = LONGEST[size]
+        if first < x[-1]:
+            ax.plot([first, first], [0, 41.5], color=INK2, lw=0.9, ls=(0, (4, 3)), zorder=2)
+    ticks = np.arange(160, 201, 10)
+    ax.set(xlim=(159, 201), ylim=(-0.5, 41.5), xticks=ticks, yticks=range(0, 41, 10))
+    ax.set_xticklabels([f"{t} mm\n{inches(t)}" for t in ticks], fontsize=11, color=INK2)
+    ax.set_yticklabels([f"{t} mm" for t in range(0, 41, 10)], fontsize=11, color=INK2)
     ax.grid(axis="y", color=GRID, lw=1.0, zorder=1)
     ax.tick_params(length=0)
     for side in ax.spines.values():
         side.set_visible(False)
-    fig.text(0.491, 0.404, "Hand length, wrist crease to middle fingertip", ha="center", fontsize=12, color=INK2, va="center")
+    fig.text(0.491, 0.372, "Hand length, wrist crease to middle fingertip", ha="center", fontsize=12, color=INK2, va="center")
 
-    fig.text(0.055, 0.352, "The same 8 in (203 mm) hand at three sizes", fontsize=14.5, fontweight="bold", color=INK, va="center")
-    for k, size in enumerate(("S", "M", "XL")):
-        ax, box = fig.add_axes([0.02 + 0.325 * k, 0.045, 0.31, 0.27]), (-108.0, 152.0, -16.0, 106.0)
-        show(ax, hand(8.0, SIZES[size]) + game(SIZES[size]), FROM_RIGHT, box)
+    fig.text(0.055, 0.318, "Four hands, each at its own size", fontsize=14.5, fontweight="bold", color=INK, va="center")
+    for k, size in enumerate(SIZES):
+        length = LONGEST[size]
+        ax, box = fig.add_axes([0.013 + 0.2455 * k, 0.07, 0.2375, 0.21]), (-190.0, 128.0, -14.0, 102.0)
+        show(ax, hand(length, SIZES[size]) + game(SIZES[size]), FROM_RIGHT, box)
         table(ax, box)
-        gap = wrist(8.0, size)
-        ax.text(22, -30, f"{size}: wrist {'on the table' if gap < 3 else f'{gap:.0f} mm up'}", ha="center", va="center", fontsize=13, color=INK, fontweight="bold")
+        ax.text(-31, -34, f"{size}, {length:.0f} mm hand", ha="center", va="center", fontsize=13, color=INK, fontweight="bold")
+        ax.text(-31, -52, f"wrist {wrist(length, size):.0f} mm up", ha="center", va="center", fontsize=12, color=INK2)
     fig.savefig(ROOT / "renders" / "v22_hand_fit.png", dpi=150, facecolor="white")
     plt.close(fig)
 

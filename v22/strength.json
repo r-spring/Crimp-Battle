@@ -28,7 +28,7 @@
     },
     {
       "what": "Sled wall, C pocket",
-      "mpa": 0.838,
+      "mpa": 1.614,
       "limit_mpa": 18.0
     },
     {
@@ -37,13 +37,8 @@
       "limit_mpa": 18.0
     },
     {
-      "what": "Sled body at the C pocket",
-      "mpa": 9.757,
-      "limit_mpa": 34.0
-    },
-    {
-      "what": "Sled body at the O pocket",
-      "mpa": 7.859,
+      "what": "Sled body across the lock pockets",
+      "mpa": 14.271,
       "limit_mpa": 34.0
     },
     {

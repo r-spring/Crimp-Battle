@@ -38,6 +38,7 @@ from cadlib import (
     cyl_y,
     export_stl,
     fillet_pts,
+    hull_pts,
     poly,
     prism_x,
     prism_y,
@@ -132,16 +133,18 @@ P: dict = dict(
     tongue_len_mm=8.0,
     tongue_fit_mm=0.25,              # Clearance per face in the socket
     tongue_tip_clear_mm=0.6,
-    # Centre arrows: the sled is centred when its arrowheads meet the arrows on the frame, tip to tip. They are raised, so
-    # nothing is cut out of the bolted joint or the sled, and a paint marker run over them makes them stand out.
-    arrow_height_mm=1.0,
-    arrow_frame_tip_x_mm=42.6,       # Right at the edge of the channel, pointing in
-    arrow_frame_head_mm=[14.0, 8.0], # Length, half width
-    arrow_frame_shaft_mm=[10.0, 3.2],
-    arrow_sled_tip_x_mm=32.8,        # On the outer tracks, pointing out; 1 mm of room under the vaulted grip grooves
-    arrow_sled_head_mm=[11.4, 7.0],
-    arrow_sled_bar_x_mm=[4.4, 13.0], # Bar across the centre tracks: the part still seen between two XL grips
-    arrow_sled_bar_half_y_mm=1.6,
+    # Centre arrows: the sled is centred when its arrowheads meet the arrows on the frame, tip to tip. They stand 2 mm
+    # proud with bevelled edges, so they show and can be felt in the colour of the part. Each tip rises at 45 deg: the
+    # grips pass over the frame arrows during a pull.
+    arrow_height_mm=2.0,
+    arrow_bevel_mm=0.6,
+    arrow_frame_tip_x_mm=42.3,       # The tip carries on the 45-deg chamfer of the rail, right at the edge of the channel
+    arrow_frame_head_mm=[15.0, 9.0], # Length, half width
+    arrow_frame_shaft_mm=[11.0, 3.6],
+    arrow_sled_tip_x_mm=33.8,        # On the outer tracks, pointing out
+    arrow_sled_head_mm=[11.8, 7.5],
+    arrow_sled_bar_x_mm=[5.0, 12.4], # Bar across the centre tracks: the shaft of the double arrow
+    arrow_sled_bar_half_y_mm=2.2,
     pad_pocket_diameter_mm=16.0,
     pad_pocket_depth_mm=0.8,
     brim_ear_diameter_mm=12.0,
@@ -160,8 +163,8 @@ P: dict = dict(
     track_c_x_mm=[2.2, 15.2],        # Twin center spine ribs: 2 x 13.0 = 26.0 mm
     track_o_x_mm=[19.0, 30.8],       # Outer lock tracks: 2 x 11.8 = 23.6 mm
     side_rib_x_mm=[30.8, 36.4],      # Unbroken outer side ribs: 2 x 5.6 = 11.2 mm
-    pocket_c_y_mm=23.0,              # Center pocket (reach 105 & 95): 41 mm outboard wall
-    pocket_o_y_mm=43.0,              # Outer pocket (reach 85 & 75): 21 mm outboard wall
+    pocket_c_y_mm=38.0,              # Center pocket (XL & M): 26 mm outboard wall
+    pocket_o_y_mm=43.0,              # Outer pocket (L & S): 21 mm outboard wall
     pocket_width_y_mm=8.0,           # 7.4 mm lug + 0.30 mm/face PETG clearance
     # Captive Full-Dovetail Grip (1 key bay)
     grip_bottom_z_mm=12.6,           # Print bed plane
@@ -188,7 +191,7 @@ P: dict = dict(
     # 4-Way Reversible Flat-Printed Solid Lock Key
     key_body_y_mm=17.4,
     key_lug_y_mm=7.4,
-    key_lug_offset_mm=5.0,           # Turning the key moves the grip 10 mm; flipping it moves 20 mm
+    key_lug_offset_mm=5.0,           # Flipping the key moves the grip one size (5 mm); turning it moves two sizes
     key_lug_z_mm=4.6,                # Z 15.4..20.0 (0.4 mm floor clearance above 15.0)
     key_body_z_mm=5.0,               # Z 20.0..25.0 inside Grip bay
     key_c_lug_x_mm=[2.6, 14.8],      # 24.4 mm
@@ -196,11 +199,15 @@ P: dict = dict(
     key_shank_half_x_mm=30.8,
     key_detent_bump_mm=0.20,
     key_edge_chamfer_mm=0.4,
-    # Reach settings: rear (wrist) edge of the palm block to the pulling face of the bar, in 10 mm steps
+    # Sizes: reach is measured from the rear (wrist) edge of the palm block to the pulling face of the bar. S is as close as
+    # the bar can go and still leave room for the fingers at the win. From there the bar moves out 5 mm for every 10 mm of
+    # hand, which holds every hand the same way. hand_fit.py checks the sizes with a jointed 3D hand.
     size_names=["XL", "L", "M", "S"],
-    reach_mm=[105.0, 95.0, 85.0, 75.0],
-    hold_positions_mm=[54.0, 64.0, 74.0, 84.0],
-    hold_defaults=dict(a=64.0, b=64.0),  # Default L / L (reach 95)
+    reach_mm=[90.0, 85.0, 80.0, 75.0],
+    hold_positions_mm=[69.0, 74.0, 79.0, 84.0],
+    longest_hand_mm=[200.0, 190.0, 180.0, 170.0],  # Wrist crease to middle fingertip; one size covers the hands up to here
+    shortest_hand_mm=160.0,              # Shorter hands can lose the bar in the last millimetres before the losing stop, even at S
+    hold_defaults=dict(a=74.0, b=74.0),  # Default L / L (reach 85)
 )
 
 # Derived parameters (never duplicated!)
@@ -242,9 +249,9 @@ P["travel_total_mm"] = 2.0 * P["travel_each_mm"]
 # Two pockets x two key rotations = four settings. hp = pocket - bay centre - lug offset
 _off = P["key_lug_offset_mm"]
 REACH_KEY_SPEC = {
-    105: dict(track="C", pocket_y=P["pocket_c_y_mm"], flip_x=False, rot_z180=False, offset=+_off),
-    95: dict(track="C", pocket_y=P["pocket_c_y_mm"], flip_x=False, rot_z180=True, offset=-_off),
+    90: dict(track="C", pocket_y=P["pocket_c_y_mm"], flip_x=False, rot_z180=False, offset=+_off),
     85: dict(track="O", pocket_y=P["pocket_o_y_mm"], flip_x=True, rot_z180=False, offset=+_off),
+    80: dict(track="C", pocket_y=P["pocket_c_y_mm"], flip_x=False, rot_z180=True, offset=-_off),
     75: dict(track="O", pocket_y=P["pocket_o_y_mm"], flip_x=True, rot_z180=True, offset=-_off),
 }
 REACHES = tuple(REACH_KEY_SPEC)
@@ -445,8 +452,8 @@ def build_full_frame_body() -> Manifold:
     # Debossed reach marks on both rails: a tick at the pulling face of the bar and the size letter, upright for that player
     mark_cuts = []
     for name, hp in zip(P["size_names"], P["hold_positions_mm"]):
-        yt = hp + P["crimp_front_local_y_mm"]      # 48, 58, 68, 78
-        letters = text_cs(name, 5.0).rotate(180.0)  # Player B reads from +Y
+        yt = hp + P["crimp_front_local_y_mm"]      # 63, 68, 73, 78
+        letters = text_cs(name, 4.0).rotate(180.0)  # Player B reads from +Y
         for sx in (-1, 1):
             tick = box(sx * 45.2 - 2.0, sx * 45.2 + 2.0, yt - 0.4, yt + 0.4, zt - 0.6, zt + 0.5)
             mark = tick + letters.translate([sx * 53.2, yt]).extrude(1.1).translate([0.0, 0.0, zt - 0.6])
@@ -512,18 +519,32 @@ def brim_ears_half() -> Manifold:
     return union_all([cyl(d, h, 0.0, sx * ex, ey, seg=32) for ex, ey in spots for sx in (-1, 1)])
 
 
-def frame_arrow() -> CrossSection:
-    """Plan view of the +X centre arrow on the frame, pointing at the sled. The seam runs along its axis."""
-    x, (head, wide), (shaft, half) = P["arrow_frame_tip_x_mm"], P["arrow_frame_head_mm"], P["arrow_frame_shaft_mm"]
-    return poly([(x, -0.7), (x + head, -wide), (x + head, -half), (x + head + shaft, -half),
-                 (x + head + shaft, half), (x + head, half), (x + head, wide), (x, 0.7)])
+def raised(outline: list, z: float) -> Manifold:
+    """Convex outline standing arrow_height_mm proud of a surface at height z, with a bevelled top edge (and 1 mm sunk into it)."""
+    plan, h, b = poly(outline), P["arrow_height_mm"], P["arrow_bevel_mm"]
+    foot, top = (np.concatenate([np.asarray(q) for q in cs.to_polygons()]) for cs in (plan, plan.offset(-b, JoinType.Miter, 4.0)))
+    return hull_pts([(x, y, z0) for q, z0 in ((foot, z - 1.0), (foot, z + h - b), (top, z + h)) for x, y in q])
 
 
-def sled_arrow() -> CrossSection:
-    """Plan view of the +X half of the double arrow across the sled."""
-    x, (head, wide) = P["arrow_sled_tip_x_mm"], P["arrow_sled_head_mm"]
+def arrow_tip(x: float, z: float, out: int) -> Manifold:
+    """What an arrow with its tip at x may fill: the tip rises at 45 deg from the surface at height z."""
+    return prism_y([(x, z - 2.0), (x, z), (x - out * 9.0, z + 9.0), (x - out * 60.0, z + 9.0), (x - out * 60.0, z - 2.0)], -20.0, 20.0)
+
+
+def frame_arrow() -> Manifold:
+    """The +X centre arrow on the frame, pointing at the sled. The seam runs along its axis."""
+    x, z = P["arrow_frame_tip_x_mm"], P["guide_top_z_mm"]
+    (head, wide), (shaft, half) = P["arrow_frame_head_mm"], P["arrow_frame_shaft_mm"]
+    arrow = raised([(x, -0.8), (x + head, -wide), (x + head, wide), (x, 0.8)], z) + raised([(x + head - 4.0, -half), (x + head + shaft, -half), (x + head + shaft, half), (x + head - 4.0, half)], z)
+    return arrow ^ arrow_tip(x, z, -1)
+
+
+def sled_arrow() -> Manifold:
+    """The +X half of the double arrow across the sled."""
+    x, z, (head, wide) = P["arrow_sled_tip_x_mm"], P["sled_track_top_z_mm"], P["arrow_sled_head_mm"]
     (x0, x1), half = P["arrow_sled_bar_x_mm"], P["arrow_sled_bar_half_y_mm"]
-    return poly([(x, -0.6), (x, 0.6), (x - head, wide), (x - head, -wide)]) + poly([(x0, -half), (x1, -half), (x1, half), (x0, half)])
+    tip = raised([(x, -0.8), (x, 0.8), (x - head, wide), (x - head, -wide)], z) ^ arrow_tip(x, z, +1)
+    return tip + raised([(x0, -half), (x1, -half), (x1, half), (x0, half)], z)
 
 
 def build_frame_half(arrows: bool = True) -> Manifold:
@@ -587,8 +608,7 @@ def build_frame_half(arrows: bool = True) -> Manifold:
     m = m + tongue
     if arrows:
         # Half of each centre arrow, 0.3 mm short of the seam plane: the slit between the halves is the centre line
-        plan = frame_arrow() ^ poly([(0.0, 0.3), (200.0, 0.3), (200.0, 50.0), (0.0, 50.0)])
-        m = m + sym_x(plan.extrude(P["arrow_height_mm"] + 1.0).translate([0.0, 0.0, top - 1.0]))
+        m = m + sym_x(frame_arrow() ^ box(0.0, 200.0, 0.3, 50.0, 0.0, 60.0))
     return m
 
 
@@ -681,7 +701,7 @@ def build_sled() -> Manifold:
             hy - 0.4,
         )
     )
-    c_mark = sym_x(sled_arrow().extrude(P["arrow_height_mm"] + 0.5).translate([0.0, 0.0, zt - 0.5]))
+    c_mark = sym_x(sled_arrow())
 
     pw = P["pocket_width_y_mm"] / 2.0
     pocket_cuts = []
@@ -922,7 +942,7 @@ def main():
     grip_b_canon = build_grip()
     key_b_canon = build_lock_key()
 
-    def_reach = 95
+    def_reach = 85
     grip_a_asm = pose_grip_for_reach(grip_b_canon, def_reach, sign=-1)
     grip_b_asm = pose_grip_for_reach(grip_b_canon, def_reach, sign=+1)
     key_a_asm = pose_key_for_reach(key_b_canon, def_reach, sign=-1)
@@ -932,7 +952,7 @@ def main():
         dict(
             name="frame_half_a",
             label="Frame Half A (print 1 of 2, identical)",
-            description="Player A frame half (234 x 161 x 40 mm). Identical part to Half B, turned 180°. One side has a counterbored M6 screw hole and an alignment tongue, the other a drop-in washer + nut slot and the tongue socket. 45° palm block, thumb wings, size letters on the rails, half of each raised center arrow at the seam, and the win stop on the channel floor.",
+            description="Player A frame half (234 x 161 x 40 mm). Identical part to Half B, turned 180°. One side has a counterbored M6 bolt hole and an alignment tongue, the other a drop-in washer + nut slot and the tongue socket. 45° palm block, thumb wings, size letters on the rails, half of each center arrow (raised 2 mm) at the seam, and the win stop on the channel floor.",
             color="#1f5e5d",
             motion="frame_a",
             asm=frame_a,
@@ -943,7 +963,7 @@ def main():
         dict(
             name="frame_half_b",
             label="Frame Half B (print 2 of 2, identical)",
-            description="Player B frame half (234 x 161 x 40 mm). The same STL as Half A. Two M6 x 30 screws each pass through one half into a captive nut in the other and clamp the seam faces together.",
+            description="Player B frame half (234 x 161 x 40 mm). The same STL as Half A. Two M6 x 30 Allen bolts each pass through one half into a captive nut in the other and clamp the seam faces together.",
             color="#2b7370",
             motion="frame_b",
             asm=frame_b,
@@ -954,7 +974,7 @@ def main():
         dict(
             name="monolithic_sled",
             label="Monolithic Captured Sled (136 mm)",
-            description="136 mm monolithic sled with continuous 45° side flanges, 6 mm unbroken floor, 45° dovetail flanks on both sides of all four rails, and 2 staggered pockets per half (C & O). Two raised arrowheads meet the arrows on the frame when it is centered. Slides 27 mm each way until it meets the win stop; insert it before the two halves are screwed together.",
+            description="136 mm monolithic sled with continuous 45° side flanges, 6 mm unbroken floor, 45° dovetail flanks on both sides of all four rails, and 2 staggered pockets per half (C & O). Two arrowheads, raised 2 mm, meet the arrows on the frame when it is centered. Slides 27 mm each way until it meets the win stop; insert it before the two halves are bolted together.",
             color="#4a5f66",
             motion="sled",
             asm=sled_asm,
@@ -984,7 +1004,7 @@ def main():
         dict(
             name="reach_lock_key_a",
             label="4-Way Lock Key A",
-            description="Solid flat-printed PETG shear block (17.4 mm body, 7.4 mm flush offset lugs) for Player A. Turn or flip it for reach 105 / 95 / 85 / 75 mm (XL / L / M / S). It cannot seat anywhere else, and its layers run along the load.",
+            description="Solid flat-printed PETG shear block (17.4 mm body, 7.4 mm flush offset lugs) for Player A. Flip or turn it for reach 90 / 85 / 80 / 75 mm (XL / L / M / S). It cannot seat anywhere else, and its layers run along the load.",
             color="#e2a84b",
             motion="key_a",
             asm=key_a_asm,
@@ -1124,13 +1144,13 @@ def main():
     stop_free = max(overlap(sled_asm.translate([0.0, d, 0.0]), frame_full) for d in (-T + 0.02, T - 0.02))
     assert stop_free < 1e-4 and stop_area > 300.0, f"Win stop wrong: free={stop_free}, contact={stop_area}"
     gaps = {str(r): round(finger_gap_at_win(REACH_KEY_SPEC[r]["hp"]), 2) for r in REACHES}
-    assert min(gaps[str(r)] for r in (105, 95, 85)) >= 25.0 and gaps["75"] >= 15.0, gaps
+    assert gaps["90"] >= 25.0 and gaps["85"] >= 25.0 and gaps["80"] >= 20.0 and gaps["75"] >= 15.0, gaps
     checks["win_stop"] = dict(win_travel_mm=T, same_for_every_setting=True, sled_contact_area_mm2=round(stop_area, 0),
                               grip_clearance_above_stop_mm=round(P["grip_bottom_z_mm"] - P["sled_stop_top_z_mm"], 2),
                               bar_to_palm_wall_gap_at_win_mm=gaps)
     print("  Win stop:", json.dumps(checks["win_stop"]))
 
-    # Centre arrows, measured on the finished parts: tips opposite each other, clear of the grips, seen at S, M and L
+    # Centre arrows, measured on the finished parts: tips opposite each other, clear of the grips, never covered at the start
     def plan_of(solid: Manifold, z: float) -> np.ndarray:
         rings = [np.asarray(r) for r in solid.slice(z).to_polygons()]
         return np.concatenate([r for r in rings if abs(r[:, 1]).max() < 10.0])
@@ -1143,18 +1163,24 @@ def main():
         y_f, y_s = f[abs(f[:, 0]) < f_tip + 0.01][:, 1], q[abs(q[:, 0]) > s_tip - 0.01][:, 1]
         tips[side] = (f_tip, s_tip, 0.5 * (y_f.min() + y_f.max()), 0.5 * (y_s.min() + y_s.max()))
     off = max(abs(t[2] - t[3]) for t in tips.values())
-    # The grips slide over the sled arrows even when pressed down and sideways as far as their play allows
-    over = max(overlap(grip_b_canon.translate([dx, y, -0.19]), sled_asm) for dx in (-0.35, 0.0, 0.35) for y in (20.0, 36.0, 47.0, 54.0))
-    over = max(over, max(overlap(grip_b_canon.translate([dx, y, -0.19]), frame_full) for dx in (-0.35, 0.35) for y in (20.0, 36.0, 47.0)))
-    seen = {name: bool(hp + P["grip_tail_y_mm"] >= P["arrow_sled_head_mm"][1]) for name, hp in zip(P["size_names"], P["hold_positions_mm"])}
-    slit = 2.0 * (P["hold_positions_mm"][0] + P["grip_tail_y_mm"])
-    marks = sym_x(sled_arrow().extrude(P["arrow_height_mm"] - 0.01).translate([0.0, 0.0, P["sled_track_top_z_mm"] + 0.01]))
-    room = min(free_travel(grip_b_canon.translate([0.0, y, 0.0]), marks, [0, 0, -1], 5.0) for y in (36.0, 47.0, 54.0))
-    checks["center_arrows"] = dict(tip_offset_when_centered_mm=round(off, 4), frame_tip_x_mm=round(float(tips[1][0]), 2), sled_tip_x_mm=round(float(tips[1][1]), 2),
-                                   gap_between_tips_mm=round(float(tips[1][0] - tips[1][1]), 2), raised_mm=P["arrow_height_mm"],
-                                   room_between_sled_arrows_and_grip_mm=round(room, 2), grip_overlap_when_pressed_down_mm3=round(over, 6), sled_arrowheads_uncovered=seen, slit_between_two_xl_grips_mm=slit)
+    high = [round(float((m ^ box(x0, x1, -9.5, 9.5, z, 60.0)).bounding_box()[5]) - z, 3)
+            for m, x0, x1, z in ((frame_full, 41.0, 75.0, P["guide_top_z_mm"]), (sled_asm, 16.0, 37.0, P["sled_track_top_z_mm"]), (sled_asm, 0.0, 16.0, P["sled_track_top_z_mm"]))]
+    # Grips at every place of the whole stroke, resting on the frame as low and as far to the side as the play lets them
+    side_play = min(c["sled_to_frame_x_pos"] + c["grip_b_to_sled_x_pos"], c["grip_b_to_frame_x_pos"])
+    drop = c["sled_to_frame_z_down"] + c["grip_b_to_sled_z_down"]
+    ys = np.arange(min(P["hold_positions_mm"]) - T, 10.0 - P["grip_tail_y_mm"], 3.0)
+    pressed = max(overlap(grip_b_canon.translate([dx, float(y), -drop]), frame_full) for dx in (-side_play, 0.0, side_play) for y in ys)
+    room = min(free_travel(grip_b_canon.translate([dx, float(y), -drop]), frame_full ^ box(-100.0, 100.0, -9.5, 9.5, P["guide_top_z_mm"] + 0.01, 60.0), [0, 0, -1], 3.0) for dx in (-side_play, side_play) for y in ys[::2])
+    # They could even slide right across the sled arrows without catching on them
+    across = max(overlap(grip_b_canon.translate([dx, float(y), 0.01 - c["grip_b_to_sled_z_down"]]), sled_asm) for dx in (-0.35, 0.0, 0.35) for y in np.arange(-6.0, 62.0, 7.0))
+    free_y = min(P["hold_positions_mm"]) + P["grip_tail_y_mm"]
+    checks["center_arrows"] = dict(tip_offset_when_centered_mm=round(off, 4), raised_mm=dict(frame=high[0], sled_heads=high[1], sled_bar=high[2]),
+                                   gap_between_tips_at_half_height_mm=round(float(tips[1][0] - tips[1][1]), 2),
+                                   grip_play_mm=dict(sideways=round(side_play, 2), down=round(drop, 2)), grip_overlap_when_pressed_down_mm3=round(pressed, 6),
+                                   room_left_over_frame_arrows_when_pressed_down_mm=round(room, 2), grip_overlap_sliding_across_sled_arrows_mm3=round(across, 6),
+                                   nearest_grip_edge_to_center_line_mm=free_y, sled_arrow_half_width_mm=P["arrow_sled_head_mm"][1])
     print("  Centre arrows:", json.dumps(checks["center_arrows"]))
-    assert off < 0.01 and over < 1e-4 and room > 0.9 and seen == dict(XL=False, L=True, M=True, S=True) and slit >= 1.5, checks["center_arrows"]
+    assert off < 0.01 and high == [P["arrow_height_mm"]] * 3 and pressed < 1e-4 and room >= 0.3 and across < 1e-4 and free_y >= P["arrow_sled_head_mm"][1] + 5.0, checks["center_arrows"]
 
     # Hardware: every screw / washer / nut sits in clearance, screws insert along their axis, nuts drop in from the top
     hw = {h["name"]: h["solid"] for h in hardware}
@@ -1238,7 +1264,7 @@ def main():
             checks["matrix_16_configs"].append(row)
     print(f"  All 16 reach configs (48 poses) verified: max_overlap = {max(r['max_overlap_mm3'] for r in checks['matrix_16_configs']):.6f} mm3")
 
-    # Anti-ghost scan: every 1.0 mm for as long as the active lug is over the sled. Slid further out, the key drops in
+    # Anti-ghost scan: every 1.0 mm from where the other grip is in the way for as long as the active lug is over the sled. Slid further out, the key drops in
     # beyond the sled end and locks nothing, so that position is recorded for the "tug the bar before you play" step.
     valid_found, ghost_found, off_end = [], [], {}
     z_mid = 0.5 * (P["sled_track_top_z_mm"] + 0.2 + P["grip_deck_top_z_mm"])
@@ -1250,7 +1276,7 @@ def main():
         if sp["rot_z180"]:
             k0 = k0.rotate([0, 0, 180])
         off_end[str(r_cfg)] = round(P["sled_length_mm"] / 2.0 - P["grip_bay_center_y_mm"] - sp["offset"] + P["key_lug_y_mm"] / 2.0, 1)
-        for hp_t in range(48, math.floor(off_end[str(r_cfg)]) + 1):
+        for hp_t in range(math.floor(-2.0 * P["grip_tail_y_mm"] - max(P["hold_positions_mm"])), math.floor(off_end[str(r_cfg)]) + 1):
             ov = overlap(k0.translate([0.0, hp_t + P["grip_bay_center_y_mm"], 0.0]), sled_asm)
             if ov < 1e-3:
                 if abs(hp_t - sp["hp"]) < 0.01:

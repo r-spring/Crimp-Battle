@@ -174,9 +174,20 @@ PARTS = [len(_BONES), _BONE["wrist"]] + [_BONE[f"thumb-{q}"] for q in ("metacarp
 PARTS += [_BONE[f"{f}-finger-phalanx-{q}"] for f in FINGERS for q in ("proximal", "intermediate", "distal")]
 
 
+def with_belly(V, k=1.0):
+    """Skin points with the flesh an arm rests on: the forearm grows up to 14 mm thicker below, from 40 to 130 mm behind the wrist.
+
+    Only for drawing, with points below the table pressed flat. The calculation keeps the slim arm of add_forearm."""
+    back, half = -V[:, 1] / k, 20.2 + 18.0 * np.maximum(0.0, (-V[:, 1] / k - 20.0) / 190.0) ** 1.1
+    grow = np.clip((back - 40.0) / 90.0, 0.0, 1.0)
+    out = V.copy()
+    out[:, 2] -= 14.0 * k * grow * grow * (3.0 - 2.0 * grow) * np.clip(1.0 - (V[:, 2] / k + WRIST_SKIN + 0.5) / half, 0.0, 1.0)
+    return out
+
+
 def viewer_skin():
     """The model at its own size for drawing: points, triangles (sleeve last) and for each point 4 parts with shares of 255."""
-    V, W = refine(_V, _SRC), np.concatenate([_W, 0.5 * (_W[_SRC[:, 0]] + _W[_SRC[:, 1]])])
+    V, W = with_belly(refine(_V, _SRC)), np.concatenate([_W, 0.5 * (_W[_SRC[:, 0]] + _W[_SRC[:, 1]])])
     part = np.zeros((len(V), len(PARTS)))
     for j in range(W.shape[1]):
         name = _BONES[j] if j < len(_BONES) else ""
