@@ -65,18 +65,20 @@ Tool: one ordinary L-shaped **4 mm Allen key**; one with a ball end is quicker. 
 
 **Print the seam test coupon first.** `print/seam_test_coupon.stl` (or `bambu/CrimpBattle_v22_Bolt_*_SeamTestCoupon.3mf`) is just the two rail ends at the joint: 62 × 37 × 20 mm, about 18 g, less than an hour. Turn one block 180° and push the two together. Check that the tongue enters its socket, that a washer and a nut drop into the slot, and that the bolt slides through and tightens. If anything is tight on your printer you find out before the 5-hour halves. Its shape is new, so print it again even if you still have the old one.
 
-| Plate | Parts | Size | Est. time (P1S/X1C) | Est. time (A1) | Est. PETG |
+| Plate | Parts | Size | Time (P1S/X1C) | Time (A1) | PETG |
 |---|---|---|---|---|---|
-| — | Seam test coupon (optional, recommended) | 62 × 37 × 20 mm | under 1 h | under 1 h | about 18 g |
-| 1 | Frame half (`print/frame_half_a.stl`) | 189 × 145 × 40 mm | about 5h 25m | about 6h 45m | about 151 g |
-| 2 | Frame half again (same STL) | 189 × 145 × 40 mm | about 5h 25m | about 6h 45m | about 151 g |
-| 3 | Sled, 2 grips, 2 lock keys | — | about 7h 55m | about 9h 55m | about 215 g |
+| — | Seam test coupon (optional, recommended) | 62 × 37 × 20 mm | 47 min | 59 min | 18 g |
+| 1 | Frame half (`print/frame_half_a.stl`) | 189 × 145 × 40 mm | 5h 23m | 6h 48m | 151 g |
+| 2 | Frame half again (same STL) | 189 × 145 × 40 mm | 5h 23m | 6h 48m | 151 g |
+| 3 | Sled, 2 grips, 2 lock keys | — | 7h 02m | 9h 01m | 216 g |
 
 Ready-made Bambu Studio projects:
 
 - P1S / X1C / P1P: `bambu/CrimpBattle_v22_Bolt_Bambu_P1S_X1C_PETG.3mf`
 - A1: `bambu/CrimpBattle_v22_Bolt_Bambu_A1_PETG.3mf`
 - Single plates: `bambu/CrimpBattle_v22_Bolt_*_Plate1.3mf` (print twice) and `..._Plate3.3mf`
+
+The A1 mini is too small: a frame half is 189 mm long and its plate only 180 mm. Open the projects in Bambu Studio; OrcaSlicer did not accept them in a test.
 
 Settings, already in the projects: Generic PETG, 0.4 mm nozzle, 0.20 mm layers, textured PEI at 80 °C, nozzle 255 °C, supports off, aux fan off on P1S/X1C.
 
@@ -88,7 +90,7 @@ Settings, already in the projects: Generic PETG, 0.4 mm nozzle, 0.20 mm layers, 
 
 If you slice the STLs yourself, keep the 12 walls on the grips and lock keys. They carry the whole pull in small sections, and the strength figures below count on them. The frame halves have 0.2 mm mouse ears; `print/frame_half_a_no_ears.stl` omits them.
 
-**About the time and weight figures.** Bambu Studio was not available where these files were generated, so the v22 projects have not been sliced in it. The figures come from PrusaSlicer slices of the new parts, scaled by the PrusaSlicer-to-Bambu ratio measured on v21 parts (0.948). Press Slice in Bambu Studio for exact values.
+**Sliced in Bambu Studio.** Version 2.5 opened both projects and both test coupons and sliced them without errors: no supports, nothing off the plate. The times and weights above are its figures. It shows one notice, that the plate is hot for PETG: on a P1S or X1C, open the front door or take the glass lid off while printing.
 
 **Supports stay off.** PrusaSlicer's automatic supports find nothing to hold up on the frame halves or the coupon: the bolt pockets on the underside have sloped roofs with bridges of less than 4 mm. On plate 3 they would prop the flat roofs of the grip grooves; those are bridges of up to 9.6 mm, which PETG spans without help.
 
@@ -188,7 +190,7 @@ Calculated by `cad/verify_math.py`, counting the real walls and infill. 1,000 N 
 
 In play on a table, all of the 1,000 N cases also stay inside the limit at 2,000 N; the closest is the crimp bar root at 16.1 of 18 MPa. **Play on a table, not in the air:** held in the hands, the joint reaches its limit at about 1,270 N per player. The figures for the rail at the bolts, the washers and the nut come from a separate finite-element calculation of one rail end with its printed walls and infill. The slam is an estimate of a slide snapping home when the other player's fingers slip; it goes through the winner's lock key, so look that key over now and then and print a spare. Be gentle with the wing tips, and do not lean on a wing that hangs over the edge.
 
-**Not done:** no part of v22 has been printed, load-tested or tried by a real hand, and the projects have not been sliced in Bambu Studio. Horizontal printed holes come out slightly tight on some printers; if a bolt will not pass, run a 5.5 mm drill through by hand.
+**Not done:** no part of v22 has been printed, load-tested or tried by a real hand. Horizontal printed holes come out slightly tight on some printers; if a bolt will not pass, run a 5.5 mm drill through by hand.
 
 ## 8. Rebuilding
 

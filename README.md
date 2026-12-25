@@ -157,7 +157,7 @@ The sled, grips and lock keys are new too, so v22 and v21 parts do not mix.
 - **Print first:** an 18 g [seam test coupon](v22/print/seam_test_coupon.stl) to check bolt, nut and tongue fit on your printer
 - **STLs:** [`v22/print/`](v22/print/) · **Offline 3D viewer:** [`v22/index.html`](v22/index.html)
 
-v22 is checked in CAD and by calculation, including with a jointed 3D hand in 9 lengths from 160 to 200 mm. It has not yet been printed, load-tested, tried by real hands, or sliced in Bambu Studio; see the guide for details.
+v22 is checked in CAD and by calculation, including with a jointed 3D hand in 9 lengths from 160 to 200 mm. The print projects slice without errors in Bambu Studio. It has not yet been printed, load-tested or tried by real hands; see the guide for details.
 
 ---
 
