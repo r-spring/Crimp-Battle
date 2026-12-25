@@ -61,11 +61,11 @@ def main():
     for fn, label, meta, feat in [
         ("CrimpBattle_v22_Bolt_Bambu_P1S_X1C_PETG.3mf", "Bambu Studio 3-Plate Project (P1S / X1C PETG)", "3 Plates · 256mm · 0 Supports", True),
         ("CrimpBattle_v22_Bolt_Bambu_A1_PETG.3mf", "Bambu Studio 3-Plate Project (A1 PETG)", "3 Plates · 256mm · 0 Supports", True),
-        ("CrimpBattle_v22_Bolt_P1S_X1C_SeamTestCoupon.3mf", "P1S / X1C — Seam Test Coupon (print first)", "101×37×20 mm · ~35 g", False),
-        ("CrimpBattle_v22_Bolt_A1_SeamTestCoupon.3mf", "A1 — Seam Test Coupon (print first)", "101×37×20 mm · ~35 g", False),
-        ("CrimpBattle_v22_Bolt_P1S_X1C_Plate1.3mf", "P1S / X1C — Plate 1 (Frame Half, print twice)", "234×145×40 mm", False),
+        ("CrimpBattle_v22_Bolt_P1S_X1C_SeamTestCoupon.3mf", "P1S / X1C — Seam Test Coupon (print first)", "62×37×20 mm · ~18 g", False),
+        ("CrimpBattle_v22_Bolt_A1_SeamTestCoupon.3mf", "A1 — Seam Test Coupon (print first)", "62×37×20 mm · ~18 g", False),
+        ("CrimpBattle_v22_Bolt_P1S_X1C_Plate1.3mf", "P1S / X1C — Plate 1 (Frame Half, print twice)", "189×145×40 mm", False),
         ("CrimpBattle_v22_Bolt_P1S_X1C_Plate3.3mf", "P1S / X1C — Plate 3 (Sled, Grips, Keys)", "5 Parts", False),
-        ("CrimpBattle_v22_Bolt_A1_Plate1.3mf", "A1 — Plate 1 (Frame Half, print twice)", "234×145×40 mm", False),
+        ("CrimpBattle_v22_Bolt_A1_Plate1.3mf", "A1 — Plate 1 (Frame Half, print twice)", "189×145×40 mm", False),
         ("CrimpBattle_v22_Bolt_A1_Plate3.3mf", "A1 — Plate 3 (Sled, Grips, Keys)", "5 Parts", False),
     ]:
         fp = ROOT / "bambu" / fn

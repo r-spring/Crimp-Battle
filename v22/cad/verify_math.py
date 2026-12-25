@@ -1,4 +1,4 @@
-"""Hand calculations for Crimp Battle v22: reach settings, pull to the wall, print size, and stresses.
+"""Hand calculations for Crimp Battle v22: reach settings, pull to the wall, print size, and stresses. Run build.py first.
 
 Dimensions come from build.py, the formulas are written out here independently of the CAD. Service load is
 1,000 N, about twice the 477 N that male climbers averaged with one hand in a half-crimp test
@@ -62,12 +62,12 @@ def solid_share(t, part):
     return 1.0 - max(0.0, 1.0 - 2.0 * WALL * walls / t) ** 3 * (1.0 - infill ** 2)
 
 
-print("=== 1. SIZE AND SCREW STACK ===")
+print("=== 1. SIZE AND BOLT STACK ===")
 half_y = hy + P["tongue_len_mm"]
 print(f"  Frame half {P['frame_overall_width_mm']:.0f} x {half_y:.0f} x {P['frame_max_height_mm']:.0f} mm on a 256 mm bed: "
       f"{0.5 * (256 - P['frame_overall_width_mm']):.0f} mm spare left/right, {0.5 * (256 - half_y):.0f} mm front/back. Assembled {P['frame_overall_width_mm']:.0f} x {2 * hy:.0f} mm")
 past = P["bolt_length_mm"] - P["washer_t_mm"] - P["bolt_head_seat_y_mm"] - P["nut_wall_y_mm"] - P["washer_t_mm"] - P["nut_t_mm"]
-print(f"  M6 x {P['bolt_length_mm']:.0f}: {past:.1f} mm of thread past the nut")
+print(f"  M5 x {P['bolt_length_mm']:.0f}: {past:.1f} mm of thread past the nut")
 assert past >= 2.0 and half_y <= 246.0
 
 print("\n=== 2. REACH SETTINGS AND PULL TO THE WALL ===")
@@ -92,23 +92,34 @@ print(f"  Two XL grips touch in the middle; fingertip room behind the bar at lea
 assert room >= 18.0
 
 print("\n=== 3. STRESSES AT 1,000 N (2,000 N PROOF) ===")
-# Bolted seam. In play both players push their own half toward the centre, so the seam is compressed and the screws
-# carry only their preload. They are loaded only by pulling the halves apart, or by prying the palm crests (Z 40)
-# apart in the hands: pads pivot at Z 20, screws at Z 10, so T_total * 10 = F * 20.
-A_s = 20.1                                                                          # M6 tensile stress area
-A_washer = math.pi / 4 * (P["washer_od_mm"] ** 2 - P["bolt_clear_d_mm"] ** 2)
-A_shear = math.pi * P["washer_od_mm"] * P["nut_wall_y_mm"]
-chk = Path(__file__).resolve().parents[1] / "checks.json"
-A_pad, A_nose = (1584.0, 747.0) if not chk.exists() else (lambda c: (c["seam"]["seam_pad_contact_area_mm2"], c["slide"]["lands_on_palm_wall"]["XL"]["contact_area_mm2"]))(json.loads(chk.read_text()))
-print(f"  Seam in play: {F / A_pad:.2f} MPa compression on {A_pad:.0f} mm2 of boss pads")
-for label, per_screw in (("straight pull-apart", F / 2), ("hand-held crest pry", F)):
-    print(f"  Seam, {label}: {per_screw:.0f} N per screw -> steel {per_screw / A_s:.0f} MPa, PETG under washers {per_screw / A_washer:.1f} MPa, wall shear {per_screw / A_shear:.1f} MPa")
-T_limit = XY * A_washer
-print(f"  Plastic-limited screw load {T_limit:.0f} N each ({2 * T_limit / 1000:.1f} kN straight pull-apart, {T_limit / 1000:.1f} kN crest pry)")
+# Bolted seam. Both players push their own half toward the middle, so on the table the rail ends are only pressed together.
+# The palm lies on the 45-deg slope and pushes the frame down as well as in; a tenth of its force is enough to keep the
+# ends of the frame down, and the bolts then carry no more than their preload.
+# Held in the hands instead, the halves try to fold upward: the rail ends bear on each other near the top and the bolts
+# hold them together below. Where that pressure sits (Z 16.5) and the peak stresses in the rail at the hidden bolts come
+# from a separate finite-element run of one rail end with the walls and infill it is printed with: mean of the worst
+# 8 mm3 at 1,000 N. In the air it is the pull between the layers that counts, when pulled apart the rail beside the washers.
+# The same model gives the wall beside the nut while the bolt is tightened: a nyloc nut turns stiffly, and the slot has to
+# hold it. ISO 2320 allows at most 0.8 N.m for a new M5 nut with a nylon ring (half of the 1.6 N.m of an all-metal nut).
+RAIL_HELD, RAIL_PULLED, Z_PRESS = 14.1, 17.4, 16.5
+NUT_SLOT_PER_NM, NUT_DRAG_NM = 11.5, 0.8                                            # MPa across the layers for every N.m on the nut
+A_s = 14.2                                                                          # M5 tensile stress area
+chk = json.loads((Path(__file__).resolve().parents[1] / "checks.json").read_text())
+A_pad, A_nose, A_washer = chk["seam"]["seam_pad_contact_area_mm2"], chk["slide"]["lands_on_palm_wall"]["XL"]["contact_area_mm2"], chk["seam"]["washer_rests_on_mm2"]
+z_palm, y_palm = 0.5 * (P["palm_rear_top_z_mm"] + P["frame_max_height_mm"]), hy - P["palm_depth_mm"] / 2.0      # middle of the slope
+z_seat = P["bolt_z_mm"] + P["nut_wall_y_mm"] * math.sin(math.radians(P["bolt_tilt_deg"]))                       # the bolt sits highest at the nut
+down = (z_palm - (P["guide_top_z_mm"] - 2.0)) / y_palm
+held = F / 2.0 * (z_palm - Z_PRESS) / (Z_PRESS - z_seat)
+print(f"  Seam in play: {F / A_pad:.1f} MPa compression on {A_pad:.0f} mm2 of rail ends. On the table {100 * down:.0f} % of the palm force pushing down keeps the bolts unloaded")
+for label, per_bolt, peak_mpa, lim in (("halves pulled straight apart", F / 2, RAIL_PULLED, XY), ("game held in the air, palms on the middle of the slope", held, RAIL_HELD, Z)):
+    print(f"  Seam, {label}: {per_bolt:.0f} N per bolt -> steel {per_bolt / A_s:.0f} MPa, PETG under the washers {per_bolt / A_washer:.1f} MPa, rail {peak_mpa:.0f} MPa (limit {lim:.0f}, reached at {F * lim / peak_mpa:.0f} N)")
+    assert per_bolt / A_washer < XY and F * lim / peak_mpa > 2.5 * 477.0
+print(f"  Nut slot, stiffest M5 nyloc nut allowed by ISO 2320 ({NUT_DRAG_NM:.1f} N.m): {NUT_SLOT_PER_NM * NUT_DRAG_NM:.1f} MPa across the layers beside the nut (limit {Z:.0f}, reached at {Z / NUT_SLOT_PER_NM:.1f} N.m)")
+assert NUT_SLOT_PER_NM * NUT_DRAG_NM * 1.5 < Z
 for tq in (0.7, 1.5):
     pre = tq * 1000.0 / (0.2 * P["bolt_nominal_d_mm"])
-    print(f"  Tightening to {tq:.1f} N.m: about {pre:.0f} N preload, {pre / A_washer:.0f} MPa under the washers, {tq * 1000 / 80:.0f} N at the end of the 80 mm arm")
-assert 2 * F / A_washer < XY and 1.5e3 / (0.2 * P["bolt_nominal_d_mm"]) < T_limit
+    print(f"  Tightening to {tq:.1f} N.m: about {pre:.0f} N preload, {pre / A_washer:.0f} MPa under the washers, {tq * 1000 / 70:.0f} N at the end of the 70 mm arm")
+    assert pre / A_washer < XY
 
 rows = []                                                                            # (what, MPa at 1 kN, limit)
 rows.append(("Nose of the grip on the rear wall", F / A_nose, XY_REPEAT))
@@ -228,18 +239,20 @@ def peak(node, force):
 
 
 worst = 0.0                                                                          # thumb pad anywhere along the wall, pushing square to it
-for i in np.where((wall_line[:, 0] > 66.0) & (wall_line[:, 0] < 105.0))[0]:
+for i in np.where((wall_line[:, 0] > rail + 4.0) & (np.arange(len(wall_line)) < tip))[0]:
     dx, dy = wall_line[i + 1] - wall_line[i - 1]
     worst = max(worst, peak(i, 200.0 * np.array([dy, -dx, 0.0]) / math.hypot(dx, dy)))
 lean = peak(tip, [0.0, 0.0, -300.0])                                                 # wing held clear of the table, 300 N pushing its tip down
 print(f"  Thumb wing, 200 N thumb push {worst:.1f} MPa; 300 N leaning on the tip with no table under it {lean:.1f} MPa (limits {XY_REPEAT:.0f} / {XY:.0f})")
 assert worst < XY_REPEAT and lean < XY
-table = [("Bolted seam pads, in play", F / A_pad, XY), ("Plastic under the washers, halves pulled apart", F / 2 / A_washer, XY),
-         ("Plastic under the washers, palm crests pried apart", F / A_washer, XY)]
+table = [("Rail ends pressed together at the seam, in play", F / A_pad, XY)]
 table += [r for r in rows if not r[0].split(" (")[0].endswith((", XL", ", L", ", M"))]           # S is the worst case for the grip
 out = dict(service_load_n=F, rows=[dict(what=w.split(" (")[0], mpa=round(v, 3), limit_mpa=l) for w, v, l in table],
            single_cases=[dict(what="Lock key lug, grip slammed into the rear wall at 3 m/s", mpa=round(slam_mpa, 3), limit_mpa=XY_REPEAT),
                          dict(what="Thumb wing, 200 N thumb push", mpa=round(float(worst), 3), limit_mpa=XY_REPEAT),
-                         dict(what="Thumb wing tip, 300 N leaned on it off the table", mpa=round(float(lean), 3), limit_mpa=XY)])
+                         dict(what="Thumb wing tip, 300 N leaned on it off the table", mpa=round(float(lean), 3), limit_mpa=XY),
+                         dict(what="Rail at the hidden bolts, halves pulled apart with 1,000 N", mpa=RAIL_PULLED, limit_mpa=XY),
+                         dict(what="Rail at the hidden bolts, 1,000 N with the game held in the air", mpa=RAIL_HELD, limit_mpa=Z),
+                         dict(what="Nut slot, stiffest nyloc nut while tightening", mpa=round(NUT_SLOT_PER_NM * NUT_DRAG_NM, 3), limit_mpa=Z)])
 (Path(__file__).resolve().parents[1] / "strength.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
 print("\nAll v22 calculations pass. These are calculations: no physical load test has been run.")

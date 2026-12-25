@@ -3,13 +3,14 @@
 The v21 game with a bolted frame. The printed hook-and-socket seam is replaced by a butt joint
 that uses ordinary hardware-store fasteners:
 
-  2 x M6 x 30 mm socket-head cap screws (ISO 4762 / DIN 912)
-  2 x M6 nyloc nuts (ISO 10511 / DIN 985); plain M6 hex nuts (ISO 4032 / DIN 934) also fit
-  4 x M6 flat washers (ISO 7089 / DIN 125): one under each screw head, one in front of each nut
+  2 x M5 x 30 mm Allen bolts (socket-head cap screws, ISO 4762 / DIN 912)
+  2 x M5 nyloc nuts (ISO 10511 / DIN 985); plain M5 hex nuts (ISO 4032 / DIN 934) also fit
+  4 x M5 flat washers (ISO 7089 / DIN 125): one under each bolt head, one under each nut
 
 The two frame halves are now ONE identical part printed twice (each half is the other rotated
-180 deg about Z). Every half carries, on one side, a counterbored screw hole plus an alignment
-tongue, and on the other side a drop-in captive washer + nut slot plus the matching tongue socket.
+180 deg about Z). The bolts lie hidden inside the side rails, so nothing stands out at the joint: one rail
+of every half has a trough for the bolt and the Allen key on its underside, the other a slot for the nut. The bolt runs
+through closed holes from the trough to the nut. Two tongues and two sockets under the channel floor line the halves up.
 
 How it is held: forearm on the table, palm on the 45-deg block, four fingertips over the crimp bar, thumb pad on the
 wrist side of the wing. cad/hand_fit.py poses a jointed hand on this CAD to see which hands suit which reach setting.
@@ -18,7 +19,7 @@ How it is won: nothing stops the slide on its way. It runs until the nose of the
 player's own palm block. The game is as short as it can be: two grips set to XL touch each other on the centre line.
 
 Fits any 256 x 256 x 256 mm printer in 3 plates, zero supports:
-  Plate 1: Frame Half (234 x 145 x 40 mm)
+  Plate 1: Frame Half (189 x 145 x 40 mm)
   Plate 2: Frame Half (identical)
   Plate 3: Monolithic Sled (114 mm) + 2 Captive Full-Dovetail Grips + 2 Flat-Printed 4-Way Lock Keys
 """
@@ -63,10 +64,9 @@ P: dict = dict(
     # Printed walls and infill per part; the strength figures in verify_math.py count on these
     print_walls_infill=dict(frame=[5, 0.25], sled=[6, 0.40], grip=[12, 0.40], key=[12, 0.40]),
     layer_height_mm=0.2,
-    # Two-piece frame, 234 mm across the thumb wings, 274 mm assembled
+    # Two-piece frame, 189 mm across the thumb wings, 274 mm assembled
     frame_length_mm=274.0,           # Y in [-137.0, +137.0]: short enough that two XL grips touch on the centre line
     frame_main_width_mm=122.0,       # |X| <= 61.0 -> 14.5 mm solid lower walls
-    frame_overall_width_mm=234.0,    # |X| <= 117.0 (11.0 mm L/R margin on 256 mm Bambu bed!)
     frame_max_height_mm=40.0,        # Exact 200 layers; 1.0 mm above the 39.0 crimp bar
     frame_corner_radius_mm=6.0,
     floor_thickness_mm=6.0,          # 30 solid layers
@@ -84,50 +84,58 @@ P: dict = dict(
     palm_wrist_radius_mm=6.0,
     # Thumb wings: curved wall off each rear corner, swept forward, with a diagonal brace behind it. The forearm lies on
     # the table, so the thumb lies beside the palm block, low against the wrist-facing side of the wall.
-    thumb_outer_x_mm=117.0,
-    thumb_wall_thickness_mm=13.0,
+    # Seen from above this is the v21 wing at 60 %, shrunk toward the corner where it leaves the palm block, so the face
+    # the thumb presses on has stayed where it was (within 2 mm). The height is not scaled: the thumb needs all of it.
+    thumb_scale=0.60,
+    thumb_full_out_mm=56.0,          # At 100 %: how far the wing stands out from the side of the frame,
+    thumb_full_width_mm=13.0,        # the width of the wall and of the brace,
+    thumb_full_sweep_mm=16.0,        # how much further forward the tip is than the palm block's rear edge,
+    thumb_full_root_y_mm=[44.0, 66.0],  # and where the brace meets the rail, from the rear edge
     thumb_wall_height_mm=17.0,
-    thumb_wall_edge_radius_mm=4.0,   # 4 mm rolled top edge, square at the bed
-    thumb_curve_sweep_y_mm=16.0,     # The tip stands 16 mm further forward than the palm block's rear edge
-    thumb_brace_width_mm=13.0,
+    thumb_wall_edge_radius_mm=3.0,   # 3 mm rolled top edge, square at the bed
     thumb_brace_root_height_mm=18.0,
     thumb_fillet_radius_mm=4.0,
-    # Bolted butt seam: 2 x M6 x 30 horizontal screws (1 per side) clamp the two identical halves face to face
-    seam_boss_channel_clear_mm=0.70, # Boss inner face = 46.5 + 0.70 = 47.20 mm (never pinches the sled)
-    seam_boss_outer_x_mm=94.0,       # Boss X in [47.2, 94.0]
-    seam_boss_y_mm=28.0,             # Each boss runs 28 mm back from the seam plane
-    seam_boss_top_z_mm=20.0,
-    seam_face_relief_mm=0.25,        # Central seam faces stand back 0.25/half -> contact only on the boss pads
+    # Bolted butt seam: 2 x M5 x 30 bolts lie hidden in the side rails, one per side, and pull the rail ends of the two
+    # identical halves face to face. Washer and nut drop into a slot from below. The bolt is laid into a trough on the other
+    # half and pushed through closed holes in both rail ends. Nothing stands out past the rails.
+    seam_pad_inner_x_mm=47.2,        # The rail ends touch from here outward, 0.70 mm off the channel: they never pinch the sled;
+    seam_pad_lip_xz_mm=[42.5, 14.2], # above the guide lip from here
+    seam_face_relief_mm=0.25,        # The rest of the seam faces stands back 0.25/half
     seam_bed_chamfer_mm=0.8,
-    seam_top_chamfer_mm=0.6,
+    seam_edge_chamfer_mm=0.6,        # Top and outer edges of the seam: the joint shows as one fine groove
     seam_mouth_relief_mm=0.6,
-    bolt_thread="M6",
-    bolt_nominal_d_mm=6.0,
-    bolt_length_mm=30.0,             # Under-head length; M6 x 35 also fits
-    bolt_x_mm=[70.0],                # One screw per side, 140 mm apart
-    bolt_z_mm=10.0,                  # Mid-height of the 20 mm boss
-    bolt_clear_d_mm=6.6,             # Teardrop clearance hole (prints without support)
-    bolt_head_seat_y_mm=9.0,         # Screw head / washer seats 9 mm back from the seam
-    bolt_cbore_d_mm=13.0,            # Counterbore takes an M6 washer (OD 12) and any head up to 12 mm
-    bolt_head_d_mm=10.0,
-    bolt_head_h_mm=6.0,
-    bolt_hex_key_mm=5.0,
-    washer_od_mm=12.0,
-    washer_id_mm=6.4,
-    washer_t_mm=1.6,
-    nut_af_mm=10.0,                  # M6 hex nut across flats
-    nut_t_mm=6.0,                    # Nyloc DIN 985 = 6.0 (modelled); DIN 934 = 5.0 and ISO 4032 = 5.2 also fit
-    nut_wall_y_mm=9.0,               # Solid wall between the seam and the nut-side washer
-    washer_slot_y_mm=2.0,            # Groove right behind the wall: a washer spreads the nut load into the PETG
-    washer_slot_x_mm=12.6,
-    washer_slot_floor_z_mm=4.0,      # Washer (OD 12) rests here, centred on the screw axis
-    nut_slot_y_mm=6.5,
-    nut_slot_x_mm=12.1,              # 11.55 across corners + 0.28/side
-    nut_slot_floor_z_mm=4.8,         # Nut flat rests here, 0.2 below the centred position
-    bolt_end_pocket_y_mm=26.0,       # Clearance past the nut for the screw tip (30 or 35 mm screws)
-    tongue_x_mm=85.5,                # Alignment tongue centre, outboard of the screw
-    tongue_w_mm=8.0,
-    tongue_shoulder_z_mm=9.0,        # Vertical sides to Z 9, then a 45-deg gable to Z 13
+    bolt_thread="M5",                # M5 leaves twice the plastic beside the nut that M6 would: a stiff nyloc nut cannot crack the rail
+    bolt_nominal_d_mm=5.0,
+    bolt_length_mm=30.0,             # Under-head length; M5 x 35 also fits
+    bolt_x_mm=[53.0],                # One bolt per side; the wall outside the nut is 3.8 mm thick, to the channel it is 2.3 mm
+    bolt_z_mm=6.55,                  # Height of the bolt axis at the seam
+    bolt_tilt_deg=6.0,               # The head lies lower than the nut, so the long arm of the Allen key can swing under the frame
+    bolt_hole_d_mm=5.6,              # Closed hole through both rail ends
+    bolt_head_seat_y_mm=10.0,        # Head washer seats 10 mm back from the seam, measured along the bolt like all lengths below
+    bolt_head_d_mm=8.5,
+    bolt_head_h_mm=5.0,
+    bolt_hex_key_mm=4.0,
+    bolt_hex_depth_mm=2.5,
+    washer_od_mm=10.0,
+    washer_id_mm=5.3,
+    washer_t_mm=1.0,
+    washer_slot_y_mm=1.5,            # Groove right behind the nut-side wall: the washers spread the load into the PETG
+    washer_slot_x_mm=10.4,
+    nut_af_mm=8.0,                   # M5 hex nut across flats
+    nut_t_mm=5.0,                    # Nyloc DIN 985 = 5.0 (modelled); DIN 934 = 4.0 and ISO 4032 = 4.7 also fit
+    nut_wall_y_mm=10.0,              # Solid wall between the seam and the nut-side washer
+    nut_slot_y_mm=5.4,
+    nut_slot_x_mm=8.35,              # Two flats against the sides of the slot: the nut cannot turn
+    bolt_end_pocket_y_mm=25.5,       # Hole for the bolt tip behind the nut (30 or 35 mm bolts)
+    trough_w_mm=10.4,                # The bolt lies in here with its washer on; then the short arm of the 4 mm Allen key,
+    trough_end_y_mm=54.0,            # 20 to 29 mm long, also with the bolt only just reaching the nut
+    key_swing_y_mm=[28.0, 54.6],     # Long arm: swings in a hollow under the rail that widens at 45 deg
+    key_swing_x_mm=[43.0, 60.0],     # its width at the bed; 1 mm of rail stays on the outside
+    pocket_bed_chamfer_mm=0.4,
+    pocket_roof_clear_mm=0.25,       # At least this much between the hardware and the short bridges above it
+    tongue_x_mm=[38.0, 22.0],        # Alignment tongues under the channel floor: one on each side of every half, next to a socket
+    tongue_w_mm=6.0,
+    tongue_shoulder_z_mm=0.7,        # Vertical sides to Z 0.7, then a 45-deg gable to Z 3.7
     tongue_len_mm=8.0,
     tongue_fit_mm=0.25,              # Clearance per face in the socket
     tongue_tip_clear_mm=0.6,
@@ -138,8 +146,8 @@ P: dict = dict(
     arrow_height_mm=2.0,
     arrow_bevel_mm=0.6,
     arrow_frame_tip_x_mm=42.3,       # The tip carries on the 45-deg chamfer of the rail, right at the edge of the channel
-    arrow_frame_head_mm=[15.0, 9.0], # Length, half width
-    arrow_frame_shaft_mm=[11.0, 3.6],
+    arrow_frame_head_mm=[9.5, 6.5],  # Length, half width
+    arrow_frame_shaft_mm=[6.4, 2.8], # Ends 0.8 mm before the bevel along the outside of the rail
     arrow_sled_tip_x_mm=33.8,        # On the outer tracks, pointing out
     arrow_sled_head_mm=[10.0, 4.5],
     arrow_sled_bar_x_mm=[5.0, 12.4], # Bar across the centre tracks: the shaft of the double arrow
@@ -217,15 +225,14 @@ _ang = math.radians(P["palm_pitch_deg"])
 P["palm_rear_y_mm"] = P["frame_length_mm"] / 2.0                 # 137.0
 P["palm_depth_mm"] = P["palm_nominal_slope_mm"] * math.cos(_ang)  # 21.2: rear (wrist) edge to front wall; reach is measured from the rear edge
 P["palm_front_y_mm"] = P["palm_rear_y_mm"] - P["palm_depth_mm"]  # 115.8: the wall the winner's grip lands on
-P["seam_boss_x_mm"] = [
-    P["channel_lower_width_mm"] / 2.0 + P["seam_boss_channel_clear_mm"],
-    P["seam_boss_outer_x_mm"],
-]
-# Screw stack-up along Y (seam plane = 0, head side negative, nut side positive)
-P["bolt_tip_y_mm"] = P["bolt_length_mm"] - P["washer_t_mm"] - P["bolt_head_seat_y_mm"]                      # 19.4 with washer
-P["bolt_thread_past_nut_mm"] = P["bolt_tip_y_mm"] - (P["nut_wall_y_mm"] + P["washer_t_mm"] + P["nut_t_mm"])  # 2.8 mm
-assert P["bolt_thread_past_nut_mm"] >= 2.0, "screw too short to fully engage a nyloc nut"
-assert P["bolt_length_mm"] + 5.0 - P["bolt_head_seat_y_mm"] <= P["bolt_end_pocket_y_mm"], "screw tip bottoms out"
+P["thumb_outer_x_mm"] = P["frame_main_width_mm"] / 2.0 + P["thumb_scale"] * P["thumb_full_out_mm"]  # 94.6
+P["thumb_wall_thickness_mm"] = P["thumb_scale"] * P["thumb_full_width_mm"]                          # 7.8
+P["frame_overall_width_mm"] = 2.0 * P["thumb_outer_x_mm"]                                           # 189.2
+# Stack-up along the bolt, from the seam
+P["bolt_tip_y_mm"] = P["bolt_length_mm"] - P["washer_t_mm"] - P["bolt_head_seat_y_mm"]                      # 19.0 with washer
+P["bolt_thread_past_nut_mm"] = P["bolt_tip_y_mm"] - (P["nut_wall_y_mm"] + P["washer_t_mm"] + P["nut_t_mm"])  # 3.0 mm
+assert P["bolt_thread_past_nut_mm"] >= 2.0, "bolt too short to fully engage a nyloc nut"
+assert P["bolt_length_mm"] + 5.0 - P["bolt_head_seat_y_mm"] <= P["bolt_end_pocket_y_mm"], "bolt tip bottoms out"
 # Height of the 45-deg slope line at the front wall (before the crest is rounded) and at the rear edge
 P["palm_virtual_apex_z_mm"] = P["frame_max_height_mm"] + P["palm_crest_radius_mm"] * (1.0 / math.tan(_ang / 2.0) - 1.0)
 P["palm_rear_top_z_mm"] = P["palm_virtual_apex_z_mm"] - P["palm_nominal_slope_mm"] * math.sin(_ang)
@@ -337,17 +344,23 @@ def palm_profile(n: int = 14) -> list:
                       [0.0, 0.0, P["palm_crest_radius_mm"], P["palm_wrist_radius_mm"]], n=n)
 
 
+def thumb_scaled(out, forward) -> np.ndarray:
+    """Points of the full-size wing (mm out from the side of the frame, mm forward of its rear edge) in (x, y) at the size it is made."""
+    return np.stack([P["frame_main_width_mm"] / 2.0 + P["thumb_scale"] * np.asarray(out), P["palm_rear_y_mm"] - P["thumb_scale"] * np.asarray(forward)], axis=-1)
+
+
 def thumb_wall_line(n: int = 28) -> np.ndarray:
     """Centreline of the +X, +Y thumb wall in (x, y), from inside the palm block to the tip. Also read by verify_math.py."""
-    r = P["thumb_wall_thickness_mm"] / 2.0
     t = np.linspace(0.0, 1.0, n + 1)
-    return np.stack([52.0 + (P["thumb_outer_x_mm"] - r - 52.0) * t, P["palm_rear_y_mm"] - r - P["thumb_curve_sweep_y_mm"] * t ** 1.85], axis=1)
+    r = P["thumb_full_width_mm"] / 2.0
+    return thumb_scaled(-9.0 + (P["thumb_full_out_mm"] - r + 9.0) * t, r + P["thumb_full_sweep_mm"] * t ** 1.85)
 
 
 def thumb_brace_line(n: int = 20) -> np.ndarray:
     """Centreline of the brace, from the rail to the wall tip, arched outward."""
-    hy, (tx, ty), u = P["palm_rear_y_mm"], thumb_wall_line()[-1], np.linspace(0.0, 1.0, n + 1)[:, None]
-    return (1 - u) ** 2 * np.array([58.0, hy - 56.0]) + 2 * (1 - u) * u * np.array([84.0, hy - 45.0]) + u ** 2 * np.array([tx - 2.0, ty - 1.5])
+    u, r = np.linspace(0.0, 1.0, n + 1)[:, None], P["thumb_full_width_mm"] / 2.0
+    tip = thumb_scaled(P["thumb_full_out_mm"] - r - 2.0, r + P["thumb_full_sweep_mm"] + 1.5)
+    return (1 - u) ** 2 * thumb_scaled(-3.0, 56.0) + 2 * (1 - u) * u * thumb_scaled(23.0, 45.0) + u ** 2 * tip
 
 
 def text_cs(label: str, cap_mm: float) -> CrossSection:
@@ -377,8 +390,9 @@ def build_thumb_wing() -> Manifold:
     ang = math.atan2(*(mid[-1] - mid[-2])[::-1])
     cap = [mid[-1] + r * np.array([math.cos(a), math.sin(a)]) for a in ang + math.pi / 2.0 - math.pi * np.arange(1, 16) / 16.0]
     rear, front = band(mid, 2.0 * r)
-    left, right = band(thumb_brace_line(), P["thumb_brace_width_mm"])
+    left, right = band(thumb_brace_line(), 2.0 * r)
     plan = CrossSection.batch_boolean([poly([*rear, *cap, *front[::-1]]), poly([*left, *right[::-1]])], OpType.Add)
+    plan = plan.offset(2.0, JoinType.Round, 2.0, 24).offset(-2.0, JoinType.Round, 2.0, 24).simplify(0.01)      # rounds the inside corners where the two meet
     plan = plan ^ poly([(46.0, hy - 78.0), (P["thumb_outer_x_mm"], hy - 78.0), (P["thumb_outer_x_mm"], hy), (46.0, hy)])
     # True circular-arc roll-over along the top edge, 0.2 mm per layer
     r_top, layer = P["thumb_wall_edge_radius_mm"], 0.2
@@ -388,8 +402,8 @@ def build_thumb_wing() -> Manifold:
         off = plan.offset(-(r_top - math.sqrt(r_top * r_top - zm * zm)), JoinType.Round, 2.0, 20).simplify(1e-5)
         bits.append(off.extrude(layer + 0.01).translate([0.0, 0.0, hgt - r_top + i * layer]))
     # Root block on the rail, and fillets in the corners where the block and the wall meet the rail
-    root_h, fr, y0, y1 = P["thumb_brace_root_height_mm"], P["thumb_fillet_radius_mm"], hy - 66.0, hy - 44.0
-    bits.append(rounded_block(52.0, 72.0, y0, y1, -2.5, root_h, 2.5, seg=24) ^ box(50.0, 74.0, y0 - 2.0, y1 + 2.0, 0.0, root_h + 2.0))
+    root_h, fr, (x1, y0), (_, y1) = P["thumb_brace_root_height_mm"], P["thumb_fillet_radius_mm"], *(thumb_scaled(11.0, s) for s in P["thumb_full_root_y_mm"][::-1])
+    bits.append(rounded_block(52.0, x1, y0, y1, -2.5, root_h, 2.5, seg=24) ^ box(50.0, x1 + 2.0, y0 - 2.0, y1 + 2.0, 0.0, root_h + 2.0))
     for cy, dy, top in ((y0, -1, root_h - 2.5), (y1, +1, root_h - 2.5), (hy - 2.0 * r, -1, hgt - r_top)):
         bits.append(box(hx - 0.5, hx + fr, min(cy, cy + dy * fr), max(cy, cy + dy * fr), 0.0, top) - cyl(2.0 * fr, top + 2.0, -1.0, hx + fr, cy + dy * fr, seg=24))
     return union_all(bits)
@@ -468,22 +482,73 @@ def build_full_frame_body() -> Manifold:
     return m
 
 
-def teardrop_y(d: float, y0: float, y1: float, x: float, z: float, flat: float | None = None, seg: int = 48) -> Manifold:
-    """Horizontal hole along Y that prints without support: round below, 45-deg roof above.
-    `flat` truncates the roof at z + flat with a short bridge."""
-    r = d / 2.0
-    pts = [(x + r * math.cos(math.radians(45.0 - 270.0 * i / seg)), z + r * math.sin(math.radians(45.0 - 270.0 * i / seg))) for i in range(seg + 1)]
-    peak = r * math.sqrt(2.0)
-    if flat is None or flat >= peak:
-        pts.append((x, z + peak))
+def along_bolt(solid: Manifold) -> Manifold:
+    """From bolt coordinates (axis = Y, seam at 0, head toward +Y) to its place in the +X rail."""
+    return solid.rotate([-P["bolt_tilt_deg"], 0.0, 0.0]).translate([P["bolt_x_mm"][0], 0.0, P["bolt_z_mm"]])
+
+
+def bolt_axis_z(y: float) -> float:
+    """Height of the bolt axis y mm from the seam, measured along the bolt."""
+    return P["bolt_z_mm"] - math.sin(math.radians(P["bolt_tilt_deg"])) * y
+
+
+def on_layer(z: float) -> float:
+    """The next whole printed layer at or above z: roofs that end between two layers print ragged."""
+    h = P["layer_height_mm"]
+    return h * math.ceil(z / h - 1e-6)
+
+
+def bolt_slot(w: float, y0: float, y1: float, side: float | None = None, roof_z: float | None = None) -> Manifold:
+    """Slot along the bolt, open at the bottom. Its ends stand square to the bolt; its roof is level and prints without
+    support: round over the bolt (or straight up to `side` above it), then 45 deg up to a ridge, or up to a short level
+    bridge at `roof_z`. With a lead-in chamfer at the bed."""
+    r, ch, x = w / 2.0, P["pocket_bed_chamfer_mm"], P["bolt_x_mm"][0]
+    tilt, axis = math.radians(P["bolt_tilt_deg"]), bolt_axis_z(min(y0, y1))                 # the bolt at its highest in this slot
+    if side is None:
+        half, peak = [(r * math.cos(a), r * math.sin(a)) for a in np.linspace(0.0, math.pi / 4.0, 9)], r * math.sqrt(2.0)
     else:
-        hw = peak - flat
-        pts += [(x - hw, z + flat), (x + hw, z + flat)]
-    return prism_y(pts, y0, y1)
+        half, peak = [(r, side)], side + r
+    if roof_z is None:
+        axis = on_layer(axis + peak) - peak
+    flat = peak if roof_z is None else roof_z - axis
+    half += [(0.0, peak)] if flat >= peak else [(peak - flat, flat)]
+    outline = [(x + r, -30.0)] + [(x + q, axis + z) for q, z in half] + [(x - q, axis + z) for q, z in half[::-1] if q > 0.0] + [(x - r, -30.0)]
+    slot = along_bolt(box(-w, w, y0, y1, -60.0, 60.0)) ^ prism_y(outline, -200.0, 200.0)
+    b0, b1 = (y / math.cos(tilt) - P["bolt_z_mm"] * math.tan(tilt) for y in (y0, y1))       # where it meets the bed
+    mouth = hull_pts([(x + sx * (r + g), b + sy * g, z) for sx in (-1, 1) for b, sy in ((b0, -1), (b1, 1)) for g, z in ((0.0, ch), (ch + 0.1, -0.1))])
+    return slot + mouth
+
+
+def bolt_hole(y0: float, y1: float) -> Manifold:
+    """Closed hole for the shank: round below, 45 deg up to a level ridge above."""
+    d = P["bolt_hole_d_mm"]
+    return along_bolt(cyl_y(d, y0, y1, seg=48)) + (bolt_slot(d, y0, y1) ^ along_bolt(box(-d, d, y0 - 1.0, y1 + 1.0, 0.0, 60.0)))
+
+
+def bolt_pockets() -> Manifold:
+    """Everything cut for the bolt in the +X rail: bolt and Allen key on the +Y side of the seam, nut on the -Y side."""
+    seat, wall, wy, ny = P["bolt_head_seat_y_mm"], P["nut_wall_y_mm"], P["washer_slot_y_mm"], P["nut_slot_y_mm"]
+    w, rw, up, corner = P["trough_w_mm"], P["washer_od_mm"] / 2.0, P["pocket_roof_clear_mm"], P["nut_af_mm"] / 2.0 / math.cos(math.pi / 6.0)
+    roof = on_layer(bolt_axis_z(seat) + rw + up)
+    nut_roof = on_layer(bolt_axis_z(-wall - wy - ny) + corner + up)                                   # one bridge over the nut and its washer
+    bits = [
+        bolt_hole(0.0, seat + 0.1),
+        bolt_hole(-wall - 0.1, 0.0),
+        bolt_hole(-P["bolt_end_pocket_y_mm"], -wall - wy - ny + 0.1),
+        bolt_slot(w, seat, P["trough_end_y_mm"], roof_z=roof),
+        bolt_slot(P["washer_slot_x_mm"], -wall - wy, -wall, roof_z=nut_roof),
+        bolt_slot(P["nut_slot_x_mm"], -wall - wy - ny, -wall - wy + 0.1, side=corner / 2.0 + 0.1, roof_z=nut_roof),
+    ]
+    # Hollow for the long arm of the key: 45 deg up from the bed on the inside, steeper on the outside, under the roof of the trough
+    (x0, x1), x, axis = P["key_swing_x_mm"], P["bolt_x_mm"][0], bolt_axis_z(seat)
+    flat = w / math.sqrt(2.0) - (roof - axis)                                                         # half width of the bridge over the trough
+    top = min(roof, x - flat - x0)
+    bits.append(prism_y([(x0 - 0.2, -0.2), (x1, -0.2), (x1, 0.0), (x + w / 2.0, axis + w / 2.0 * (math.sqrt(2.0) - 1.0)), (x + flat, roof), (x0 + top, top)], *P["key_swing_y_mm"]))
+    return union_all(bits)
 
 
 def house_xz(xc: float, grow: float = 0.0, z0: float = 0.0) -> list:
-    """Tongue cross-section (X, Z): vertical sides, 45-deg gable roof. `grow` offsets every face except the bed."""
+    """Tongue cross-section (X, Z): short vertical sides, 45-deg gable roof. `grow` offsets every face except the bed."""
     h = P["tongue_w_mm"] / 2.0 + grow
     zs = P["tongue_shoulder_z_mm"] + grow * (math.sqrt(2.0) - 1.0)
     return [(xc - h, z0), (xc + h, z0), (xc + h, zs), (xc, zs + h), (xc - h, zs)]
@@ -508,12 +573,12 @@ def seam_mouth() -> Manifold:
 
 
 def brim_ears_half() -> Manifold:
-    """1-layer (0.2 mm) hold-down ears at the wing tips, behind the seam bosses and at the palm block corners."""
+    """1-layer (0.2 mm) hold-down ears at the wing tips, the outer corners of the seam and the palm block corners."""
     d = P["brim_ear_diameter_mm"]
     h = P["brim_ear_height_mm"]
     hy = P["palm_rear_y_mm"]
     tip = thumb_wall_line()[-1]
-    spots = [(float(tip[0]) - 0.5, float(tip[1]) + 3.0), (84.0, P["seam_boss_y_mm"] + 1.5), (57.0, hy - 2.0)]
+    spots = [(P["thumb_outer_x_mm"] - d / 2.0, float(tip[1]) + 3.0), (P["frame_main_width_mm"] / 2.0 + 3.0, -2.5), (57.0, hy - 2.0)]
     return union_all([cyl(d, h, 0.0, sx * ex, ey, seg=32) for ex, ey in spots for sx in (-1, 1)])
 
 
@@ -548,62 +613,38 @@ def sled_arrow() -> Manifold:
 def build_frame_half(arrows: bool = True) -> Manifold:
     """One frame half in its assembled pose on the +Y side of the seam (Y >= 0).
 
-    +X side: counterbored M6 screw hole + alignment tongue (points toward -Y, into the mating half).
-    -X side: drop-in washer + nut slot + tongue socket.
-    The mating half is this same solid rotated 180 deg about Z, so head meets nut and tongue meets socket.
+    Under the +X rail: the trough for the bolt and the Allen key. Under the -X rail: the slot for the nut.
+    The mating half is this same solid rotated 180 deg about Z, so head meets nut and every tongue meets a socket.
     """
-    body = build_full_frame_body()
-    xi, xo = P["seam_boss_x_mm"]        # 47.2, 90.4
-    rel = P["seam_face_relief_mm"]
-    by = P["seam_boss_y_mm"]
-    top = P["seam_boss_top_z_mm"]
-    bz = P["bolt_z_mm"]
+    xi, hx, xu = P["seam_pad_inner_x_mm"], P["frame_main_width_mm"] / 2.0, P["channel_upper_width_mm"] / 2.0     # 47.2, 61.0, 41.3
+    rel, zt, co = P["seam_face_relief_mm"], P["guide_top_z_mm"], P["frame_outer_top_chamfer_mm"]
+    lip_x, lip_z = P["seam_pad_lip_xz_mm"]
+    pads = sym_x(box(xi, 140.0, 0.0, 200.0, -1.0, 60.0) + prism_x([(0.0, lip_z), (rel, lip_z - rel), (200.0, lip_z - rel), (200.0, 60.0), (0.0, 60.0)], lip_x, xi + 0.01))
+    m = build_full_frame_body() ^ (box(-xi - 0.01, xi + 0.01, rel, 200.0, -1.0, 60.0) + pads)
 
-    boss = sym_x(rr(xo - xi, by + 1.0, 3.0, 0.0, top, x=0.5 * (xi + xo), y=0.5 * (by - 1.0)))
-    keep = box(-xi - 0.01, xi + 0.01, rel, 200.0, -1.0, 60.0) + sym_x(box(xi, 140.0, 0.0, 200.0, -1.0, 60.0))
-    m = (body + boss) ^ keep
-
-    # Elephant-foot relief along the bed edge of the seam faces, small lead chamfer on the boss tops
-    cb, ct = P["seam_bed_chamfer_mm"], P["seam_top_chamfer_mm"]
+    # Elephant-foot relief along the bed edge of the seam faces, and a fine bevel over the top and outer edge of the rail ends
+    cb, ce = P["seam_bed_chamfer_mm"], P["seam_edge_chamfer_mm"]
+    edge = poly([(0.0, -9.0), (hx, -9.0), (hx, zt - co), (hx - co, zt), (0.0, zt)])
+    inset = [np.concatenate([np.asarray(q) for q in cs.to_polygons()]) for cs in (edge.offset(-ce - 0.1, JoinType.Miter, 4.0), edge)]
+    bevel = box(xu, hx + 1.0, -0.1, ce, -0.5, zt + 1.0) - hull_pts([(x, y, z) for q, y in zip(inset, (-0.1, ce)) for x, z in q])
     cuts = [
         prism_x([(rel - 0.1, -0.1), (rel + cb, -0.1), (rel - 0.1, cb)], -xi - 0.01, xi + 0.01),
-        sym_x(prism_x([(-0.1, -0.1), (cb, -0.1), (-0.1, cb)], xi, xo + 1.0)),
-        sym_x(prism_x([(-0.1, top + 0.1), (ct, top + 0.1), (-0.1, top - ct)], xi, xo + 1.0)),
+        sym_x(prism_x([(-0.1, -0.1), (cb, -0.1), (-0.1, cb)], xi, hx + 1.0)),
+        sym_x(bevel),
         seam_mouth(),
+        bolt_pockets(),
+        bolt_pockets().rotate([0.0, 0.0, 180.0]),
     ]
-
-    seat = P["bolt_head_seat_y_mm"]
-    wy0 = P["nut_wall_y_mm"]
-    ny0 = wy0 + P["washer_slot_y_mm"]
-    ny1 = ny0 + P["nut_slot_y_mm"]
-    whx, nhx = P["washer_slot_x_mm"] / 2.0, P["nut_slot_x_mm"] / 2.0
-    for bx in P["bolt_x_mm"]:
-        # Head side (+X): clearance hole, then a counterbore open to the back of the boss
-        cuts.append(teardrop_y(P["bolt_clear_d_mm"], -1.0, seat + 0.1, +bx, bz))
-        cuts.append(teardrop_y(P["bolt_cbore_d_mm"], seat, by + 1.0, +bx, bz, flat=P["bolt_cbore_d_mm"] / 2.0 + 0.8))
-        # Nut side (-X): clearance hole through to the screw-tip pocket; stepped slot open to the top:
-        # a thin groove for a washer against the wall, then the nut pocket (flats on the floor, cannot turn)
-        cuts.append(teardrop_y(P["bolt_clear_d_mm"], -1.0, P["bolt_end_pocket_y_mm"], -bx, bz))
-        cuts.append(box(-bx - whx, -bx + whx, wy0, ny0 + 0.01, P["washer_slot_floor_z_mm"], top + 1.0))
-        cuts.append(box(-bx - nhx, -bx + nhx, ny0, ny1, P["nut_slot_floor_z_mm"], top + 1.0))
-        cuts.append(prism_x([(wy0 - 0.6, top + 0.1), (ny1 + 0.6, top + 0.1), (ny1, top - 0.6), (wy0, top - 0.6)], -bx - whx - 0.6, -bx + whx + 0.6))
-
-    # Tongue socket (-X): tongue section grown by the fit clearance, with a bed-edge relief
-    tx = P["tongue_x_mm"]
-    fit = P["tongue_fit_mm"]
-    sock_len = P["tongue_len_mm"] + P["tongue_tip_clear_mm"]
-    hw = P["tongue_w_mm"] / 2.0 + fit
-    cuts.append(prism_y(house_xz(-tx, grow=fit, z0=-0.1), -1.0, sock_len))
-    cuts.append(prism_y([(-tx - hw - 0.5, -0.1), (-tx + hw + 0.5, -0.1), (-tx + hw, 0.5), (-tx - hw, 0.5)], -1.0, sock_len))
-    m = m - union_all(cuts)
-
-    # Alignment tongue (+X): full section for 6.8 mm, tapered 1 mm over the last 1.2 mm as a lead-in
-    tl = P["tongue_len_mm"]
-    tongue = Manifold.batch_hull([
-        prism_y(house_xz(+tx), -(tl - 1.2), 0.5),
-        prism_y(house_xz(+tx, grow=-1.0), -tl, -(tl - 0.1)),
-    ])
-    m = m + tongue
+    # Tongues stand on one side of the seam where the mating half has its sockets: grown by the fit, with a bed-edge relief
+    fit, tl = P["tongue_fit_mm"], P["tongue_len_mm"]
+    sock_len, hw = tl + P["tongue_tip_clear_mm"], P["tongue_w_mm"] / 2.0 + fit
+    tongues = []
+    for tx in (P["tongue_x_mm"][0], -P["tongue_x_mm"][1]):
+        cuts.append(prism_y(house_xz(-tx, grow=fit, z0=-0.1), -1.0, sock_len))
+        cuts.append(prism_y([(-tx - hw - 0.5, -0.1), (-tx + hw + 0.5, -0.1), (-tx + hw, 0.5), (-tx - hw, 0.5)], -1.0, sock_len))
+        # Full section for 6.8 mm, tapered 1 mm over the last 1.2 mm as a lead-in
+        tongues.append(Manifold.batch_hull([prism_y(house_xz(tx), -(tl - 1.2), 0.5), prism_y(house_xz(tx, grow=-1.0), -tl, -(tl - 0.1))]))
+    m = (m - union_all(cuts)) + union_all(tongues)
     if arrows:
         # Half of each centre arrow, 0.3 mm short of the seam plane: the slit between the halves is the centre line
         m = m + sym_x(frame_arrow() ^ box(0.0, 200.0, 0.3, 50.0, 0.0, 60.0))
@@ -617,27 +658,25 @@ def build_frame_halves() -> tuple[Manifold, Manifold]:
 
 
 def build_hardware() -> list[dict]:
-    """Display / interference solids for the screw hardware (not printed).
-    Screw 1 has its head in Half B at +X and its nut in Half A; screw 2 is the 180-deg copy."""
-    bz = P["bolt_z_mm"]
-    seat = P["bolt_head_seat_y_mm"]
-    wt = P["washer_t_mm"]
-    hd, hh = P["bolt_head_d_mm"], P["bolt_head_h_mm"]
-    d = P["bolt_nominal_d_mm"]
-    tip = -P["bolt_tip_y_mm"]
-    wy = -P["nut_wall_y_mm"]
-    out = []
-    for i, bx in enumerate(P["bolt_x_mm"], start=1):
-        screw = (
-            cyl_y(hd, seat + wt, seat + wt + hh, bx, bz, seg=40)
-            - cyl_y(P["bolt_hex_key_mm"] / math.cos(math.pi / 6.0), seat + wt + hh - 3.0, seat + wt + hh + 0.1, bx, bz, seg=6)  # hex socket
-            + cyl_y(d, tip, seat + wt + 0.01, bx, bz, seg=32)
-        )
-        ring = lambda y0, y1: cyl_y(P["washer_od_mm"], y0, y1, bx, bz, seg=40) - cyl_y(P["washer_id_mm"], y0 - 0.1, y1 + 0.1, bx, bz, seg=32)
-        nut = cyl_y(P["nut_af_mm"] / math.cos(math.pi / 6.0), wy - wt - P["nut_t_mm"], wy - wt, bx, bz, seg=6) - cyl_y(d + 0.02, wy - wt - P["nut_t_mm"] - 0.1, wy - wt + 0.1, bx, bz, seg=32)
-        for kind, solid, in_b in (("screw", screw, True), ("washer", ring(seat, seat + wt), True), ("nutwasher", ring(wy - wt, wy), False), ("nut", nut, False)):
-            out.append(dict(name=f"{kind}_{i}", kind=kind, solid=solid, x=bx, motion="frame_b" if in_b else "frame_a", insert_dir_y=+1))
-            out.append(dict(name=f"{kind}_{i + len(P['bolt_x_mm'])}", kind=kind, solid=solid.rotate([0.0, 0.0, 180.0]), x=-bx, motion="frame_a" if in_b else "frame_b", insert_dir_y=-1))
+    """Display / interference solids for the hardware (not printed).
+    Bolt 1 has its head in Half B at +X and its nut in Half A; bolt 2 is the 180-deg copy."""
+    seat, wall, wt = P["bolt_head_seat_y_mm"], -P["nut_wall_y_mm"], P["washer_t_mm"]
+    hh, d, hexagon = P["bolt_head_h_mm"], P["bolt_nominal_d_mm"], 1.0 / math.cos(math.pi / 6.0)
+    # Hexagons with two flats upright: the nut lies flat against the sides of its slot
+    hex_y = lambda af, y0, y1: cyl_y(af * hexagon, y0, y1, seg=6).rotate([0.0, 30.0, 0.0])
+    screw = (
+        cyl_y(P["bolt_head_d_mm"], seat + wt, seat + wt + hh, seg=40)
+        - hex_y(P["bolt_hex_key_mm"], seat + wt + hh - P["bolt_hex_depth_mm"], seat + wt + hh + 0.1)
+        + cyl_y(d, -P["bolt_tip_y_mm"], seat + wt + 0.01, seg=32)
+    )
+    ring = lambda y0, y1: cyl_y(P["washer_od_mm"], y0, y1, seg=40) - cyl_y(P["washer_id_mm"], y0 - 0.1, y1 + 0.1, seg=32)
+    nut = hex_y(P["nut_af_mm"], wall - wt - P["nut_t_mm"], wall - wt) - cyl_y(d + 0.02, wall - wt - P["nut_t_mm"] - 0.1, wall - wt + 0.1, seg=32)
+    tilt, out = math.radians(P["bolt_tilt_deg"]), []
+    for kind, solid, in_b in (("screw", screw, True), ("washer", ring(seat, seat + wt), True), ("nutwasher", ring(wall - wt, wall), False), ("nut", nut, False)):
+        solid = along_bolt(solid)
+        for i, turn, sign in ((1, 0.0, 1.0), (2, 180.0, -1.0)):
+            out.append(dict(name=f"{kind}_{i}", kind=kind, solid=solid.rotate([0.0, 0.0, turn]), x=sign * P["bolt_x_mm"][0],
+                            motion="frame_b" if in_b == (i == 1) else "frame_a", pull_out_dir=[0.0, round(-sign * math.sin(tilt), 5), round(-math.cos(tilt), 5)]))
     return out
 
 
@@ -934,7 +973,7 @@ def main():
             shutil.rmtree(d)
         d.mkdir(parents=True, exist_ok=True)
 
-    print("Building v22 bolt-together CAD solids (2 identical frame halves + M6 hardware)...")
+    print("Building v22 bolt-together CAD solids (2 identical frame halves + M5 hardware)...")
     frame_a, frame_b = build_frame_halves()
     frame_print = to_print_orientation(frame_b + brim_ears_half(), "frame")
     frame_print_no_ears = to_print_orientation(frame_b, "frame")
@@ -953,7 +992,7 @@ def main():
         dict(
             name="frame_half_a",
             label="Frame Half A (print 1 of 2, identical)",
-            description="Player A frame half (234 x 145 x 40 mm). Identical part to Half B, turned 180°. One side has a counterbored M6 bolt hole and an alignment tongue, the other a drop-in washer + nut slot and the tongue socket. 45° palm block, thumb wings, size letters on the rails, and half of each center arrow (raised 2 mm) at the seam. The inside wall of the palm block is where the winner's grip lands.",
+            description="Player A frame half (189 x 145 x 40 mm). Identical part to Half B, turned 180°. Both bolts are hidden: one rail has a trough for the bolt and the Allen key on its underside, the other a slot for the nut. Two small tongues and two sockets line the halves up. 45° palm block, thumb wings, size letters on the rails, and half of each center arrow (raised 2 mm) at the seam. The inside wall of the palm block is where the winner's grip lands.",
             color="#1f5e5d",
             motion="frame_a",
             asm=frame_a,
@@ -964,7 +1003,7 @@ def main():
         dict(
             name="frame_half_b",
             label="Frame Half B (print 2 of 2, identical)",
-            description="Player B frame half (234 x 145 x 40 mm). The same STL as Half A. Two M6 x 30 Allen bolts each pass through one half into a captive nut in the other and clamp the seam faces together.",
+            description="Player B frame half (189 x 145 x 40 mm). The same STL as Half A. Two M5 x 30 Allen bolts lie inside the side rails, one per side. They go in from the underside and pull the two halves face to face.",
             color="#2b7370",
             motion="frame_b",
             asm=frame_b,
@@ -1057,27 +1096,25 @@ def main():
         shutil.rmtree(hw_dir)
     hw_dir.mkdir(parents=True)
     hw_meta = dict(
-        screw=("M6 x 30 Socket-Head Cap Screw", "#c9ced6"),
-        washer=("M6 Flat Washer (under head)", "#9aa2ad"),
-        nutwasher=("M6 Flat Washer (in front of nut)", "#9aa2ad"),
-        nut=("M6 Nyloc Nut", "#aeb5bf"),
+        screw=("M5 x 30 Allen Bolt", "#c9ced6"),
+        washer=("M5 Flat Washer (under head)", "#9aa2ad"),
+        nutwasher=("M5 Flat Washer (in front of nut)", "#9aa2ad"),
+        nut=("M5 Nyloc Nut", "#aeb5bf"),
     )
     model_hardware = []
     for h in hardware:
-        export_stl(h["solid"], str(hw_dir / f"m6_{h['name']}.stl"))
+        export_stl(h["solid"], str(hw_dir / f"m5_{h['name']}.stl"))
         model_hardware.append(dict(
-            name=f"m6_{h['name']}", label=f"{hw_meta[h['kind']][0]} #{h['name'].split('_')[1]}", color=hw_meta[h["kind"]][1], kind=h["kind"],
-            motion=h["motion"], insert_dir_y=h["insert_dir_y"], assembly_stl=f"hardware/m6_{h['name']}.stl",
+            name=f"m5_{h['name']}", label=f"{hw_meta[h['kind']][0]} #{h['name'].split('_')[1]}", color=hw_meta[h["kind"]][1], kind=h["kind"],
+            motion=h["motion"], pull_out_dir=h["pull_out_dir"], assembly_stl=f"hardware/m5_{h['name']}.stl",
         ))
 
-    # Seam test coupon: just the two mating seam bosses of one half (about 1 h, 45 g) to check screw, washer, nut and
-    # tongue fit before printing the full halves. The two blocks mate when one is turned 180 deg.
-    xi, xo = P["seam_boss_x_mm"]
-    cy0, cy1 = -P["tongue_len_mm"] - 1.0, P["seam_boss_y_mm"] + 1.0
-    plain_half = build_frame_half(arrows=False)
-    blk_head = plain_half ^ box(xi - 0.6, xo + 1.0, cy0, cy1, -1.0, P["seam_boss_top_z_mm"] + 1.0)
-    blk_nut = plain_half ^ box(-xo - 1.0, -xi + 0.6, cy0, cy1, -1.0, P["seam_boss_top_z_mm"] + 1.0)
-    coupon = blk_head.translate([-(xi - 0.6) + 3.0, 0.0, 0.0]) + blk_nut.translate([(xi - 0.6) - 3.0, 0.0, 0.0])
+    # Seam test coupon: just the two rail ends of one half, to check bolt, washers, nut, Allen key and tongue fit before
+    # printing the full halves. The two blocks mate when one is turned 180 deg.
+    plain_half, x_in = build_frame_half(arrows=False), P["tongue_x_mm"][0] - 5.0
+    cut = box(x_in, P["frame_main_width_mm"] / 2.0 + 1.0, -P["tongue_len_mm"] - 1.0, P["bolt_end_pocket_y_mm"] + 3.0, -1.0, P["guide_top_z_mm"] + 1.0)
+    blk_head, blk_nut = plain_half ^ cut, plain_half ^ cut.mirror([1.0, 0.0, 0.0])
+    coupon = blk_head.translate([-x_in + 3.0, 0.0, 0.0]) + blk_nut.translate([x_in - 3.0, 0.0, 0.0])
     coupon_path = prt_dir / "seam_test_coupon.stl"
     export_stl(to_print_orientation(coupon, "frame"), str(coupon_path))
     coupon_audit = audit_stl_file(coupon_path, is_print=True)
@@ -1126,7 +1163,7 @@ def main():
     assert c["seam_a_to_b_seated_overlap_mm3"] < 1e-4
     assert 0.20 <= c["seam_tongue_x_play"] <= 0.30
     assert 0.28 <= c["seam_tongue_z_play_a_up"] <= 0.42 and 0.28 <= c["seam_tongue_z_play_a_down"] <= 0.42
-    assert c["seam_faces_gap_when_bolted_y"] <= 0.01, "boss pads must touch when the screws are tight"
+    assert c["seam_faces_gap_when_bolted_y"] <= 0.01, "the rail ends must touch when the bolts are tight"
     assert c["sled_to_frame_x_pos"] >= 0.45 and c["sled_to_frame_z_down"] >= 0.35
     assert 0.35 <= c["sled_to_frame_z_up"] <= 0.70
     assert c["grip_b_to_sled_x_pos"] >= 0.35 and 0.45 <= c["grip_b_to_sled_z_up_dovetail_capture"] <= 0.85
@@ -1193,39 +1230,43 @@ def main():
     print("  Centre arrows:", json.dumps(checks["center_arrows"]))
     assert off < 0.01 and high == [P["arrow_height_mm"]] * 3 and pressed < 1e-4 and room >= 0.3 and across < 1e-4 and free_y >= P["arrow_sled_head_mm"][1] + 0.4 and 1.0 <= too_far <= 2.0, checks["center_arrows"]
 
-    # Hardware: every screw / washer / nut sits in clearance, screws insert along their axis, nuts drop in from the top
+    # Hardware: everything sits in clearance. Washer and nut drop into their slot from below; the bolt is laid into the trough
+    # with its washer on and pushed home through the closed holes
     hw = {h["name"]: h["solid"] for h in hardware}
     hw_all = union_all(list(hw.values()))
     hw_seated = {k: round(overlap(v, frame_full), 6) for k, v in hw.items()}
     assert max(hw_seated.values()) < 1e-4, f"Hardware interferes with the frame: {hw_seated}"
-    seat = P["bolt_head_seat_y_mm"]
-    screw_ins = nut_drop = tool_ov = 0.0
-    key_swing = {}
-    nut_spin, nut_pull = 1e9, 0.0
-    for i, bx in enumerate(P["bolt_x_mm"], start=1):
-        # in from above behind the boss, then straight along its axis
-        way = [(float(dy), 0.0) for dy in np.linspace(0.0, 47.5, 45)] + [(47.5, float(dz)) for dz in np.linspace(2.0, 30.0, 8)]
-        screw_ins = max(screw_ins, max(overlap((hw[f"screw_{i}"] + hw[f"washer_{i}"]).translate([0.0, dy, dz]), frame_full) for dy, dz in way))
-        for part in (f"nut_{i}", f"nutwasher_{i}"):
-            nut_drop = max(nut_drop, max(overlap(hw[part].translate([0.0, 0.0, float(dz)]), frame_full) for dz in np.linspace(0.0, 16.0, 33)))
-        # Room behind the counterbore to put the screw in by hand: nothing of the frame on the screw axis for 55 mm
-        tool_ov = max(tool_ov, overlap(cyl_y(11.0, seat + 0.5, seat + 55.0, bx, P["bolt_z_mm"], seg=32), frame_full))
-        # Allen key: short arm in the screw, long arm swung from flat on the table (0 deg) up past vertical
-        for std, (short, long_arm) in {"DIN 911": (28.0, 80.0), "ISO 2936": (33.0, 85.0)}.items():
-            d_key, y_tip = P["bolt_hex_key_mm"] * 1.12, seat + P["washer_t_mm"] + P["bolt_head_h_mm"] - 3.0
-            shank = cyl_y(d_key, y_tip + 3.5, y_tip + short, bx, P["bolt_z_mm"], seg=24)
-            free = [a for a in range(0, 181, 10) if overlap(shank + box(0.0, long_arm, y_tip + short - d_key, y_tip + short, -d_key / 2.0, d_key / 2.0)
-                                                            .rotate([0.0, -float(a), 0.0]).translate([bx, 0.0, P["bolt_z_mm"]]), frame_full) < 1e-4]
-            swing = next(a for a in range(0, 191, 10) if a not in free) - 10.0
-            key_swing[std] = min(key_swing.get(std, 180.0), swing)
-        # Nut cannot spin in its slot (one hex key is enough); washer + nut cannot pull through the wall
-        spun = hw[f"nut_{i}"].translate([-bx, 0.0, -P["bolt_z_mm"]]).rotate([0.0, 30.0, 0.0]).translate([bx, 0.0, P["bolt_z_mm"]])
-        nut_spin = min(nut_spin, overlap(spun, frame_full))
-        nut_pull = max(nut_pull, free_travel(hw[f"nutwasher_{i}"], frame_full, [0, 1, 0], 2.0))
-    assert screw_ins < 1e-4 and nut_drop < 1e-4, f"Hardware insertion blocked: screw={screw_ins}, nut/washer={nut_drop}"
-    assert tool_ov < 1e-4, f"Screw insertion lane blocked: {tool_ov}"
-    assert min(key_swing.values()) >= 90.0, f"Allen key cannot swing far enough: {key_swing}"
+    tilt, bx, bz = math.radians(P["bolt_tilt_deg"]), P["bolt_x_mm"][0], P["bolt_z_mm"]
+    axis, down = np.array([0.0, math.cos(tilt), -math.sin(tilt)]), np.array(hardware[0]["pull_out_dir"])
+    rail = frame_full ^ box(bx - 30.0, bx + 30.0, -45.0, 110.0, -1.0, 30.0)
+    moved = lambda solid, back, out: solid.translate([float(v) for v in axis * back + down * out])
+    nut_in = max(overlap(moved(hw["nut_1"] + hw["nutwasher_1"], -0.02, q), rail) for q in np.linspace(0.0, 26.0, 40))
+    laid, bolt_set = P["bolt_length_mm"] - P["washer_t_mm"] + 0.5, hw["screw_1"] + hw["washer_1"]                    # tip 0.5 mm short of the hole
+    bolt_in = max([overlap(moved(bolt_set, laid, q), rail) for q in np.linspace(0.0, 26.0, 40)] + [overlap(moved(bolt_set, 0.02 + q, 0.0), rail) for q in np.linspace(0.0, laid, 40)])
+    # Allen key: short arm in the bolt, long arm swung to both sides of straight down, with the bolt tight and with its tip just at the nut
+    key_swing, key_in, first_turn = {}, 0.0, P["bolt_tip_y_mm"] - P["nut_wall_y_mm"] - P["washer_t_mm"]
+    tip = P["bolt_head_seat_y_mm"] + P["washer_t_mm"] + P["bolt_head_h_mm"] - P["bolt_hex_depth_mm"]
+    for std, (short, long_arm) in {"DIN 911 (25 x 70)": (25.0, 70.0), "ISO 2936 (29 x 74)": (29.0, 74.0), "short (20 x 60)": (20.0, 60.0)}.items():
+        d_key, clear = P["bolt_hex_key_mm"] * 1.155, P["bolt_hex_depth_mm"] + 0.2
+        for back in (0.0, first_turn):
+            y0 = tip + back
+            hexkey = lambda a, out=0.0: along_bolt((cyl_y(d_key, y0 + out, y0 + out + short, seg=24) + box(-d_key / 2.0, d_key / 2.0, y0 + out + short - d_key, y0 + out + short, -long_arm, 0.0)).rotate([0.0, float(a), 0.0]))
+            lo, hi = (next(a for a in range(0, 100 * q, 2 * q) if overlap(hexkey(a) + hexkey(a, clear), rail) > 1e-3) - 2 * q for q in (-1, 1))
+            key_swing[std] = min(key_swing.get(std, 180.0), float(hi - lo))
+            key_in = max(key_in, max(overlap(moved(hexkey(0.5 * (lo + hi), clear), 0.0, q), rail) for q in np.linspace(0.0, 26.0, 14)))
+    # A ball-end key goes in with its long arm, leaning 20 to 25 deg off the bolt, and can then turn all the way round
+    ball_end = max(overlap(along_bolt((cyl_y(d_key, 0.0, 70.0, seg=24) + box(-d_key / 2.0, d_key / 2.0, 70.0 - d_key, 70.0, 0.0, 25.0).rotate([0.0, float(a), 0.0]))
+                                      .rotate([-float(lean), 0.0, 0.0]).translate([0.0, tip + back, 0.0])), frame_full) for lean in (20, 25) for back in (0.0, first_turn) for a in range(0, 360, 15))
+    # Nut cannot spin in its slot (one Allen key is enough); washer and nut cannot pull through the wall
+    turned = hw["nut_1"].translate([-bx, 0.0, -bz]).rotate([math.degrees(tilt), 0.0, 0.0]).rotate([0.0, 30.0, 0.0]).rotate([-math.degrees(tilt), 0.0, 0.0]).translate([bx, 0.0, bz])
+    nut_spin, nut_pull = overlap(turned, frame_full), free_travel(hw["nutwasher_1"], frame_full, axis, 2.0)
+    rests_on = min(overlap(moved(hw[n], q, 0.0), frame_full) / 0.1 for n, q in (("washer_1", -0.1), ("nutwasher_1", 0.1)))
+    assert max(nut_in, bolt_in, key_in) < 1e-3, f"Nut, bolt or Allen key does not go in: {nut_in}, {bolt_in}, {key_in}"
+    assert min(key_swing.values()) >= 75.0 and ball_end < 1e-3, f"Allen key cannot swing far enough: {key_swing}, {ball_end}"
     assert nut_spin > 1.0 and nut_pull <= 0.01, f"Nut not captive: spin={nut_spin}, pull={nut_pull}"
+    in_middle = frame_full ^ box(-200.0, 200.0, -70.0, 70.0, -1.0, 60.0)
+    assert abs(in_middle.bounding_box()[3] - P["frame_main_width_mm"] / 2.0) < 1e-3, "something stands out past the rails at the seam"
+    assert all(h["solid"].bounding_box()[2] >= 0.25 for h in hardware), "hardware reaches the table"
     # The sled still bridges the seam at every playing position
     lock_center = overlap(frame_a.translate([0.0, 0.0, 5.0]), sled_asm)
     lock_win = overlap(frame_a.translate([0.0, 0.0, 5.0]), sled_asm.translate([0.0, +T, 0.0]))
@@ -1235,24 +1276,27 @@ def main():
         for dy in (-travel[def_reach], 0.0, +travel[def_reach])
     )
     assert hw_vs_moving < 1e-6
-    # Seam pad contact area (both bosses, measured 0.05 mm behind the seam plane)
+    # Seam pad contact area (both rails, measured 0.05 mm behind the seam plane)
     pad = frame_b ^ box(-140.0, 140.0, 0.0, 0.1, -1.0, 60.0)
     pad_area = float(pad.volume()) / 0.1
     checks["seam"] = dict(
         identical_halves=True,
-        screws="2 x M6 x 30 socket-head cap (ISO 4762)", nuts="2 x M6 nyloc (DIN 985) or plain hex", washers="4 x M6 flat (2 under heads, 2 in front of nuts)",
-        screw_x_positions_mm=[-x for x in reversed(P["bolt_x_mm"])] + P["bolt_x_mm"],
+        bolts="2 x M5 x 30 Allen bolt (ISO 4762), hidden in the side rails", nuts="2 x M5 nyloc (DIN 985) or plain hex", washers="4 x M5 flat (one under each head, one under each nut)",
+        bolt_x_positions_mm=[-P["bolt_x_mm"][0], P["bolt_x_mm"][0]],
         test_coupon=dict(file="print/seam_test_coupon.stl", size_mm=coupon_audit["size_mm"], volume_cm3=coupon_audit["volume_cm3"], blocks_mate_overlap_mm3=round(coupon_fit, 6)),
         thread_past_nut_mm=round(P["bolt_thread_past_nut_mm"], 2),
+        frame_width_at_seam_mm=round(float(in_middle.bounding_box()[3] - in_middle.bounding_box()[0]), 2),
         seam_pad_contact_area_mm2=round(pad_area, 1),
         parked_sled_clear_of_seam_mm=round(float(parked.bounding_box()[1]), 2),
         slide_together_max_overlap_mm3=round(slide_ov, 6),
         hardware_seated_overlap_mm3=hw_seated,
-        screw_insertion_max_overlap_mm3=round(screw_ins, 6),
-        nut_drop_in_max_overlap_mm3=round(nut_drop, 6),
-        screw_lane_55mm_overlap_mm3=round(tool_ov, 6),
-        allen_key_short_arm_in_screw_free_swing_deg=key_swing,
+        nut_and_washer_drop_in_from_below_overlap_mm3=round(nut_in, 6),
+        bolt_with_washer_lies_in_trough_and_slides_home_overlap_mm3=round(bolt_in, 6),
+        allen_key_goes_in_from_below_overlap_mm3=round(key_in, 6),
+        allen_key_short_arm_in_bolt_free_swing_deg=key_swing,
+        ball_end_key_leaning_20_to_25_deg_full_turn_overlap_mm3=round(ball_end, 6),
         nut_anti_rotation_interference_mm3=round(nut_spin, 2),
+        washer_rests_on_mm2=round(rests_on, 1),
         sled_bridge_at_center_mm3=round(lock_center, 1),
         sled_bridge_at_longest_pull_mm3=round(lock_win, 1),
         sled_left_in_other_half_at_longest_pull_mm=round(P["sled_length_mm"] / 2.0 - T, 1),
@@ -1318,7 +1362,7 @@ def main():
 
     model_json = dict(
         version=P["version"],
-        title="Crimp Battle v22 — Bolt-Together Edition (2 x M6 Screws, Identical Frame Halves)",
+        title="Crimp Battle v22 — Bolt-Together Edition (2 x M5 Allen Bolts, Identical Frame Halves)",
         parameters=P,
         reach_key_spec=REACH_KEY_SPEC,
         hold_positions_mm=P["hold_positions_mm"],
@@ -1331,11 +1375,11 @@ def main():
         parts=model_parts,
         hardware=model_hardware,
         bill_of_hardware=[
-            dict(qty=2, item="M6 x 30 mm socket-head cap screw", standard="ISO 4762 / DIN 912", note="M6 x 35 also fits; any M6 machine screw with a head up to 12 mm works"),
-            dict(qty=2, item="M6 nyloc nut", standard="ISO 10511 / DIN 985", note="plain M6 hex nuts (DIN 934) also fit, but need re-snugging"),
-            dict(qty=4, item="M6 flat washer", standard="ISO 7089 / DIN 125", note="12 mm outside diameter; 2 under the screw heads, 2 in the grooves in front of the nuts"),
+            dict(qty=2, item="M5 x 30 mm Allen bolt (socket-head cap screw)", standard="ISO 4762 / DIN 912", note="M5 x 35 also fits; the round head is 8.5 mm across"),
+            dict(qty=2, item="M5 nyloc nut", standard="ISO 10511 / DIN 985", note="8 mm across flats, 5 mm thick; plain M5 hex nuts (DIN 934) also fit, but need re-snugging"),
+            dict(qty=4, item="M5 flat washer", standard="ISO 7089 / DIN 125", note="10 mm outside diameter; one under each bolt head, one under each nut"),
         ],
-        tools=["5 mm hex key"],
+        tools=["4 mm Allen key"],
     )
     (ROOT / "model.json").write_text(json.dumps(model_json, indent=2), encoding="utf-8")
     (ROOT / "checks.json").write_text(json.dumps(checks, indent=2), encoding="utf-8")

@@ -4,62 +4,62 @@
     "assembly": {
       "frame_half_a": {
         "file": "assembly/frame_half_a.stl",
-        "sha256": "c79e781d171c0a848f5d124baf5779926ea2eb5496b1b2a5f19b23ce4e5ce99c",
-        "bytes": 1219184,
+        "sha256": "d9d001d3e90b787323e2f89003f26ec26b2619a4e32ae4452d73faed7be182f5",
+        "bytes": 933684,
         "binary_size_exact": true,
-        "triangles": 24382,
+        "triangles": 18672,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 310.686,
-        "mass_petg_solid_g": 394.57,
+        "volume_cm3": 240.059,
+        "mass_petg_solid_g": 304.87,
         "bounds_mm": [
           [
-            -116.984,
+            -94.588,
             -137.0,
             0.0
           ],
           [
-            116.984,
+            94.588,
             8.0,
             39.994
           ]
         ],
         "size_mm": [
-          233.969,
+          189.176,
           145.0,
           39.994
         ]
       },
       "frame_half_b": {
         "file": "assembly/frame_half_b.stl",
-        "sha256": "ecd79bb20131adc85fe141062533d971a67d44db459df486f1d42688f6f9a33f",
-        "bytes": 1219184,
+        "sha256": "5445a691b72833aca99c7a42e595f4a13d42e37c69f2cff98406fa92519d1922",
+        "bytes": 933684,
         "binary_size_exact": true,
-        "triangles": 24382,
+        "triangles": 18672,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 310.686,
-        "mass_petg_solid_g": 394.57,
+        "volume_cm3": 240.059,
+        "mass_petg_solid_g": 304.87,
         "bounds_mm": [
           [
-            -116.984,
+            -94.588,
             -8.0,
             0.0
           ],
           [
-            116.984,
+            94.588,
             137.0,
             39.994
           ]
         ],
         "size_mm": [
-          233.969,
+          189.176,
           145.0,
           39.994
         ]
@@ -223,73 +223,73 @@
     "print": {
       "frame_half_a": {
         "file": "print/frame_half_a.stl",
-        "sha256": "2d59ce49f2fd8f1d0f1cc76e3488995abb897afabbd238913c76a596d3b3292e",
-        "bytes": 1245884,
+        "sha256": "3fb21f9fe016073b7ffe29f67d67d797acb3c42e3e98d01c971eebc941c2d6ad",
+        "bytes": 963284,
         "binary_size_exact": true,
-        "triangles": 24916,
+        "triangles": 19264,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 310.735,
-        "mass_petg_solid_g": 394.63,
+        "volume_cm3": 240.129,
+        "mass_petg_solid_g": 304.96,
         "bounds_mm": [
           [
-            -116.984,
-            -74.0,
+            -94.6,
+            -74.5,
             0.0
           ],
           [
-            116.984,
+            94.6,
             75.0,
             39.994
           ]
         ],
         "size_mm": [
-          233.969,
-          149.0,
+          189.2,
+          149.5,
           39.994
         ],
-        "bed_contact_mm2": 21271.81,
+        "bed_contact_mm2": 16912.78,
         "z_min_mm": 0.0,
-        "steep_overhang_gt46deg_mm2": 0.0,
+        "steep_overhang_gt46deg_mm2": 0.2,
         "fits_256_bed_with_5mm_margin": true,
         "floating_islands": 0
       },
       "frame_half_b": {
         "file": "print/frame_half_b.stl",
-        "sha256": "2d59ce49f2fd8f1d0f1cc76e3488995abb897afabbd238913c76a596d3b3292e",
-        "bytes": 1245884,
+        "sha256": "3fb21f9fe016073b7ffe29f67d67d797acb3c42e3e98d01c971eebc941c2d6ad",
+        "bytes": 963284,
         "binary_size_exact": true,
-        "triangles": 24916,
+        "triangles": 19264,
         "watertight": true,
         "winding_consistent": true,
         "components": 1,
         "zero_area_faces": 0,
         "manifold_status": "No error",
-        "volume_cm3": 310.735,
-        "mass_petg_solid_g": 394.63,
+        "volume_cm3": 240.129,
+        "mass_petg_solid_g": 304.96,
         "bounds_mm": [
           [
-            -116.984,
-            -74.0,
+            -94.6,
+            -74.5,
             0.0
           ],
           [
-            116.984,
+            94.6,
             75.0,
             39.994
           ]
         ],
         "size_mm": [
-          233.969,
-          149.0,
+          189.2,
+          149.5,
           39.994
         ],
-        "bed_contact_mm2": 21271.81,
+        "bed_contact_mm2": 16912.78,
         "z_min_mm": 0.0,
-        "steep_overhang_gt46deg_mm2": 0.0,
+        "steep_overhang_gt46deg_mm2": 0.2,
         "fits_256_bed_with_5mm_margin": true,
         "floating_islands": 0
       },
@@ -496,25 +496,26 @@
   },
   "seam": {
     "identical_halves": true,
-    "screws": "2 x M6 x 30 socket-head cap (ISO 4762)",
-    "nuts": "2 x M6 nyloc (DIN 985) or plain hex",
-    "washers": "4 x M6 flat (2 under heads, 2 in front of nuts)",
-    "screw_x_positions_mm": [
-      -70.0,
-      70.0
+    "bolts": "2 x M5 x 30 Allen bolt (ISO 4762), hidden in the side rails",
+    "nuts": "2 x M5 nyloc (DIN 985) or plain hex",
+    "washers": "4 x M5 flat (one under each head, one under each nut)",
+    "bolt_x_positions_mm": [
+      -53.0,
+      53.0
     ],
     "test_coupon": {
       "file": "print/seam_test_coupon.stl",
       "size_mm": [
-        100.8,
-        37.0,
+        62.0,
+        36.5,
         20.0
       ],
-      "volume_cm3": 48.188,
+      "volume_cm3": 20.007,
       "blocks_mate_overlap_mm3": 0.0
     },
-    "thread_past_nut_mm": 2.8,
-    "seam_pad_contact_area_mm2": 1584.0,
+    "thread_past_nut_mm": 3.0,
+    "frame_width_at_seam_mm": 122.0,
+    "seam_pad_contact_area_mm2": 506.7,
     "parked_sled_clear_of_seam_mm": 1.77,
     "slide_together_max_overlap_mm3": 0.0,
     "hardware_seated_overlap_mm3": {
@@ -527,16 +528,19 @@
       "nut_1": 0.0,
       "nut_2": 0.0
     },
-    "screw_insertion_max_overlap_mm3": 0.0,
-    "nut_drop_in_max_overlap_mm3": 0.0,
-    "screw_lane_55mm_overlap_mm3": 0.0,
-    "allen_key_short_arm_in_screw_free_swing_deg": {
-      "DIN 911": 120.0,
-      "ISO 2936": 120.0
+    "nut_and_washer_drop_in_from_below_overlap_mm3": 0.0,
+    "bolt_with_washer_lies_in_trough_and_slides_home_overlap_mm3": 0.0,
+    "allen_key_goes_in_from_below_overlap_mm3": 0.0,
+    "allen_key_short_arm_in_bolt_free_swing_deg": {
+      "DIN 911 (25 x 70)": 108.0,
+      "ISO 2936 (29 x 74)": 114.0,
+      "short (20 x 60)": 104.0
     },
-    "nut_anti_rotation_interference_mm3": 3.18,
-    "sled_bridge_at_center_mm3": 23299.0,
-    "sled_bridge_at_longest_pull_mm3": 6139.6,
+    "ball_end_key_leaning_20_to_25_deg_full_turn_overlap_mm3": 0.0,
+    "nut_anti_rotation_interference_mm3": 3.07,
+    "washer_rests_on_mm2": 45.5,
+    "sled_bridge_at_center_mm3": 23240.1,
+    "sled_bridge_at_longest_pull_mm3": 6104.7,
     "sled_left_in_other_half_at_longest_pull_mm": 15.2
   },
   "matrix_16_configs": [

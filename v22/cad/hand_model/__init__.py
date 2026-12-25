@@ -330,7 +330,9 @@ class Table:
         self.sled, self.deck = DistanceMap(parts, (-50, -44, 4), (50, 64, 44), cell=0.5), P["grip_deck_top_z_mm"]
         self.bar_half = P["crimp_width_mm"] / 2.0
         line = np.array(build.thumb_wall_line())
-        self.wing = lambda x: np.interp(np.abs(x), line[:, 0], rear - line[:, 1])       # how far forward the middle of the wing wall is
+        half = P["thumb_wall_thickness_mm"] / 2.0
+        self.wing = lambda x: np.interp(np.abs(x), line[:, 0], rear - line[:, 1]) - half        # how far forward the thumb's side of the wing wall is
+        self.wing_end = line[-1, 0] - 6.5                                               # the whole pad (13 mm wide) still on the straight part of the wall
 
     def __call__(self, p, bar):
         """Distance from points to the plastic, with the bar's pulling face `bar` mm from the rear edge."""
@@ -402,8 +404,8 @@ class Holder:
             gap = np.clip(frame[:, thumb_pad] + 0.6, -9.0, 30.0) / 0.35
             add(gap / np.sqrt(1.0 + (gap / 20.0) ** 2))                                # thumb pad on the wing; it may let go when dragged far out
             add((q[:, 2] - 7.5) / 3.0)
-            add(np.maximum(0, q[:, 1] - self.table.wing(q[:, 0]) + 5.0))               # on the player's side of it
-            add(np.maximum(0, -q[:, 0] - 104.0) / 2.0 + np.minimum(0, -q[:, 0] - 66.0) / 3.0)      # anywhere along the wing
+            add(np.maximum(0, q[:, 1] - self.table.wing(q[:, 0]) - 1.5))               # on the player's side of it
+            add(np.maximum(0, -q[:, 0] - self.table.wing_end) / 2.0 + np.minimum(0, -q[:, 0] - 66.0) / 3.0)      # anywhere along the wing
             add(np.maximum(0, back + 0.92) / 0.12)
         off = (P - self.relaxed) / SPREAD
         lift = np.clip((P[:, AT["z"]] - self.flat) / self.elbow, 0.0, 0.5)

@@ -121,8 +121,8 @@ def let_go(job):
     from_, to = h.hand.moves(held)[0][0], h.hand.moves(free)[0][0]                       # the drawings blend between the two, point by point
     worst = 0.0
     for w in np.linspace(0.125, 1.0, 8):
-        X = np.einsum("nj,jik,nk->ni", h.hand.W, from_ + w * (to - from_), h.hand.VH)
-        worst = max(worst, float((-h.table(X, far + w * OPENING) - np.where(h.hand.is_palm, hm.PALM_SOFT, np.where(h.hand.is_pad, hm.PAD_SOFT, 0.4))).max()))
+        X = np.einsum("nj,jik,nk->ni", h.hand.W[skin], from_ + w * (to - from_), h.hand.VH[skin])
+        worst = max(worst, float((-h.table(X, far + w * OPENING) - np.where(h.hand.is_pad[skin], hm.PAD_SOFT, 0.4)).max()))
     return far, free, worst
 
 

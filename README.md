@@ -136,7 +136,7 @@ Every overhang, guide lip, dovetail, and vaulted ceiling is ≥ 45° self-suppor
 
 ## Bolt-Together Edition (v22)
 
-Prefer screws to printed hooks? [`v22/`](v22/) is the same game with the frame seam bolted using hardware-store fasteners: **2 × M6×30 Allen bolts (socket-head cap screws), 2 × M6 nyloc nuts, 4 × M6 washers** and a 5 mm Allen key. The two frame halves become one identical part printed twice.
+Prefer bolts to printed hooks? [`v22/`](v22/) is the same game with the frame seam bolted using hardware-store fasteners: **2 × M5×30 Allen bolts (socket-head cap screws), 2 × M5 nyloc nuts, 4 × M5 washers** and a 4 mm Allen key. The bolts lie hidden inside the side rails, so nothing stands out at the joint. The two frame halves become one identical part printed twice.
 
 Lay your forearm on the table, lean the palm on the sloped block, hook four fingers over the bar and pull. The bar has four positions that follow hand length, measured from the wrist crease to the tip of the middle finger: **S** for 160 to 170 mm, **M** up to 180 mm, **L** up to 190 mm and **XL** up to 200 mm. At its own size, every hand starts with the forearm on the table and the wrist about 2 cm above it.
 
@@ -147,14 +147,14 @@ Arrows raised 2 mm on both sides of the frame and on the sled show the exact cen
 The sled, grips and lock keys are new too, so v22 and v21 parts do not mix.
 
 <div align="center">
-  <img src="v22/renders/v22_exploded.png" alt="Exploded view of Crimp Battle v22 with two M6 Allen bolts, washers and nuts" width="100%" />
+  <img src="v22/renders/v22_exploded.png" alt="Exploded view of Crimp Battle v22 with two M5 Allen bolts, washers and nuts" width="100%" />
   <br /><br />
   <img src="v22/renders/v22_measure_your_hand.png" alt="Measure hand length from the wrist crease to the tip of the middle finger, then lay the forearm on the table with the palm on the block and the thumb on its wing" width="100%" />
 </div>
 
 - **Guide, hardware list and assembly:** [`v22/PRINT_AND_ASSEMBLY_GUIDE.md`](v22/PRINT_AND_ASSEMBLY_GUIDE.md)
 - **Bambu Studio projects:** [`P1S / X1C`](v22/bambu/CrimpBattle_v22_Bolt_Bambu_P1S_X1C_PETG.3mf) · [`A1`](v22/bambu/CrimpBattle_v22_Bolt_Bambu_A1_PETG.3mf)
-- **Print first:** a 35 g [seam test coupon](v22/print/seam_test_coupon.stl) to check bolt, nut and tongue fit on your printer
+- **Print first:** an 18 g [seam test coupon](v22/print/seam_test_coupon.stl) to check bolt, nut and tongue fit on your printer
 - **STLs:** [`v22/print/`](v22/print/) · **Offline 3D viewer:** [`v22/index.html`](v22/index.html)
 
 v22 is checked in CAD and by calculation, including with a jointed 3D hand in 9 lengths from 160 to 200 mm. It has not yet been printed, load-tested, tried by real hands, or sliced in Bambu Studio; see the guide for details.
@@ -197,7 +197,7 @@ This repository also includes the **CRIMP CLASH!** holiday retail toy brand work
 | `site/` | **CRIMP CLASH!** holiday edition mockup website (`index.html`, `styles.css`, `app.js`, `assets/`) |
 | `ads/` | Holiday toy brand workshop, commercial storyboards, and studio/box concept renders |
 | `media/` | 720p live-action gameplay video (`crimp_clash_action.mp4`), inline GIF (`crimp_clash_demo.gif`), and editorial photography |
-| `v22/` | Bolt-together edition: identical frame halves joined by 2 × M6×30 Allen bolts, four reach settings (CAD, STLs, `.3mf` projects, viewer, guide) |
+| `v22/` | Bolt-together edition: identical frame halves joined by 2 × M5×30 Allen bolts hidden in the side rails, four reach settings (CAD, STLs, `.3mf` projects, viewer, guide) |
 | `v19/` | Earlier engineering revision archive and design review panel specifications |
 
 ---

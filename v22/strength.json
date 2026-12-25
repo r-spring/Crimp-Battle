@@ -2,18 +2,8 @@
   "service_load_n": 1000.0,
   "rows": [
     {
-      "what": "Bolted seam pads, in play",
-      "mpa": 0.631,
-      "limit_mpa": 34.0
-    },
-    {
-      "what": "Plastic under the washers, halves pulled apart",
-      "mpa": 6.338,
-      "limit_mpa": 34.0
-    },
-    {
-      "what": "Plastic under the washers, palm crests pried apart",
-      "mpa": 12.677,
+      "what": "Rail ends pressed together at the seam, in play",
+      "mpa": 1.974,
       "limit_mpa": 34.0
     },
     {
@@ -75,13 +65,28 @@
     },
     {
       "what": "Thumb wing, 200 N thumb push",
-      "mpa": 6.299,
+      "mpa": 8.246,
       "limit_mpa": 17.0
     },
     {
       "what": "Thumb wing tip, 300 N leaned on it off the table",
-      "mpa": 29.224,
+      "mpa": 23.091,
       "limit_mpa": 34.0
+    },
+    {
+      "what": "Rail at the hidden bolts, halves pulled apart with 1,000 N",
+      "mpa": 17.4,
+      "limit_mpa": 34.0
+    },
+    {
+      "what": "Rail at the hidden bolts, 1,000 N with the game held in the air",
+      "mpa": 14.1,
+      "limit_mpa": 18.0
+    },
+    {
+      "what": "Nut slot, stiffest nyloc nut while tightening",
+      "mpa": 9.2,
+      "limit_mpa": 18.0
     }
   ]
 }

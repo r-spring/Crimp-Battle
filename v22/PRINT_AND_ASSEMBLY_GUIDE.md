@@ -1,8 +1,8 @@
 # Crimp Battle v22 — Bolt-Together Edition
 
-The v21 game with a bolted frame. The two frame halves are **one identical part printed twice**, held together by two ordinary M6 Allen bolts.
+The v21 game with a bolted frame. The two frame halves are **one identical part printed twice**, held together by two ordinary M5 Allen bolts that lie hidden inside the side rails.
 
-**Changed in this revision: both frame halves, the sled and both grips.** The ridge on the channel floor is gone, so you now pull all the way to the rear wall. The game is 274 mm long instead of 306, and two XL grips touch each other in the middle. Do not mix these five parts with ones printed earlier. The lock keys and the seam test coupon are the same as before, and so are the bolts, nuts and washers. v21 parts do not fit.
+**Changed in this revision: both frame halves and the seam test coupon.** The blocks at the joint are gone: the bolts now lie inside the side rails, and the sides run straight through. The thumb wings are 40 % smaller, so the game is 189 mm wide instead of 234. The bolts are now M5 instead of M6, because an M6 nut would leave too little plastic beside it in the rail. The sled, both grips and the lock keys are the same as in the previous 274 mm version. From the older 306 mm game only the lock keys still fit. v21 parts do not fit.
 
 ![Exploded view with hardware](renders/v22_exploded.png)
 
@@ -29,13 +29,13 @@ At its own size, every hand starts with the forearm on the table and the wrist a
 
 | Hand length | S, 75 mm | M, 80 mm | L, 85 mm | XL, 90 mm |
 |---|---:|---:|---:|---:|
-| 160 mm | **24 mm** | 29 mm \* | 33 mm \* | 38 mm \* |
-| 170 mm | **18 mm** | 24 mm | 28 mm \* | 34 mm \* |
-| 180 mm | 12 mm | **18 mm** | 24 mm | 29 mm |
-| 190 mm | 7 mm | 12 mm | **18 mm** | 23 mm |
-| 200 mm | 3 mm | 7 mm | 12 mm | **17 mm** |
+| 160 mm | **23 mm** | 28 mm | 33 mm \* | 38 mm \* |
+| 170 mm | **18 mm** | 24 mm | 29 mm \* | 34 mm \* |
+| 180 mm | 13 mm | **18 mm** | 24 mm | 29 mm \* |
+| 190 mm | 7 mm | 12 mm | **18 mm** | 24 mm |
+| 200 mm | 3 mm | 7 mm | 13 mm | **18 mm** |
 
-\* The fingers slip off the bar before it is dragged out 27 mm, the shortest pull an opponent can win with.
+\* The fingers slip off the bar before it is dragged out 26.8 mm, the shortest pull an opponent can win with.
 
 **Want the wrist lower? Go one size down.** Each step brings it about 5 mm closer to the table.
 
@@ -44,32 +44,32 @@ At its own size, every hand starts with the forearm on the table and the wrist a
 What to know about the fit:
 
 - It is calculated, with a jointed 3D hand posed on the CAD, and has not been tried with real hands yet. Fingers 5 % longer or shorter for the same hand length, or finger joints 10° stiffer, change the wrist height by up to 4 mm.
-- As you win, your wrist comes down to the table. As you are dragged out it rises about another 3 cm. The elbow stays down.
-- At its own size, a hand can follow the bar 29 mm (160 mm hand) to 38 mm out. Past that the fingers slip off over the top. That is enough when two S, two M or two L hands play each other. Against an XL opponent, who pulls 42 mm, every hand slips 4 to 13 mm before the end, and the last bit snaps home.
+- As you win, your wrist comes down to the table. As you are dragged out it rises another 3 to 4 cm. The elbow stays down.
+- At its own size, a hand can follow the bar 32 mm (160 mm hand) to 41 mm (200 mm hand) out. Past that the fingers slip off over the top. Two S or two M hands can hold on right to the end; at L and XL the longest hands just about can, while a 185 mm hand slips 2 mm and a 195 mm hand 6 mm before it. Against an XL opponent, who pulls 42 mm, every hand slips 1 to 10 mm before the end, and the last bit snaps home.
 - XL is the largest size. A hand slightly longer than 200 mm plays at XL too, with the wrist a little lower.
 - Hands shorter than 160 mm play at S, but may lose the bar sooner.
 - **Keep the thumb and any spare finger out of the channel.** The nose of the grip closes right up to the rear wall. It lands first and holds the bar 17 mm off the wall, so the pulling fingers, which pass over the top, keep their room. ISO 13854 asks for 25 mm to keep a finger from being crushed, so do not count on that gap.
-- There is a thumb wing on both sides, so left and right hands both work. The thumb can stay on its wing from win to loss at every size.
+- There is a thumb wing on both sides, so left and right hands both work. They are smaller than before, but the face the thumb presses on is where it was, within 2 mm. The thumb can stay on its wing from win to loss at every size.
 
 ## 2. Hardware to buy
 
 | Qty | Part | Standard | Notes |
 |---:|---|---|---|
-| 2 | **M6 × 30 mm Allen bolt** (socket-head cap screw) | ISO 4762 / DIN 912 | M6 × 35 also fits. M6 × 25 is too short. A button head or pan head up to 12 mm across fits too. |
-| 2 | **M6 nyloc nut** | ISO 10511 / DIN 985 | Recommended: they hold their setting as the PETG relaxes. Plain M6 hex nuts (DIN 934) also fit but need re-snugging. |
-| 4 | **M6 flat washer** | ISO 7089 / DIN 125 | Standard size: 12 mm outside diameter, 1.6 mm thick. Two go under the bolt heads, two in the grooves in front of the nuts. Wide "fender" washers do not fit. |
+| 2 | **M5 × 30 mm Allen bolt** (socket-head cap screw) | ISO 4762 / DIN 912 | M5 × 35 also fits. M5 × 25 is too short. |
+| 2 | **M5 nyloc nut** | ISO 10511 / DIN 985 | 8 mm across the flats, 5 mm thick. They hold their setting as the PETG relaxes. Plain M5 hex nuts (DIN 934) also fit but need re-snugging. The taller ISO 7040 nut does not fit. |
+| 4 | **M5 flat washer** | ISO 7089 / DIN 125 | Standard size: 10 mm outside diameter, 1 mm thick. One goes under each bolt head, one in front of each nut. Wide "fender" washers do not fit. |
 
-Tool: one ordinary L-shaped **5 mm Allen key**. Steel grade does not matter (zinc-plated 8.8 or stainless A2 are both far stronger than the plastic around them).
+Tool: one ordinary L-shaped **4 mm Allen key**; one with a ball end is quicker. Steel grade does not matter (zinc-plated 8.8 or stainless A2 are both far stronger than the plastic around them).
 
 ## 3. What to print
 
-**Print the seam test coupon first.** `print/seam_test_coupon.stl` (or `bambu/CrimpBattle_v22_Bolt_*_SeamTestCoupon.3mf`) is just the two mating seam bosses: 101 × 37 × 20 mm, about 35 g, roughly an hour. Turn one block 180°, push the two together, and check that the tongue enters its socket, a washer and nut drop into the slot, and the bolt passes through and tightens. If anything is tight on your printer you find out before the 7-hour halves. The coupon has not changed, so one you already printed still counts.
+**Print the seam test coupon first.** `print/seam_test_coupon.stl` (or `bambu/CrimpBattle_v22_Bolt_*_SeamTestCoupon.3mf`) is just the two rail ends at the joint: 62 × 37 × 20 mm, about 18 g, less than an hour. Turn one block 180° and push the two together. Check that the tongue enters its socket, that a washer and a nut drop into the slot, and that the bolt slides through and tightens. If anything is tight on your printer you find out before the 5-hour halves. Its shape is new, so print it again even if you still have the old one.
 
 | Plate | Parts | Size | Est. time (P1S/X1C) | Est. time (A1) | Est. PETG |
 |---|---|---|---|---|---|
-| — | Seam test coupon (optional, recommended) | 101 × 37 × 20 mm | about 1 h | about 1 h | about 35 g |
-| 1 | Frame half (`print/frame_half_a.stl`) | 234 × 145 × 40 mm | about 6h 45m | about 8h 30m | about 190 g |
-| 2 | Frame half again (same STL) | 234 × 145 × 40 mm | about 6h 45m | about 8h 30m | about 190 g |
+| — | Seam test coupon (optional, recommended) | 62 × 37 × 20 mm | under 1 h | under 1 h | about 18 g |
+| 1 | Frame half (`print/frame_half_a.stl`) | 189 × 145 × 40 mm | about 5h 25m | about 6h 45m | about 151 g |
+| 2 | Frame half again (same STL) | 189 × 145 × 40 mm | about 5h 25m | about 6h 45m | about 151 g |
 | 3 | Sled, 2 grips, 2 lock keys | — | about 7h 55m | about 9h 55m | about 215 g |
 
 Ready-made Bambu Studio projects:
@@ -90,23 +90,26 @@ If you slice the STLs yourself, keep the 12 walls on the grips and lock keys. Th
 
 **About the time and weight figures.** Bambu Studio was not available where these files were generated, so the v22 projects have not been sliced in it. The figures come from PrusaSlicer slices of the new parts, scaled by the PrusaSlicer-to-Bambu ratio measured on v21 parts (0.948). Press Slice in Bambu Studio for exact values.
 
-**Supports stay off.** PrusaSlicer's automatic supports find nothing to hold up on the frame halves or the coupon. On plate 3 they would prop the flat roofs of the grip grooves; those are bridges of up to 9.6 mm, which PETG spans without help.
+**Supports stay off.** PrusaSlicer's automatic supports find nothing to hold up on the frame halves or the coupon: the bolt pockets on the underside have sloped roofs with bridges of less than 4 mm. On plate 3 they would prop the flat roofs of the grip grooves; those are bridges of up to 9.6 mm, which PETG spans without help.
 
 ## 4. Assembly
 
 ![Bolting step](renders/v22_bolt_step.png)
 
-1. **Slide the bare sled into one frame half**, all the way to the rear wall. It then sits just inside the joint.
-2. **Slide the second half up to the first on a flat table** until the two faces touch. It is the same part turned 180°. Each half's tongue slides into the other's socket and lines up the bolt holes.
-3. **Drop a washer, then a nut, into each of the two slots** on top of the seam bosses. The washer goes in the thin groove nearest the seam; the nut sits behind it, flat side down. The slot stops the nut turning.
-4. **Fit the two Allen bolts**, each with a washer under its head, into the round recesses at the back of the bosses (one from each side of the seam). Put the **short arm** of the Allen key in the bolt and swing the **long arm up and over**; there is room for a third of a turn at a time. (The other way round does not fit: the long arm runs into the thumb wing.) Tighten the two bolts a little at a time in turn.
-   **Snug only: a light one-finger push at the end of the long arm, about 9 N, which is roughly 0.7 N·m.** With nyloc nuts you will feel steady drag before the bolt seats; keep going until it stops, then stop. This is plastic, and overtightening gains nothing.
-5. **Fit the grips, one player at a time.** Push the sled all the way toward the other player, drop the grip into the gap with the bar nearest your palm, and slide it onto the sled. Then do the other side.
-6. **Set each player's size** as in section 5.
+Each side rail has a short slot on one side of the joint and a long trough on the other, both on the underside. The nut goes into the slot, the bolt into the trough.
 
-To take it apart, undo the two bolts. With plain nuts, re-snug after the first few sessions; PETG relaxes slightly under a clamped joint.
+1. **Slide the bare sled halfway into one frame half**, starting from the joint.
+2. **Slide the second half on from the other side**, flat on the table, until the two faces touch. It is the same part turned 180°. The small tongues slide into their sockets and line up the bolt holes.
+3. **Turn the game over.** It now stands on the two palm blocks, and the sled inside keeps the halves in line.
+4. **Drop a washer and a nut into the slot of each rail.** The washer goes into the narrow groove next to the joint, the nut behind it with its nylon ring facing away from the joint. The slot keeps the nut from turning.
+5. **Put a washer on each bolt and lay the bolt in the trough.** Point its tip into the hole and push it through the joint to the nut. Then roll the head with a fingertip until the nylon ring holds it.
+6. **Tighten both bolts with the 4 mm Allen key**, a little at a time in turn. Put the short arm in the bolt and let the long arm stick out of the trough; it has room for about 100° per stroke. A ball-end key goes in with its long arm, leaning 20 to 25° off the bolt, and can turn all the way round.
+   **Snug only: about 10 N at the end of the long arm, which is roughly 0.7 N·m.** With nyloc nuts you will feel steady drag before the bolt seats; keep going until it stops, then stop. This is plastic, and overtightening gains nothing.
+7. **Turn the game back over.**
+8. **Fit the grips, one player at a time.** Push the sled all the way toward the other player, drop the grip into the gap with the bar nearest your palm, and slide it onto the sled. Then do the other side.
+9. **Set each player's size** as in section 5.
 
-The nut slots stay open on top. That is what lets the washer and nut drop straight in, and once a bolt is threaded neither can come out.
+To take it apart, lift out the lock keys (they would fall out), turn the game over and undo the two bolts. With plain nuts, re-snug after the first few sessions; PETG relaxes slightly under a clamped joint. Nuts and washers cannot fall out while the bolts are in.
 
 ## 5. Setting the size
 
@@ -141,11 +144,13 @@ To change size, lift the key out by the lugs that stick up.
 
 ![Cross-sections](renders/v22_cross_sections.png)
 
-- Each bolt runs horizontally along the pull axis at mid-height of a 20 mm seam boss: head and washer in a round recess in one half, 9 mm of wall, the seam, 9 mm of wall, then a washer and the captive nut in the other half. With an M6 × 30 bolt, 2.8 mm of thread projects past a nyloc nut.
-- There is one bolt on each side of the channel, 140 mm apart, clamping 1,584 mm² of boss pad face to face. The channel faces between the bosses stand back 0.25 mm per half so only the pads touch.
-- The washer in front of each nut matters: it spreads the nut's load over 79 mm² of plastic instead of 52 mm².
-- An 8 mm tongue with a 45° gabled top sits just outboard of each bolt and fits a socket in the other half with 0.25 mm clearance. It sets sideways and vertical alignment so the sled channel lines up across the seam.
-- In play both players push their own half toward the center, so the seam is in compression and the bolts carry only their preload.
+- One bolt lies inside each 14.5 mm side rail, so the frame stays 122 mm wide right through the middle. The bolt runs through closed holes in both rail ends: head and washer in the trough of one half, 10 mm of wall, the joint, 10 mm of wall, then a washer and the captive nut in the other half. With an M5 × 30 bolt, 3 mm of thread stand out past a nyloc nut.
+- The bolts are tilted 6°, with the head lower, so the Allen key reaches them from the underside.
+- The rail ends touch each other on 507 mm². The channel faces between them stand back 0.25 mm per half so only the rails touch.
+- The washer in front of each nut matters: it spreads the nut's load over 46 mm² of plastic instead of 31 mm².
+- **Why M5:** a new nyloc nut turns stiffly, and the plastic has to hold it while you tighten. ISO 2320 allows up to 0.8 N·m for M5 and 1.5 N·m for M6. Beside an M5 nut the wall stays at half its limit; beside an M6 nut it would come close to it.
+- Two tongues and two sockets per half, 8 mm long with a 45° gabled top, sit in the channel floor with 0.25 mm clearance. They set sideways and vertical alignment so the channel lines up across the joint.
+- In play both players push their own half toward the center. The rail ends are pressed together and the bolts carry only their preload. If the game is held in the air instead, the halves try to fold upward and the bolts have to hold them.
 
 ## 7. What was checked, and what was not
 
@@ -157,18 +162,20 @@ Measured on the exported meshes by `cad/build.py` (results in `checks.json`):
 - Nothing touches the sled between the two rear walls. At every size the nose of the grip lands flat on the wall, on 747 mm², after 26.8 mm (S), 31.8 mm (M), 36.8 mm (L) or 41.8 mm (XL). At the longest pull 15 mm of the sled is still in the other half.
 - Two XL grips touch in the middle with 0.00 mm between them, exactly on the center line. Each smaller size leaves 5 mm more on its side.
 - The center arrows stand 2.0 mm proud, and with the sled in the middle the tips on sled and frame sit exactly opposite each other. A grip pressed down and pushed sideways as far as its play allows still passes 0.6 mm above the frame arrows and touches no arrow anywhere in the stroke.
-- Halves seated: 0 mm³ overlap, pads in contact, tongue play 0.25 mm sideways and 0.35 mm vertically. They slide together with the sled pushed to the wall (1.8 mm clear of the joint) without touching it.
-- All 8 pieces of hardware sit in clearance, washers and nuts drop in from the top, the nut cannot rotate, and a 5 mm Allen key swings 120° at both bolts.
+- Halves seated: 0 mm³ overlap, rail ends in contact, tongue play 0.25 mm sideways and 0.35 mm vertically. They slide together over the sled without touching it. At the joint the frame is 122.0 mm wide, and nothing stands out past the rails.
+- All 8 pieces of hardware sit in clearance. Washers and nuts drop into their slots, a bolt with its washer on lies in the trough and slides home, and the nut cannot rotate. A 4 mm Allen key swings more than 100° at both bolts.
 
-Checked by `cad/hand_fit.py` (results in `hand_fit.json`): a jointed hand in 9 lengths from 160 to 200 mm, at 29 bar positions from the win to an XL player dragged all the way out. In all 261 poses the thumb pad is on its wing. At its own size every hand keeps all four fingers on the bar for its whole pull to the wall and until it is dragged out 29 mm or more, and no skin goes deeper into the plastic than a soft palm or fingertip flattens (2 to 3 mm).
+Checked by `cad/hand_fit.py` (results in `hand_fit.json`): a jointed hand in 9 lengths from 160 to 200 mm, at 29 bar positions from the win to an XL player dragged all the way out. In all 261 poses the thumb pad is on its wing. At its own size every hand keeps all four fingers on the bar for its whole pull to the wall and until it is dragged out 32 mm or more. No skin goes deeper into the plastic than a soft hand gives way: 3 mm at the palm and fingertips, and about 5 mm where the soft web beside the thumb lies over the side edge of the palm block.
 
 Calculated by `cad/verify_math.py`, counting the real walls and infill. 1,000 N is about twice the 477 N that male climbers averaged with one hand in a half-crimp test.
 
 | Load case | Stress at 1,000 N | PETG limit used |
 |---|---:|---:|
-| Bolted seam, in play | 0.6 MPa | 34 MPa |
-| Under the washers, halves pulled apart | 6.3 MPa | 34 MPa |
-| Under the washers, palm crests pried apart in mid-air | 12.7 MPa | 34 MPa |
+| Rail ends pressed together at the joint, in play | 2.0 MPa | 34 MPa |
+| Rail at the hidden bolts, halves pulled straight apart | 17.4 MPa | 34 MPa |
+| Rail at the hidden bolts, game held in the air | 14.1 MPa | 18 MPa |
+| Under the washers, game held in the air | 19.4 MPa | 34 MPa |
+| Slot beside the nut, stiffest nyloc nut (0.8 N·m) while tightening | 9.2 MPa | 18 MPa |
 | Sled body across its lock pockets | 14.3 MPa | 34 MPa |
 | Lock key lug | 6.1 MPa | 17 MPa |
 | Lock key lug, grip slammed into the rear wall at 3 m/s | 13.1 MPa | 17 MPa |
@@ -176,12 +183,12 @@ Calculated by `cad/verify_math.py`, counting the real walls and infill. 1,000 N 
 | Grip body beside the key, size S (worst size) | 14.2 MPa | 34 MPa |
 | Grip dovetails, size S (worst size) | 4.0 MPa | 18 MPa |
 | Crimp bar root, all load on the top edge | 8.0 MPa | 18 MPa |
-| Thumb wing, 200 N thumb push | 6.3 MPa | 17 MPa |
-| Thumb wing tip, leaned on with 300 N while held clear of the table | 29.2 MPa | 34 MPa |
+| Thumb wing, 200 N thumb push | 8.2 MPa | 17 MPa |
+| Thumb wing tip, leaned on with 300 N while held clear of the table | 23.1 MPa | 34 MPa |
 
-All of the 1,000 N cases also stay inside the limit at 2,000 N; the closest is the crimp bar root at 16.1 of 18 MPa. The slam is an estimate of a slide snapping home when the other player's fingers slip; it goes through the winner's lock key, so look that key over now and then and print a spare. The wing tips are the part to be gentle with: play on a table, and do not lean on a wing that hangs over the edge.
+In play on a table, all of the 1,000 N cases also stay inside the limit at 2,000 N; the closest is the crimp bar root at 16.1 of 18 MPa. **Play on a table, not in the air:** held in the hands, the joint reaches its limit at about 1,270 N per player. The figures for the rail at the bolts, the washers and the nut come from a separate finite-element calculation of one rail end with its printed walls and infill. The slam is an estimate of a slide snapping home when the other player's fingers slip; it goes through the winner's lock key, so look that key over now and then and print a spare. Be gentle with the wing tips, and do not lean on a wing that hangs over the edge.
 
-**Not done:** no part of v22 has been printed, load-tested or tried by a real hand, and the projects have not been sliced in Bambu Studio. Horizontal printed holes come out slightly tight on some printers; if a bolt will not pass, run a 6.5 mm drill through by hand.
+**Not done:** no part of v22 has been printed, load-tested or tried by a real hand, and the projects have not been sliced in Bambu Studio. Horizontal printed holes come out slightly tight on some printers; if a bolt will not pass, run a 5.5 mm drill through by hand.
 
 ## 8. Rebuilding
 
@@ -196,6 +203,6 @@ python bambu/build_bambu_projects.py # .3mf projects (+ PrusaSlicer check if ins
 python build_viewer.py               # offline interactive viewer, index.html
 ```
 
-All dimensions live in the `P` dictionary at the top of `cad/build.py`: `reach_mm`, `hold_positions_mm`, `palm_*`, `crimp_*` and `thumb_*` for the hand, `frame_length_mm` and `grip_nose_y_mm` for the pull, `bolt_*`, `nut_*` and `tongue_*` for the seam, `arrow_*` for the center arrows, `print_walls_infill` for the print recipe.
+All dimensions live in the `P` dictionary at the top of `cad/build.py`: `reach_mm`, `hold_positions_mm`, `palm_*`, `crimp_*` and `thumb_*` for the hand, `frame_length_mm` and `grip_nose_y_mm` for the pull, `bolt_*`, `nut_*`, `trough_*` and `tongue_*` for the seam, `arrow_*` for the center arrows, `print_walls_infill` for the print recipe.
 
-The 3D hand is the "generic hand" of the [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles) project (MIT licence, `cad/hand_model/LICENSE.md`) with a forearm added. Sources: [finger proportions](https://doi.org/10.1080/00140139208967812) (Buchholz 1992; the model's fingers are 2 to 7 % shorter), joint ranges for the [fingers](https://pubmed.ncbi.nlm.nih.gov/2324451/), [wrist](https://pubmed.ncbi.nlm.nih.gov/1861019/) and [thumb](https://pmc.ncbi.nlm.nih.gov/articles/PMC3653006/), [skin friction](https://pmc.ncbi.nlm.nih.gov/articles/PMC6756432/), [half-crimp pull force](https://www.mdpi.com/2076-3417/15/13/7161), [finger speed](https://pmc.ncbi.nlm.nih.gov/articles/PMC10296280) and [ISO 13854 finger gaps](https://cdn.standards.iteh.ai/samples/66459/46ce3b47790e4526802912dbbd921354/ISO-13854-2017.pdf).
+The 3D hand is the "generic hand" of the [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles) project (MIT licence, `cad/hand_model/LICENSE.md`) with a forearm added. Sources: [finger proportions](https://doi.org/10.1080/00140139208967812) (Buchholz 1992; the model's fingers are 2 to 7 % shorter), joint ranges for the [fingers](https://pubmed.ncbi.nlm.nih.gov/2324451/), [wrist](https://pubmed.ncbi.nlm.nih.gov/1861019/) and [thumb](https://pmc.ncbi.nlm.nih.gov/articles/PMC3653006/), [skin friction](https://pmc.ncbi.nlm.nih.gov/articles/PMC6756432/), [half-crimp pull force](https://www.mdpi.com/2076-3417/15/13/7161), [finger speed](https://pmc.ncbi.nlm.nih.gov/articles/PMC10296280), [ISO 2320 lock nut torque](https://cdn.standards.iteh.ai/samples/61175/2853a9f105a143848badc377786b7ddf/ISO-2320-2015.pdf) and [ISO 13854 finger gaps](https://cdn.standards.iteh.ai/samples/66459/46ce3b47790e4526802912dbbd921354/ISO-13854-2017.pdf).

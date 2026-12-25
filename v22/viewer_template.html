@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23143638'/%3E%3Cpath d='M18 18h10L20 46H10z' fill='%23c88830'/%3E%3Cpath d='M44 18h10L46 46H36z' fill='%233a73b8'/%3E%3C/svg%3E">
-<title>Crimp Battle v22 — Bolt-Together Edition (2 × M6 Allen Bolts)</title>
+<title>Crimp Battle v22 — Bolt-Together Edition (2 × M5 Allen Bolts)</title>
 <style>
 :root{
   --ink:#143638; --muted:#566d6b; --teal:#1f5e5d; --teal-soft:#e7f0ee;
@@ -177,11 +177,11 @@ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
 OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 -->
 <header>
-  <div class="brand">CRIMP<span>/</span>BATTLE <b>v22</b><small>Bolt-Together Edition · 2 × M6 Allen Bolts · Arm on the Table, Four Fingers on the Bar</small></div>
+  <div class="brand">CRIMP<span>/</span>BATTLE <b>v22</b><small>Bolt-Together Edition · 2 × M5 Allen Bolts · Arm on the Table, Four Fingers on the Bar</small></div>
   <div class="badges">
     <span class="badge"><i></i>S to XL for Hands of 160 to 200 mm</span>
     <span class="badge"><i></i>Pull All the Way to the Rear Wall</span>
-    <span class="badge"><i></i>2 × M6×30 Allen Bolts + Nyloc Nuts</span>
+    <span class="badge"><i></i>2 × M5×30 Allen Bolts + Nyloc Nuts</span>
     <span class="badge"><i></i>One Frame STL, Printed Twice · No Supports</span>
   </div>
 </header>
@@ -190,7 +190,7 @@ OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 <main>
   <p class="eyebrow">Interactive 3D model and print files for a 256 mm Bambu printer</p>
   <h1>Arm on the table, palm on the block, pull.</h1>
-  <p class="sub">Two players rest a forearm on the table, hook four fingers over a bar and pull. Drag a hand slider and the size follows: S for the smallest hands, XL for a 200 mm hand. The frame is two identical 234×145 mm halves held together by two M6×30 Allen bolts (socket-head cap screws), two nyloc nuts and four washers.</p>
+  <p class="sub">Two players rest a forearm on the table, hook four fingers over a bar and pull. Drag a hand slider and the size follows: S for the smallest hands, XL for a 200 mm hand. The frame is two identical 189×145 mm halves held together by two M5×30 Allen bolts (socket-head cap screws), two nyloc nuts and four washers. All of it is hidden inside the side rails.</p>
 
   <div class="mode-tabs" role="tablist">
     <button type="button" id="mode-battle" class="active" aria-pressed="true">1. Battle With Hands</button>
@@ -213,7 +213,7 @@ OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <button type="button" id="btn-hands" aria-pressed="true">Hands</button>
     </div>
     <div class="hud-top-right">
-      <strong id="stage-dims">234 × 274 × 40 mm</strong>
+      <strong id="stage-dims">189 × 274 × 40 mm</strong>
       <span id="stage-sub">EXACT WATERTIGHT CAD MESHES</span>
     </div>
     <div class="demo-banner" id="demo-banner"></div>
@@ -225,7 +225,7 @@ OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <span><i class="sw" style="background:#4a5f66"></i>Sled</span>
       <span><i class="sw" style="background:#c88830"></i>Grip A + Key A</span>
       <span><i class="sw" style="background:#3a73b8"></i>Grip B + Key B</span>
-      <span><i class="sw" style="background:#c9ced6"></i>M6 Bolts, Washers, Nuts</span>
+      <span><i class="sw" style="background:#c9ced6"></i>M5 Bolts, Washers, Nuts</span>
     </div>
     <div class="orbit-hint">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
   </div>
@@ -247,9 +247,9 @@ OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       <p>The palm lies on the 45° block and the thumb presses the wrist side of its wing. There is a wing on each side, so left hands fit too. The bar is 14 mm tall to carry the whole fingertip.</p>
     </div>
     <div class="card">
-      <span class="num">04 / Bolted seam</span>
-      <h3>Two M6×30 Allen bolts</h3>
-      <p>One bolt per side pulls 1,584 mm² of pads face to face. The nut sits in a slot and cannot turn. Put the short arm of a 5 mm Allen key in the bolt and swing the long arm up and over; there is room for a third of a turn at a time.</p>
+      <span class="num">04 / Hidden bolts</span>
+      <h3>Two M5×30 Allen bolts inside the rails</h3>
+      <p>One bolt lies in each side rail, so the sides run straight through and nothing shows from above. Nut and bolt go in from the underside. The nut sits in a slot and cannot turn, so a 4 mm Allen key is all you need.</p>
     </div>
   </div>
 
@@ -269,8 +269,8 @@ OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         <tbody id="slice-tbody"></tbody>
       </table>
       <div class="slice-box">
-        <strong>How these numbers were obtained:</strong> each plate was sliced with PrusaSlicer. Weights are scaled by the PrusaSlicer-to-Bambu ratio measured on v21 parts, and times by weight from Bambu Studio's v21 slices. Supports stay off on every plate: the frame halves have nothing to support, and the groove roofs inside the grips are bridges under 10 mm wide. Slice in Bambu Studio for exact values.<br><strong>Generic PETG Settings (0.4 mm Nozzle, 0.20 mm Layers):</strong><br>
-        • <b>Plates 1 &amp; 2 (Frame Halves A &amp; B):</b> 5 walls, 5 top/bottom layers, <b>25% Gyroid infill</b>, Textured PEI <b>80 °C</b>, Nozzle <b>255 °C</b>, <b>Aux Fan 0% OFF</b>, <b>supports off</b>, 0.20 mm anti-warp mouse ears built in, 11 mm bed margin left and right.<br>
+        <strong>How these numbers were obtained:</strong> each plate was sliced with PrusaSlicer. Weights are scaled by the PrusaSlicer-to-Bambu ratio measured on v21 parts, and times by weight from Bambu Studio's v21 slices. Supports stay off on every plate: the bolt pockets in the frame halves have sloped roofs with bridges under 5 mm wide, and the groove roofs inside the grips are bridges under 10 mm wide. Slice in Bambu Studio for exact values.<br><strong>Generic PETG Settings (0.4 mm Nozzle, 0.20 mm Layers):</strong><br>
+        • <b>Plates 1 &amp; 2 (Frame Halves A &amp; B):</b> 5 walls, 5 top/bottom layers, <b>25% Gyroid infill</b>, Textured PEI <b>80 °C</b>, Nozzle <b>255 °C</b>, <b>Aux Fan 0% OFF</b>, <b>supports off</b>, 0.20 mm anti-warp mouse ears built in, 33 mm bed margin left and right.<br>
         • <b>Plate 3 (Sled, 2 Grips, 2 Lock Keys):</b> 6 walls on the sled, <b>12 walls on the grips and lock keys</b> (nearly solid), <b>40% Gyroid infill</b>, <b>supports off</b>, Avoid Crossing Walls ON, Elephant Foot Comp 0.15 mm.
       </div>
     </div>
@@ -323,7 +323,7 @@ OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     <div class="row" style="margin-top:8px"><label for="explode">Explode Assembly</label><output id="explode-out">0%</output></div>
     <input id="explode" type="range" min="0" max="100" value="0" step="1">
     <select id="part-select" class="select-box" aria-label="Inspect single part">
-      <option value="">All 7 Printed Parts + M6 Hardware</option>
+      <option value="">All 7 Printed Parts + M5 Hardware</option>
     </select>
     <p class="desc" id="part-desc">Drag to orbit, or pick a view above to see how the halves bolt together and how the lock key sets the size.</p>
   </section>
@@ -444,11 +444,11 @@ void main() {
   if (back) n = -n;
   vec3 l1 = normalize(vec3(-0.42, -0.52, 0.95));
   vec3 l2 = normalize(vec3(0.65, 0.35, 0.40));
-  float d1 = max(0.0, dot(n, l1)), d2 = max(0.0, dot(n, l2)), hemi = 0.5 + 0.5 * n.z;
+  float d1 = max(0.0, dot(n, l1)), d2 = max(0.0, dot(n, l2)), hemi = 0.5 + 0.5 * n.z, under = max(0.0, -n.z);
   vec3 v = normalize(uEye - vPos);
   float spec = pow(max(dot(n, normalize(l1 + v)), 0.0), 42.0);
   vec3 base = back ? uColor * 0.62 : uColor;
-  gl_FragColor = vec4(base * (0.42 + 0.45 * d1 + 0.14 * d2 + 0.07 * hemi) + vec3(uShine) * spec, alpha);
+  gl_FragColor = vec4(base * (0.42 + 0.45 * d1 + 0.14 * d2 + 0.07 * hemi + 0.42 * under) + vec3(uShine) * spec, alpha);
 }`;
 function mkSh(t, s) { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; }
 const prog = gl.createProgram();
@@ -485,6 +485,7 @@ const mat4 = {
   id: () => new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]),
   mul(a,b) { const r=new Float32Array(16); for(let c=0;c<4;c++) for(let ro=0;ro<4;ro++) for(let k=0;k<4;k++) r[c*4+ro]+=a[k*4+ro]*b[c*4+k]; return r; },
   trans(x,y,z) { const m=mat4.id(); m[12]=x; m[13]=y; m[14]=z; return m; },
+  rotX(r) { const c=Math.cos(r),s=Math.sin(r),m=mat4.id(); m[5]=c;m[6]=s;m[9]=-s;m[10]=c; return m; },
   rotY(r) { const c=Math.cos(r),s=Math.sin(r),m=mat4.id(); m[0]=c;m[2]=-s;m[8]=s;m[10]=c; return m; },
   rotZ(r) { const c=Math.cos(r),s=Math.sin(r),m=mat4.id(); m[0]=c;m[1]=s;m[4]=-s;m[5]=c; return m; },
   persp(fov,asp,n,f) { const t=1/Math.tan(fov/2),nf=1/(n-f); return new Float32Array([t/asp,0,0,0, 0,t,0,0, 0,0,(f+n)*nf,-1, 0,0,2*f*n*nf,0]); },
@@ -496,6 +497,22 @@ const mat4 = {
     return new Float32Array([x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0, -dot(x,e),-dot(y,e),-dot(z,e),1]);
   }
 };
+
+// The bolts lie in the side rails, tilted a little. In the frame of a bolt Y is its axis, with the head toward +Y
+const TILT = PAR.bolt_tilt_deg * Math.PI / 180, BOLT_X = PAR.bolt_x_mm[0], CHAIN = (...ms) => ms.reduce(mat4.mul);
+const LAID = PAR.bolt_length_mm - PAR.washer_t_mm + 0.5, AT_NUT = PAR.bolt_tip_y_mm - PAR.nut_wall_y_mm - PAR.washer_t_mm;       // how far a bolt is from its seat: laid in the trough, and with its tip at the nut
+const inRail = side => CHAIN(mat4.rotZ(side > 0 ? 0 : Math.PI), mat4.trans(BOLT_X, 0, PAR.bolt_z_mm), mat4.rotX(-TILT));
+const allenKey = (() => {                                                   // 4 mm key, 25 x 70 mm: a hexagon swept along the short arm, a bend and the long arm
+  const r = PAR.bolt_hex_key_mm / Math.sqrt(3), y0 = PAR.bolt_head_seat_y_mm + PAR.washer_t_mm + PAR.bolt_head_h_mm - PAR.bolt_hex_depth_mm, bend = 6, elbow = y0 + 25 - r, rings = [], g = [];
+  const ring = (y, z, a) => rings.push([0, 1, 2, 3, 4, 5].map(k => { const q = k * Math.PI / 3; return [r * Math.sin(q), y + r * Math.cos(q) * Math.sin(a), z + r * Math.cos(q) * Math.cos(a)]; }));
+  ring(y0, 0, 0);
+  for (let i = 0; i <= 8; i++) { const a = i * Math.PI / 16; ring(elbow - bend + bend * Math.sin(a), bend * Math.cos(a) - bend, a); }
+  ring(elbow, r - 70, Math.PI / 2);
+  const tri = (a, b, c) => { const u = b.map((v, i) => v - a[i]), w = c.map((v, i) => v - a[i]), n = [u[1]*w[2]-u[2]*w[1], u[2]*w[0]-u[0]*w[2], u[0]*w[1]-u[1]*w[0]], l = Math.hypot(...n) || 1; for (const p of [a, b, c]) g.push(...p, ...n.map(v => v / l)); };
+  for (let i = 1; i < rings.length; i++) for (let k = 0; k < 6; k++) { const [a, b] = [rings[i - 1], rings[i]], m = (k + 1) % 6; tri(a[k], b[k], b[m]); tri(a[k], b[m], a[m]); }
+  for (const [q, s] of [[rings[0], 1], [rings[rings.length - 1], -1]]) for (let k = 1; k < 5; k++) s > 0 ? tri(q[0], q[k], q[k + 1]) : tri(q[0], q[k + 1], q[k]);
+  return { part: { name: "allen_key", rgb: hexRgb("#5b646e") }, mesh: makeBuf(g) };
+})();
 
 // ---------------------------------------------------------------- hands
 // One jointed hand, posed by cad/hand_fit.py for every hand length and bar distance. Both players use their right hand.
@@ -613,21 +630,21 @@ function setMode(m) {
   const banner = $("demo-banner");
   if (m === "battle") {
     state.explode = 0; state.playing = false; state.travel = 0; banner.style.display = "none";
-    $("stage-dims").textContent = "234 × 274 × 40 mm"; $("stage-sub").textContent = "2 × M6×30 ALLEN BOLTS · PULL TO THE REAR WALL";
+    $("stage-dims").textContent = "189 × 274 × 40 mm"; $("stage-sub").textContent = "2 × M5×30 ALLEN BOLTS · PULL TO THE REAR WALL";
     state.az = -0.62; state.el = 0.52; state.zoom = 1.0;
   } else if (m === "seam") {
     state.explode = 0; state.playing = true; state.travel = 0; banner.style.display = "block";
-    $("stage-dims").textContent = "Bolted Frame Seam"; $("stage-sub").textContent = "2 × M6×30 ALLEN BOLTS · CAPTIVE NUTS · 5 mm KEY";
-    state.az = -0.62; state.el = 0.68; state.zoom = 1.02;
+    $("stage-dims").textContent = "Two Bolts Hidden in the Rails"; $("stage-sub").textContent = "2 × M5×30 ALLEN BOLTS · CAPTIVE NUTS · 4 mm KEY";
+    state.az = -0.62; state.el = 0.68; state.zoom = 1.16;
   } else if (m === "lockkey") {
     state.explode = 0; state.playing = true; state.travel = 0; banner.style.display = "block";
     $("stage-dims").textContent = "One key, four sizes"; $("stage-sub").textContent = REACHES.map(r => `${SIZE(r)} ${r}`).join(" · ") + " mm";
     state.az = -0.32; state.el = 0.56; state.zoom = 0.72;
   } else if (m === "explode") {
     state.playing = false; state.explode = 0.85; state.travel = 0; banner.style.display = "block";
-    banner.innerHTML = "<strong>Exploded Assembly:</strong> two identical frame halves, one sled, 2 grips, 2 lock keys, plus 2 × M6×30 Allen bolts, 2 × M6 nyloc nuts and 4 × M6 washers.";
+    banner.innerHTML = "<strong>Exploded Assembly:</strong> two identical frame halves, one sled, 2 grips, 2 lock keys, plus 2 × M5×30 Allen bolts, 2 × M5 nyloc nuts and 4 × M5 washers. They go into the side rails from below.";
     $("stage-dims").textContent = "7 Printed Parts + 8 Pieces of Hardware"; $("stage-sub").textContent = "2 BOLTS · 2 NUTS · 4 WASHERS";
-    state.az = -0.85; state.el = 0.56; state.zoom = 1.12;
+    state.az = -0.85; state.el = 0.42; state.zoom = 0.94;
   } else if (m === "plate1" || m === "plate2" || m === "plate3") {
     state.playing = false; state.explode = 0; state.clipAxis = 0; setCamBtn("cam-3d");
     banner.style.display = "block";
@@ -660,7 +677,16 @@ function keyTransform(sign, reach, extraZ = 0, extraFlip = 0, extraSpin = 0) {
   return mat4.mul(mat4.trans(0, tgtY, zMid + extraZ), M);
 }
 
+// The assembly demo moves closer to the joint while nuts and bolts go in
+function demoZoom() {
+  if (state.mode !== "seam") return 1;
+  const t = state.animT % 27, smooth = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+  return 1 - 0.45 * smooth((t - 6.5) / 0.8) * (1 - smooth((t - 16.6) / 0.8));
+}
+
+let pills = true;                                                           // whether the players are named in the picture
 function getSceneDrawList(dt) {
+  pills = true;
   if (state.playing) state.animT += dt;
   const list = [];
 
@@ -677,8 +703,9 @@ function getSceneDrawList(dt) {
     return list;
   }
 
-  let faDz = 0, faDy = 0, screwOut = 0, nutUp = 0, sledDy = state.travel, gaDy = 0, gaDz = 0, gbDy = 0, gbDz = 0;
+  let world = mat4.id(), faDy = 0, bolts = null, wrench = null, sledDy = state.travel, gaDy = 0, gaDz = 0, gbDy = 0, gbDz = 0;
   let kaDz = 0, kbDz = 0, kbFlip = 0, kbSpin = 0;
+  const away = new Set();                                                                 // what a step of the demo does not show yet
   let reachA = state.ra, reachB = state.rb;
 
   if (state.mode === "battle" && state.playing) {
@@ -689,37 +716,56 @@ function getSceneDrawList(dt) {
     updateUI();
   } else if (state.mode === "seam") {
     // looping bolt-together assembly demo
-    const t = state.animT % 16.5;
+    const t = state.animT % 27;
     const banner = $("demo-banner");
     reachA = reachB = REACHES.find(r => SPEC[String(r)].hp === DEF_HP);
     const smooth = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
-    gaDz = 50; gbDz = 50; kaDz = 65; kbDz = 65; sledDy = PARKED; gaDy = gbDy = -PARKED;                // grips and keys wait above the middle
-    if (t < 2.0) {
-      const s = smooth(t / 1.6);
-      gaDz = 50 * s; gbDz = 50 * s; kaDz = 65 * s; kbDz = 65 * s; sledDy = PARKED * s; gaDy = gbDy = -sledDy;
-      faDy = -62 * s; screwOut = 60 * s; nutUp = 30 * s;
-      banner.innerHTML = "<strong>Step 1 — Slide the bare sled into one half</strong> all the way to the rear wall. It then sits just inside the joint.";
-    } else if (t < 4.6) {
-      faDy = -62 * (1 - smooth((t - 2.3) / 2.0)); screwOut = 60; nutUp = 30;
-      banner.innerHTML = "<strong>Step 2 — Slide the second half up to the first</strong> on a flat table until the two faces touch. It is the same part turned 180°; each tongue slides into the opposite socket.";
-    } else if (t < 6.4) {
-      screwOut = 60; nutUp = 30 * (1 - smooth((t - 4.7) / 1.3));
-      banner.innerHTML = "<strong>Step 3 — Drop a washer, then an M6 nut, into each slot.</strong> The washer goes in the thin groove nearest the seam; the nut sits flat side down behind it and cannot turn.";
-    } else if (t < 9.0) {
-      screwOut = 60 * (1 - smooth((t - 6.5) / 2.0));
-      banner.innerHTML = "<strong>Step 4 — Fit the two M6×30 Allen bolts,</strong> washer under each head. Put the short arm of the 5 mm key in the bolt and swing the long arm up and over. Snug only, about 0.7 N·m.";
-    } else if (t < 14.4) {
+    const hide = (...m) => m.forEach(q => away.add(q));
+    gaDz = 50; gbDz = 50; kaDz = 65; kbDz = 65; sledDy = 0;                                // grips and keys wait above the middle
+    if (t < 18.6) hide("hold_a", "hold_b", "key_a", "key_b");
+    if (t < 2.4) {
+      hide("frame_a"); sledDy = -125 * (1 - smooth((t - 0.3) / 1.6));
+      banner.innerHTML = "<strong>Step 1 — Slide the bare sled halfway into one half,</strong> starting from the joint.";
+    } else if (t < 5.0) {
+      faDy = -150 * (1 - smooth((t - 2.4) / 2.1));
+      banner.innerHTML = "<strong>Step 2 — Slide the second half on from the other side</strong> until the two faces touch. It is the same part turned 180°; each tongue slides into the opposite socket.";
+    } else if (t < 7.0) {
+      banner.innerHTML = "<strong>Step 3 — Turn the game over.</strong> It stands on the two palm blocks, and the sled inside keeps the halves in line.";
+    } else if (t < 9.2) {
+      // for each bolt (first the one in the +X rail): how far washer and nut hang over their slot, how far the bolt hangs over its trough, and its way to its seat
+      const fall = q => 80 * (1 - smooth(q / 0.9));
+      bolts = { nut: [fall(t - 8.0), fall(t - 7.1)], bolt: [null, null], back: [LAID, LAID] };          // the near rail first
+      banner.innerHTML = "<strong>Step 4 — Drop a washer and a nut into the slot of each rail:</strong> the washer into the narrow groove next to the joint, the nut behind it with its nylon ring facing away from the joint. The slot keeps the nut from turning.";
+    } else if (t < 12.4) {
+      const fall = q => q < 0 ? null : 80 * (1 - smooth(q / 0.9)), push = q => LAID - (LAID - AT_NUT) * smooth(q / 0.6);
+      bolts = { nut: [0, 0], bolt: [fall(t - 10.6), fall(t - 9.3)], back: [push(t - 11.5), push(t - 10.2)] };
+      banner.innerHTML = "<strong>Step 5 — Put a washer on each bolt, lay it in the trough</strong> on the other side of the joint and push it through to the nut.";
+    } else if (t < 17.0) {
+      // per bolt: the key goes in from below, two strokes with a swing back in between, and out again
+      const u = (t - 12.4) % 2.3, at = (a, b) => smooth((u - a) / (b - a)), k = t < 14.7 ? 1 : 0;
+      const turn = 52 - 86 * at(0.6, 1.0) + 86 * at(1.1, 1.35) - 86 * at(1.45, 1.85), back = [AT_NUT, 0];
+      back[k] = AT_NUT * (1 - (at(0.6, 1.0) + at(1.45, 1.85)) / 2);
+      bolts = { nut: [0, 0], bolt: [0, 0], back };
+      wrench = { side: k ? -1 : 1, out: 75 * (1 - at(0, 0.4)) + 75 * at(1.95, 2.3), back: back[k] + 3.5 * (1 - at(0.45, 0.6) + at(1.0, 1.1) - at(1.35, 1.45) + at(1.85, 1.95)), turn };
+      banner.innerHTML = "<strong>Step 6 — Tighten both bolts with a 4 mm Allen key:</strong> short arm in the bolt, long arm sticking out. Snug only, about 0.7 N·m. A ball-end key held at an angle spins them in fastest.";
+    } else if (t < 18.6) {
+      banner.innerHTML = "<strong>Step 7 — Turn it back.</strong> No bolt shows from above or from the sides.";
+    } else if (t < 24.0) {
       // each grip goes down into the open channel at its own end, then onto the sled up to its mark
-      const at = (a, b) => smooth((t - 9.0 - a) / (b - a)), win = winFor(reachA), out = PAR.palm_front_y_mm - PAR.grip_nose_y_mm - 8 - DEF_HP;
-      sledDy = PARKED - (PARKED + win) * at(2.1, 2.7) + win * at(4.7, 5.3);
+      const at = (a, b) => smooth((t - 18.6 - a) / (b - a)), win = winFor(reachA), out = PAR.palm_front_y_mm - PAR.grip_nose_y_mm - 8 - DEF_HP;
+      sledDy = PARKED * at(0, 0.6) - (PARKED + win) * at(2.1, 2.7) + win * at(4.7, 5.3);
       gaDy = (-out * at(0, 0.5) - sledDy) * (1 - at(1.1, 1.7)); gaDz = 50 * (1 - at(0.5, 1.1)); kaDz = 65 - 39 * at(0.5, 1.1) - 26 * at(1.7, 2.1);
       gbDy = (out * at(2.3, 2.8) - sledDy) * (1 - at(3.4, 4.0)); gbDz = 50 * (1 - at(2.8, 3.4)); kbDz = 65 - 39 * at(2.8, 3.4) - 26 * at(4.0, 4.4);
-      banner.innerHTML = t < 11.4 ? "<strong>Step 5 — Drop a grip into the open end of the channel</strong> and slide it onto the sled to your size letter. Then drop in the lock key." :
-        "<strong>Step 6 — Push the sled over</strong> and do the same at the other end.";
+      banner.innerHTML = t < 21.0 ? "<strong>Step 8 — Push the sled to one end, drop a grip into the open channel</strong> and slide it onto the sled to your size letter. Then drop in the lock key." :
+        "<strong>Step 9 — Push the sled over</strong> and do the same at the other end.";
     } else {
-      sledDy = 0; gaDy = 0; gbDy = 0; gaDz = 0; gbDz = 0; kaDz = 0; kbDz = 0;
+      gaDz = 0; gbDz = 0; kaDz = 0; kbDz = 0;
       banner.innerHTML = "<strong>Ready to battle.</strong> Line up the raised arrows tip to tip, then pull. To take it apart, undo the two bolts.";
     }
+    if (t < 7.0) hide("bolts");
+    const over = smooth((t - 5.0) / 1.7) * (1 - smooth((t - 17.0) / 1.4));                  // 1: upside down, standing on the palm blocks
+    const turn = Math.PI * over, lift = over > 0 && over < 1 ? PAR.frame_overall_width_mm / 2 * Math.sin(turn) + 20 * Math.abs(Math.cos(turn)) + 3 : 20;
+    world = CHAIN(mat4.trans(0, 0, lift), mat4.rotY(turn), mat4.trans(0, 0, -20)); pills = t >= 18.6;
   } else if (state.mode === "lockkey") {
     const cycle = state.animT % 12.0, idx = Math.floor(cycle / 3.0), f = (cycle % 3.0) / 3.0;
     const seq = [...REACHES].reverse(), tgt = seq[idx], prev = seq[(idx + 3) % 4];
@@ -742,24 +788,28 @@ function getSceneDrawList(dt) {
 
   const ex = state.explode;
   const hpA = SPEC[String(reachA)].hp, hpB = SPEC[String(reachB)].hp;
+  if (ex) world = mat4.trans(0, 0, ex * 46);                                               // leaves room for the bolts under the rails
   for (const part of parts) {
-    if (state.selectedPart && part.name !== state.selectedPart) continue;
+    if (away.has(part.motion) || (state.selectedPart && part.name !== state.selectedPart)) continue;
     let M = mat4.id();
-    if (part.motion === "frame_a") M = mat4.trans(0, faDy - ex * 24, faDz);
+    if (part.motion === "frame_a") M = mat4.trans(0, faDy - ex * 24, 0);
     else if (part.motion === "frame_b") M = mat4.trans(0, +ex * 24, 0);
     else if (part.motion === "sled") M = mat4.trans(0, sledDy, ex * 44);
     else if (part.motion === "hold_a") M = mat4.trans(0, sledDy - (hpA - DEF_HP) + gaDy - ex * 20, gaDz + ex * 74);
     else if (part.motion === "hold_b") M = mat4.trans(0, sledDy + (hpB - DEF_HP) + gbDy + ex * 20, gbDz + ex * 74);
     else if (part.motion === "key_a") M = mat4.mul(mat4.trans(0, sledDy + gaDy - ex * 20, gaDz + ex * 106), keyTransform(-1, reachA, kaDz));
     else if (part.motion === "key_b") M = mat4.mul(mat4.trans(0, sledDy + gbDy + ex * 20, gbDz + ex * 106), keyTransform(+1, reachB, kbDz, kbFlip, kbSpin));
-    list.push({ part, mesh: part.asmMesh, M });
+    list.push({ part, mesh: part.asmMesh, M: state.selectedPart ? M : mat4.mul(world, M) });
   }
-  if (!state.selectedPart) for (const hw of hardware) {
-    // Screws and washers back straight out along their own axis; nuts lift out of their slots.
-    const base = hw.motion === "frame_a" ? [0, faDy - ex * 24, faDz] : [0, ex * 24, 0];
-    const out = hw.kind === "nut" || hw.kind === "nutwasher" ? [0, 0, nutUp * (hw.kind === "nut" ? 1 : 0.75) + ex * (hw.kind === "nut" ? 34 : 26)] : [0, hw.insert_dir_y * (screwOut * (hw.kind === "washer" ? 0.8 : 1) + ex * (hw.kind === "washer" ? 40 : 58)), 0];
-    list.push({ part: hw, mesh: hw.asmMesh, M: mat4.trans(base[0] + out[0], base[1] + out[1], base[2] + out[2]) });
+  if (!state.selectedPart && !away.has("bolts")) for (const hw of hardware) {
+    // Washer and nut go straight in from below; the bolt is laid in further back, with its washer on, and then moves along its axis
+    const [, py, pz] = hw.pull_out_dir, side = -Math.sign(py), k = side > 0 ? 0 : 1, atHead = hw.kind === "screw" || hw.kind === "washer";
+    const hang = bolts ? (atHead ? bolts.bolt : bolts.nut)[k] : 0;
+    if (hang === null) continue;
+    const out = hang + ex * 46, along = side * ((bolts && atHead ? bolts.back[k] : 0) + ex * { screw: 20, washer: 9, nutwasher: -5, nut: -13 }[hw.kind]);
+    list.push({ part: hw, mesh: hw.asmMesh, M: mat4.mul(world, mat4.trans(0, py * out - pz * along, pz * out + py * along)) });
   }
+  if (wrench) list.push({ ...allenKey, M: CHAIN(world, inRail(wrench.side), mat4.trans(0, wrench.back, -wrench.out), mat4.rotY(wrench.turn * Math.PI / 180)) });
   return list;
 }
 
@@ -780,10 +830,10 @@ function render(now = 0) {
 
   const isPlate = state.mode.startsWith("plate");
   const handsOn = state.hands && state.mode === "battle" && !state.clipAxis && state.explode < 0.02 && !state.selectedPart;
-  const focus = isPlate ? [state.panX, state.panY, 8] : [state.panX, state.panY, (handsOn ? 34 : 22) + state.explode * 34];
-  const radius = isPlate ? 185 : (state.selectedPart ? 122 : (handsOn ? 224 : 196) + state.explode * 35);
+  const focus = isPlate ? [state.panX, state.panY, 8] : [state.panX, state.panY, (handsOn ? 34 : 22) + state.explode * 58];
+  const radius = isPlate ? 185 : (state.selectedPart ? 122 : (handsOn ? 224 : 196) + state.explode * 45);
   const fov = 34 * Math.PI / 180, asp = w / h;
-  const dist = (radius / Math.sin(fov / 2) / Math.min(asp, 1.05)) * 0.94 * state.zoom;
+  const dist = (radius / Math.sin(fov / 2) / Math.min(asp, 1.05)) * 0.94 * state.zoom * demoZoom();
   const eye = [focus[0] + dist * Math.cos(state.el) * Math.cos(state.az), focus[1] + dist * Math.cos(state.el) * Math.sin(state.az), focus[2] + dist * Math.sin(state.el)];
   const vp = mat4.mul(mat4.persp(fov, asp, 1, dist * 8), mat4.lookAt(eye, focus));
 
@@ -800,14 +850,14 @@ function render(now = 0) {
     bindBuf(purgeQuad.buf); gl.uniform3f(loc.color, 0.93, 0.65, 0.20); gl.drawArrays(gl.TRIANGLES, 0, purgeQuad.verts);
     gl.uniform1f(loc.line, 1);
     bindBuf(bed256Grid.buf); gl.uniform3f(loc.color, 0.72, 0.78, 0.74); gl.drawArrays(gl.LINES, 0, bed256Grid.verts);
-  } else {
+  } else if (eye[2] > 0) {                                                                 // from below nothing hides the underside
     gl.uniform1f(loc.line, 1);
     const table = handsOn ? tableGrid : floorGrid;
     bindBuf(table.buf); gl.uniform3f(loc.color, 0.82, 0.86, 0.82); gl.drawArrays(gl.LINES, 0, table.verts);
   }
 
   const items = getSceneDrawList(dt);
-  if (!isPlate && !state.selectedPart && state.explode < 0.02 && !state.clipAxis) {                  // shadows on the table, each spot darkened once
+  if (!isPlate && !state.selectedPart && state.explode < 0.02 && !state.clipAxis && eye[2] > 0) {                  // shadows on the table, each spot darkened once
     gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
     gl.uniform1f(loc.alpha, 0.17); gl.uniform3f(loc.color, 0.05, 0.13, 0.14);
@@ -828,7 +878,7 @@ function render(now = 0) {
   }
   if (handsOn) drawHands(eye);
 
-  const showPills = !isPlate && !state.selectedPart && state.explode < 0.25;
+  const showPills = pills && !isPlate && !state.selectedPart && state.explode < 0.25;
   for (const [id, pt] of [["pill-a", handsOn ? handSlots.a.label : [0, -HY - 14, 22]], ["pill-b", handsOn ? handSlots.b.label : [0, HY + 14, 22]]]) {
     const el = $(id);
     if (!showPills) { el.style.display = "none"; continue; }
@@ -865,7 +915,7 @@ canvas.addEventListener("pointermove", e => {
   if (!drag) return;
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
   if (drag.pan) { state.panX -= dx * 0.45 * state.zoom; state.panY += dy * 0.45 * state.zoom; }
-  else { state.az -= dx * 0.008; state.el = Math.max(-0.2, Math.min(1.52, state.el + dy * 0.008)); }
+  else { state.az -= dx * 0.008; state.el = Math.max(-1.45, Math.min(1.52, state.el + dy * 0.008)); }
 });
 for (const ev of ["pointerup", "pointercancel"]) canvas.addEventListener(ev, e => { touches.delete(e.pointerId); drag = null; });
 canvas.addEventListener("wheel", e => { e.preventDefault(); setZoom(state.zoom * (e.deltaY > 0 ? 1.09 : 0.92)); }, { passive: false });

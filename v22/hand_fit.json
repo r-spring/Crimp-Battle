@@ -18,166 +18,166 @@
    "hand_length_mm": 160,
    "hand_length_in": 6.3,
    "own_size": "S",
-   "farthest_bar_mm": 103.9,
+   "farthest_bar_mm": 106.9,
    "S": {
     "wrist_above_table_mm": {
      "win": 0.2,
-     "start": 23.6
+     "start": 23.3
     },
-    "holds_until_dragged_out_mm": 28.9,
+    "holds_until_dragged_out_mm": 31.9,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.6
+    "palm_flattens_mm": 2.7
    },
    "M": {
     "wrist_above_table_mm": {
      "win": 0.2,
      "start": 28.5
     },
-    "holds_until_dragged_out_mm": 23.9,
+    "holds_until_dragged_out_mm": 26.9,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.6
+    "palm_flattens_mm": 2.7
    },
    "L": {
     "wrist_above_table_mm": {
      "win": 0.2,
-     "start": 32.8
+     "start": 32.9
     },
-    "holds_until_dragged_out_mm": 18.9,
+    "holds_until_dragged_out_mm": 21.9,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.6
+    "palm_flattens_mm": 2.7
    },
    "XL": {
     "wrist_above_table_mm": {
      "win": 0.2,
-     "start": 37.7
+     "start": 37.8
     },
-    "holds_until_dragged_out_mm": 13.9,
+    "holds_until_dragged_out_mm": 16.9,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.6
+    "palm_flattens_mm": 2.7
    }
   },
   {
    "hand_length_mm": 165,
    "hand_length_in": 6.5,
    "own_size": "S",
-   "farthest_bar_mm": 110.9,
+   "farthest_bar_mm": 106.9,
    "S": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 21.5
+     "start": 21.0
     },
-    "holds_until_dragged_out_mm": 35.9,
+    "holds_until_dragged_out_mm": 31.9,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.5
+    "palm_flattens_mm": 2.6
    },
    "M": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 26.5
+     "start": 26.2
     },
-    "holds_until_dragged_out_mm": 30.9,
+    "holds_until_dragged_out_mm": 26.9,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.5
+    "palm_flattens_mm": 2.6
    },
    "L": {
     "wrist_above_table_mm": {
      "win": 0.0,
      "start": 31.0
     },
-    "holds_until_dragged_out_mm": 25.9,
+    "holds_until_dragged_out_mm": 21.9,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.5
+    "palm_flattens_mm": 2.6
    },
    "XL": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 36.6
+     "start": 35.7
     },
-    "holds_until_dragged_out_mm": 20.9,
+    "holds_until_dragged_out_mm": 16.9,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.5
+    "palm_flattens_mm": 2.6
    }
   },
   {
    "hand_length_mm": 170,
    "hand_length_in": 6.69,
    "own_size": "S",
-   "farthest_bar_mm": 110.9,
+   "farthest_bar_mm": 109.9,
    "S": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 17.8
+     "start": 18.0
     },
-    "holds_until_dragged_out_mm": 35.9,
+    "holds_until_dragged_out_mm": 34.9,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.6
+    "palm_flattens_mm": 2.5
    },
    "M": {
     "wrist_above_table_mm": {
      "win": 0.0,
      "start": 23.8
     },
-    "holds_until_dragged_out_mm": 30.9,
+    "holds_until_dragged_out_mm": 29.9,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.6
+    "palm_flattens_mm": 2.5
    },
    "L": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 28.4
+     "start": 29.1
     },
-    "holds_until_dragged_out_mm": 25.9,
+    "holds_until_dragged_out_mm": 24.9,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.6
+    "palm_flattens_mm": 2.5
    },
    "XL": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 34.0
+     "start": 33.6
     },
-    "holds_until_dragged_out_mm": 20.9,
+    "holds_until_dragged_out_mm": 19.9,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.6
+    "palm_flattens_mm": 2.5
    }
   },
   {
    "hand_length_mm": 175,
    "hand_length_in": 6.89,
    "own_size": "M",
-   "farthest_bar_mm": 114.9,
+   "farthest_bar_mm": 113.9,
    "S": {
     "wrist_above_table_mm": {
-     "win": 0.0,
-     "start": 14.8
+     "win": 0.1,
+     "start": 15.2
     },
-    "holds_until_dragged_out_mm": 39.9,
+    "holds_until_dragged_out_mm": 38.9,
     "thumb_on_wing": true,
     "palm_flattens_mm": 2.6
    },
    "M": {
     "wrist_above_table_mm": {
-     "win": 0.0,
-     "start": 21.1
+     "win": 0.1,
+     "start": 21.2
     },
-    "holds_until_dragged_out_mm": 34.9,
+    "holds_until_dragged_out_mm": 33.9,
     "thumb_on_wing": true,
     "palm_flattens_mm": 2.6
    },
    "L": {
     "wrist_above_table_mm": {
-     "win": 0.0,
+     "win": 0.1,
      "start": 26.3
     },
-    "holds_until_dragged_out_mm": 29.9,
+    "holds_until_dragged_out_mm": 28.9,
     "thumb_on_wing": true,
     "palm_flattens_mm": 2.6
    },
    "XL": {
     "wrist_above_table_mm": {
-     "win": 0.0,
-     "start": 30.8
+     "win": 0.1,
+     "start": 30.4
     },
-    "holds_until_dragged_out_mm": 24.9,
+    "holds_until_dragged_out_mm": 23.9,
     "thumb_on_wing": true,
     "palm_flattens_mm": 2.6
    }
@@ -186,40 +186,40 @@
    "hand_length_mm": 180,
    "hand_length_in": 7.09,
    "own_size": "M",
-   "farthest_bar_mm": 116.9,
+   "farthest_bar_mm": 115.9,
    "S": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 12.0
+     "start": 12.7
     },
-    "holds_until_dragged_out_mm": 41.9,
+    "holds_until_dragged_out_mm": 40.9,
     "thumb_on_wing": true,
     "palm_flattens_mm": 2.6
    },
    "M": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 18.1
+     "start": 18.4
     },
-    "holds_until_dragged_out_mm": 36.9,
+    "holds_until_dragged_out_mm": 35.9,
     "thumb_on_wing": true,
     "palm_flattens_mm": 2.6
    },
    "L": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 23.8
+     "start": 23.7
     },
-    "holds_until_dragged_out_mm": 31.9,
+    "holds_until_dragged_out_mm": 30.9,
     "thumb_on_wing": true,
     "palm_flattens_mm": 2.6
    },
    "XL": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 29.1
+     "start": 28.8
     },
-    "holds_until_dragged_out_mm": 26.9,
+    "holds_until_dragged_out_mm": 25.9,
     "thumb_on_wing": true,
     "palm_flattens_mm": 2.6
    }
@@ -228,168 +228,168 @@
    "hand_length_mm": 185,
    "hand_length_in": 7.28,
    "own_size": "L",
-   "farthest_bar_mm": 121.8,
+   "farthest_bar_mm": 119.8,
    "S": {
     "wrist_above_table_mm": {
      "win": 0.0,
      "start": 9.2
     },
-    "holds_until_dragged_out_mm": 46.8,
+    "holds_until_dragged_out_mm": 44.8,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.6
+    "palm_flattens_mm": 2.5
    },
    "M": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 15.3
+     "start": 15.0
     },
-    "holds_until_dragged_out_mm": 41.8,
+    "holds_until_dragged_out_mm": 39.8,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.6
+    "palm_flattens_mm": 2.5
    },
    "L": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 20.9
+     "start": 21.1
     },
-    "holds_until_dragged_out_mm": 36.8,
+    "holds_until_dragged_out_mm": 34.8,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.6
+    "palm_flattens_mm": 2.5
    },
    "XL": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 25.9
+     "start": 25.7
     },
-    "holds_until_dragged_out_mm": 31.8,
+    "holds_until_dragged_out_mm": 29.8,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.6
+    "palm_flattens_mm": 2.5
    }
   },
   {
    "hand_length_mm": 190,
    "hand_length_in": 7.48,
    "own_size": "L",
-   "farthest_bar_mm": 122.8,
+   "farthest_bar_mm": 121.8,
    "S": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 7.0
+     "start": 6.7
     },
-    "holds_until_dragged_out_mm": 47.8,
+    "holds_until_dragged_out_mm": 46.8,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.6
+    "palm_flattens_mm": 2.5
    },
    "M": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 12.0
+     "start": 12.1
     },
-    "holds_until_dragged_out_mm": 42.8,
+    "holds_until_dragged_out_mm": 41.8,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.6
+    "palm_flattens_mm": 2.5
    },
    "L": {
     "wrist_above_table_mm": {
      "win": 0.0,
      "start": 17.6
     },
-    "holds_until_dragged_out_mm": 37.8,
+    "holds_until_dragged_out_mm": 36.8,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.6
+    "palm_flattens_mm": 2.5
    },
    "XL": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 23.1
+     "start": 23.7
     },
-    "holds_until_dragged_out_mm": 32.8,
+    "holds_until_dragged_out_mm": 31.8,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.6
+    "palm_flattens_mm": 2.5
    }
   },
   {
    "hand_length_mm": 195,
    "hand_length_in": 7.68,
    "own_size": "XL",
-   "farthest_bar_mm": 124.8,
+   "farthest_bar_mm": 125.8,
    "S": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 4.7
+     "start": 4.6
     },
-    "holds_until_dragged_out_mm": 49.8,
+    "holds_until_dragged_out_mm": 50.8,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.4
+    "palm_flattens_mm": 2.5
    },
    "M": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 9.8
+     "start": 9.6
     },
-    "holds_until_dragged_out_mm": 44.8,
+    "holds_until_dragged_out_mm": 45.8,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.4
+    "palm_flattens_mm": 2.5
    },
    "L": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 15.3
+     "start": 15.2
     },
-    "holds_until_dragged_out_mm": 39.8,
+    "holds_until_dragged_out_mm": 40.8,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.4
+    "palm_flattens_mm": 2.5
    },
    "XL": {
     "wrist_above_table_mm": {
      "win": 0.0,
      "start": 20.6
     },
-    "holds_until_dragged_out_mm": 34.8,
+    "holds_until_dragged_out_mm": 35.8,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.4
+    "palm_flattens_mm": 2.5
    }
   },
   {
    "hand_length_mm": 200,
    "hand_length_in": 7.87,
    "own_size": "XL",
-   "farthest_bar_mm": 127.8,
+   "farthest_bar_mm": 130.8,
    "S": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 3.0
+     "start": 2.9
     },
-    "holds_until_dragged_out_mm": 52.8,
+    "holds_until_dragged_out_mm": 55.8,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.5
+    "palm_flattens_mm": 2.6
    },
    "M": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 7.3
+     "start": 6.9
     },
-    "holds_until_dragged_out_mm": 47.8,
+    "holds_until_dragged_out_mm": 50.8,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.5
+    "palm_flattens_mm": 2.6
    },
    "L": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 12.2
+     "start": 12.5
     },
-    "holds_until_dragged_out_mm": 42.8,
+    "holds_until_dragged_out_mm": 45.8,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.5
+    "palm_flattens_mm": 2.6
    },
    "XL": {
     "wrist_above_table_mm": {
      "win": 0.0,
-     "start": 17.3
+     "start": 18.1
     },
-    "holds_until_dragged_out_mm": 37.8,
+    "holds_until_dragged_out_mm": 40.8,
     "thumb_on_wing": true,
-    "palm_flattens_mm": 2.5
+    "palm_flattens_mm": 2.6
    }
   }
  ]
